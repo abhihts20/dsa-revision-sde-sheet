@@ -15,8 +15,14 @@ import java.util.Arrays;
  * -------------------------------------------------------------------------------------
  * PATTERN RECOGNITION
  * -------------------------------------------------------------------------------------
- * At position i we take ONE digit (valid if != '0') or TWO digits (valid if 10..26):
- *   f(i) = [s[i] != '0'] * f(i+1) + [10 <= s[i..i+1] <= 26] * f(i+2),   f(n) = 1
+ * Let f(i) = the number of ways to decode the suffix s[i..n-1]. At position i we take
+ * ONE digit (valid if s[i] != '0') or TWO digits (valid if the number s[i]s[i+1] is in
+ * 10..26), and the rest is a smaller instance of the same problem:
+ *   f(i) = (s[i] != '0'          ? f(i+1) : 0)      // decode one digit, continue at i+1
+ *        + (10 <= s[i..i+1] <= 26 ? f(i+2) : 0)     // decode two digits, continue at i+2
+ *   f(n) = 1   (the empty suffix has exactly one decoding: nothing left to decode)
+ * Example "226": f(3) = 1 ; f(2) = f(3) = 1 ("6") ; f(1) = f(2) + f(3) = 2 ("2","6" or "26") ;
+ * f(0) = f(1) + f(2) = 3 ("2"+..., or "22"+...).
  * Exactly climbing stairs with validity checks, so only two previous values are needed.
  *
  * | Approach                   | Time    | Space |

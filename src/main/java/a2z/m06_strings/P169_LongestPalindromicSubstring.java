@@ -136,10 +136,20 @@ public class P169_LongestPalindromicSubstring {
     // APPROACH 4 — Manacher's algorithm, O(n) (bonus)
     // =================================================================================
     // INTUITION
-    //   Insert '#' between characters so every palindrome has odd length. p[i] = radius at
-    //   i. Maintain the rightmost palindrome [center - R, center + R]. For i inside it, the
-    //   mirror j = 2*center - i gives a lower bound p[i] >= min(p[j], right - i), so
-    //   expansion work is shared. The right boundary only moves right -> O(n).
+    //   Insert '#' between characters so every palindrome has odd length ("aba" becomes
+    //   "#a#b#a#"). p[i] = the radius of the longest palindrome centred at position i of
+    //   the transformed string (how far it extends on each side). Keep the palindrome
+    //   whose RIGHT edge is furthest: centre c, right edge right = c + p[c].
+    //   For a position i inside that palindrome (i < right), its mirror position around
+    //   c is j = 2*c - i (same distance from c, on the other side). Because the whole
+    //   stretch [c - p[c], c + p[c]] is symmetric, whatever palindrome sits at j is
+    //   mirrored at i, as long as it stays inside the known palindrome:
+    //       p[i] >= min(p[j], right - i)
+    //   so expansion at i starts from that bound instead of 0, and the work is shared.
+    //   Example: in "#a#b#a#" with c = 3 (the 'b'), p[3] = 3 and right = 6. For i = 4
+    //   (the '#' after b), its mirror is j = 2*3 - 4 = 2, p[2] = 0, so p[4] >= min(0, 2) = 0.
+    //   For i = 5 (the second 'a'): j = 1, p[1] = 1, right - i = 1 -> p[5] >= 1 for free.
+    //   The right boundary only moves right -> O(n).
     //
     // INTERVIEW SCRIPT (say this)
     //   "If asked for linear time: Manacher's algorithm reuses palindromes already found.

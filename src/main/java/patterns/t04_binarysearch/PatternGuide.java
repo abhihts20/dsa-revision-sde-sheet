@@ -45,8 +45,18 @@ public class PatternGuide {
     // =================================================================================
     // PATTERN 1 — LOWER / UPPER BOUND
     // =================================================================================
-    // lowerBound: first index with a[i] >= x ; upperBound: first index with a[i] > x.
-    //   count(x) = upper - lower ; insert position = lower ; floor = lower(x+1) - 1.
+    // On a SORTED array a[] and a value x:
+    //   lowerBound(x) = the first index i with a[i] >= x   (n if every element is < x)
+    //   upperBound(x) = the first index i with a[i] >  x   (n if every element is <= x)
+    // Everything else is derived from those two:
+    //   count of x          = upperBound(x) - lowerBound(x)   (the copies of x sit in
+    //                         the half-open index range [lower, upper))
+    //   insert position     = lowerBound(x)                   (keeps the array sorted)
+    //   floor of x (largest element <= x)   = a[upperBound(x) - 1]   (if that index >= 0)
+    //   ceil  of x (smallest element >= x)  = a[lowerBound(x)]       (if that index < n)
+    // EXAMPLE: a = [1, 2, 2, 2, 5]
+    //   x = 2: lower = 1, upper = 4 -> count 4 - 1 = 3 ; x = 3: lower = upper = 4 ->
+    //   count 0, insert at 4, floor = a[3] = 2, ceil = a[4] = 5.
     // =================================================================================
     static int lowerBound(int[] a, int x) {
         return firstTrue(0, a.length, i -> a[i] >= x);

@@ -29,9 +29,16 @@ import java.util.Map;
  *     integers. If all numbers are positive: two pointers, O(n) and O(1)."
  *
  * 3. KEY INSIGHT (prefix sums):
- *    "sum(i+1..j) = prefix[j] - prefix[i]. A subarray ending at j has sum k iff some
- *     earlier prefix equals prefix[j] - k. For the LONGEST one, I want the EARLIEST such
- *     prefix, so I only store the FIRST index of each prefix sum."
+ *    "Define prefix[i] = nums[0] + ... + nums[i], the running sum up to index i. For two
+ *     indices i < j, the elements strictly after i and up to j sum to
+ *         sum(i+1..j) = prefix[j] - prefix[i]
+ *     (the total up to j minus the total up to i). So a subarray ending at j has sum k
+ *     iff some earlier prefix equals prefix[j] - k. For the LONGEST one, I want the
+ *     EARLIEST such i (length is j - i), so I only store the FIRST index of each prefix
+ *     sum.
+ *     Example: nums = [2, 3, -1, 4], k = 6. prefix = [2, 5, 4, 8]. At j = 3, prefix = 8,
+ *     and 8 - 6 = 2 was first seen at i = 0, so nums[1..3] = [3, -1, 4] sums to 6 and has
+ *     length 3 - 0 = 3."
  *
  * 4. Pattern recognition: prefix-sum + hashmap solves #127 (sum 0), #128 (count sum k),
  *    #129 (count xor k), Binary Subarrays With Sum, Nice Subarrays, and more.

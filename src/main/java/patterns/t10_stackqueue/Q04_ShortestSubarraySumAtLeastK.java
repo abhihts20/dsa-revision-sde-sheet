@@ -17,10 +17,15 @@ import java.util.Deque;
  * PATTERN RECOGNITION
  * -------------------------------------------------------------------------------------
  * The positive-only version is a plain sliding window (t02 Q06). Negatives break
- * monotonicity, so switch to prefix sums: we want j > i with P[j] - P[i] >= K and j - i
- * minimal. Two dominance rules give a MONOTONIC DEQUE of candidate starts i:
+ * monotonicity, so switch to prefix sums. Let P[0] = 0 and P[x] = a[0] + ... + a[x-1]
+ * (the sum of the first x elements). Then the subarray a[i..j-1] has sum P[j] - P[i],
+ * so the problem becomes: find indices i < j with P[j] - P[i] >= K and j - i as small
+ * as possible (j - i is the subarray length).
+ *   Example: a = [2, -1, 2], K = 3 -> P = [0, 2, 1, 3]. The pair i = 0, j = 3 gives
+ *   P[3] - P[0] = 3 >= 3, length 3; no shorter pair works, so the answer is 3.
+ * Two dominance rules give a MONOTONIC DEQUE of candidate starts i:
  *   1. If P[j] <= P[back], pop back: j is a later start with a smaller prefix, so it's
- *      better in every way.
+ *      better in every way (closer to any future end, and leaves a bigger difference).
  *   2. While P[j] - P[front] >= K: record j - front and pop front. Any later end would
  *      give a longer subarray with this start.
  *

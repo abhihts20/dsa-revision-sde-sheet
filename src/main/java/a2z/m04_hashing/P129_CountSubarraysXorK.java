@@ -21,9 +21,17 @@ import java.util.Map;
  *    place of addition. XOR is its own inverse, which is what makes it work."
  *
  * 2. KEY INSIGHT:
- *    "Let X = prefix XOR up to j and P = prefix XOR up to i. Then
- *     xor(i+1..j) = X ^ P. We want X ^ P = k, i.e. P = X ^ k.
- *     So the count of subarrays ending at j = number of earlier prefixes equal to X ^ k."
+ *    "Let X = prefix XOR up to j (nums[0] ^ ... ^ nums[j]) and P = prefix XOR up to an
+ *     earlier index i (nums[0] ^ ... ^ nums[i]), with i < j. XOR-ing X with P cancels the
+ *     shared part nums[0..i] (because v ^ v = 0), leaving only nums[i+1..j]:
+ *         xor(i+1..j) = X ^ P.
+ *     We want X ^ P = k. XOR both sides with X: P = X ^ k. So the number of subarrays
+ *     ending at j with XOR k = the number of earlier prefixes equal to X ^ k.
+ *     Example: nums = [4, 2, 2, 6, 4], k = 6. Prefix XORs: 4, 6, 4, 2, 6.
+ *       j=1: X=6, look for 6^6=0 -> seeded once -> [4,2]
+ *       j=2: X=4, look for 4^6=2 -> none
+ *       j=3: X=2, look for 2^6=4 -> seen twice (i=0, i=2) -> [2,2,6] and [6]
+ *       j=4: X=6, look for 0 -> seeded once -> [4,2,2,6,4]           total 4."
  *
  * 3. Approaches at a glance:
  *    | Approach                    | Time   | Space |

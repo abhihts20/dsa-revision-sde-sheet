@@ -49,9 +49,16 @@ public class P453_BuySellStockIV {
     // APPROACH 2 — OPTIMAL: running buy[j]/sell[j] arrays
     // =================================================================================
     // INTERVIEW SCRIPT (say this)
-    //   "Generalise the four variables of Stock III: for j = 1..k, buy[j] = max(buy[j],
-    //    sell[j-1] - p), sell[j] = max(sell[j], buy[j] + p). The answer is sell[k].
-    //    If k >= n/2, use the greedy sum. O(n*k) time, O(k) space."
+    //   "Generalise the four variables of Stock III. buy[j] = the best cash balance after
+    //    making the j-th BUY (so it's usually negative), and sell[j] = the best balance
+    //    after completing the j-th SELL, i.e. after j full transactions; sell[0] = 0 and
+    //    buy[j] starts at -infinity. For each day's price p and each j = 1..k:
+    //      buy[j]  = max(buy[j],  sell[j-1] - p)   // keep the old plan, or buy today using
+    //                                              // the cash left after j-1 transactions
+    //      sell[j] = max(sell[j], buy[j] + p)      // keep, or sell today the j-th share
+    //    The answer is sell[k]. If k >= n/2, use the greedy sum. O(n*k) time, O(k) space.
+    //    Example [3,2,6,5,0,3], k = 2: after day 3 (price 6) sell[1] = 6 - 2 = 4; at price
+    //    0, buy[2] = sell[1] - 0 = 4; at price 3, sell[2] = 4 + 3 = 7, the answer."
     // =================================================================================
     static int optimal(int[] a, int k) {
         int n = a.length;

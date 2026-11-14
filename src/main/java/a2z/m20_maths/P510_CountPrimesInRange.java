@@ -15,8 +15,14 @@ import java.util.Arrays;
  * HOW TO PRESENT THIS IN AN INTERVIEW
  * -------------------------------------------------------------------------------------
  * BRUTE: test each number in [L, R] by trial division per query: O(Q * (R-L) * sqrt R).
- * OPTIMAL: sieve up to maxR once, then build a prefix count cnt[i] = #primes <= i. Each
- *   query = cnt[R] - cnt[L-1] in O(1). Total O(N log log N + Q).
+ * OPTIMAL: sieve up to maxR (the largest R over all queries) once, then build a prefix
+ *   count array cnt[i] = number of primes in 1..i. A query [L, R] (inclusive range) is
+ *   then "primes up to R" minus "primes up to L-1":
+ *       answer = cnt[R] - cnt[L-1]          (O(1) per query)
+ *   Example: cnt[1..10] = [0,1,2,2,3,3,4,4,4,4] (the primes are 2,3,5,7).
+ *     [1,10]:  cnt[10] - cnt[0] = 4 - 0 = 4
+ *     [4,10]:  cnt[10] - cnt[3] = 4 - 2 = 2  (5 and 7)
+ *   Total O(N log log N + Q).
  * (For huge L, R with a small R - L, mention the SEGMENTED sieve.)
  * =====================================================================================
  */

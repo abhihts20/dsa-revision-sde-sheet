@@ -64,8 +64,13 @@ public class P127_LargestSubarraySum0 {
     // APPROACH 2 — OPTIMAL: prefix sum + HashMap (first occurrence)
     // =================================================================================
     // INTUITION
-    //   Track the running prefix sum S. If S was seen before at index i, then
-    //   sum(i+1..j) = S - S = 0, so that's a zero-sum subarray of length j - i.
+    //   Let prefix(x) = nums[0] + ... + nums[x]. For i < j, the subarray strictly after i
+    //   and up to j sums to prefix(j) - prefix(i). Now suppose I'm at index j with running
+    //   prefix sum S, and the SAME value S was already seen earlier at index i. Then
+    //       sum(i+1..j) = prefix(j) - prefix(i) = S - S = 0,
+    //   so nums[i+1..j] is a zero-sum subarray of length j - i.
+    //   Example: nums = [1, -1, 3, 2, -5]. Prefix sums: 1, 0, 3, 5, 0. The value 0 appears
+    //   at i = 1 and again at j = 4, so nums[2..4] = [3, 2, -5] sums to 0, length 4 - 1 = 3.
     //   Seed the map with {0: -1} so a prefix that is itself 0 (subarray from index 0)
     //   is handled. Never overwrite an existing entry; the earliest index gives the
     //   longest length.

@@ -22,10 +22,29 @@ import java.util.Map;
  * | 5 | Pair-split ("meet in the middle")| sums of 4 arrays / 4 elements: hash all pairs of half   |
  *
  * PREFIX-SUM MAP RULE OF THUMB
- *   sum(l+1..r) = K  <=>  pre[r] - pre[l] = K  <=>  pre[l] = pre[r] - K
+ *   Notation: pre[i] = a[0] + a[1] + ... + a[i], the running sum up to and including
+ *   index i (so pre[-1] = 0 by convention, the empty prefix). For two indices l < r:
+ *       sum of a[l+1..r] = pre[r] - pre[l]
+ *   (everything up to r, minus everything up to l). So a subarray ENDING at r has sum K
+ *   exactly when some earlier prefix pre[l] equals pre[r] - K:
+ *       sum(l+1..r) = K  <=>  pre[r] - pre[l] = K  <=>  pre[l] = pre[r] - K
+ *   While scanning r from left to right, keep the prefixes already seen in a HashMap and
+ *   look up the value pre[r] - K: each hit is one valid subarray ending at r.
+ *
+ *   EXAMPLE: a = [1, 2, 3, -3, 3], K = 3
+ *     running pre: 1, 3, 6, 3, 6   (pre[0]=1, pre[1]=3, pre[2]=6, pre[3]=3, pre[4]=6)
+ *     at r = 1: pre[1] = 3, look for 3 - 3 = 0 -> the "empty prefix" 0 was seeded -> [1,2]
+ *     at r = 2: pre[2] = 6, look for 3 -> seen at l = 1 -> subarray a[2..2] = [3]
+ *     at r = 3: pre[3] = 3, look for 0 -> seeded       -> subarray a[0..3] = [1,2,3,-3]
+ *     at r = 4: pre[4] = 6, look for 3 -> seen at l=1 and l=3 -> [3,-3,3] and [3]
+ *     total 5 subarrays, and note the NEGATIVE number is handled with no special case.
+ *
  *   - COUNT subarrays : map prefix -> number of times seen ; seed map {0: 1}
+ *                       (the seed is the empty prefix, so subarrays starting at 0 count)
  *   - LONGEST subarray: map prefix -> FIRST index seen   ; seed map {0: -1}
- *   - divisible by K  : key = ((pre % K) + K) % K   (normalise negatives!)
+ *                       (length = r - l, and the earliest l gives the longest)
+ *   - divisible by K  : key = ((pre % K) + K) % K   (normalise negatives! in Java
+ *                       -2 % 5 == -2, but -2 and 3 are the same remainder class)
  *
  * WHERE THESE APPEAR IN THE SHEET: #111 Two Sum, #125-#129 (prefix maps), #70/#71
  *   frequency, #102/#117 majority.

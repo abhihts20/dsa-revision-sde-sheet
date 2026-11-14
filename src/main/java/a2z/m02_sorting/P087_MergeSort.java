@@ -28,9 +28,13 @@ import java.util.Arrays;
  *      external sorting (huge files).
  *
  * 3. Recurrence (say it):
- *    T(n) = 2T(n/2) + O(n)  ->  O(n log n)
- *    "There are log n levels of halving, and at each level the merges together touch
- *     all n elements once."
+ *    Let T(n) = the time to sort n elements. Merge sort sorts two halves of size n/2
+ *    (that's the 2T(n/2)) and then merges them in linear time (the O(n)):
+ *        T(n) = 2T(n/2) + O(n)  ->  O(n log n)
+ *    "There are log n levels of halving (n -> n/2 -> n/4 -> ... -> 1), and at each level
+ *     the merges together touch all n elements once, so n work per level times log n
+ *     levels." Example: n = 8 -> 3 levels (8, 4, 2) of merging, each doing ~8 units of
+ *     work -> about 24 = 8 * log2(8).
  *
  * 4. Pattern recognition: the merge step is reused in Count Inversions (#119),
  *    Reverse Pairs (#120), Merge Two Sorted Lists, Sort Linked List (#238), and

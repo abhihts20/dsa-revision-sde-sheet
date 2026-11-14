@@ -79,8 +79,22 @@ public class PatternGuide {
     // =================================================================================
     // PATTERN 2 — CONTRIBUTION: sum of subarray minimums
     // =================================================================================
-    // a[i] is the min of (i - prevLess) * (nextLessOrEqual - i) subarrays. Strict on one
-    // side and non-strict on the other, so equal values aren't double counted.
+    // Instead of enumerating subarrays, ask "in how many subarrays is a[i] the minimum?"
+    // and add a[i] * (that count). Let
+    //   prevLess        = index of the nearest element to the LEFT that is strictly smaller
+    //                     than a[i] (-1 if none)
+    //   nextLessOrEqual = index of the nearest element to the RIGHT that is <= a[i]
+    //                     (n if none)
+    // Every subarray that starts after prevLess and ends before nextLessOrEqual, and
+    // contains i, has a[i] as its minimum. There are (i - prevLess) choices for the start
+    // and (nextLessOrEqual - i) choices for the end, so
+    //   contribution of a[i] = a[i] * (i - prevLess) * (nextLessOrEqual - i)
+    // Strict on one side and non-strict on the other, so equal values aren't double
+    // counted (ties are assigned to the leftmost copy).
+    // EXAMPLE: a = [3, 1, 2, 4]. For a[1] = 1: prevLess = -1, nextLessOrEqual = 4 ->
+    //   (1 - (-1)) * (4 - 1) = 2 * 3 = 6 subarrays contain it as the min -> 1 * 6 = 6.
+    //   For a[2] = 2: prevLess = 1, nextLessOrEqual = 4 -> 1 * 2 = 2 subarrays -> 2 * 2 = 4.
+    //   a[0] = 3: 1 * 1 -> 3 ; a[3] = 4: 1 * 1 -> 4. Total 6 + 4 + 3 + 4 = 17.
     // =================================================================================
     static long sumSubarrayMins(int[] a) {
         int n = a.length;

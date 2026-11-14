@@ -82,9 +82,16 @@ public class P128_CountSubarraysSumK {
     // APPROACH 3 — OPTIMAL: prefix sum + HashMap of prefix-sum COUNTS
     // =================================================================================
     // INTUITION
+    //   Let prefix(x) = nums[0] + ... + nums[x]; for i < j, sum(i+1..j) = prefix(j) - prefix(i).
     //   At index j with prefix sum S, every earlier position i whose prefix sum is S - k
-    //   gives a subarray (i+1..j) with sum k. So add count[S - k] to the answer, then
-    //   record S (count[S]++). Seed count[0] = 1 for subarrays starting at index 0.
+    //   gives a subarray (i+1..j) with sum S - (S - k) = k. So add count[S - k] (how many
+    //   such i exist) to the answer, then record S (count[S]++). Seed count[0] = 1: the
+    //   "empty prefix" before index 0, so subarrays starting at index 0 are counted too.
+    //   Example: nums = [1, 2, 1, 2, 1], k = 3. Prefix sums: 1, 3, 4, 6, 7.
+    //     j=1: S=3, look for 0 -> seeded once      -> +1  ([1,2])
+    //     j=2: S=4, look for 1 -> seen once (i=0)  -> +1  ([2,1])
+    //     j=3: S=6, look for 3 -> seen once (i=1)  -> +1  ([1,2])
+    //     j=4: S=7, look for 4 -> seen once (i=2)  -> +1  ([2,1])      total 4
     //
     // INTERVIEW SCRIPT (say this)
     //   "I keep a running prefix sum and a HashMap from prefix-sum value to how many

@@ -16,9 +16,21 @@ import java.util.List;
  * -------------------------------------------------------------------------------------
  * STRING HASHING THEORY (#501)
  * -------------------------------------------------------------------------------------
- *   Polynomial hash: H(s) = s0*B^(m-1) + s1*B^(m-2) + ... + s(m-1)  (mod M), with base B
- *   (e.g. 31 or 256) and a large prime M (1e9+7).
- *   ROLLING: sliding the window one step: H' = (H - s_out * B^(m-1)) * B + s_in, O(1).
+ *   Polynomial hash of a string s of length m (characters s0, s1, ..., s(m-1), each used
+ *   as its numeric code): treat the string as an m-digit number in base B:
+ *       H(s) = s0*B^(m-1) + s1*B^(m-2) + ... + s(m-1)   (mod M)
+ *   with base B (e.g. 31 or 256) and a large prime M (1e9+7) to keep the numbers small.
+ *   The leftmost character carries the highest power, exactly like decimal digits:
+ *   in base 10, "345" = 3*10^2 + 4*10^1 + 5.
+ *
+ *   ROLLING: if H is the hash of the current window and we slide one step right,
+ *   dropping its first character s_out and appending the new character s_in, then
+ *       H' = (H - s_out * B^(m-1)) * B + s_in         (mod M), O(1)
+ *   Step 1 removes s_out's contribution (it sat at the highest power B^(m-1)).
+ *   Step 2 multiplies by B, which promotes every remaining character one power up.
+ *   Step 3 adds the new last character at power B^0.
+ *   Example in base 10 with m = 3: window "345" (H = 345), next char 6:
+ *       (345 - 3*100) * 10 + 6 = 45 * 10 + 6 = 456 = hash of "456".
  *   Collisions: different strings with the same hash. Mitigate with double hashing (two
  *   moduli), or by verifying the characters on a hash match.
  *

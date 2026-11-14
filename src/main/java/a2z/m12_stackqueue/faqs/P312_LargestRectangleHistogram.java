@@ -18,8 +18,15 @@ import java.util.Deque;
  * HOW TO PRESENT THIS IN AN INTERVIEW
  * -------------------------------------------------------------------------------------
  * 1. KEY INSIGHT: "The optimal rectangle's height equals SOME bar's height. For bar i
- *    used as the height, the rectangle extends left and right until a SHORTER bar:
- *    width = NSE[i] - PSE[i] - 1."
+ *    used as the height, the rectangle extends left and right until a SHORTER bar.
+ *    Let PSE[i] = index of the Previous Smaller Element (nearest bar to the LEFT of i
+ *    that is shorter than h[i]; -1 if none) and NSE[i] = index of the Next Smaller
+ *    Element (nearest shorter bar to the RIGHT; n if none). The bars strictly between
+ *    those two indices are all >= h[i], so the rectangle of height h[i] spans
+ *        width = NSE[i] - PSE[i] - 1   (the '-1' excludes the two shorter boundary bars)
+ *    and its area is h[i] * width.
+ *    Example: h = [2, 1, 5, 6, 2, 3], bar i = 2 (height 5): PSE = 1 (h=1), NSE = 4 (h=2),
+ *    width = 4 - 1 - 1 = 2 (bars 2 and 3), area = 5 * 2 = 10, which is the answer."
  * 2. Progression:
  *    - Brute: for every (i, j) pair track the min height: O(n^2).
  *    - Better: PSE and NSE arrays with monotonic stacks: O(n), 3 passes.

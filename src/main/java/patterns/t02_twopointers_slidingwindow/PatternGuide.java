@@ -142,9 +142,18 @@ public class PatternGuide {
     // =================================================================================
     // PATTERN 6 — COUNTING SUBARRAYS: "atMost" trick
     // =================================================================================
-    // For a valid window [l..r], every subarray ENDING at r and starting in [l..r] is
-    //   valid, which is r - l + 1 subarrays. So countAtMost = sum of (r - l + 1).
-    //   "Exactly K" isn't monotonic, but exactly(K) = atMost(K) - atMost(K-1) is.
+    // Let l and r be the window's left and right indices (inclusive). Once the window
+    //   [l..r] is valid (shrunk from the left as far as needed), every subarray ENDING at
+    //   r and starting anywhere in l..r is also valid, because a sub-window of a valid
+    //   window is valid (monotonicity). That's r - l + 1 subarrays: [l..r], [l+1..r], ...,
+    //   [r..r]. So countAtMost = sum over r of (r - l + 1).
+    //   EXAMPLE: a = [1, 2, 3], limit = 3 (sum <= 3):
+    //     r=0: window [0..0] sum 1 -> +1 ([1])
+    //     r=1: window [0..1] sum 3 -> +2 ([1,2], [2])
+    //     r=2: sum 6 > 3, shrink to [2..2] sum 3 -> +1 ([3])          total 4
+    //   "Exactly K" isn't monotonic (a bigger window can have more OR fewer distinct
+    //   values, say), but "at most K" is, and every exactly-K subarray is an at-most-K one
+    //   that isn't an at-most-(K-1) one, so exactly(K) = atMost(K) - atMost(K-1).
     // =================================================================================
     static long countSubarraysSumAtMost(int[] nonNeg, int limit) {
         long count = 0;

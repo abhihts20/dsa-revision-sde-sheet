@@ -53,7 +53,20 @@ public class PatternGuide {
         return z;
     }
 
-    /** Polynomial prefix hashes: hash(l, r) = H[r] - H[l] * P[r - l] (mod M). */
+    /**
+     * Polynomial prefix hashes, so any substring's hash is O(1) after O(n) preparation.
+     *   H[i] = hash of the first i characters, treating the string as a base-B number:
+     *          H[i] = s[0]*B^(i-1) + s[1]*B^(i-2) + ... + s[i-1]      (mod M), H[0] = 0
+     *   P[k] = B^k (mod M), the powers of the base.
+     * For the substring s[l..r-1] (half-open [l, r), length r - l):
+     *   hash(l, r) = H[r] - H[l] * P[r - l]   (mod M)
+     * Why: H[r] contains the unwanted prefix s[0..l-1] shifted left by (r - l) digits,
+     * i.e. multiplied by B^(r-l). H[l] is that prefix unshifted, so H[l] * P[r-l] is
+     * exactly the part to subtract, like 12345 - 12 * 1000 = 345 in base 10.
+     * EXAMPLE (base 10 for readability, s = "12345"): H = [0, 1, 12, 123, 1234, 12345],
+     *   hash(2, 5) = "345" = H[5] - H[2] * 10^3 = 12345 - 12000 = 345.
+     * The final "+ M) % M" keeps the result non-negative after the subtraction.
+     */
     static final class Hasher {
         static final long M = 1_000_000_007L, B = 131;
         final long[] H, P;
