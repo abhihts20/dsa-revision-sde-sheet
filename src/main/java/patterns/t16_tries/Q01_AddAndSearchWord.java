@@ -29,7 +29,7 @@ import java.util.List;
 public class Q01_AddAndSearchWord {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: list scan
+    // * APPROACH 1 — BRUTE: list scan
     // =================================================================================
     static class ListDictionary {
         private final List<String> words = new ArrayList<>();
@@ -48,15 +48,15 @@ public class Q01_AddAndSearchWord {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: trie + DFS
+    // * APPROACH 2 — OPTIMAL: trie + DFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "addWord is a normal trie insert. search(p) = dfs(node, i): if i == p.length,
-    //    return node.end. If p[i] is a letter, go to that child (fail if it's missing). If
-    //    it's '.', try every non-null child and return true if any succeeds."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "addWord is a normal trie insert. search(p) = dfs(node, i): if i == p.length,
+    // ?    return node.end. If p[i] is a letter, go to that child (fail if it's missing). If
+    // ?    it's '.', try every non-null child and return true if any succeeds."
     //
-    // DRY RUN (".ad"): root '.' -> children b, d, m ; b -> a -> d (end) -> true
-    // COMPLEXITY: add O(L) ; search O(L) without dots, up to O(26^d * L) with d dots.
+    // * DRY RUN (".ad"): root '.' -> children b, d, m ; b -> a -> d (end) -> true
+    // * COMPLEXITY: add O(L) ; search O(L) without dots, up to O(26^d * L) with d dots.
     // =================================================================================
     static class WordDictionary {
         private final PatternGuide.Node root = new PatternGuide.Node();

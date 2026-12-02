@@ -33,12 +33,12 @@ import java.util.Set;
 public class P286_SubarraysKDistinct {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every start, extend with a set
+    // * APPROACH 1 — BRUTE: every start, extend with a set
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "From each start, I extend right adding values to a set. Whenever the set size is
-    //    exactly k, I count the subarray; once it exceeds k, I stop. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "From each start, I extend right adding values to a set. Whenever the set size is
+    // ?    exactly k, I count the subarray; once it exceeds k, I stop. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int countBrute(int[] nums, int k) {
         int cnt = 0;
@@ -54,15 +54,15 @@ public class P286_SubarraysKDistinct {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: atMost(k) - atMost(k - 1)
+    // * APPROACH 2 — OPTIMAL: atMost(k) - atMost(k - 1)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "atMost(k) counts subarrays with at most k distinct values: I expand r, adding to a
-    //    frequency map; while the map has more than k keys I shrink l, removing keys that
-    //    reach zero; then I add r - l + 1, since all those windows ending at r are valid.
-    //    The exact count is atMost(k) - atMost(k - 1). Each pass is O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "atMost(k) counts subarrays with at most k distinct values: I expand r, adding to a
+    // ?    frequency map; while the map has more than k keys I shrink l, removing keys that
+    // ?    reach zero; then I add r - l + 1, since all those windows ending at r are valid.
+    // ?    The exact count is atMost(k) - atMost(k - 1). Each pass is O(n)."
     //
-    // DRY RUN (nums = [1, 2, 1, 3, 4], k = 3)
+    // * DRY RUN (nums = [1, 2, 1, 3, 4], k = 3)
     //   atMost(3): r=0 +1, r=1 +2, r=2 +3, r=3 +4,
     //              r=4: 4 distinct -> drop 1 (still one 1 left), drop 2 (gone) -> l=2,
     //                   window [1,3,4] -> +3          total 13
@@ -70,7 +70,7 @@ public class P286_SubarraysKDistinct {
     //              r=4 ({1,3,4} -> shrink to l=3 {3,4}) +2 -> 10
     //   13 - 10 = 3
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int subarraysWithKDistinct(int[] nums, int k) {
         return atMost(nums, k) - atMost(nums, k - 1);

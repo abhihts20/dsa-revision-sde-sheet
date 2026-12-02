@@ -35,13 +35,13 @@ public class P150_PaintersPartition {
     static final long MOD = 10000003L;
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every possible maximum block length
+    // * APPROACH 1 — BRUTE: try every possible maximum block length
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I try each maximum block length from max(C) to sum(C). For each, I count how many
-    //    painters a greedy split needs; the first limit needing at most A painters is the
-    //    answer. Then I multiply by B and take the modulo."
-    // COMPLEXITY: Time O((sum - max) * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I try each maximum block length from max(C) to sum(C). For each, I count how many
+    // ?    painters a greedy split needs; the first limit needing at most A painters is the
+    // ?    answer. Then I multiply by B and take the modulo."
+    // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static long paintLinear(int a, int b, int[] c) {
         long max = 0, sum = 0;
@@ -53,17 +53,17 @@ public class P150_PaintersPartition {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the maximum block length
+    // * APPROACH 2 — OPTIMAL: binary search on the maximum block length
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Because painters work in parallel, the total time is B times the longest
-    //    contiguous block a painter gets. So I minimise that maximum block sum. The answer
-    //    is between max(C) and sum(C). For a limit mid, I greedily assign boards to the
-    //    current painter until the next board would exceed mid, then bring in a new
-    //    painter. If at most A painters are needed, mid is feasible and I try smaller.
-    //    O(n log(sum)). At the end I multiply by B and take the modulo."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Because painters work in parallel, the total time is B times the longest
+    // ?    contiguous block a painter gets. So I minimise that maximum block sum. The answer
+    // ?    is between max(C) and sum(C). For a limit mid, I greedily assign boards to the
+    // ?    current painter until the next board would exceed mid, then bring in a new
+    // ?    painter. If at most A painters are needed, mid is feasible and I try smaller.
+    // ?    O(n log(sum)). At the end I multiply by B and take the modulo."
     //
-    // DRY RUN (A = 2, C = [10, 20, 30, 40])    range [40, 100]
+    // * DRY RUN (A = 2, C = [10, 20, 30, 40])    range [40, 100]
     //   low high mid | greedy blocks              | painters | <=2? | action
     //   40  100  70  | [10,20,30] [40]            |    2     | yes  | ans=70, high=69
     //   40   69  54  | [10,20] [30] [40]          |    3     | no   | low=55
@@ -73,7 +73,7 @@ public class P150_PaintersPartition {
     //   59   59  59  | [10,20] [30] [40]          |    3     | no   | low=60
     //   answer 60 * B(1) = 60
     //
-    // COMPLEXITY: Time O(n log(sum - max)), Space O(1).
+    // * COMPLEXITY: Time O(n log(sum - max)), Space O(1).
     // =================================================================================
     static long paint(int a, int b, int[] c) {
         long low = 0, high = 0;

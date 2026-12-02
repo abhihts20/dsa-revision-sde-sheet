@@ -32,7 +32,7 @@ import java.util.Arrays;
 public class Q07_TravellingSalesmanBitmask {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: permutations of cities 1..n-1
+    // * APPROACH 1 — BRUTE: permutations of cities 1..n-1
     // =================================================================================
     static int brute(int[][] d) {
         int n = d.length;
@@ -48,16 +48,16 @@ public class Q07_TravellingSalesmanBitmask {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Held-Karp
+    // * APPROACH 2 — OPTIMAL: Held-Karp
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[mask][last]: mask = cities visited (always containing 0), last = the city I'm
-    //    in. Start with dp[1][0] = 0. For every reachable state, extend to any unvisited
-    //    city. The answer is min over last of dp[full][last] + dist[last][0]. 2^n * n states,
-    //    n transitions each: O(2^n n^2). n = 16 means about 16M ops."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[mask][last]: mask = cities visited (always containing 0), last = the city I'm
+    // ?    in. Start with dp[1][0] = 0. For every reachable state, extend to any unvisited
+    // ?    city. The answer is min over last of dp[full][last] + dist[last][0]. 2^n * n states,
+    // ?    n transitions each: O(2^n n^2). n = 16 means about 16M ops."
     //
-    // DRY RUN (n = 4): the best full path 0 -> 1 -> 3 -> 2 costs 10 + 25 + 30 = 65 ; + d[2][0] = 15 -> 80
-    // COMPLEXITY: Time O(2^n * n^2), Space O(2^n * n).
+    // * DRY RUN (n = 4): the best full path 0 -> 1 -> 3 -> 2 costs 10 + 25 + 30 = 65 ; + d[2][0] = 15 -> 80
+    // * COMPLEXITY: Time O(2^n * n^2), Space O(2^n * n).
     // =================================================================================
     static int optimal(int[][] d) {
         int n = d.length, FULL = (1 << n) - 1, INF = Integer.MAX_VALUE / 2;

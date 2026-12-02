@@ -33,7 +33,7 @@ import java.util.TreeSet;
  */
 public class Q02_RepeatedDNASequences {
 
-    // APPROACH 1 — brute
+    // * APPROACH 1 — brute
     static List<String> brute(String s) {
         TreeSet<String> res = new TreeSet<>();
         for (int i = 0; i + 10 <= s.length(); i++)
@@ -42,7 +42,7 @@ public class Q02_RepeatedDNASequences {
         return new ArrayList<>(res);
     }
 
-    // APPROACH 2 — set of substrings
+    // * APPROACH 2 — set of substrings
     static List<String> better(String s) {
         Set<String> seen = new HashSet<>();
         TreeSet<String> res = new TreeSet<>();
@@ -54,15 +54,15 @@ public class Q02_RepeatedDNASequences {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: 20-bit rolling code
+    // * APPROACH 3 — OPTIMAL: 20-bit rolling code
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Map A,C,G,T to 0..3. Keep code = the last 10 chars packed into 20 bits:
-    //    code = ((code << 2) | val(c)) & 0xFFFFF. Once 10 chars are read, check the code in a
-    //    'seen' set; if it's already there, add the substring to the answer (a second set
-    //    avoids duplicates). The code is unique per window: no collisions, no verification.
-    //    O(n)."
-    // COMPLEXITY: Time O(n), Space O(n) (or a 2^20 bitset).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Map A,C,G,T to 0..3. Keep code = the last 10 chars packed into 20 bits:
+    // ?    code = ((code << 2) | val(c)) & 0xFFFFF. Once 10 chars are read, check the code in a
+    // ?    'seen' set; if it's already there, add the substring to the answer (a second set
+    // ?    avoids duplicates). The code is unique per window: no collisions, no verification.
+    // ?    O(n)."
+    // * COMPLEXITY: Time O(n), Space O(n) (or a 2^20 bitset).
     // =================================================================================
     static List<String> optimal(String s) {
         int[] val = new int[128];

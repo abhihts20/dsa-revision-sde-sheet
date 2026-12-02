@@ -29,7 +29,7 @@ import java.util.Deque;
 public class Q01_CountGoodNodes {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: keep the explicit path and scan it at every node
+    // * APPROACH 1 — BRUTE: keep the explicit path and scan it at every node
     // =================================================================================
     static int brute(TreeNode root) {
         return bruteDfs(root, new java.util.ArrayList<>());
@@ -46,16 +46,16 @@ public class Q01_CountGoodNodes {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: carry the max
+    // * APPROACH 2 — OPTIMAL: carry the max
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Only the MAXIMUM on the path matters, not the whole path. dfs(node, maxSoFar):
-    //    the node is good if node.val >= maxSoFar; recurse to the children with
-    //    max(maxSoFar, node.val). O(n) time, O(h) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Only the MAXIMUM on the path matters, not the whole path. dfs(node, maxSoFar):
+    // ?    the node is good if node.val >= maxSoFar; recurse to the children with
+    // ?    max(maxSoFar, node.val). O(n) time, O(h) stack."
     //
-    // DRY RUN: 3 (max -inf) good ; 1 (max 3) no ; 3 (max 3) good ; 4 good ; 1 (max 4) no ;
+    // * DRY RUN: 3 (max -inf) good ; 1 (max 3) no ; 3 (max 3) good ; 4 good ; 1 (max 4) no ;
     //   5 good -> 4
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int optimal(TreeNode root) {
         return dfs(root, Integer.MIN_VALUE);
@@ -69,7 +69,7 @@ public class Q01_CountGoodNodes {
     }
 
     // =================================================================================
-    // APPROACH 3 — Iterative (no recursion-depth risk on skewed trees)
+    // * APPROACH 3 — Iterative (no recursion-depth risk on skewed trees)
     // =================================================================================
     static int iterative(TreeNode root) {
         if (root == null) return 0;

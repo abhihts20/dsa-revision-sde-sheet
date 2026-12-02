@@ -28,7 +28,7 @@ package patterns.t15_dp;
  */
 public class Q04_InterleavingString {
 
-    // APPROACH 1 — recursion
+    // * APPROACH 1 — recursion
     static boolean recursion(String a, String b, String c) {
         if (a.length() + b.length() != c.length()) return false;
         return rec(a, b, c, 0, 0);
@@ -41,7 +41,7 @@ public class Q04_InterleavingString {
                 || (j < b.length() && b.charAt(j) == c.charAt(k) && rec(a, b, c, i, j + 1));
     }
 
-    // APPROACH 2 — memoisation
+    // * APPROACH 2 — memoisation
     static boolean memo(String a, String b, String c) {
         if (a.length() + b.length() != c.length()) return false;
         return memo(a, b, c, 0, 0, new Boolean[a.length() + 1][b.length() + 1]);
@@ -57,13 +57,13 @@ public class Q04_InterleavingString {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: 1D tabulation
+    // * APPROACH 3 — OPTIMAL: 1D tabulation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[j] = can s1[0..i) and s2[0..j) form s3[0..i+j). Row i depends on row i-1 at the
-    //    same j (take from s1) and the current row at j-1 (take from s2), so one array
-    //    updated left to right works. Check the lengths first. O(n*m) time, O(m) space."
-    // COMPLEXITY: Time O(n*m), Space O(m).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[j] = can s1[0..i) and s2[0..j) form s3[0..i+j). Row i depends on row i-1 at the
+    // ?    same j (take from s1) and the current row at j-1 (take from s2), so one array
+    // ?    updated left to right works. Check the lengths first. O(n*m) time, O(m) space."
+    // * COMPLEXITY: Time O(n*m), Space O(m).
     // =================================================================================
     static boolean optimal(String a, String b, String c) {
         int n = a.length(), m = b.length();

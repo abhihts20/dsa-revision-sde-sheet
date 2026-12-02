@@ -29,7 +29,7 @@ import java.math.BigInteger;
  */
 public class Q03_FactorialTrailingZeroes {
 
-    // APPROACH 1 — brute (small n only)
+    // * APPROACH 1 — brute (small n only)
     static int brute(int n) {
         BigInteger f = BigInteger.ONE;
         for (int i = 2; i <= n; i++) f = f.multiply(BigInteger.valueOf(i));
@@ -39,7 +39,7 @@ public class Q03_FactorialTrailingZeroes {
         return z;
     }
 
-    // APPROACH 2 — per-number factor counting
+    // * APPROACH 2 — per-number factor counting
     static int better(int n) {
         int z = 0;
         for (int i = 5; i <= n; i += 5)
@@ -48,14 +48,14 @@ public class Q03_FactorialTrailingZeroes {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL
+    // * APPROACH 3 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each multiple of 5 adds one 5, each multiple of 25 adds a second, and so on. So
-    //    sum n / 5^k while 5^k <= n. Dividing n by 5 repeatedly avoids overflowing the
-    //    power: O(log_5 n)."
-    // DRY RUN (100): 100/5 = 20 ; 20/5 = 4 ; 4/5 = 0 -> 24
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each multiple of 5 adds one 5, each multiple of 25 adds a second, and so on. So
+    // ?    sum n / 5^k while 5^k <= n. Dividing n by 5 repeatedly avoids overflowing the
+    // ?    power: O(log_5 n)."
+    // * DRY RUN (100): 100/5 = 20 ; 20/5 = 4 ; 4/5 = 0 -> 24
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int optimal(int n) {
         int z = 0;

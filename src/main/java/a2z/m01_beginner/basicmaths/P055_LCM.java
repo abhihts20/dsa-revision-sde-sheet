@@ -28,14 +28,14 @@ package a2z.m01_beginner.basicmaths;
 public class P055_LCM {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: walk the multiples of the larger number
+    // * APPROACH 1 — BRUTE: walk the multiples of the larger number
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The LCM is a multiple of the larger number. I check max, 2*max, 3*max, and so on
-    //    until I hit one divisible by the smaller number. At most min(a, b) steps, since
-    //    a*b always works."
-    // DRY RUN (6, 8): 8 % 6 != 0 ; 16 % 6 != 0 ; 24 % 6 == 0 -> 24
-    // COMPLEXITY: Time O(min(a,b)), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The LCM is a multiple of the larger number. I check max, 2*max, 3*max, and so on
+    // ?    until I hit one divisible by the smaller number. At most min(a, b) steps, since
+    // ?    a*b always works."
+    // * DRY RUN (6, 8): 8 % 6 != 0 ; 16 % 6 != 0 ; 24 % 6 == 0 -> 24
+    // * COMPLEXITY: Time O(min(a,b)), Space O(1).
     // =================================================================================
     static long lcmBrute(int a, int b) {
         long big = Math.max(a, b), small = Math.min(a, b);
@@ -45,19 +45,19 @@ public class P055_LCM {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: lcm = a / gcd(a, b) * b
+    // * APPROACH 2 — OPTIMAL: lcm = a / gcd(a, b) * b
     // =================================================================================
-    // INTUITION
-    //   For every prime, gcd takes the MIN exponent and lcm takes the MAX exponent.
-    //   min + max = sum, so gcd * lcm = a * b.
+    // ? INTUITION
+    // ?   For every prime, gcd takes the MIN exponent and lcm takes the MAX exponent.
+    // ?   min + max = sum, so gcd * lcm = a * b.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "There's a classic identity: a times b equals gcd times lcm. So lcm = a * b /
-    //    gcd. To avoid overflow I compute a / gcd first and then multiply by b, in long.
-    //    GCD by Euclid is O(log min(a, b)), so this is logarithmic."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There's a classic identity: a times b equals gcd times lcm. So lcm = a * b /
+    // ?    gcd. To avoid overflow I compute a / gcd first and then multiply by b, in long.
+    // ?    GCD by Euclid is O(log min(a, b)), so this is logarithmic."
     //
-    // DRY RUN (6, 8): gcd = 2 -> 6 / 2 * 8 = 24
-    // COMPLEXITY: Time O(log min(a,b)), Space O(1).
+    // * DRY RUN (6, 8): gcd = 2 -> 6 / 2 * 8 = 24
+    // * COMPLEXITY: Time O(log min(a,b)), Space O(1).
     // =================================================================================
     static long lcmGcd(int a, int b) {
         return (long) a / gcd(a, b) * b;            // divide first -> smaller intermediate

@@ -33,7 +33,7 @@ public class Q01_KClosestPoints {
     static int d(int[] p) { return p[0] * p[0] + p[1] * p[1]; }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort
+    // * APPROACH 1 — BRUTE: sort
     // =================================================================================
     static int[][] brute(int[][] pts, int k) {
         int[][] p = pts.clone();
@@ -42,12 +42,12 @@ public class Q01_KClosestPoints {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: max-heap bounded at k
+    // * APPROACH 2 — BETTER: max-heap bounded at k
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep the k closest seen so far in a MAX-heap by distance; its top is the worst of
-    //    them. Each new point is pushed, and if the size exceeds k I pop the farthest.
-    //    O(n log k), good for streams."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep the k closest seen so far in a MAX-heap by distance; its top is the worst of
+    // ?    them. Each new point is pushed, and if the size exceeds k I pop the farthest.
+    // ?    O(n log k), good for streams."
     // =================================================================================
     static int[][] heap(int[][] pts, int k) {
         PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(d(b), d(a)));
@@ -59,14 +59,14 @@ public class Q01_KClosestPoints {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (average): quickselect on distance
+    // * APPROACH 3 — OPTIMAL (average): quickselect on distance
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Partition around a random pivot distance (Lomuto). If the pivot lands at index
-    //    k-1, the first k are the answer (unordered); else recurse into the side containing
-    //    k-1. Expected O(n), since each step discards a constant fraction on average."
-    // DRY RUN: distances [18, 26, 20], k=2 -> after partitioning the first two are 18, 20
-    // COMPLEXITY: Time O(n) average, O(n^2) worst ; Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Partition around a random pivot distance (Lomuto). If the pivot lands at index
+    // ?    k-1, the first k are the answer (unordered); else recurse into the side containing
+    // ?    k-1. Expected O(n), since each step discards a constant fraction on average."
+    // * DRY RUN: distances [18, 26, 20], k=2 -> after partitioning the first two are 18, 20
+    // * COMPLEXITY: Time O(n) average, O(n^2) worst ; Space O(1).
     // =================================================================================
     static int[][] quickselect(int[][] pts, int k) {
         int[][] p = pts.clone();

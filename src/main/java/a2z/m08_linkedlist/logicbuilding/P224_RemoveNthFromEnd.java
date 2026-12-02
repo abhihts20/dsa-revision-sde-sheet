@@ -34,15 +34,15 @@ public class P224_RemoveNthFromEnd {
     }
 
     // =================================================================================
-    // APPROACH 1 — Count the length, then delete from the front
+    // * APPROACH 1 — Count the length, then delete from the front
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First I count the length L. The n-th node from the end is the (L - n + 1)-th from
-    //    the front. If that's the head (L == n), I return head.next. Otherwise I walk to
-    //    node L - n, its predecessor, and bypass the next node. Two passes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First I count the length L. The n-th node from the end is the (L - n + 1)-th from
+    // ?    the front. If that's the head (L == n), I return head.next. Otherwise I walk to
+    // ?    node L - n, its predecessor, and bypass the next node. Two passes."
     //
-    // DRY RUN (1->2->3->4, n=1): L = 4, target = 4th ; walk to node 3 ; 3.next = null
-    // COMPLEXITY: Time O(2L), Space O(1).
+    // * DRY RUN (1->2->3->4, n=1): L = 4, target = 4th ; walk to node 3 ; 3.next = null
+    // * COMPLEXITY: Time O(2L), Space O(1).
     // =================================================================================
     static Node removeNthCount(Node head, int n) {
         int len = 0;
@@ -55,21 +55,21 @@ public class P224_RemoveNthFromEnd {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: fast & slow pointers with a gap of n
+    // * APPROACH 2 — OPTIMAL: fast & slow pointers with a gap of n
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I move a fast pointer n steps ahead. If it's now null, the head is the node to
-    //    remove, so I return head.next. Otherwise I advance fast and slow together until
-    //    fast is at the last node. Because the gap is n, slow is then just before the
-    //    n-th node from the end, and I bypass it with slow.next = slow.next.next. One
-    //    pass, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I move a fast pointer n steps ahead. If it's now null, the head is the node to
+    // ?    remove, so I return head.next. Otherwise I advance fast and slow together until
+    // ?    fast is at the last node. Because the gap is n, slow is then just before the
+    // ?    n-th node from the end, and I bypass it with slow.next = slow.next.next. One
+    // ?    pass, O(1) space."
     //
-    // DRY RUN (1 -> 2 -> 3 -> 4, n = 2)
+    // * DRY RUN (1 -> 2 -> 3 -> 4, n = 2)
     //   fast moves 2: fast = 3 ; slow = 1
     //   move both until fast.next == null: fast=4, slow=2
     //   slow.next (3) removed -> 1 -> 2 -> 4
     //
-    // COMPLEXITY: Time O(L), Space O(1).
+    // * COMPLEXITY: Time O(L), Space O(1).
     // =================================================================================
     static Node removeNth(Node head, int n) {
         Node fast = head, slow = head;

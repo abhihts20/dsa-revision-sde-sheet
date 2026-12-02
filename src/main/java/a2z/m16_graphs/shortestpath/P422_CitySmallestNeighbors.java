@@ -28,15 +28,15 @@ import java.util.PriorityQueue;
 public class P422_CitySmallestNeighbors {
 
     // =================================================================================
-    // APPROACH 1 — Floyd-Warshall
+    // * APPROACH 1 — Floyd-Warshall
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Build the dist matrix (INF, 0 on the diagonal, both directions for each edge), run
-    //    Floyd-Warshall, then count reachable cities per row."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Build the dist matrix (INF, 0 on the diagonal, both directions for each edge), run
+    // ?    Floyd-Warshall, then count reachable cities per row."
     //
-    // DRY RUN: counts -> city0: {1(3),2(4)} = 2 ; city1: 3 ; city2: 3 ; city3: {2(1),1(2)} = 2
+    // * DRY RUN: counts -> city0: {1(3),2(4)} = 2 ; city1: 3 ; city2: 3 ; city3: {2(1),1(2)} = 2
     //   min 2, tie between 0 and 3 -> 3
-    // COMPLEXITY: Time O(n^3), Space O(n^2).
+    // * COMPLEXITY: Time O(n^3), Space O(n^2).
     // =================================================================================
     static int findCityFloyd(int n, int[][] edges, int threshold) {
         int INF = (int) 1e9;
@@ -52,10 +52,10 @@ public class P422_CitySmallestNeighbors {
     }
 
     // =================================================================================
-    // APPROACH 2 — Dijkstra from every city
+    // * APPROACH 2 — Dijkstra from every city
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Same counting, distances from n heap-Dijkstra runs.
-    //   O(n * (n + E) log n), better for sparse graphs."
+    // ? INTERVIEW SCRIPT (say this): "Same counting, distances from n heap-Dijkstra runs.
+    // ?   O(n * (n + E) log n), better for sparse graphs."
     // =================================================================================
     static int findCityDijkstra(int n, int[][] edges, int threshold) {
         List<List<int[]>> adj = new ArrayList<>();

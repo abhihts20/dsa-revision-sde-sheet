@@ -30,7 +30,7 @@ import java.util.Queue;
 public class Q03_LargestValueEachRow {
 
     // =================================================================================
-    // APPROACH 1 — Collect all levels, then take each max
+    // * APPROACH 1 — Collect all levels, then take each max
     // =================================================================================
     static List<Integer> collect(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -39,10 +39,10 @@ public class Q03_LargestValueEachRow {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS with a running max
+    // * APPROACH 2 — BFS with a running max
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Standard BFS: snapshot the size, track the max of that
-    //   many polls, append it. O(n) time, O(max width) space."
+    // ? INTERVIEW SCRIPT (say this): "Standard BFS: snapshot the size, track the max of that
+    // ?   many polls, append it. O(n) time, O(max width) space."
     // =================================================================================
     static List<Integer> bfs(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -63,11 +63,11 @@ public class Q03_LargestValueEachRow {
     }
 
     // =================================================================================
-    // APPROACH 3 — DFS with depth
+    // * APPROACH 3 — DFS with depth
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dfs(node, depth): if depth == res.size(), this is the
-    //   first node seen at that depth, so append it; else res[depth] = max. O(n) time,
-    //   O(h) space, which beats BFS on wide trees."
+    // ? INTERVIEW SCRIPT (say this): "dfs(node, depth): if depth == res.size(), this is the
+    // ?   first node seen at that depth, so append it; else res[depth] = max. O(n) time,
+    // ?   O(h) space, which beats BFS on wide trees."
     // =================================================================================
     static List<Integer> dfs(TreeNode root) {
         List<Integer> res = new ArrayList<>();

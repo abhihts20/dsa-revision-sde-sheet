@@ -32,12 +32,12 @@ import java.util.Arrays;
 public class P261_FractionalKnapsack {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE-ish: repeatedly pick the unused item with the best ratio
+    // * APPROACH 1 — BRUTE-ish: repeatedly pick the unused item with the best ratio
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "While capacity remains, I scan all unused items for the highest value per weight,
-    //    take as much of it as fits, and mark it used. Each pick is O(n), so O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "While capacity remains, I scan all unused items for the highest value per weight,
+    // ?    take as much of it as fits, and mark it used. Each pick is O(n), so O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static double knapsackBrute(int[] val, int[] wt, int cap) {
         boolean[] used = new boolean[val.length];
@@ -58,15 +58,15 @@ public class P261_FractionalKnapsack {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort by value/weight descending, fill greedily
+    // * APPROACH 2 — OPTIMAL: sort by value/weight descending, fill greedily
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort item indices by value-per-weight, highest first. Then I go down the list:
-    //    if the whole item fits, I take all of it and reduce the capacity; otherwise I take
-    //    the fraction remaining / weight of it and stop, since the knapsack is full.
-    //    Sorting dominates: O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort item indices by value-per-weight, highest first. Then I go down the list:
+    // ?    if the whole item fits, I take all of it and reduce the capacity; otherwise I take
+    // ?    the fraction remaining / weight of it and stop, since the knapsack is full.
+    // ?    Sorting dominates: O(n log n)."
     //
-    // DRY RUN (val [100, 60], wt [20, 10], cap 25)
+    // * DRY RUN (val [100, 60], wt [20, 10], cap 25)
     //   ratios: item0 = 5, item1 = 6 -> order: item1, item0
     //   item1: w 10 <= 25 -> take all, value 60, cap 15
     //   item0: w 20 > 15  -> take 15/20 -> 0.75 * 100 = 75 -> total 135
@@ -75,7 +75,7 @@ public class P261_FractionalKnapsack {
     //   Any unit of capacity should hold the most valuable "material" available; swapping
     //   a lower-ratio unit for a higher-ratio unit never decreases the total.
     //
-    // COMPLEXITY: Time O(n log n), Space O(n) for the index array.
+    // * COMPLEXITY: Time O(n log n), Space O(n) for the index array.
     // =================================================================================
     static double knapsack(int[] val, int[] wt, int cap) {
         Integer[] idx = new Integer[val.length];

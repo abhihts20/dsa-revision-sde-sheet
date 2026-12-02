@@ -31,7 +31,7 @@ import java.util.List;
 public class Q02_MinAbsDifferenceBST {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(PatternGuide.Node root) {
         List<Integer> v = PatternGuide.inorder(root);
@@ -42,7 +42,7 @@ public class Q02_MinAbsDifferenceBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: sorted list, adjacent pairs
+    // * APPROACH 2 — BETTER: sorted list, adjacent pairs
     // =================================================================================
     static int better(PatternGuide.Node root) {
         List<Integer> v = PatternGuide.inorder(root);
@@ -52,14 +52,14 @@ public class Q02_MinAbsDifferenceBST {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: iterative inorder with prev
+    // * APPROACH 3 — OPTIMAL: iterative inorder with prev
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I do an iterative inorder (push lefts, pop, visit, go right). Each visited value
-    //    is compared with the previous visited value: in sorted order, the min gap is
-    //    between neighbours. O(n) time, O(h) stack."
-    // DRY RUN: inorder 1,2,3,4,6 -> gaps 1,1,1,2 -> 1
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I do an iterative inorder (push lefts, pop, visit, go right). Each visited value
+    // ?    is compared with the previous visited value: in sorted order, the min gap is
+    // ?    between neighbours. O(n) time, O(h) stack."
+    // * DRY RUN: inorder 1,2,3,4,6 -> gaps 1,1,1,2 -> 1
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int optimal(PatternGuide.Node root) {
         Deque<PatternGuide.Node> st = new ArrayDeque<>();

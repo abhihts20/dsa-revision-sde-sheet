@@ -31,7 +31,7 @@ import java.util.List;
 public class Q05_FindAllDuplicates {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static List<Integer> brute(int[] a) {
         List<Integer> res = new ArrayList<>();
@@ -44,10 +44,10 @@ public class Q05_FindAllDuplicates {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: frequency array
+    // * APPROACH 2 — BETTER: frequency array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "count[v]++, then collect v with count 2. O(n) time,
-    //   O(n) space."
+    // ? INTERVIEW SCRIPT (say this): "count[v]++, then collect v with count 2. O(n) time,
+    // ?   O(n) space."
     // =================================================================================
     static List<Integer> better(int[] a) {
         int[] cnt = new int[a.length + 1];
@@ -58,19 +58,19 @@ public class Q05_FindAllDuplicates {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: sign marking
+    // * APPROACH 3 — OPTIMAL: sign marking
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each value v = |a[i]|, I look at index v-1. If a[v-1] is already negative, I've
-    //    seen v before, so it's a duplicate. Otherwise I negate a[v-1] to mark v as seen. I
-    //    take the abs because an earlier step may have negated a[i] itself. One pass, O(1)
-    //    extra (I can restore the signs afterwards if the input must be preserved)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each value v = |a[i]|, I look at index v-1. If a[v-1] is already negative, I've
+    // ?    seen v before, so it's a duplicate. Otherwise I negate a[v-1] to mark v as seen. I
+    // ?    take the abs because an earlier step may have negated a[i] itself. One pass, O(1)
+    // ?    extra (I can restore the signs afterwards if the input must be preserved)."
     //
-    // DRY RUN [4,3,2,7,8,2,3,1]
+    // * DRY RUN [4,3,2,7,8,2,3,1]
     //   4 -> neg idx3 ; 3 -> neg idx2 ; 2 -> neg idx1 ; 7 -> neg idx6 ; 8 -> neg idx7 ;
     //   2 -> idx1 already negative -> dup 2 ; 3 -> idx2 negative -> dup 3 ; 1 -> neg idx0
     //   -> [2, 3]
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static List<Integer> optimal(int[] input) {
         int[] a = input.clone();

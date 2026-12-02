@@ -47,7 +47,7 @@ import java.util.List;
  */
 public class PatternGuide {
 
-    // PATTERN 1 — subsets via include/exclude (2^n leaves)
+    // * PATTERN 1 — subsets via include/exclude (2^n leaves)
     static void subsets(int[] a, int i, List<Integer> path, List<List<Integer>> out) {
         if (i == a.length) { out.add(new ArrayList<>(path)); return; }
         path.add(a[i]);                               // include a[i]
@@ -56,7 +56,7 @@ public class PatternGuide {
         subsets(a, i + 1, path, out);                 // exclude a[i]
     }
 
-    // PATTERN 2 — combinations via a start index (each set generated once, in increasing order)
+    // * PATTERN 2 — combinations via a start index (each set generated once, in increasing order)
     static void combos(int[] a, int start, int k, List<Integer> path, List<List<Integer>> out) {
         if (path.size() == k) { out.add(new ArrayList<>(path)); return; }
         for (int i = start; i < a.length; i++) {
@@ -66,7 +66,7 @@ public class PatternGuide {
         }
     }
 
-    // PATTERN 3 — permutations via a used[] array
+    // * PATTERN 3 — permutations via a used[] array
     static void perms(int[] a, boolean[] used, List<Integer> path, List<List<Integer>> out) {
         if (path.size() == a.length) { out.add(new ArrayList<>(path)); return; }
         for (int i = 0; i < a.length; i++) {
@@ -77,7 +77,7 @@ public class PatternGuide {
         }
     }
 
-    // PATTERN 4 — segmentation: choose the end of the next piece
+    // * PATTERN 4 — segmentation: choose the end of the next piece
     static void splits(String s, int start, List<String> path, List<List<String>> out) {
         if (start == s.length()) { out.add(new ArrayList<>(path)); return; }
         for (int end = start + 1; end <= s.length(); end++) {

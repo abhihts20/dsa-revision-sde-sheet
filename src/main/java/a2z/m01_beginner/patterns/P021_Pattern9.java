@@ -21,18 +21,18 @@ package a2z.m01_beginner.patterns;
 public class P021_Pattern9 {
 
     // =================================================================================
-    // APPROACH 1 — Compose two known patterns
+    // * APPROACH 1 — Compose two known patterns
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "This is just the pyramid from Pattern 7 stacked on the inverted pyramid from
-    //    Pattern 8. I reuse both loops one after the other. 2n rows, each up to 2n-1
-    //    wide: O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "This is just the pyramid from Pattern 7 stacked on the inverted pyramid from
+    // ?    Pattern 8. I reuse both loops one after the other. 2n rows, each up to 2n-1
+    // ?    wide: O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 2)
+    // * DRY RUN (n = 2)
     //   upper: i=1 -> " *", i=2 -> "***"
     //   lower: i=0 -> "***", i=1 -> " *"
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printComposed(int n) {
         for (int i = 1; i <= n; i++) {                              // upper half (Pattern 7)
@@ -48,20 +48,20 @@ public class P021_Pattern9 {
     }
 
     // =================================================================================
-    // APPROACH 2 — One loop over 2n rows with a mirrored "level"
+    // * APPROACH 2 — One loop over 2n rows with a mirrored "level"
     // =================================================================================
-    // INTUITION
-    //   level = r < n ? r + 1 : 2n - r  gives 1, 2, ..., n, n, ..., 2, 1.
-    //   Then spaces = n - level and stars = 2*level - 1 for every row.
+    // ? INTUITION
+    // ?   level = r < n ? r + 1 : 2n - r  gives 1, 2, ..., n, n, ..., 2, 1.
+    // ?   Then spaces = n - level and stars = 2*level - 1 for every row.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I can also use a single loop over 2n rows. I compute a 'level' that climbs from
-    //    1 to n and then mirrors back down. Spaces and stars both come from that level
-    //    with Pattern 7's formulas. This mirrored-index trick works for any symmetric
-    //    pattern."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can also use a single loop over 2n rows. I compute a 'level' that climbs from
+    // ?    1 to n and then mirrors back down. Spaces and stars both come from that level
+    // ?    with Pattern 7's formulas. This mirrored-index trick works for any symmetric
+    // ?    pattern."
     //
-    // DRY RUN (n = 2): r=0 level 1 " *" ; r=1 level 2 "***" ; r=2 level 2 "***" ; r=3 level 1 " *"
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // * DRY RUN (n = 2): r=0 level 1 " *" ; r=1 level 2 "***" ; r=2 level 2 "***" ; r=3 level 1 " *"
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printSingleLoop(int n) {
         StringBuilder out = new StringBuilder();

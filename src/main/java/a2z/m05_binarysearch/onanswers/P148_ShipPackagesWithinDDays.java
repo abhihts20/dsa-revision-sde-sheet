@@ -34,13 +34,13 @@ package a2z.m05_binarysearch.onanswers;
 public class P148_ShipPackagesWithinDDays {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try capacities upward from max(weights)
+    // * APPROACH 1 — BRUTE: try capacities upward from max(weights)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The capacity must be at least the heaviest package and at most the total weight.
-    //    I try each capacity from the max upward, simulating the days greedily, and return
-    //    the first one that needs at most D days."
-    // COMPLEXITY: Time O((sum - max) * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The capacity must be at least the heaviest package and at most the total weight.
+    // ?    I try each capacity from the max upward, simulating the days greedily, and return
+    // ?    the first one that needs at most D days."
+    // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static int shipWithinDaysLinear(int[] weights, int days) {
         int max = 0, sum = 0;
@@ -52,16 +52,16 @@ public class P148_ShipPackagesWithinDDays {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on capacity
+    // * APPROACH 2 — OPTIMAL: binary search on capacity
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I binary search the capacity between max(weights) and sum(weights). For a
-    //    capacity mid, I simulate greedily: keep adding packages to today's load until the
-    //    next one would exceed mid, then start a new day. If that takes at most D days,
-    //    mid is feasible and I try smaller; otherwise larger. The simulation is O(n), so
-    //    the total is O(n log(sum))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I binary search the capacity between max(weights) and sum(weights). For a
+    // ?    capacity mid, I simulate greedily: keep adding packages to today's load until the
+    // ?    next one would exceed mid, then start a new day. If that takes at most D days,
+    // ?    mid is feasible and I try smaller; otherwise larger. The simulation is O(n), so
+    // ?    the total is O(n log(sum))."
     //
-    // DRY RUN (weights = [3, 2, 2, 4, 1, 4], days = 3)   range [4, 16], ans = 16
+    // * DRY RUN (weights = [3, 2, 2, 4, 1, 4], days = 3)   range [4, 16], ans = 16
     //   low high mid | greedy loads                     | days | <=3? | action
     //    4   16  10  | [3,2,2] [4,1,4]                  |  2   | yes  | ans=10, high=9
     //    4    9   6  | [3,2] [2,4] [1,4]                |  3   | yes  | ans=6,  high=5
@@ -69,7 +69,7 @@ public class P148_ShipPackagesWithinDDays {
     //    5    5   5  | [3,2] [2] [4,1] [4]              |  4   | no   | low=6
     //   return 6
     //
-    // COMPLEXITY: Time O(n log(sum - max)), Space O(1).
+    // * COMPLEXITY: Time O(n log(sum - max)), Space O(1).
     // =================================================================================
     static int shipWithinDays(int[] weights, int days) {
         int low = 0, high = 0;

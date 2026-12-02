@@ -28,14 +28,14 @@ package a2z.m05_binarysearch.faqs;
 public class P155_KthElementOfTwoSortedArrays {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE/BETTER: merge with two pointers, stop at the k-th element
+    // * APPROACH 1 — BRUTE/BETTER: merge with two pointers, stop at the k-th element
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk both arrays with two pointers like a merge, taking the smaller head each
-    //    time, and return the k-th element taken. O(k) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk both arrays with two pointers like a merge, taking the smaller head each
+    // ?    time, and return the k-th element taken. O(k) time, O(1) space."
     //
-    // DRY RUN (k = 4): take 1, 2, 3, 4 -> 4th = 4
-    // COMPLEXITY: Time O(k), Space O(1).
+    // * DRY RUN (k = 4): take 1, 2, 3, 4 -> 4th = 4
+    // * COMPLEXITY: Time O(k), Space O(1).
     // =================================================================================
     static int kthMerge(int[] a, int[] b, int k) {
         int i = 0, j = 0, cnt = 0;
@@ -48,27 +48,27 @@ public class P155_KthElementOfTwoSortedArrays {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on how many elements come from a
+    // * APPROACH 2 — OPTIMAL: binary search on how many elements come from a
     // =================================================================================
-    // INTUITION
-    //   The first k merged elements = cut1 from a + cut2 = k - cut1 from b.
-    //   Valid iff l1 <= r2 and l2 <= r1; then the k-th element = max(l1, l2).
-    //   Search cut1 in [max(0, k - m), min(k, n)] on the smaller array.
+    // ? INTUITION
+    // ?   The first k merged elements = cut1 from a + cut2 = k - cut1 from b.
+    // ?   Valid iff l1 <= r2 and l2 <= r1; then the k-th element = max(l1, l2).
+    // ?   Search cut1 in [max(0, k - m), min(k, n)] on the smaller array.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "This is the median-partition technique with the left part fixed at k elements.
-    //    I binary search cut1, how many of the first k come from the smaller array, so
-    //    cut2 = k - cut1 come from the other. cut1 can't be less than k - m, because the
-    //    other array has only m elements, and can't exceed min(k, n). Using the boundary
-    //    elements l1, r1, l2, r2: if l1 > r2 I took too many from the first array; if
-    //    l2 > r1, too few. When it's valid, the k-th element is the larger of l1 and l2.
-    //    O(log(min(n, m)))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "This is the median-partition technique with the left part fixed at k elements.
+    // ?    I binary search cut1, how many of the first k come from the smaller array, so
+    // ?    cut2 = k - cut1 come from the other. cut1 can't be less than k - m, because the
+    // ?    other array has only m elements, and can't exceed min(k, n). Using the boundary
+    // ?    elements l1, r1, l2, r2: if l1 > r2 I took too many from the first array; if
+    // ?    l2 > r1, too few. When it's valid, the k-th element is the larger of l1 and l2.
+    // ?    O(log(min(n, m)))."
     //
-    // DRY RUN (a = [1, 4, 8], b = [2, 3, 9], k = 4)   range cut1 in [1, 3]
+    // * DRY RUN (a = [1, 4, 8], b = [2, 3, 9], k = 4)   range cut1 in [1, 3]
     //   low high cut1 cut2 | l1 r1 | l2 r2 | check          | action
     //    1    3    2    2  |  4  8 |  3  9 | 4<=9 ✓, 3<=8 ✓ | valid -> max(4,3) = 4
     //
-    // COMPLEXITY: Time O(log(min(n, m))), Space O(1).
+    // * COMPLEXITY: Time O(log(min(n, m))), Space O(1).
     // =================================================================================
     static int kth(int[] a, int[] b, int k) {
         if (a.length > b.length) return kth(b, a, k);       // binary search the smaller array

@@ -26,13 +26,13 @@ public class P207_SearchInLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — Iterative linear search
+    // * APPROACH 1 — Iterative linear search
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk the list and return true as soon as a node's value equals the key; if I
-    //    reach null, it isn't there. O(n) time, O(1) space."
-    // DRY RUN (key 4): 9 no, 8 no, 7 no, null -> false
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk the list and return true as soon as a node's value equals the key; if I
+    // ?    reach null, it isn't there. O(n) time, O(1) space."
+    // * DRY RUN (key 4): 9 no, 8 no, 7 no, null -> false
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean search(Node head, int key) {
         for (Node t = head; t != null; t = t.next) {
@@ -42,11 +42,11 @@ public class P207_SearchInLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — Recursive search
+    // * APPROACH 2 — Recursive search
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "search(null) is false; otherwise the current node matches or I search the rest."
-    // COMPLEXITY: Time O(n), Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "search(null) is false; otherwise the current node matches or I search the rest."
+    // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static boolean searchRecursive(Node node, int key) {
         if (node == null) return false;

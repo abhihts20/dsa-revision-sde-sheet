@@ -32,15 +32,15 @@ package a2z.m01_beginner.basicrecursion;
 public class P083_Fibonacci {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: plain recursion (multiple recursion calls)
+    // * APPROACH 1 — BRUTE: plain recursion (multiple recursion calls)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Directly from the definition: fib(n) = fib(n-1) + fib(n-2), with fib(0) = 0 and
-    //    fib(1) = 1. Each call spawns two more, so the recursion tree has roughly 2^n
-    //    nodes: exponential time. The depth is n, so O(n) stack. The problem is that
-    //    fib(n-2) is computed inside fib(n-1) and again separately."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Directly from the definition: fib(n) = fib(n-1) + fib(n-2), with fib(0) = 0 and
+    // ?    fib(1) = 1. Each call spawns two more, so the recursion tree has roughly 2^n
+    // ?    nodes: exponential time. The depth is n, so O(n) stack. The problem is that
+    // ?    fib(n-2) is computed inside fib(n-1) and again separately."
     //
-    // DRY RUN — recursion tree for fib(4) (note fib(2) computed twice, fib(1) 3 times)
+    // * DRY RUN — recursion tree for fib(4) (note fib(2) computed twice, fib(1) 3 times)
     //                 f(4)
     //               /      \
     //            f(3)       f(2)
@@ -49,7 +49,7 @@ public class P083_Fibonacci {
     //        /  \
     //     f(1)  f(0)
     //
-    // COMPLEXITY: Time O(2^n) (more precisely O(phi^n), phi ≈ 1.618), Space O(n) stack.
+    // * COMPLEXITY: Time O(2^n) (more precisely O(phi^n), phi ≈ 1.618), Space O(n) stack.
     // =================================================================================
     static long fibRecursive(int n) {
         if (n <= 1) return n;                       // F(0)=0, F(1)=1
@@ -57,17 +57,17 @@ public class P083_Fibonacci {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: memoization (top-down DP)
+    // * APPROACH 2 — BETTER: memoization (top-down DP)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Since the same subproblems repeat, I store each computed fib(k) in an array.
-    //    Before computing, I check the cache. Now each value is computed once, so O(n)
-    //    time, with O(n) for the memo and O(n) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since the same subproblems repeat, I store each computed fib(k) in an array.
+    // ?    Before computing, I check the cache. Now each value is computed once, so O(n)
+    // ?    time, with O(n) for the memo and O(n) stack."
     //
-    // DRY RUN (n = 4): f(4) -> f(3) -> f(2) -> f(1)=1, f(0)=0 -> memo[2]=1 ;
+    // * DRY RUN (n = 4): f(4) -> f(3) -> f(2) -> f(1)=1, f(0)=0 -> memo[2]=1 ;
     //   f(3) uses f(1) -> memo[3]=2 ; f(4) uses memo[2] (cache hit) -> 3
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static long fibMemo(int n, long[] memo) {
         if (n <= 1) return n;
@@ -76,15 +76,15 @@ public class P083_Fibonacci {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (typical constraints): iterative with two variables
+    // * APPROACH 3 — OPTIMAL (typical constraints): iterative with two variables
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Bottom-up, F(i) only depends on the previous two values, so I don't need an
-    //    array at all. I keep prev2 = F(i-2) and prev1 = F(i-1), compute the current
-    //    value, then slide the window forward. O(n) time, O(1) space. This 'keep only
-    //    the last few states' trick is the standard DP space optimisation."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Bottom-up, F(i) only depends on the previous two values, so I don't need an
+    // ?    array at all. I keep prev2 = F(i-2) and prev1 = F(i-1), compute the current
+    // ?    value, then slide the window forward. O(n) time, O(1) space. This 'keep only
+    // ?    the last few states' trick is the standard DP space optimisation."
     //
-    // DRY RUN (n = 7)
+    // * DRY RUN (n = 7)
     //   i | prev2 | prev1 | cur
     //   2 |   0   |   1   |  1
     //   3 |   1   |   1   |  2
@@ -93,7 +93,7 @@ public class P083_Fibonacci {
     //   6 |   3   |   5   |  8
     //   7 |   5   |   8   | 13   -> answer 13
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long fibIterative(int n) {
         if (n <= 1) return n;
@@ -107,24 +107,24 @@ public class P083_Fibonacci {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL for huge n: matrix exponentiation
+    // * APPROACH 4 — OPTIMAL for huge n: matrix exponentiation
     // =================================================================================
-    // INTUITION
-    //   [F(n+1) F(n)  ]   =  [1 1]^n
-    //   [F(n)   F(n-1)]      [1 0]
-    //   Raise the matrix to the n-th power with fast exponentiation (square & multiply):
-    //   O(log n) 2x2 multiplications.
+    // ? INTUITION
+    // ?   [F(n+1) F(n)  ]   =  [1 1]^n
+    // ?   [F(n)   F(n-1)]      [1 0]
+    // ?   Raise the matrix to the n-th power with fast exponentiation (square & multiply):
+    // ?   O(log n) 2x2 multiplications.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If n is huge, like 10^18 with a modulo, I'd use matrix exponentiation. The
-    //    matrix [[1,1],[1,0]] raised to n has F(n) in its corner. With binary
-    //    exponentiation, squaring the base and multiplying it into the result when the
-    //    current bit of n is 1, that's O(log n) multiplications of 2x2 matrices."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If n is huge, like 10^18 with a modulo, I'd use matrix exponentiation. The
+    // ?    matrix [[1,1],[1,0]] raised to n has F(n) in its corner. With binary
+    // ?    exponentiation, squaring the base and multiplying it into the result when the
+    // ?    current bit of n is 1, that's O(log n) multiplications of 2x2 matrices."
     //
-    // DRY RUN (n = 5 = 101b): result = I ; bit0=1 -> result = M ; base = M^2 ;
+    // * DRY RUN (n = 5 = 101b): result = I ; bit0=1 -> result = M ; base = M^2 ;
     //   bit1=0 -> skip ; base = M^4 ; bit2=1 -> result = M * M^4 = M^5 -> F(5) = 5
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static long fibMatrix(int n) {
         long[][] result = {{1, 0}, {0, 1}};         // identity matrix

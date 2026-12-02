@@ -28,7 +28,7 @@ import java.util.List;
 public class P504_KMP {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static List<Integer> brute(String t, String p) {
         List<Integer> res = new ArrayList<>();
@@ -43,10 +43,10 @@ public class P504_KMP {
     // =================================================================================
     // LPS (prefix function)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "len = current matched prefix length. For i from 1: if p[i] == p[len], len++ and
-    //    lps[i] = len. Else if len > 0, fall back len = lps[len-1] and retry (don't advance
-    //    i). Else lps[i] = 0 and advance. Amortised O(m), since len rises at most m times."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "len = current matched prefix length. For i from 1: if p[i] == p[len], len++ and
+    // ?    lps[i] = len. Else if len > 0, fall back len = lps[len-1] and retry (don't advance
+    // ?    i). Else lps[i] = 0 and advance. Amortised O(m), since len rises at most m times."
     // =================================================================================
     static int[] lps(String p) {
         int m = p.length();
@@ -61,14 +61,14 @@ public class P504_KMP {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: KMP search
+    // * APPROACH 2 — OPTIMAL: KMP search
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "i over the text, j over the pattern. Match -> both advance; if j == m, record
-    //    i - m and set j = lps[m-1] to continue (allows overlaps). Mismatch with j > 0 ->
-    //    j = lps[j-1] (keep i). Mismatch with j == 0 -> i++."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "i over the text, j over the pattern. Match -> both advance; if j == m, record
+    // ?    i - m and set j = lps[m-1] to continue (allows overlaps). Mismatch with j > 0 ->
+    // ?    j = lps[j-1] (keep i). Mismatch with j == 0 -> i++."
     //
-    // DRY RUN: lps("abc") = [0,0,0]. "ab|a" mismatch at text index 2 -> j = lps[1] = 0 ;
+    // * DRY RUN: lps("abc") = [0,0,0]. "ab|a" mismatch at text index 2 -> j = lps[1] = 0 ;
     //   re-compare text[2] 'a' -> ... match "abc" ending at text index 4 -> start 2 ; later 7
     // =================================================================================
     static List<Integer> kmp(String t, String p) {

@@ -29,10 +29,10 @@ public class P415_ShortestDistanceBinaryMaze {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — Dijkstra with a priority queue (works, but log factor wasted)
+    // * APPROACH 1 — Dijkstra with a priority queue (works, but log factor wasted)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Treat each move as weight 1 and run Dijkstra. Correct,
-    //   O(n*m log(n*m))."
+    // ? INTERVIEW SCRIPT (say this): "Treat each move as weight 1 and run Dijkstra. Correct,
+    // ?   O(n*m log(n*m))."
     // =================================================================================
     static int shortestDijkstra(int[][] g, int[] src, int[] dst) {
         int n = g.length, m = g[0].length;
@@ -58,15 +58,15 @@ public class P415_ShortestDistanceBinaryMaze {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: BFS
+    // * APPROACH 2 — OPTIMAL: BFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "BFS from the source with distance 0. For each popped cell, every in-bounds
-    //    neighbour that is 1 and has a larger recorded distance gets dist + 1 and is
-    //    enqueued. The first time I pop or set the destination, that's the answer. O(n*m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "BFS from the source with distance 0. For each popped cell, every in-bounds
+    // ?    neighbour that is 1 and has a larger recorded distance gets dist + 1 and is
+    // ?    enqueued. The first time I pop or set the destination, that's the answer. O(n*m)."
     //
-    // DRY RUN: (0,0)d0 -> (0,1)d1 -> (1,1)d2 -> (1,2)d3 -> (2,2)d4 -> answer 4
-    // COMPLEXITY: Time O(n*m), Space O(n*m).
+    // * DRY RUN: (0,0)d0 -> (0,1)d1 -> (1,1)d2 -> (1,2)d3 -> (2,2)d4 -> answer 4
+    // * COMPLEXITY: Time O(n*m), Space O(n*m).
     // =================================================================================
     static int shortestBfs(int[][] g, int[] src, int[] dst) {
         int n = g.length, m = g[0].length;

@@ -36,17 +36,17 @@ import java.util.Queue;
 public class P401_CycleUndirected {
 
     // =================================================================================
-    // APPROACH 1 — BFS tracking the parent
+    // * APPROACH 1 — BFS tracking the parent
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each unvisited vertex I start a BFS where the queue holds (node, parent). For
-    //    each neighbour: if unvisited, I mark it and enqueue it with the current node as
-    //    parent; if it's visited AND it isn't my parent, then someone else already reached
-    //    it, so there's a second path and a cycle. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each unvisited vertex I start a BFS where the queue holds (node, parent). For
+    // ?    each neighbour: if unvisited, I mark it and enqueue it with the current node as
+    // ?    parent; if it's visited AND it isn't my parent, then someone else already reached
+    // ?    it, so there's a second path and a cycle. O(V + E)."
     //
-    // DRY RUN (cycle 0-1-2-0): pop (0,-1) -> push 1, 2 ; pop (1,0): neighbour 2 visited and
+    // * DRY RUN (cycle 0-1-2-0): pop (0,-1) -> push 1, 2 ; pop (1,0): neighbour 2 visited and
     //   2 != parent 0 -> cycle.
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static boolean hasCycleBfs(int V, List<List<Integer>> adj) {
         boolean[] vis = new boolean[V];
@@ -72,12 +72,12 @@ public class P401_CycleUndirected {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS with a parent parameter
+    // * APPROACH 2 — DFS with a parent parameter
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same idea in DFS: dfs(u, parent). For each neighbour v: if unvisited, recurse and
-    //    propagate true; else if v != parent, it's a back edge, so a cycle. O(V + E)."
-    // COMPLEXITY: Time O(V + E), Space O(V) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same idea in DFS: dfs(u, parent). For each neighbour v: if unvisited, recurse and
+    // ?    propagate true; else if v != parent, it's a back edge, so a cycle. O(V + E)."
+    // * COMPLEXITY: Time O(V + E), Space O(V) recursion.
     // =================================================================================
     static boolean hasCycleDfs(int V, List<List<Integer>> adj) {
         boolean[] vis = new boolean[V];
@@ -99,13 +99,13 @@ public class P401_CycleUndirected {
     }
 
     // =================================================================================
-    // APPROACH 3 — Disjoint Set Union
+    // * APPROACH 3 — Disjoint Set Union
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I process each edge once (u < v to avoid duplicates). If find(u) == find(v), u and v
-    //    are already connected, and this edge closes a cycle. Otherwise I union them.
-    //    O(E α(V))."
-    // COMPLEXITY: Time O(V + E α(V)), Space O(V).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I process each edge once (u < v to avoid duplicates). If find(u) == find(v), u and v
+    // ?    are already connected, and this edge closes a cycle. Otherwise I union them.
+    // ?    O(E α(V))."
+    // * COMPLEXITY: Time O(V + E α(V)), Space O(V).
     // =================================================================================
     static boolean hasCycleDsu(int V, List<List<Integer>> adj) {
         int[] p = new int[V];

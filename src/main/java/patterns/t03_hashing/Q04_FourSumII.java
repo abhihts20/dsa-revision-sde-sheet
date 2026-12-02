@@ -32,7 +32,7 @@ import java.util.Map;
 public class Q04_FourSumII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] A, int[] B, int[] C, int[] D) {
         int count = 0;
@@ -41,7 +41,7 @@ public class Q04_FourSumII {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: hash D, loop over A, B, C
+    // * APPROACH 2 — BETTER: hash D, loop over A, B, C
     // =================================================================================
     static int better(int[] A, int[] B, int[] C, int[] D) {
         Map<Integer, Integer> fd = new HashMap<>();
@@ -52,7 +52,7 @@ public class Q04_FourSumII {
     }
 
     // =================================================================================
-    // APPROACH 3 — Sorted pair sums + binary search
+    // * APPROACH 3 — Sorted pair sums + binary search
     // =================================================================================
     static int sorted(int[] A, int[] B, int[] C, int[] D) {
         int n = C.length;
@@ -74,16 +74,16 @@ public class Q04_FourSumII {
     private static int upper(int[] a, int x) { int lo = 0, hi = a.length; while (lo < hi) { int m = (lo + hi) >>> 1; if (a[m] <= x) lo = m + 1; else hi = m; } return lo; }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: HashMap of A+B frequencies
+    // * APPROACH 4 — OPTIMAL: HashMap of A+B frequencies
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I store how many (i, j) pairs give each A[i]+B[j]. Then for each (k, l), the tuples
-    //    completing to zero are exactly the pairs with A+B == -(C[k]+D[l]), so I add that
-    //    frequency. Two O(n^2) passes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I store how many (i, j) pairs give each A[i]+B[j]. Then for each (k, l), the tuples
+    // ?    completing to zero are exactly the pairs with A+B == -(C[k]+D[l]), so I add that
+    // ?    frequency. Two O(n^2) passes."
     //
-    // DRY RUN: A+B sums {-1:1, 0:2, 1:1} ; C+D: -1 -> look up 1 (1) ; 1 -> -1 (1) ; 2 -> -2 (0) ;
+    // * DRY RUN: A+B sums {-1:1, 0:2, 1:1} ; C+D: -1 -> look up 1 (1) ; 1 -> -1 (1) ; 2 -> -2 (0) ;
     //   4 -> -4 (0) -> total 2
-    // COMPLEXITY: Time O(n^2), Space O(n^2).
+    // * COMPLEXITY: Time O(n^2), Space O(n^2).
     // =================================================================================
     static int optimal(int[] A, int[] B, int[] C, int[] D) {
         Map<Integer, Integer> ab = new HashMap<>();

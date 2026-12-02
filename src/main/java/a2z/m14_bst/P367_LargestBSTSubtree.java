@@ -34,13 +34,13 @@ public class P367_LargestBSTSubtree {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: validate every subtree
+    // * APPROACH 1 — BRUTE: validate every subtree
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "At each node, I check whether its subtree is a valid BST using the range method;
-    //    if it is, its size is a candidate. Otherwise I try its children. Validation is O(n)
-    //    per node: O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "At each node, I check whether its subtree is a valid BST using the range method;
+    // ?    if it is, its size is a candidate. Otherwise I try its children. Validation is O(n)
+    // ?    per node: O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static int largestBrute(TreeNode root) {
         if (root == null) return 0;
@@ -59,24 +59,24 @@ public class P367_LargestBSTSubtree {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: postorder returning (min, max, size)
+    // * APPROACH 2 — OPTIMAL: postorder returning (min, max, size)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Instead of revalidating, each subtree reports three things to its parent: its
-    //    minimum value, its maximum value and the size of the largest BST inside it. A node
-    //    forms a BST with its children if the left subtree's max is less than the node and
-    //    the right subtree's min is greater. Then its size is left + right + 1, and its
-    //    range extends to include the node. If it isn't a BST, I return an impossible range
-    //    (-inf, +inf) so no ancestor can be a BST, along with the best size found below.
-    //    An empty subtree returns min = +inf, max = -inf, size 0, which never blocks. One
-    //    pass: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Instead of revalidating, each subtree reports three things to its parent: its
+    // ?    minimum value, its maximum value and the size of the largest BST inside it. A node
+    // ?    forms a BST with its children if the left subtree's max is less than the node and
+    // ?    the right subtree's min is greater. Then its size is left + right + 1, and its
+    // ?    range extends to include the node. If it isn't a BST, I return an impossible range
+    // ?    (-inf, +inf) so no ancestor can be a BST, along with the best size found below.
+    // ?    An empty subtree returns min = +inf, max = -inf, size 0, which never blocks. One
+    // ?    pass: O(n)."
     //
-    // DRY RUN ([10, 5, 15, 1, 8, null, 7])
+    // * DRY RUN ([10, 5, 15, 1, 8, null, 7])
     //   leaf 1: (1,1,1) ; leaf 8: (8,8,1) ; node 5: 1 < 5 < 8 -> (1,8,3)
     //   leaf 7: (7,7,1) ; node 15: left empty, right min 7 > 15? no -> not BST -> (-inf,+inf, 1)
     //   node 10: right range is invalid -> not BST -> size max(3, 1) = 3
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int largestBST(TreeNode root) {
         return (int) post(root)[2];

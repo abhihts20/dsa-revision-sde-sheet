@@ -34,13 +34,13 @@ import java.util.List;
 public class P182_SubsetSums {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: bitmask, sum each subset from scratch
+    // * APPROACH 1 — BRUTE: bitmask, sum each subset from scratch
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every mask from 0 to 2^n - 1 is a subset; I add up the elements whose bits are
-    //    set. O(n * 2^n)."
-    // DRY RUN ([1,4]): 00 -> 0, 01 -> 1, 10 -> 4, 11 -> 5
-    // COMPLEXITY: Time O(n * 2^n), Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every mask from 0 to 2^n - 1 is a subset; I add up the elements whose bits are
+    // ?    set. O(n * 2^n)."
+    // * DRY RUN ([1,4]): 00 -> 0, 01 -> 1, 10 -> 4, 11 -> 5
+    // * COMPLEXITY: Time O(n * 2^n), Space O(1) extra.
     // =================================================================================
     static List<Integer> subsetSumsBitmask(int[] nums) {
         int n = nums.length;
@@ -54,22 +54,22 @@ public class P182_SubsetSums {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: pick / not-pick carrying only the sum
+    // * APPROACH 2 — OPTIMAL: pick / not-pick carrying only the sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With recursion, f(i, sum): at the end of the array I record sum. Otherwise I
-    //    recurse with f(i+1, sum + nums[i]) for picking and f(i+1, sum) for not picking.
-    //    Each of the 2^n leaves is reached with O(1) work per call, so O(2^n), which is
-    //    the output size."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With recursion, f(i, sum): at the end of the array I record sum. Otherwise I
+    // ?    recurse with f(i+1, sum + nums[i]) for picking and f(i+1, sum) for not picking.
+    // ?    Each of the 2^n leaves is reached with O(1) work per call, so O(2^n), which is
+    // ?    the output size."
     //
-    // DRY RUN ([1, 4])
+    // * DRY RUN ([1, 4])
     //              f(0,0)
     //         pick/      \skip
     //       f(1,1)        f(1,0)
     //      /     \       /     \
     //   (5)     (1)    (4)     (0)
     //
-    // COMPLEXITY: Time O(2^n), Space O(n) recursion (+ output).
+    // * COMPLEXITY: Time O(2^n), Space O(n) recursion (+ output).
     // =================================================================================
     static List<Integer> subsetSums(int[] nums) {
         List<Integer> res = new ArrayList<>();
@@ -87,13 +87,13 @@ public class P182_SubsetSums {
     }
 
     // =================================================================================
-    // APPROACH 3 — Iterative doubling
+    // * APPROACH 3 — Iterative doubling
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Start with sums = [0]. For each number x, for every sum s already present, add
-    //    s + x. Each element doubles the list. O(2^n) total."
-    // DRY RUN: [0] -> x=1 -> [0,1] -> x=4 -> [0,1,4,5]
-    // COMPLEXITY: Time O(2^n), Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Start with sums = [0]. For each number x, for every sum s already present, add
+    // ?    s + x. Each element doubles the list. O(2^n) total."
+    // * DRY RUN: [0] -> x=1 -> [0,1] -> x=4 -> [0,1,4,5]
+    // * COMPLEXITY: Time O(2^n), Space O(1) extra.
     // =================================================================================
     static List<Integer> subsetSumsIterative(int[] nums) {
         List<Integer> sums = new ArrayList<>();

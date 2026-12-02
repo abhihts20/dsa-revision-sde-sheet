@@ -22,15 +22,15 @@ package a2z.m01_beginner.patterns;
 public class P030_Pattern18 {
 
     // =================================================================================
-    // APPROACH 1 — Compute each row's starting letter
+    // * APPROACH 1 — Compute each row's starting letter
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every row ends at the n-th letter, last = 'A' + n - 1. Row i starts i letters
-    //    before it, at last - i, and goes up to last. So I loop a char from last - i to
-    //    last. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every row ends at the n-th letter, last = 'A' + n - 1. Row i starts i letters
+    // ?    before it, at last - i, and goes up to last. So I loop a char from last - i to
+    // ?    last. O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 3): i=0: C ; i=1: B..C ; i=2: A..C
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 3): i=0: C ; i=1: B..C ; i=2: A..C
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         char last = (char) ('A' + n - 1);           // n-th letter
@@ -45,13 +45,13 @@ public class P030_Pattern18 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Prepend one letter per row
+    // * APPROACH 2 — Prepend one letter per row
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each row is the previous row with one earlier letter added at the FRONT, so I
-    //    insert at index 0 of a StringBuilder. Inserting is O(row length), still O(n^2)
-    //    overall."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each row is the previous row with one earlier letter added at the FRONT, so I
+    // ?    insert at index 0 of a StringBuilder. Inserting is O(row length), still O(n^2)
+    // ?    overall."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printPrepend(int n) {
         StringBuilder row = new StringBuilder();

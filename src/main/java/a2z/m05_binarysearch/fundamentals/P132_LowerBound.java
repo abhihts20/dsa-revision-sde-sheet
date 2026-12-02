@@ -37,12 +37,12 @@ package a2z.m05_binarysearch.fundamentals;
 public class P132_LowerBound {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear scan for the first nums[i] >= x
+    // * APPROACH 1 — BRUTE: linear scan for the first nums[i] >= x
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Scan from left to right and return the first index whose value is at least x;
-    //    if none, return n. O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Scan from left to right and return the first index whose value is at least x;
+    // ?    if none, return n. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int lowerBoundLinear(int[] nums, int x) {
         for (int i = 0; i < nums.length; i++) {
@@ -52,30 +52,30 @@ public class P132_LowerBound {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search with an answer variable
+    // * APPROACH 2 — OPTIMAL: binary search with an answer variable
     // =================================================================================
-    // INTUITION
-    //   If nums[mid] >= x, mid could be the answer, but an even earlier index might also
-    //   satisfy it, so record mid and search left (high = mid - 1).
-    //   If nums[mid] < x, mid and everything to its left are too small, so search right.
+    // ? INTUITION
+    // ?   If nums[mid] >= x, mid could be the answer, but an even earlier index might also
+    // ?   satisfy it, so record mid and search left (high = mid - 1).
+    // ?   If nums[mid] < x, mid and everything to its left are too small, so search right.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I binary search with ans initialised to n, meaning 'not found'. At each mid, if
-    //    nums[mid] >= x, mid is a candidate, so I set ans = mid and continue searching on
-    //    the left for an even earlier one. If nums[mid] < x, the answer must be to the
-    //    right. When the loop ends, ans holds the first index with value >= x. O(log n)
-    //    time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I binary search with ans initialised to n, meaning 'not found'. At each mid, if
+    // ?    nums[mid] >= x, mid is a candidate, so I set ans = mid and continue searching on
+    // ?    the left for an even earlier one. If nums[mid] < x, the answer must be to the
+    // ?    right. When the loop ends, ans holds the first index with value >= x. O(log n)
+    // ?    time, O(1) space."
     //
-    // DRY RUN (nums = [1, 3, 3, 5, 8], x = 4)          ans = 5
+    // * DRY RUN (nums = [1, 3, 3, 5, 8], x = 4)          ans = 5
     //   low high mid | nums[mid] | >= 4? | action
     //    0    4   2  |    3      |  no   | low = 3
     //    3    4   3  |    5      |  yes  | ans = 3, high = 2
     //   low > high -> return 3
     //
-    // DRY RUN (x = 3): (0,4,2) 3>=3 ans=2 high=1 ; (0,1,0) 1<3 low=1 ; (1,1,1) 3>=3 ans=1
+    // * DRY RUN (x = 3): (0,4,2) 3>=3 ans=2 high=1 ; (0,1,0) 1<3 low=1 ; (1,1,1) 3>=3 ans=1
     //   high=0 -> return 1  (the FIRST 3)
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int lowerBound(int[] nums, int x) {
         int low = 0, high = nums.length - 1;

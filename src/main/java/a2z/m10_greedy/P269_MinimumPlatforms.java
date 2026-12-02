@@ -35,13 +35,13 @@ import java.util.Arrays;
 public class P269_MinimumPlatforms {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: for each train, count trains overlapping it
+    // * APPROACH 1 — BRUTE: for each train, count trains overlapping it
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each train i, I count how many trains j overlap with it, meaning their
-    //    intervals intersect (inclusive). The maximum count is the number of platforms.
-    //    O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each train i, I count how many trains j overlap with it, meaning their
+    // ?    intervals intersect (inclusive). The maximum count is the number of platforms.
+    // ?    O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int platformsBrute(int[] arr, int[] dep) {
         int n = arr.length, best = 0;
@@ -56,17 +56,17 @@ public class P269_MinimumPlatforms {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort arrivals and departures, sweep the timeline
+    // * APPROACH 2 — OPTIMAL: sort arrivals and departures, sweep the timeline
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort the arrival times and the departure times separately. With pointer i on
-    //    arrivals and j on departures, I simulate time: if the next arrival is at or before
-    //    the next departure, a train arrives and needs a platform, so count++ and i++.
-    //    Otherwise a train leaves and frees one, so count-- and j++. The maximum count
-    //    reached is the answer. Arrivals win ties because a platform freed at the same
-    //    minute can't be reused. O(n log n) for sorting, O(n) to sweep."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort the arrival times and the departure times separately. With pointer i on
+    // ?    arrivals and j on departures, I simulate time: if the next arrival is at or before
+    // ?    the next departure, a train arrives and needs a platform, so count++ and i++.
+    // ?    Otherwise a train leaves and frees one, so count-- and j++. The maximum count
+    // ?    reached is the answer. Arrivals win ties because a platform freed at the same
+    // ?    minute can't be reused. O(n log n) for sorting, O(n) to sweep."
     //
-    // DRY RUN (arr [100,140,150], dep [120,160,170])
+    // * DRY RUN (arr [100,140,150], dep [120,160,170])
     //   event          | count | max
     //   arr 100        |   1   |  1
     //   dep 120        |   0   |  1
@@ -74,7 +74,7 @@ public class P269_MinimumPlatforms {
     //   arr 150 (<160) |   2   |  2
     //   (remaining departures only decrease) -> 2
     //
-    // COMPLEXITY: Time O(n log n), Space O(n) for the sorted copies.
+    // * COMPLEXITY: Time O(n log n), Space O(n) for the sorted copies.
     // =================================================================================
     static int platforms(int[] arr, int[] dep) {
         int[] a = arr.clone(), d = dep.clone();

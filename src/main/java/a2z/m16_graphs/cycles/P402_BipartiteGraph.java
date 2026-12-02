@@ -39,16 +39,16 @@ public class P402_BipartiteGraph {
     }
 
     // =================================================================================
-    // APPROACH 1 — BFS 2-colouring
+    // * APPROACH 1 — BFS 2-colouring
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "colour[] starts at -1. For each uncoloured vertex I colour it 0 and BFS. For each
-    //    neighbour: if uncoloured, give it 1 - colour[u] and enqueue; if it already has the
-    //    SAME colour as u, return false. If all BFS runs finish, it's bipartite. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "colour[] starts at -1. For each uncoloured vertex I colour it 0 and BFS. For each
+    // ?    neighbour: if uncoloured, give it 1 - colour[u] and enqueue; if it already has the
+    // ?    SAME colour as u, return false. If all BFS runs finish, it's bipartite. O(V + E)."
     //
-    // DRY RUN (triangle): 0 -> colour 0 ; 1, 2 -> colour 1 ; pop 1: neighbour 2 has colour 1
+    // * DRY RUN (triangle): 0 -> colour 0 ; 1, 2 -> colour 1 ; pop 1: neighbour 2 has colour 1
     //   == colour[1] -> false.
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static boolean isBipartiteBfs(int V, int[][] edges) {
         List<List<Integer>> adj = adjacency(V, edges);
@@ -75,11 +75,11 @@ public class P402_BipartiteGraph {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS 2-colouring
+    // * APPROACH 2 — DFS 2-colouring
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dfs(u, c): colour u with c; for each neighbour, if it's
-    //   uncoloured recurse with 1 - c; if it has colour c, fail. O(V + E)."
-    // COMPLEXITY: Time O(V + E), Space O(V) recursion.
+    // ? INTERVIEW SCRIPT (say this): "dfs(u, c): colour u with c; for each neighbour, if it's
+    // ?   uncoloured recurse with 1 - c; if it has colour c, fail. O(V + E)."
+    // * COMPLEXITY: Time O(V + E), Space O(V) recursion.
     // =================================================================================
     static boolean isBipartiteDfs(int V, int[][] edges) {
         List<List<Integer>> adj = adjacency(V, edges);

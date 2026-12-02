@@ -27,7 +27,7 @@ import java.util.List;
 public class P503_ZFunction {
 
     // =================================================================================
-    // APPROACH 1 — Naive Z array: O(n^2)
+    // * APPROACH 1 — Naive Z array: O(n^2)
     // =================================================================================
     static int[] zNaive(String s) {
         int n = s.length();
@@ -38,15 +38,15 @@ public class P503_ZFunction {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: linear Z algorithm with the [L, R] window
+    // * APPROACH 2 — OPTIMAL: linear Z algorithm with the [L, R] window
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Maintain [L, R], the window with the largest R such that s[L..R] matches a prefix.
-    //    For i <= R, s[i..R] equals s[i-L..R-L], so Z[i] >= min(Z[i-L], R-i+1). Start from
-    //    that, extend while chars match, and if i + Z[i] - 1 > R, move the window to
-    //    [i, i+Z[i]-1]. Each extension moves R right, so O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Maintain [L, R], the window with the largest R such that s[L..R] matches a prefix.
+    // ?    For i <= R, s[i..R] equals s[i-L..R-L], so Z[i] >= min(Z[i-L], R-i+1). Start from
+    // ?    that, extend while chars match, and if i + Z[i] - 1 > R, move the window to
+    // ?    [i, i+Z[i]-1]. Each extension moves R right, so O(n)."
     //
-    // DRY RUN (S = "ab$abab"): Z = [0,0,0,2,0,2,0] -> Z == 2 at i = 3, 5 -> text indices 0, 2
+    // * DRY RUN (S = "ab$abab"): Z = [0,0,0,2,0,2,0] -> Z == 2 at i = 3, 5 -> text indices 0, 2
     // =================================================================================
     static int[] z(String s) {
         int n = s.length();

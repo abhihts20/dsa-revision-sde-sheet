@@ -32,10 +32,10 @@ import java.util.Map;
 public class Q01_GroupAnagrams {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: pairwise comparison
+    // * APPROACH 1 — BRUTE: pairwise comparison
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each unused word start a group and pull in every
-    //   later unused word that's an anagram of it. O(n^2 L)."
+    // ? INTERVIEW SCRIPT (say this): "For each unused word start a group and pull in every
+    // ?   later unused word that's an anagram of it. O(n^2 L)."
     // =================================================================================
     static List<List<String>> brute(String[] words) {
         boolean[] used = new boolean[words.length];
@@ -51,11 +51,11 @@ public class Q01_GroupAnagrams {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: sorted-string key
+    // * APPROACH 2 — BETTER: sorted-string key
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Anagrams have the same sorted form, so the sorted word is
-    //   the map key. O(n L log L)."
-    // DRY RUN: eat/tea/ate -> "aet" ; tan/nat -> "ant" ; bat -> "abt"
+    // ? INTERVIEW SCRIPT (say this): "Anagrams have the same sorted form, so the sorted word is
+    // ?   the map key. O(n L log L)."
+    // * DRY RUN: eat/tea/ate -> "aet" ; tan/nat -> "ant" ; bat -> "abt"
     // =================================================================================
     static List<List<String>> better(String[] words) {
         Map<String, List<String>> groups = new HashMap<>();
@@ -68,13 +68,13 @@ public class Q01_GroupAnagrams {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: count-signature key
+    // * APPROACH 3 — OPTIMAL: count-signature key
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Counting letters is O(L), cheaper than sorting. I serialise the 26 counts with
-    //    separators (so counts 1,11 and 11,1 don't collide) and use that as the key.
-    //    O(n L) time (n*26 to build the keys)."
-    // COMPLEXITY: Time O(n * (L + 26)), Space O(n L).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Counting letters is O(L), cheaper than sorting. I serialise the 26 counts with
+    // ?    separators (so counts 1,11 and 11,1 don't collide) and use that as the key.
+    // ?    O(n L) time (n*26 to build the keys)."
+    // * COMPLEXITY: Time O(n * (L + 26)), Space O(n L).
     // =================================================================================
     static List<List<String>> optimal(String[] words) {
         Map<String, List<String>> groups = new HashMap<>();

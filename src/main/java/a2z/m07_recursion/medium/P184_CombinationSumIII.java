@@ -31,13 +31,13 @@ import java.util.List;
 public class P184_CombinationSumIII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every subset of {1..9} as a 9-bit mask
+    // * APPROACH 1 — BRUTE: every subset of {1..9} as a 9-bit mask
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "There are only 512 subsets of 1..9, so I can check each bitmask: if it has
-    //    exactly k bits set and the chosen numbers sum to n, it's an answer. Iterating
-    //    bits from low to high produces each combination in increasing order."
-    // COMPLEXITY: Time O(2^9 * 9), Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There are only 512 subsets of 1..9, so I can check each bitmask: if it has
+    // ?    exactly k bits set and the chosen numbers sum to n, it's an answer. Iterating
+    // ?    bits from low to high produces each combination in increasing order."
+    // * COMPLEXITY: Time O(2^9 * 9), Space O(1) extra.
     // =================================================================================
     static List<List<Integer>> combinationSum3Bitmask(int k, int n) {
         List<List<Integer>> res = new ArrayList<>();
@@ -61,21 +61,21 @@ public class P184_CombinationSumIII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: backtracking in increasing order with pruning
+    // * APPROACH 2 — OPTIMAL: backtracking in increasing order with pruning
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I pick numbers in increasing order starting from 'start', so each combination is
-    //    built once and numbers are distinct. When I have k numbers, I record them only if
-    //    the remaining sum is exactly 0. Inside the loop, if the current number exceeds
-    //    the remaining sum, I break, because larger numbers won't fit either. The search
-    //    is bounded by C(9, k) combinations."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I pick numbers in increasing order starting from 'start', so each combination is
+    // ?    built once and numbers are distinct. When I have k numbers, I record them only if
+    // ?    the remaining sum is exactly 0. Inside the loop, if the current number exceeds
+    // ?    the remaining sum, I break, because larger numbers won't fit either. The search
+    // ?    is bounded by C(9, k) combinations."
     //
-    // DRY RUN (k = 3, n = 9)
+    // * DRY RUN (k = 3, n = 9)
     //   [1] rem 8 -> [1,2] rem 6 -> [1,2,6] rem 0 ✓ ; [1,3] rem 5 -> [1,3,5] ✓ ;
     //   [1,4] rem 4 -> 5 > 4 break ...
     //   [2] rem 7 -> [2,3] rem 4 -> [2,3,4] ✓ ...
     //
-    // COMPLEXITY: Time O(C(9,k) * k), Space O(k) recursion.
+    // * COMPLEXITY: Time O(C(9,k) * k), Space O(k) recursion.
     // =================================================================================
     static List<List<Integer>> combinationSum3(int k, int n) {
         List<List<Integer>> res = new ArrayList<>();

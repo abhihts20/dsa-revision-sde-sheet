@@ -25,9 +25,9 @@ import java.util.Arrays;
 public class P444_GridUniquePaths {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "f(i,j) = f(i-1,j) + f(i,j-1), base f(0,0) = 1. Exponential."
+    // ? INTERVIEW SCRIPT (say this): "f(i,j) = f(i-1,j) + f(i,j-1), base f(0,0) = 1. Exponential."
     // =================================================================================
     static int recursion(int m, int n) {
         return rec(m - 1, n - 1);
@@ -40,9 +40,9 @@ public class P444_GridUniquePaths {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Cache by (i, j). O(m*n) time, O(m*n) + O(m+n) stack."
+    // ? INTERVIEW SCRIPT (say this): "Cache by (i, j). O(m*n) time, O(m*n) + O(m+n) stack."
     // =================================================================================
     static int memo(int m, int n) {
         int[][] dp = new int[m][n];
@@ -58,9 +58,9 @@ public class P444_GridUniquePaths {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation
+    // * APPROACH 3 — Tabulation
     // =================================================================================
-    // DRY RUN (3x3)
+    // * DRY RUN (3x3)
     //   1 1 1
     //   1 2 3
     //   1 3 6  -> 6
@@ -78,10 +78,10 @@ public class P444_GridUniquePaths {
     }
 
     // =================================================================================
-    // APPROACH 4 — Space-optimised (one row)
+    // * APPROACH 4 — Space-optimised (one row)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Row i needs only row i-1, and in place dp[j] (old) is 'up'
-    //   while dp[j-1] (new) is 'left'. O(n) space."
+    // ? INTERVIEW SCRIPT (say this): "Row i needs only row i-1, and in place dp[j] (old) is 'up'
+    // ?   while dp[j-1] (new) is 'left'. O(n) space."
     // =================================================================================
     static int oneRow(int m, int n) {
         int[] dp = new int[n];
@@ -92,12 +92,12 @@ public class P444_GridUniquePaths {
     }
 
     // =================================================================================
-    // APPROACH 5 — OPTIMAL: combinatorics C(m+n-2, m-1)
+    // * APPROACH 5 — OPTIMAL: combinatorics C(m+n-2, m-1)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A path is a sequence of (m-1) D's and (n-1) R's; choosing positions of the D's
-    //    among m+n-2 moves gives C(m+n-2, r). I compute it incrementally as
-    //    res = res * (N - r + i) / i, which stays an integer at each step. O(min(m,n)), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A path is a sequence of (m-1) D's and (n-1) R's; choosing positions of the D's
+    // ?    among m+n-2 moves gives C(m+n-2, r). I compute it incrementally as
+    // ?    res = res * (N - r + i) / i, which stays an integer at each step. O(min(m,n)), O(1)."
     // =================================================================================
     static long combinatorics(int m, int n) {
         int N = m + n - 2, r = Math.min(m, n) - 1;

@@ -24,12 +24,12 @@ import java.util.Arrays;
 public class P373_MaxHeap {
 
     // =================================================================================
-    // APPROACH 1 — Min-heap of negated values
+    // * APPROACH 1 — Min-heap of negated values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A quick trick is to reuse a min-heap and insert -x. The smallest negated value is
-    //    the largest original value. Works, but it's a hack (and -Integer.MIN_VALUE
-    //    overflows), so a proper max-heap is cleaner."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A quick trick is to reuse a min-heap and insert -x. The smallest negated value is
+    // ?    the largest original value. Works, but it's a hack (and -Integer.MIN_VALUE
+    // ?    overflows), so a proper max-heap is cleaner."
     // =================================================================================
     static class NegatedMaxHeap {
         private final P372_MinHeap.MinHeap h = new P372_MinHeap.MinHeap();
@@ -39,15 +39,15 @@ public class P373_MaxHeap {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: array-based binary max-heap
+    // * APPROACH 2 — OPTIMAL: array-based binary max-heap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same structure as the min-heap: insert at the end and sift up while bigger than the
-    //    parent; extractMax moves the last element to the root and sifts down toward the
-    //    larger child; changeKey sifts up if the value increased, down if it decreased.
-    //    O(log n) per update, O(1) getMax."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same structure as the min-heap: insert at the end and sift up while bigger than the
+    // ?    parent; extractMax moves the last element to the root and sifts down toward the
+    // ?    larger child; changeKey sifts up if the value increased, down if it decreased.
+    // ?    O(log n) per update, O(1) getMax."
     //
-    // DRY RUN: insert 5 -> [5] ; 2 -> [5,2] ; 8 -> [5,2,8] -> sift up -> [8,2,5]
+    // * DRY RUN: insert 5 -> [5] ; 2 -> [5,2] ; 8 -> [5,2,8] -> sift up -> [8,2,5]
     //          getMax 8 ; extractMax: 5 to root -> [5,2] ; getMax 5
     // =================================================================================
     static class MaxHeap {

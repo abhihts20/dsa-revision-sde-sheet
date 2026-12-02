@@ -33,15 +33,15 @@ public class P360_ValidateBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — Inorder must be strictly increasing
+    // * APPROACH 1 — Inorder must be strictly increasing
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A tree is a BST exactly when its inorder traversal is strictly increasing. I do an
-    //    inorder traversal while remembering the previous value; if the current value isn't
-    //    larger, it's invalid. O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A tree is a BST exactly when its inorder traversal is strictly increasing. I do an
+    // ?    inorder traversal while remembering the previous value; if the current value isn't
+    // ?    larger, it's invalid. O(n) time, O(h) space."
     //
-    // DRY RUN ([5, 1, 4, null, null, 3, 6]): inorder 1, 5, 3 -> 3 <= 5 -> false
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * DRY RUN ([5, 1, 4, null, null, 3, 6]): inorder 1, 5, 3 -> 3 <= 5 -> false
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     private static long prev;
 
@@ -59,18 +59,18 @@ public class P360_ValidateBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — Valid range (low, high) passed down
+    // * APPROACH 2 — Valid range (low, high) passed down
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each node must lie strictly between bounds set by its ancestors. The root's range
-    //    is (-inf, +inf). Going left, the upper bound becomes the node's value; going right,
-    //    the lower bound becomes the node's value. If any node falls outside its range, the
-    //    tree is not a BST. O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each node must lie strictly between bounds set by its ancestors. The root's range
+    // ?    is (-inf, +inf). Going left, the upper bound becomes the node's value; going right,
+    // ?    the lower bound becomes the node's value. If any node falls outside its range, the
+    // ?    tree is not a BST. O(n) time, O(h) space."
     //
-    // DRY RUN ([5, 1, 4, null, null, 3, 6])
+    // * DRY RUN ([5, 1, 4, null, null, 3, 6])
     //   5 in (-inf, inf) ✓ ; 1 in (-inf, 5) ✓ ; 4 in (5, inf) ✗ -> false
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static boolean isValidBST(TreeNode root) {
         return check(root, Long.MIN_VALUE, Long.MAX_VALUE);

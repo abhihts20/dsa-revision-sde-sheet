@@ -34,10 +34,10 @@ import java.util.List;
 public class P433_Kosaraju {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: reachability matrix
+    // * APPROACH 1 — BRUTE: reachability matrix
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "DFS from every vertex to get reach[u][v]. u and v are in
-    //   the same SCC iff reach[u][v] && reach[v][u]. Group greedily. O(V*(V+E)) time, O(V^2) space."
+    // ? INTERVIEW SCRIPT (say this): "DFS from every vertex to get reach[u][v]. u and v are in
+    // ?   the same SCC iff reach[u][v] && reach[v][u]. Group greedily. O(V*(V+E)) time, O(V^2) space."
     // =================================================================================
     static int sccBrute(int V, List<List<Integer>> adj) {
         boolean[][] reach = new boolean[V][V];
@@ -58,20 +58,20 @@ public class P433_Kosaraju {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Kosaraju
+    // * APPROACH 2 — OPTIMAL: Kosaraju
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First DFS pass on the original graph, pushing each vertex after its children
-    //    (finish order). Then I build the transpose graph. Then I pop from the stack: if
-    //    the vertex is unvisited (in the second visited array), I DFS it in the transpose
-    //    and count one SCC. Two DFS passes plus a transpose: O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First DFS pass on the original graph, pushing each vertex after its children
+    // ?    (finish order). Then I build the transpose graph. Then I pop from the stack: if
+    // ?    the vertex is unvisited (in the second visited array), I DFS it in the transpose
+    // ?    and count one SCC. Two DFS passes plus a transpose: O(V + E)."
     //
-    // DRY RUN: pass 1 from 0: 0 -> 1 -> 2 (0 visited) ; finish 2, 1, 0 ; then 3 finishes.
+    // * DRY RUN: pass 1 from 0: 0 -> 1 -> 2 (0 visited) ; finish 2, 1, 0 ; then 3 finishes.
     //   stack top: 3, 0, 1, 2
     //   transpose: 1->0, 2->1, 0->2
     //   pop 3 -> dfs {3} -> SCC 1 ; pop 0 -> dfs 0 -> 2 -> 1 -> SCC 2 ; pops 1, 2 visited -> 2
     //
-    // COMPLEXITY: Time O(V + E), Space O(V + E).
+    // * COMPLEXITY: Time O(V + E), Space O(V + E).
     // =================================================================================
     static int kosaraju(int V, List<List<Integer>> adj) {
         boolean[] vis = new boolean[V];

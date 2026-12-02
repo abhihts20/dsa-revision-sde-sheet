@@ -29,7 +29,7 @@ import java.util.Arrays;
 public class Q02_ThreeSumClosest {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] a, int target) {
         int best = a[0] + a[1] + a[2];
@@ -43,11 +43,11 @@ public class Q02_ThreeSumClosest {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: fix i, j and binary-search the best third element
+    // * APPROACH 2 — BETTER: fix i, j and binary-search the best third element
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "After sorting, for each pair (i, j) the ideal third value
-    //   is target - a[i] - a[j]. Binary search for it in (j, n) and check both neighbours of
-    //   the insertion point. O(n^2 log n)."
+    // ? INTERVIEW SCRIPT (say this): "After sorting, for each pair (i, j) the ideal third value
+    // ?   is target - a[i] - a[j]. Binary search for it in (j, n) and check both neighbours of
+    // ?   the insertion point. O(n^2 log n)."
     // =================================================================================
     static int better(int[] input, int target) {
         int[] a = input.clone();
@@ -68,17 +68,17 @@ public class Q02_ThreeSumClosest {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: sort, fix i, two pointers on the rest
+    // * APPROACH 3 — OPTIMAL: sort, fix i, two pointers on the rest
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort. For each i, set l = i+1, r = n-1. Compute s = a[i] + a[l] + a[r] and update
-    //    best if it's closer. If s < target, I need a bigger sum, so l++; if s > target,
-    //    r--; if equal, return immediately. O(n^2) total."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort. For each i, set l = i+1, r = n-1. Compute s = a[i] + a[l] + a[r] and update
+    // ?    best if it's closer. If s < target, I need a bigger sum, so l++; if s > target,
+    // ?    r--; if equal, return immediately. O(n^2) total."
     //
-    // DRY RUN (sorted [-4,-1,1,2], target 1)
+    // * DRY RUN (sorted [-4,-1,1,2], target 1)
     //   i=0 (-4): l=-1, r=2 -> -3 (dist 4) -> l++ ; l=1, r=2 -> -1 (dist 2) -> l++ ; stop
     //   i=1 (-1): l=1, r=2 -> 2 (dist 1) -> best 2 -> r-- ; stop -> answer 2
-    // COMPLEXITY: Time O(n^2), Space O(1) (excluding the sort).
+    // * COMPLEXITY: Time O(n^2), Space O(1) (excluding the sort).
     // =================================================================================
     static int optimal(int[] input, int target) {
         int[] a = input.clone();

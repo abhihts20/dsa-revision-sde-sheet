@@ -25,10 +25,10 @@ package a2z.m05_binarysearch.logicbuilding;
 public class P142_CountOccurrences {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear count
+    // * APPROACH 1 — BRUTE: linear count
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Count matches in one pass: O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Count matches in one pass: O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int countLinear(int[] arr, int target) {
         int c = 0;
@@ -37,16 +37,16 @@ public class P142_CountOccurrences {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: upperBound - lowerBound
+    // * APPROACH 2 — OPTIMAL: upperBound - lowerBound
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "All copies of the target are contiguous. The block starts at the lower bound,
-    //    the first index >= target, and ends right before the upper bound, the first
-    //    index > target. So the count is upperBound minus lowerBound, which is 0
-    //    automatically if the target is absent. Two binary searches: O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "All copies of the target are contiguous. The block starts at the lower bound,
+    // ?    the first index >= target, and ends right before the upper bound, the first
+    // ?    index > target. So the count is upperBound minus lowerBound, which is 0
+    // ?    automatically if the target is absent. Two binary searches: O(log n)."
     //
-    // DRY RUN ([2,4,4,4,7,9], 4): lowerBound = 1, upperBound = 4 -> 4 - 1 = 3
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * DRY RUN ([2,4,4,4,7,9], 4): lowerBound = 1, upperBound = 4 -> 4 - 1 = 3
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int count(int[] arr, int target) {
         return firstIndex(arr, target, true) - firstIndex(arr, target, false);

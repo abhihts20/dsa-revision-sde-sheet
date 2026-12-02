@@ -31,7 +31,7 @@ import java.util.Arrays;
 public class Q01_MinArrowsBurstBalloons {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: repeatedly shoot at the smallest remaining end
+    // * APPROACH 1 — BRUTE: repeatedly shoot at the smallest remaining end
     // =================================================================================
     static int brute(int[][] p) {
         boolean[] burst = new boolean[p.length];
@@ -47,18 +47,18 @@ public class Q01_MinArrowsBurstBalloons {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort by end. Shoot the first arrow at the first balloon's end. Every later balloon
-    //    starting <= that x is burst by it; the first balloon starting after x needs a new
-    //    arrow at ITS end. The earliest end is the best position: any arrow bursting the
-    //    first balloon is at <= its end, and moving it right up to the end only hits more.
-    //    O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort by end. Shoot the first arrow at the first balloon's end. Every later balloon
+    // ?    starting <= that x is burst by it; the first balloon starting after x needs a new
+    // ?    arrow at ITS end. The earliest end is the best position: any arrow bursting the
+    // ?    first balloon is at <= its end, and moving it right up to the end only hits more.
+    // ?    O(n log n)."
     //
-    // DRY RUN: sorted by end [1,6],[2,8],[7,12],[10,16]
+    // * DRY RUN: sorted by end [1,6],[2,8],[7,12],[10,16]
     //   arrow at 6 (bursts [1,6],[2,8]) ; [7,12] starts > 6 -> arrow at 12 (bursts [10,16]) -> 2
-    // COMPLEXITY: Time O(n log n), Space O(1) (excluding the sort).
+    // * COMPLEXITY: Time O(n log n), Space O(1) (excluding the sort).
     // =================================================================================
     static int optimal(int[][] points) {
         int[][] p = points.clone();

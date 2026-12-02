@@ -27,10 +27,10 @@ public class P446_MinimumFallingPathSum {
     static final int INF = (int) 1e9;
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each ending column call f(n-1, j); f memoised by
-    //   (i, j); out-of-range columns return infinity. O(n*m)."
+    // ? INTERVIEW SCRIPT (say this): "For each ending column call f(n-1, j); f memoised by
+    // ?   (i, j); out-of-range columns return infinity. O(n*m)."
     // =================================================================================
     static int memo(int[][] a) {
         int n = a.length, m = a[0].length, best = INF;
@@ -49,9 +49,9 @@ public class P446_MinimumFallingPathSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — Tabulation
+    // * APPROACH 2 — Tabulation
     // =================================================================================
-    // DRY RUN
+    // * DRY RUN
     //   row0: [2, 1, 3]
     //   row1: 6+min(2,1)=7, 5+min(2,1,3)=6, 4+min(1,3)=5 -> [7, 6, 5]
     //   row2: 7+min(7,6)=13, 8+min(7,6,5)=13, 9+min(6,5)=14 -> min 13
@@ -71,9 +71,9 @@ public class P446_MinimumFallingPathSum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: two rows
+    // * APPROACH 3 — OPTIMAL: two rows
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Only the previous row is needed. O(n*m) time, O(m) space."
+    // ? INTERVIEW SCRIPT (say this): "Only the previous row is needed. O(n*m) time, O(m) space."
     // =================================================================================
     static int optimal(int[][] a) {
         int m = a[0].length;

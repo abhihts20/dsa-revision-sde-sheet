@@ -28,11 +28,11 @@ import java.util.Arrays;
 public class P372_MinHeap {
 
     // =================================================================================
-    // APPROACH 1 — Naive: unsorted dynamic array
+    // * APPROACH 1 — Naive: unsorted dynamic array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Without a heap, I could keep an unsorted list: insert is O(1) but getMin and
-    //    extractMin scan everything, O(n). The heap gets all of these to O(log n) or better."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Without a heap, I could keep an unsorted list: insert is O(1) but getMin and
+    // ?    extractMin scan everything, O(n). The heap gets all of these to O(log n) or better."
     // =================================================================================
     static class NaiveMinPQ {
         private final java.util.List<Integer> list = new java.util.ArrayList<>();
@@ -43,17 +43,17 @@ public class P372_MinHeap {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: array-based binary min-heap
+    // * APPROACH 2 — OPTIMAL: array-based binary min-heap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I store the heap in an array with a size counter. insert puts the element at the
-    //    end, the next free leaf, and sifts it up while it's smaller than its parent. getMin
-    //    returns index 0. extractMin replaces the root with the last element, shrinks the
-    //    size, and sifts the new root down, swapping with the smaller child. changeKey sets
-    //    the value and sifts in the right direction. Every structural operation walks one
-    //    root-leaf path: O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I store the heap in an array with a size counter. insert puts the element at the
+    // ?    end, the next free leaf, and sifts it up while it's smaller than its parent. getMin
+    // ?    returns index 0. extractMin replaces the root with the last element, shrinks the
+    // ?    size, and sifts the new root down, swapping with the smaller child. changeKey sets
+    // ?    the value and sifts in the right direction. Every structural operation walks one
+    // ?    root-leaf path: O(log n)."
     //
-    // DRY RUN
+    // * DRY RUN
     //   insert 5 -> [5] ; insert 2 -> [5,2] -> sift up -> [2,5] ; insert 8 -> [2,5,8]
     //   getMin -> 2 ; extractMin: move 8 to root -> [8,5] -> sift down -> [5,8]
     //   getMin -> 5 ; heapSize -> 2

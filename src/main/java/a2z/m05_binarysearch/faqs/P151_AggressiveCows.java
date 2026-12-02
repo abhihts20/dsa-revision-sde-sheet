@@ -42,14 +42,14 @@ import java.util.Arrays;
 public class P151_AggressiveCows {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every distance upward until it stops being feasible
+    // * APPROACH 1 — BRUTE: try every distance upward until it stops being feasible
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "After sorting, I try d = 1, 2, 3, ... and use the greedy check. The first d
-    //    that fails means d - 1 was the answer. That's O((max - min) * n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After sorting, I try d = 1, 2, 3, ... and use the greedy check. The first d
+    // ?    that fails means d - 1 was the answer. That's O((max - min) * n)."
     //
-    // DRY RUN (sorted [1,2,4,8,9], k=3): d=1 ✓, d=2 ✓ (1,4,8), d=3 ✓ (1,4,8), d=4 ✗ -> 3
-    // COMPLEXITY: Time O(n log n + (max-min) * n), Space O(1).
+    // * DRY RUN (sorted [1,2,4,8,9], k=3): d=1 ✓, d=2 ✓ (1,4,8), d=3 ✓ (1,4,8), d=4 ✗ -> 3
+    // * COMPLEXITY: Time O(n log n + (max-min) * n), Space O(1).
     // =================================================================================
     static int aggressiveCowsLinear(int[] stalls, int k) {
         int[] s = stalls.clone();
@@ -62,24 +62,24 @@ public class P151_AggressiveCows {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the minimum distance
+    // * APPROACH 2 — OPTIMAL: binary search on the minimum distance
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort the stalls. The answer lies between 1 and max minus min. For a candidate
-    //    distance mid, I check greedily: place a cow in the first stall, then walk the
-    //    stalls and place the next cow whenever the gap from the last cow is at least
-    //    mid. If I manage k cows, mid is achievable, so I record it and try a bigger
-    //    distance; otherwise I try smaller. Sorting is O(n log n) and the search is
-    //    O(n log(max - min))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort the stalls. The answer lies between 1 and max minus min. For a candidate
+    // ?    distance mid, I check greedily: place a cow in the first stall, then walk the
+    // ?    stalls and place the next cow whenever the gap from the last cow is at least
+    // ?    mid. If I manage k cows, mid is achievable, so I record it and try a bigger
+    // ?    distance; otherwise I try smaller. Sorting is O(n log n) and the search is
+    // ?    O(n log(max - min))."
     //
-    // DRY RUN (stalls sorted [1, 2, 4, 8, 9], k = 3)   range [1, 8], ans = 0
+    // * DRY RUN (stalls sorted [1, 2, 4, 8, 9], k = 3)   range [1, 8], ans = 0
     //   low high mid | greedy placement            | cows | >=3? | action
     //    1    8   4  | 1, 8 (4? 3<4 no; 8 ✓; 9? no) |  2   | no   | high=3
     //    1    3   2  | 1, 4, 8                     |  3   | yes  | ans=2, low=3
     //    3    3   3  | 1, 4, 8                     |  3   | yes  | ans=3, low=4
     //   return 3
     //
-    // COMPLEXITY: Time O(n log n + n log(max - min)), Space O(1) (sorting a copy here).
+    // * COMPLEXITY: Time O(n log n + n log(max - min)), Space O(1) (sorting a copy here).
     // =================================================================================
     static int aggressiveCows(int[] stalls, int k) {
         int[] s = stalls.clone();

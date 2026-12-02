@@ -28,12 +28,12 @@ import java.util.Deque;
 public class P165_MaxNestingDepth {
 
     // =================================================================================
-    // APPROACH 1 — Stack: push on '(', pop on ')', track max size
+    // * APPROACH 1 — Stack: push on '(', pop on ')', track max size
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The classic tool for parentheses is a stack. I push on '(' and pop on ')'. The
-    //    stack size is the current depth, so I track its maximum. O(n) time, O(n) space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The classic tool for parentheses is a stack. I push on '(' and pop on ')'. The
+    // ?    stack size is the current depth, so I track its maximum. O(n) time, O(n) space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int maxDepthStack(String s) {
         Deque<Character> st = new ArrayDeque<>();
@@ -50,16 +50,16 @@ public class P165_MaxNestingDepth {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: counter instead of a stack
+    // * APPROACH 2 — OPTIMAL: counter instead of a stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I only need the stack's size, not its contents, so a counter works: +1 on '(',
-    //    -1 on ')', ignore other characters, and track the maximum. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I only need the stack's size, not its contents, so a counter works: +1 on '(',
+    // ?    -1 on ')', ignore other characters, and track the maximum. O(n) time, O(1) space."
     //
-    // DRY RUN ("(1+(2*(3+4)))")
+    // * DRY RUN ("(1+(2*(3+4)))")
     //   ( -> 1 ; ( -> 2 ; ( -> 3 (max 3) ; ) -> 2 ; ) -> 1 ; ) -> 0   -> 3
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int maxDepth(String s) {
         int depth = 0, best = 0;

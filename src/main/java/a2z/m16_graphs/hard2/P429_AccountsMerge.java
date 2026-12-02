@@ -33,12 +33,12 @@ import java.util.Map;
 public class P429_AccountsMerge {
 
     // =================================================================================
-    // APPROACH 1 — DFS over an email graph
+    // * APPROACH 1 — DFS over an email graph
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I connect each account's first email to all its other emails (a star is enough for
-    //    connectivity) and remember email -> name. Then DFS from each unvisited email to
-    //    collect its component, sort it, and prepend the name."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I connect each account's first email to all its other emails (a star is enough for
+    // ?    connectivity) and remember email -> name. Then DFS from each unvisited email to
+    // ?    collect its component, sort it, and prepend the name."
     // =================================================================================
     static List<List<String>> mergeDfs(List<List<String>> accounts) {
         Map<String, List<String>> g = new HashMap<>();
@@ -73,18 +73,18 @@ public class P429_AccountsMerge {
     }
 
     // =================================================================================
-    // APPROACH 2 — DSU over account indices
+    // * APPROACH 2 — DSU over account indices
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "DSU of size N (accounts). Walk every email: if it's new, map email -> account i; if
-    //    already mapped to account j, union(i, j). Then, for each email, append it to the
-    //    bucket of find(owner account). Finally, for each non-empty bucket, sort and prepend
-    //    the root account's name.
-    //    O(N*K α(N)) for unions plus sorting."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "DSU of size N (accounts). Walk every email: if it's new, map email -> account i; if
+    // ?    already mapped to account j, union(i, j). Then, for each email, append it to the
+    // ?    bucket of find(owner account). Finally, for each non-empty bucket, sort and prepend
+    // ?    the root account's name.
+    // ?    O(N*K α(N)) for unions plus sorting."
     //
-    // DRY RUN: a->0, b->0 ; account 1: b seen (0) -> union(1,0) ; c->1 ; d->2
+    // * DRY RUN: a->0, b->0 ; account 1: b seen (0) -> union(1,0) ; c->1 ; d->2
     //   buckets: root 0: [a, b, c] ; root 2: [d] -> Ann [a,b,c], Bob [d]
-    // COMPLEXITY: Time O(N*K log(N*K)), Space O(N*K).
+    // * COMPLEXITY: Time O(N*K log(N*K)), Space O(N*K).
     // =================================================================================
     static List<List<String>> merge(List<List<String>> accounts) {
         int n = accounts.size();

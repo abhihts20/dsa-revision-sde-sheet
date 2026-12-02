@@ -23,7 +23,7 @@ import java.util.Arrays;
 public class P457_PartitionEqualSubsetSum {
 
     // =================================================================================
-    // APPROACH 1 — Memoised subset sum
+    // * APPROACH 1 — Memoised subset sum
     // =================================================================================
     static boolean memo(int[] a) {
         int total = Arrays.stream(a).sum();
@@ -44,11 +44,11 @@ public class P457_PartitionEqualSubsetSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 1D subset-sum DP
+    // * APPROACH 2 — OPTIMAL: 1D subset-sum DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "total = 22, half = 11. Reachable sums: {0} -> +1 {0,1} -> +5 {0,1,5,6} -> +11 {...,11}
-    //    -> true. O(n * total/2) time, O(total/2) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "total = 22, half = 11. Reachable sums: {0} -> +1 {0,1} -> +5 {0,1,5,6} -> +11 {...,11}
+    // ?    -> true. O(n * total/2) time, O(total/2) space."
     // =================================================================================
     static boolean optimal(int[] a) {
         int total = Arrays.stream(a).sum();

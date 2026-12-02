@@ -28,7 +28,7 @@ package patterns.t02_twopointers_slidingwindow;
 public class Q07_SubarrayProductLessThanK {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] a, int k) {
         int count = 0;
@@ -44,11 +44,11 @@ public class Q07_SubarrayProductLessThanK {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: logs turn products into sums
+    // * APPROACH 2 — BETTER: logs turn products into sums
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "log(product) = sum of logs, and prefix log-sums are
-    //   non-decreasing. For each i, binary search the farthest j with pre[j] - pre[i] <
-    //   log k (with a small epsilon for floating error). O(n log n)."
+    // ? INTERVIEW SCRIPT (say this): "log(product) = sum of logs, and prefix log-sums are
+    // ?   non-decreasing. For each i, binary search the farthest j with pre[j] - pre[i] <
+    // ?   log k (with a small epsilon for floating error). O(n log n)."
     // =================================================================================
     static int better(int[] a, int k) {
         if (k <= 1) return 0;
@@ -65,20 +65,20 @@ public class Q07_SubarrayProductLessThanK {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: sliding window, count r - l + 1 per right end
+    // * APPROACH 3 — OPTIMAL: sliding window, count r - l + 1 per right end
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Multiply a[r] into the product; while the product >= k, divide out a[l++]. Now
-    //    every subarray [l'..r] with l <= l' <= r has a product < k, which is r - l + 1 new
-    //    subarrays ending at r. Edge case: k <= 1 means no product of positive ints is
-    //    < k, so 0. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Multiply a[r] into the product; while the product >= k, divide out a[l++]. Now
+    // ?    every subarray [l'..r] with l <= l' <= r has a product < k, which is r - l + 1 new
+    // ?    subarrays ending at r. Edge case: k <= 1 means no product of positive ints is
+    // ?    < k, so 0. O(n)."
     //
-    // DRY RUN ([10,5,2,6], k=100)
+    // * DRY RUN ([10,5,2,6], k=100)
     //   r0: p=10        -> +1 (1)
     //   r1: p=50        -> +2 (3)
     //   r2: p=100 -> /10 -> p=10, l=1 -> +2 (5)
     //   r3: p=60        -> +3 (8)
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] a, int k) {
         if (k <= 1) return 0;

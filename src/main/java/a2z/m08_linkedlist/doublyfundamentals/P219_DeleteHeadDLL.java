@@ -26,15 +26,15 @@ public class P219_DeleteHeadDLL {
     }
 
     // =================================================================================
-    // APPROACH — advance head and clear the back link (O(1))
+    // * APPROACH — advance head and clear the back link (O(1))
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the list is empty or has one node, the result is empty. Otherwise the second
-    //    node becomes the head. I must also clear its prev pointer, and clear the old
-    //    head's next, so no references remain between them. Constant time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the list is empty or has one node, the result is empty. Otherwise the second
+    // ?    node becomes the head. I must also clear its prev pointer, and clear the old
+    // ?    head's next, so no references remain between them. Constant time."
     //
-    // DRY RUN (1 <-> 3 <-> 9): newHead = 3 ; 3.prev = null ; 1.next = null -> 3 <-> 9
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN (1 <-> 3 <-> 9): newHead = 3 ; 3.prev = null ; 1.next = null -> 3 <-> 9
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static Node deleteHead(Node head) {
         if (head == null || head.next == null) return null;

@@ -37,11 +37,11 @@ public class P323_PostorderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive
+    // * APPROACH 1 — Recursive
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Recurse left, recurse right, then visit. O(n) time, O(h) space."
-    // DRY RUN: 4, 5, 2, 3, 1
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this): "Recurse left, recurse right, then visit. O(n) time, O(h) space."
+    // * DRY RUN: 4, 5, 2, 3, 1
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> postorderRecursive(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -57,16 +57,16 @@ public class P323_PostorderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative with two stacks (reverse of root-right-left)
+    // * APPROACH 2 — Iterative with two stacks (reverse of root-right-left)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Postorder is left-right-root. Its reverse is root-right-left, which is just
-    //    preorder with left and right swapped, easy to do with a stack. I generate that
-    //    order, pushing left before right so right is popped first, collect it on a second
-    //    stack or list, and reverse it at the end. O(n) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Postorder is left-right-root. Its reverse is root-right-left, which is just
+    // ?    preorder with left and right swapped, easy to do with a stack. I generate that
+    // ?    order, pushing left before right so right is popped first, collect it on a second
+    // ?    stack or list, and reverse it at the end. O(n) time, O(n) space."
     //
-    // DRY RUN: root-right-left = [1, 3, 2, 5, 4] -> reversed -> [4, 5, 2, 3, 1]
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN: root-right-left = [1, 3, 2, 5, 4] -> reversed -> [4, 5, 2, 3, 1]
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static List<Integer> postorderTwoStacks(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -84,22 +84,22 @@ public class P323_PostorderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 3 — Iterative with one stack + "last visited" pointer
+    // * APPROACH 3 — Iterative with one stack + "last visited" pointer
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With one stack: I go left as far as possible, pushing nodes. Then I peek at the
-    //    top. If it has a right child that I haven't just visited, I move to that right
-    //    child and repeat. Otherwise both subtrees are done, so I pop and visit it and
-    //    remember it as lastVisited. The lastVisited check is what tells me I'm returning
-    //    from the right subtree. O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With one stack: I go left as far as possible, pushing nodes. Then I peek at the
+    // ?    top. If it has a right child that I haven't just visited, I move to that right
+    // ?    child and repeat. Otherwise both subtrees are done, so I pop and visit it and
+    // ?    remember it as lastVisited. The lastVisited check is what tells me I'm returning
+    // ?    from the right subtree. O(n) time, O(h) space."
     //
-    // DRY RUN
+    // * DRY RUN
     //   push 1, 2, 4 ; top 4: no right -> visit 4 (last=4)
     //   top 2: right 5 != last -> go 5: push 5 ; top 5: visit 5 (last=5)
     //   top 2: right 5 == last -> visit 2 (last=2)
     //   top 1: right 3 -> push 3 ; visit 3 ; top 1: right == last -> visit 1
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> postorderOneStack(TreeNode root) {
         List<Integer> res = new ArrayList<>();

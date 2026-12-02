@@ -25,10 +25,10 @@ import java.util.Arrays;
 public class P458_MinSubsetSumDifference {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: all subsets via recursion
+    // * APPROACH 1 — BRUTE: all subsets via recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Recurse include/exclude carrying s1; at the end evaluate
-    //   |total - 2*s1|. O(2^n)."
+    // ? INTERVIEW SCRIPT (say this): "Recurse include/exclude carrying s1; at the end evaluate
+    // ?   |total - 2*s1|. O(2^n)."
     // =================================================================================
     static int brute(int[] a) {
         return rec(0, 0, Arrays.stream(a).sum(), a);
@@ -40,14 +40,14 @@ public class P458_MinSubsetSumDifference {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: subset-sum reachability table
+    // * APPROACH 2 — OPTIMAL: subset-sum reachability table
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I build the 1D boolean dp over sums 0..total. Then, for s1 from total/2 down to 0,
-    //    the first reachable s1 gives the minimum difference total - 2*s1 (the closer s1
-    //    is to half, the smaller the difference). O(n * total) time, O(total) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I build the 1D boolean dp over sums 0..total. Then, for s1 from total/2 down to 0,
+    // ?    the first reachable s1 gives the minimum difference total - 2*s1 (the closer s1
+    // ?    is to half, the smaller the difference). O(n * total) time, O(total) space."
     //
-    // DRY RUN: total 22 ; reachable sums include 10 (7+3) and 12 ; from 11 down: 11 no,
+    // * DRY RUN: total 22 ; reachable sums include 10 (7+3) and 12 ; from 11 down: 11 no,
     //   10 yes -> 22 - 20 = 2
     // =================================================================================
     static int optimal(int[] a) {

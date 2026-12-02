@@ -34,13 +34,13 @@ public class P328_BalancedBinaryTree {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: compute heights separately at every node
+    // * APPROACH 1 — BRUTE: compute heights separately at every node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each node I compute the height of its left and right subtrees and check the
-    //    difference, then recurse into both children. Height is O(n) per call and is
-    //    recomputed for every ancestor, so O(n^2) in the worst case."
-    // COMPLEXITY: Time O(n^2), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each node I compute the height of its left and right subtrees and check the
+    // ?    difference, then recurse into both children. Height is O(n) per call and is
+    // ?    recomputed for every ancestor, so O(n^2) in the worst case."
+    // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static boolean isBalancedBrute(TreeNode root) {
         if (root == null) return true;
@@ -53,21 +53,21 @@ public class P328_BalancedBinaryTree {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: height with an "unbalanced" sentinel (-1)
+    // * APPROACH 2 — OPTIMAL: height with an "unbalanced" sentinel (-1)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I write one function that returns the height of a subtree, or -1 if it's already
-    //    unbalanced. For a node, I get the left height; if it's -1 I return -1 immediately.
-    //    Same for the right. If the two heights differ by more than 1, I return -1;
-    //    otherwise 1 + max. The tree is balanced if the root's result isn't -1. Each node is
-    //    visited once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I write one function that returns the height of a subtree, or -1 if it's already
+    // ?    unbalanced. For a node, I get the left height; if it's -1 I return -1 immediately.
+    // ?    Same for the right. If the two heights differ by more than 1, I return -1;
+    // ?    otherwise 1 + max. The tree is balanced if the root's result isn't -1. Each node is
+    // ?    visited once: O(n)."
     //
-    // DRY RUN ([1, 2, 2, 3, 3, null, null, 4, 4])
+    // * DRY RUN ([1, 2, 2, 3, 3, null, null, 4, 4])
     //   leaves 4, 4 -> height 1 ; node 3 (with 4,4) -> 2 ; other 3 -> 1
     //   node 2 (left) -> |2 - 1| = 1 ok -> 3 ; right 2 -> 1
     //   root: |3 - 1| = 2 > 1 -> -1 -> false
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static boolean isBalanced(TreeNode root) {
         return check(root) != -1;

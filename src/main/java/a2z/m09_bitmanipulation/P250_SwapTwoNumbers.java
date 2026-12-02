@@ -27,10 +27,10 @@ import java.util.Arrays;
 public class P250_SwapTwoNumbers {
 
     // =================================================================================
-    // APPROACH 1 — Temporary variable (baseline)
+    // * APPROACH 1 — Temporary variable (baseline)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Save a in temp, copy b into a, put temp into b."
-    // COMPLEXITY: Time O(1), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Save a in temp, copy b into a, put temp into b."
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static void swapTemp(int[] p) {
         int t = p[0];
@@ -39,14 +39,14 @@ public class P250_SwapTwoNumbers {
     }
 
     // =================================================================================
-    // APPROACH 2 — Arithmetic
+    // * APPROACH 2 — Arithmetic
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "a = a + b stores the sum; b = a - b recovers the old a; a = a - b recovers the old
-    //    b. In Java, int overflow wraps consistently, so it still works, but it's a
-    //    language-specific detail."
-    // DRY RUN (3, 9): a = 12 ; b = 12 - 9 = 3 ; a = 12 - 3 = 9
-    // COMPLEXITY: Time O(1), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "a = a + b stores the sum; b = a - b recovers the old a; a = a - b recovers the old
+    // ?    b. In Java, int overflow wraps consistently, so it still works, but it's a
+    // ?    language-specific detail."
+    // * DRY RUN (3, 9): a = 12 ; b = 12 - 9 = 3 ; a = 12 - 3 = 9
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static void swapArithmetic(int[] p) {
         p[0] = p[0] + p[1];
@@ -55,15 +55,15 @@ public class P250_SwapTwoNumbers {
     }
 
     // =================================================================================
-    // APPROACH 3 — XOR swap
+    // * APPROACH 3 — XOR swap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Using x ^ x = 0 and x ^ 0 = x: a = a ^ b; b = a ^ b, which is (a^b)^b = a;
-    //    a = a ^ b, which is (a^b)^a = b. No overflow possible. It breaks only if both
-    //    variables are the same storage location."
-    // DRY RUN (3 = 0011, 9 = 1001)
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Using x ^ x = 0 and x ^ 0 = x: a = a ^ b; b = a ^ b, which is (a^b)^b = a;
+    // ?    a = a ^ b, which is (a^b)^a = b. No overflow possible. It breaks only if both
+    // ?    variables are the same storage location."
+    // * DRY RUN (3 = 0011, 9 = 1001)
     //   a = 0011 ^ 1001 = 1010 ; b = 1010 ^ 1001 = 0011 (3) ; a = 1010 ^ 0011 = 1001 (9)
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static void swapXor(int[] p) {
         p[0] ^= p[1];

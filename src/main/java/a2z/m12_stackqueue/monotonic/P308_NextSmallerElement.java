@@ -25,10 +25,10 @@ import java.util.Deque;
 public class P308_NextSmallerElement {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: scan right for each element
+    // * APPROACH 1 — BRUTE: scan right for each element
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each i, scan right until a smaller value appears. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "For each i, scan right until a smaller value appears. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int[] nseBrute(int[] arr) {
         int n = arr.length;
@@ -43,14 +43,14 @@ public class P308_NextSmallerElement {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: monotonic increasing stack from the right
+    // * APPROACH 2 — OPTIMAL: monotonic increasing stack from the right
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Scanning from the right, I pop all stack values greater than or equal to the
-    //    current one, since they can't be the next smaller for this or any element to the
-    //    left. The remaining top is the answer, and then I push the current value. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Scanning from the right, I pop all stack values greater than or equal to the
+    // ?    current one, since they can't be the next smaller for this or any element to the
+    // ?    left. The remaining top is the answer, and then I push the current value. O(n)."
     //
-    // DRY RUN ([5, 7, 3, 6, 1]) right to left
+    // * DRY RUN ([5, 7, 3, 6, 1]) right to left
     //   x=1 : ans -1 ; stack [1]
     //   x=6 : ans 1  ; stack [1, 6]
     //   x=3 : pop 6 ; ans 1 ; stack [1, 3]
@@ -58,7 +58,7 @@ public class P308_NextSmallerElement {
     //   x=5 : pop 7 ; ans 3 ; stack [1, 3, 5]
     //   -> [3, 3, 1, 1, -1]
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] nextSmaller(int[] arr) {
         int n = arr.length;

@@ -43,13 +43,13 @@ public class P396_NumberOfEnclaves {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: BFS from every land cell to test escape
+    // * APPROACH 1 — BRUTE: BFS from every land cell to test escape
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each land cell I BFS over land and see if I ever step on a border cell. If not,
-    //    it's an enclave cell. Each BFS can touch the whole grid, so O((n*m)^2)."
-    // BOTTLENECK -> NEXT STEP: cells of the same island repeat the same BFS. Flip the
-    //   question and flood once from the border.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each land cell I BFS over land and see if I ever step on a border cell. If not,
+    // ?    it's an enclave cell. Each BFS can touch the whole grid, so O((n*m)^2)."
+    // ! BOTTLENECK -> NEXT STEP: cells of the same island repeat the same BFS. Flip the
+    // !   question and flood once from the border.
     // =================================================================================
     static int enclavesBrute(int[][] grid) {
         int n = grid.length, m = grid[0].length, count = 0;
@@ -80,31 +80,31 @@ public class P396_NumberOfEnclaves {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: multi-source BFS from border land
+    // * APPROACH 2 — OPTIMAL: multi-source BFS from border land
     // =================================================================================
-    // INTUITION
-    //   Any land touching the border escapes, and so does anything connected to it. Mark
-    //   all of those in one sweep; what's left is trapped.
+    // ? INTUITION
+    // ?   Any land touching the border escapes, and so does anything connected to it. Mark
+    // ?   all of those in one sweep; what's left is trapped.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I push every land cell on the border into a queue and mark it visited. Then I run a
-    //    BFS over 4-neighbours that are land and unvisited, marking them. At the end every
-    //    marked cell can escape, so I count land cells that are NOT marked. Every cell is
-    //    enqueued at most once, so it's O(n*m) time and space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push every land cell on the border into a queue and mark it visited. Then I run a
+    // ?    BFS over 4-neighbours that are land and unvisited, marking them. At the end every
+    // ?    marked cell can escape, so I count land cells that are NOT marked. Every cell is
+    // ?    enqueued at most once, so it's O(n*m) time and space."
     //
-    // ALGORITHM
+    // * ALGORITHM
     //   1. For every border cell with value 1: mark it and enqueue it.
     //   2. BFS: pop; for each 4-neighbour that is land and unvisited, mark it and enqueue it.
     //   3. Count cells with grid = 1 and not visited.
     //
-    // DRY RUN (example)
+    // * DRY RUN (example)
     //   border land: (3,0), (3,1) -> marked; BFS from them finds no new land.
     //   unmarked land: (1,1), (1,2) -> answer 2
     //
     // WHY IT WORKS: reachability over undirected adjacency is symmetric, so "cell reaches
     //   border" equals "border reaches cell".
-    // EDGE CASES: all water -> 0 ; 1-row or 1-column grid -> every cell is border -> 0.
-    // COMPLEXITY: Time O(n*m*4), Space O(n*m).
+    // ! EDGE CASES: all water -> 0 ; 1-row or 1-column grid -> every cell is border -> 0.
+    // * COMPLEXITY: Time O(n*m*4), Space O(n*m).
     // =================================================================================
     static int enclaves(int[][] grid) {
         int n = grid.length, m = grid[0].length;

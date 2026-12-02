@@ -33,15 +33,15 @@ public class P203_InsertAtTail {
     }
 
     // =================================================================================
-    // APPROACH 1 — Iterative: walk to the last node
+    // * APPROACH 1 — Iterative: walk to the last node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the list is empty, the new node is the head. Otherwise I walk temp until
-    //    temp.next is null, which is the last node, and set temp.next to the new node.
-    //    O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the list is empty, the new node is the head. Otherwise I walk temp until
+    // ?    temp.next is null, which is the last node, and set temp.next to the new node.
+    // ?    O(n) time, O(1) space."
     //
-    // DRY RUN (5 -> 6, X = 9): temp=5 -> temp=6 (next null) -> 6.next = 9
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN (5 -> 6, X = 9): temp=5 -> temp=6 (next null) -> 6.next = 9
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node insertAtTail(Node head, int x) {
         Node node = new Node(x);
@@ -53,12 +53,12 @@ public class P203_InsertAtTail {
     }
 
     // =================================================================================
-    // APPROACH 2 — Recursive
+    // * APPROACH 2 — Recursive
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Recursively: inserting at the tail of an empty list returns the new node;
-    //    otherwise node.next = insert(node.next, x) and I return node."
-    // COMPLEXITY: Time O(n), Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Recursively: inserting at the tail of an empty list returns the new node;
+    // ?    otherwise node.next = insert(node.next, x) and I return node."
+    // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static Node insertAtTailRecursive(Node node, int x) {
         if (node == null) return new Node(x);

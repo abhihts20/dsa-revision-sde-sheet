@@ -44,12 +44,12 @@ import java.util.Map;
 public class P129_CountSubarraysXorK {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: XOR every subarray from scratch
+    // * APPROACH 1 — BRUTE: XOR every subarray from scratch
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I enumerate every subarray and XOR its elements with a third loop, counting
-    //    those equal to k. O(n^3)."
-    // COMPLEXITY: Time O(n^3), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I enumerate every subarray and XOR its elements with a third loop, counting
+    // ?    those equal to k. O(n^3)."
+    // * COMPLEXITY: Time O(n^3), Space O(1).
     // =================================================================================
     static int countBrute(int[] nums, int k) {
         int cnt = 0;
@@ -64,16 +64,16 @@ public class P129_CountSubarraysXorK {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: running XOR per start
+    // * APPROACH 2 — BETTER: running XOR per start
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For a fixed start I extend the end and keep a running XOR, which removes the
-    //    third loop: O(n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For a fixed start I extend the end and keep a running XOR, which removes the
+    // ?    third loop: O(n^2)."
     //
-    // DRY RUN ([5,6,7,8,9], k=5)
+    // * DRY RUN ([5,6,7,8,9], k=5)
     //   i=0: 5✓, 3, 4, 12, 5✓ ; i=1: 6, 1, 9, 0 ; i=2: 7, 15, 6 ; i=3: 8, 1 ; i=4: 9  -> 2
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int countBetter(int[] nums, int k) {
         int cnt = 0;
@@ -88,21 +88,21 @@ public class P129_CountSubarraysXorK {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: prefix XOR + HashMap of counts
+    // * APPROACH 3 — OPTIMAL: prefix XOR + HashMap of counts
     // =================================================================================
-    // INTUITION
-    //   xr = prefix XOR up to j. A subarray (i+1..j) has XOR k iff prefixXor(i) = xr ^ k
-    //   (XOR both sides of xr ^ P = k with k and P). So add count[xr ^ k], then record
-    //   xr. Seed count[0] = 1 for subarrays starting at index 0.
+    // ? INTUITION
+    // ?   xr = prefix XOR up to j. A subarray (i+1..j) has XOR k iff prefixXor(i) = xr ^ k
+    // ?   (XOR both sides of xr ^ P = k with k and P). So add count[xr ^ k], then record
+    // ?   xr. Seed count[0] = 1 for subarrays starting at index 0.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Same technique as counting subarrays with a given sum. I maintain a running
-    //    prefix XOR and a map from prefix-XOR value to its frequency, starting with
-    //    {0: 1}. For the current prefix XOR xr, a subarray ending here has XOR k exactly
-    //    when the prefix before it equals xr XOR k, because XOR cancels itself. So I add
-    //    the count of xr ^ k, then record xr. One pass, O(n) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same technique as counting subarrays with a given sum. I maintain a running
+    // ?    prefix XOR and a map from prefix-XOR value to its frequency, starting with
+    // ?    {0: 1}. For the current prefix XOR xr, a subarray ending here has XOR k exactly
+    // ?    when the prefix before it equals xr XOR k, because XOR cancels itself. So I add
+    // ?    the count of xr ^ k, then record xr. One pass, O(n) time, O(n) space."
     //
-    // DRY RUN (nums = [5, 6, 7, 8, 9], k = 5)    map = {0:1}
+    // * DRY RUN (nums = [5, 6, 7, 8, 9], k = 5)    map = {0:1}
     //   j | x | xr | xr^k | map[xr^k] | ans | record xr
     //   0 | 5 |  5 |  0   |     1     |  1  | {0:1, 5:1}
     //   1 | 6 |  3 |  6   |     0     |  1  | {.., 3:1}
@@ -111,7 +111,7 @@ public class P129_CountSubarraysXorK {
     //   4 | 9 |  5 |  0   |     1     |  2  | {.., 5:2}
     //   answer 2  ([5] and [5,6,7,8,9])
     //
-    // COMPLEXITY: Time O(n) average, Space O(n).
+    // * COMPLEXITY: Time O(n) average, Space O(n).
     // =================================================================================
     static int countPrefixXor(int[] nums, int k) {
         Map<Integer, Integer> count = new HashMap<>();

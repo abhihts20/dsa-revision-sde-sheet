@@ -27,7 +27,7 @@ package patterns.t12_bst;
 public class Q04_TrimBST {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE (structure NOT preserved; shown for contrast)
+    // * APPROACH 1 — BRUTE (structure NOT preserved; shown for contrast)
     // =================================================================================
     static PatternGuide.Node rebuild(PatternGuide.Node root, int lo, int hi) {
         PatternGuide.Node out = null;
@@ -49,17 +49,17 @@ public class Q04_TrimBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "trim(node): null -> null. If node.val < low, discard node and its left subtree and
-    //    return trim(node.right). If node.val > high, return trim(node.left). Otherwise
-    //    node.left = trim(left), node.right = trim(right), return node. Each node is
-    //    visited once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "trim(node): null -> null. If node.val < low, discard node and its left subtree and
+    // ?    return trim(node.right). If node.val > high, return trim(node.left). Otherwise
+    // ?    node.left = trim(left), node.right = trim(right), return node. Each node is
+    // ?    visited once: O(n)."
     //
-    // DRY RUN: 3 in range ; left 0 < 1 -> trim(2) -> 2 in range, its left 1 is kept -> 3.left = 2 ;
+    // * DRY RUN: 3 in range ; left 0 < 1 -> trim(2) -> 2 in range, its left 1 is kept -> 3.left = 2 ;
     //   right 4 > 3 -> trim(null) -> 3.right = null => [3,2,null,1]
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static PatternGuide.Node optimal(PatternGuide.Node n, int lo, int hi) {
         if (n == null) return null;

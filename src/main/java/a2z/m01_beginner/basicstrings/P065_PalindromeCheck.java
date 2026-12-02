@@ -27,30 +27,30 @@ package a2z.m01_beginner.basicstrings;
 public class P065_PalindromeCheck {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: compare with the reversed string
+    // * APPROACH 1 — BRUTE: compare with the reversed string
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A palindrome equals its reverse, so I build the reversed string and compare.
-    //    O(n) time, but O(n) extra space and no early exit."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A palindrome equals its reverse, so I build the reversed string and compare.
+    // ?    O(n) time, but O(n) extra space and no early exit."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean isPalindromeReverse(String s) {
         return s.equals(new StringBuilder(s).reverse().toString());
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two pointers from both ends
+    // * APPROACH 2 — OPTIMAL: two pointers from both ends
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I compare the first and last characters, then the second and second-last, and
-    //    so on, moving two pointers inward. On the first mismatch I return false. If
-    //    they meet, it's a palindrome. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I compare the first and last characters, then the second and second-last, and
+    // ?    so on, moving two pointers inward. On the first mismatch I return false. If
+    // ?    they meet, it's a palindrome. O(n) time, O(1) space."
     //
-    // DRY RUN ("racecar")
+    // * DRY RUN ("racecar")
     //   l=0 'r' vs r=6 'r' ✓ ; l=1 'a' vs r=5 'a' ✓ ; l=2 'c' vs r=4 'c' ✓ ; l=3=r -> true
-    // DRY RUN ("abca"): 'a'='a' ✓ ; 'b' vs 'c' ✗ -> false
+    // * DRY RUN ("abca"): 'a'='a' ✓ ; 'b' vs 'c' ✗ -> false
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean isPalindrome(String s) {
         int l = 0, r = s.length() - 1;

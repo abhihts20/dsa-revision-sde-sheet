@@ -28,13 +28,13 @@ public class P357_InsertIntoBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive
+    // * APPROACH 1 — Recursive
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the current subtree is empty, the new node becomes this subtree. Otherwise I
-    //    insert into the left subtree if val is smaller, else the right, and reassign the
-    //    child pointer with the result. O(h) time and stack."
-    // COMPLEXITY: Time O(h), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the current subtree is empty, the new node becomes this subtree. Otherwise I
+    // ?    insert into the left subtree if val is smaller, else the right, and reassign the
+    // ?    child pointer with the result. O(h) time and stack."
+    // * COMPLEXITY: Time O(h), Space O(h).
     // =================================================================================
     static TreeNode insertRecursive(TreeNode root, int val) {
         if (root == null) return new TreeNode(val);
@@ -44,14 +44,14 @@ public class P357_InsertIntoBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: iterative walk, attach at the empty slot
+    // * APPROACH 2 — OPTIMAL: iterative walk, attach at the empty slot
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk down from the root choosing left or right by comparing with val. When the
-    //    chosen child is null, I attach the new node there and stop. O(h) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk down from the root choosing left or right by comparing with val. When the
+    // ?    chosen child is null, I attach the new node there and stop. O(h) time, O(1) space."
     //
-    // DRY RUN ([8, 3, 10], val 9): 9 > 8 -> go right to 10 ; 9 < 10 and 10.left is null -> attach
-    // COMPLEXITY: Time O(h), Space O(1).
+    // * DRY RUN ([8, 3, 10], val 9): 9 > 8 -> go right to 10 ; 9 < 10 and 10.left is null -> attach
+    // * COMPLEXITY: Time O(h), Space O(1).
     // =================================================================================
     static TreeNode insertIntoBST(TreeNode root, int val) {
         TreeNode node = new TreeNode(val);

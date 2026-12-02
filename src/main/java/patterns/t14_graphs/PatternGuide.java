@@ -45,7 +45,7 @@ public class PatternGuide {
 
     static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
-    // PATTERN 2/3 — multi-source BFS on a grid: distance from the nearest source cell
+    // * PATTERN 2/3 — multi-source BFS on a grid: distance from the nearest source cell
     static int[][] multiSourceBfs(int[][] g, int sourceValue) {
         int n = g.length, m = g[0].length;
         int[][] dist = new int[n][m];
@@ -67,7 +67,7 @@ public class PatternGuide {
         return dist;
     }
 
-    // PATTERN 5 — Dijkstra skeleton (adjacency list of {to, w})
+    // * PATTERN 5 — Dijkstra skeleton (adjacency list of {to, w})
     static long[] dijkstra(List<List<int[]>> adj, int src) {
         long[] dist = new long[adj.size()];
         Arrays.fill(dist, Long.MAX_VALUE);
@@ -84,7 +84,7 @@ public class PatternGuide {
         return dist;
     }
 
-    // PATTERN 6 — Kahn's topological sort ; returns fewer than n nodes if there's a cycle
+    // * PATTERN 6 — Kahn's topological sort ; returns fewer than n nodes if there's a cycle
     static List<Integer> topo(int n, int[][] edges) {
         List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
@@ -101,7 +101,7 @@ public class PatternGuide {
         return order;
     }
 
-    // PATTERN 7 — DSU with path compression + union by size
+    // * PATTERN 7 — DSU with path compression + union by size
     static class DSU {
         final int[] p, sz;
         int components;

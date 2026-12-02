@@ -31,10 +31,10 @@ package patterns.t01_arrays;
 public class Q03_MaxCircularSubarraySum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each start, extend up to n elements with index
-    //   (start + len) % n, tracking the best sum. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "For each start, extend up to n elements with index
+    // ?   (start + len) % n, tracking the best sum. O(n^2)."
     // =================================================================================
     static int brute(int[] a) {
         int n = a.length, best = Integer.MIN_VALUE;
@@ -49,12 +49,12 @@ public class Q03_MaxCircularSubarraySum {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: normal Kadane + (prefix sum + best suffix sum) for the wrap case
+    // * APPROACH 2 — BETTER: normal Kadane + (prefix sum + best suffix sum) for the wrap case
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A wrapping subarray = some prefix a[0..i] + some suffix a[j..n-1] with j > i.
-    //    Precompute rightMax[j] = the best suffix sum starting at >= j. Then for each i,
-    //    prefixSum(0..i) + rightMax[i+1] is a candidate. O(n) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A wrapping subarray = some prefix a[0..i] + some suffix a[j..n-1] with j > i.
+    // ?    Precompute rightMax[j] = the best suffix sum starting at >= j. Then for each i,
+    // ?    prefixSum(0..i) + rightMax[i+1] is a candidate. O(n) time, O(n) space."
     // =================================================================================
     static int better(int[] a) {
         int n = a.length;
@@ -74,18 +74,18 @@ public class Q03_MaxCircularSubarraySum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: one pass computing max-Kadane, min-Kadane and the total
+    // * APPROACH 3 — OPTIMAL: one pass computing max-Kadane, min-Kadane and the total
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Either the best subarray doesn't wrap, which is plain Kadane, or it wraps, and
-    //    then it's total minus the minimum subarray that I 'cut out' of the middle. I run
-    //    both Kadanes in the same loop. The answer is max(maxSub, total - minSub), except
-    //    when maxSub < 0 (all negative): then total - minSub would be the empty array, so
-    //    I return maxSub. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Either the best subarray doesn't wrap, which is plain Kadane, or it wraps, and
+    // ?    then it's total minus the minimum subarray that I 'cut out' of the middle. I run
+    // ?    both Kadanes in the same loop. The answer is max(maxSub, total - minSub), except
+    // ?    when maxSub < 0 (all negative): then total - minSub would be the empty array, so
+    // ?    I return maxSub. O(n), O(1)."
     //
-    // DRY RUN [5, -3, 5]: maxSub = 7 ; minSub = -3 ; total = 7 -> max(7, 7 - (-3) = 10) = 10
-    // DRY RUN [-3,-2,-3]: maxSub = -2 < 0 -> -2
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN [5, -3, 5]: maxSub = 7 ; minSub = -3 ; total = 7 -> max(7, 7 - (-3) = 10) = 10
+    // * DRY RUN [-3,-2,-3]: maxSub = -2 < 0 -> -2
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] a) {
         int curMax = 0, maxSub = Integer.MIN_VALUE, curMin = 0, minSub = Integer.MAX_VALUE, total = 0;

@@ -30,18 +30,18 @@ public class P326_MaxDepth {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive DFS (postorder: children first)
+    // * APPROACH 1 — Recursive DFS (postorder: children first)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The depth of an empty tree is 0. Otherwise it's 1 for the current node plus the
-    //    larger of the left and right subtree depths. Each node is visited once: O(n) time,
-    //    O(h) recursion stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The depth of an empty tree is 0. Otherwise it's 1 for the current node plus the
+    // ?    larger of the left and right subtree depths. Each node is visited once: O(n) time,
+    // ?    O(h) recursion stack."
     //
-    // DRY RUN ([3, 9, 20, null, null, 15, 7])
+    // * DRY RUN ([3, 9, 20, null, null, 15, 7])
     //   depth(9) = 1 ; depth(15) = depth(7) = 1 ; depth(20) = 1 + 1 = 2
     //   depth(3) = 1 + max(1, 2) = 3
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int maxDepth(TreeNode root) {
         if (root == null) return 0;
@@ -49,13 +49,13 @@ public class P326_MaxDepth {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS: count the levels
+    // * APPROACH 2 — BFS: count the levels
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The depth equals the number of levels, so I run a level-order traversal and count
-    //    how many levels I process. O(n) time, O(width) space, and no recursion, which
-    //    avoids stack overflow on very deep trees."
-    // COMPLEXITY: Time O(n), Space O(w).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The depth equals the number of levels, so I run a level-order traversal and count
+    // ?    how many levels I process. O(n) time, O(width) space, and no recursion, which
+    // ?    avoids stack overflow on very deep trees."
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static int maxDepthBfs(TreeNode root) {
         if (root == null) return 0;

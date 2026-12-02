@@ -32,7 +32,7 @@ import java.util.Map;
  */
 public class Q03_LongestDuplicateSubstring {
 
-    // APPROACH 1 — brute
+    // * APPROACH 1 — brute
     static String brute(String s) {
         String best = "";
         for (int i = 0; i < s.length(); i++)
@@ -45,10 +45,10 @@ public class Q03_LongestDuplicateSubstring {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: DP like the longest common substring of s with itself
+    // * APPROACH 2 — BETTER: DP like the longest common substring of s with itself
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dp[i][j] = the length of the common substring ending at
-    //   i and j (i < j): dp = dp[i-1][j-1] + 1 on a match. One rolling row. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "dp[i][j] = the length of the common substring ending at
+    // ?   i and j (i < j): dp = dp[i-1][j-1] + 1 on a match. One rolling row. O(n^2)."
     // =================================================================================
     static String better(String s) {
         int n = s.length(), bestLen = 0, bestEnd = 0;
@@ -66,16 +66,16 @@ public class Q03_LongestDuplicateSubstring {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search the length, rolling hash per length
+    // * APPROACH 3 — OPTIMAL: binary search the length, rolling hash per length
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Precompute prefix hashes once. check(L) slides all windows of length L, mapping
-    //    hash -> list of starts. On a hash hit, I compare the actual substrings to rule out
-    //    collisions, and return the start if equal. Binary search the largest L with a
-    //    duplicate. O(n log n) expected."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Precompute prefix hashes once. check(L) slides all windows of length L, mapping
+    // ?    hash -> list of starts. On a hash hit, I compare the actual substrings to rule out
+    // ?    collisions, and return the start if equal. Binary search the largest L with a
+    // ?    duplicate. O(n log n) expected."
     //
-    // DRY RUN ("banana"): L=3 -> "ana" at 1 and 3 -> ok ; L=4 -> anan/nana unique -> fail -> "ana"
-    // COMPLEXITY: Time O(n log n) expected, Space O(n).
+    // * DRY RUN ("banana"): L=3 -> "ana" at 1 and 3 -> ok ; L=4 -> anan/nana unique -> fail -> "ana"
+    // * COMPLEXITY: Time O(n log n) expected, Space O(n).
     // =================================================================================
     static String optimal(String s) {
         PatternGuide.Hasher h = new PatternGuide.Hasher(s);

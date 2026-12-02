@@ -43,16 +43,16 @@ import java.util.Set;
 public class P125_LongestConsecutiveSequence {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: from each x, linear-search for x+1, x+2, ...
+    // * APPROACH 1 — BRUTE: from each x, linear-search for x+1, x+2, ...
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each element x, I check whether x+1 exists by scanning the array, then x+2,
-    //    and so on, counting how far the run goes. I keep the longest. Each existence
-    //    check is O(n) and a run can be long, so it's O(n^2) or worse. The bottleneck is
-    //    the existence check, which a sorted array or a hash set can speed up."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each element x, I check whether x+1 exists by scanning the array, then x+2,
+    // ?    and so on, counting how far the run goes. I keep the longest. Each existence
+    // ?    check is O(n) and a run can be long, so it's O(n^2) or worse. The bottleneck is
+    // ?    the existence check, which a sorted array or a hash set can speed up."
     //
-    // DRY RUN ([9,1,4,7,3,2,8]): x=1 -> 2? yes 3? yes 4? yes 5? no -> 4 ; x=7 -> 8, 9 -> 3
-    // COMPLEXITY: Time O(n^2) (or O(n^3) in the worst case), Space O(1).
+    // * DRY RUN ([9,1,4,7,3,2,8]): x=1 -> 2? yes 3? yes 4? yes 5? no -> 4 ; x=7 -> 8, 9 -> 3
+    // * COMPLEXITY: Time O(n^2) (or O(n^3) in the worst case), Space O(1).
     // =================================================================================
     static int longestBrute(int[] nums) {
         int best = 0;
@@ -73,23 +73,23 @@ public class P125_LongestConsecutiveSequence {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: sort, then scan runs
+    // * APPROACH 2 — BETTER: sort, then scan runs
     // =================================================================================
-    // INTUITION
-    //   After sorting, consecutive values are adjacent. Walk the array tracking
-    //   lastSmaller (the last value counted in the current run):
-    //     x == lastSmaller + 1 -> run continues (cnt++)
-    //     x == lastSmaller     -> duplicate, ignore
-    //     otherwise            -> new run starts (cnt = 1)
+    // ? INTUITION
+    // ?   After sorting, consecutive values are adjacent. Walk the array tracking
+    // ?   lastSmaller (the last value counted in the current run):
+    // ?     x == lastSmaller + 1 -> run continues (cnt++)
+    // ?     x == lastSmaller     -> duplicate, ignore
+    // ?     otherwise            -> new run starts (cnt = 1)
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If I sort, consecutive values sit next to each other. I walk the sorted array
-    //    with a counter for the current run. If the current value is exactly one more
-    //    than the previous distinct value, the run grows; if it's equal, it's a
-    //    duplicate and I skip it; otherwise a new run starts at 1. O(n log n) for sorting.
-    //    It also modifies the array, or I sort a copy."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I sort, consecutive values sit next to each other. I walk the sorted array
+    // ?    with a counter for the current run. If the current value is exactly one more
+    // ?    than the previous distinct value, the run grows; if it's equal, it's a
+    // ?    duplicate and I skip it; otherwise a new run starts at 1. O(n log n) for sorting.
+    // ?    It also modifies the array, or I sort a copy."
     //
-    // DRY RUN (sorted [1,2,3,4,7,8,9])
+    // * DRY RUN (sorted [1,2,3,4,7,8,9])
     //   x | lastSmaller | cnt | best
     //   1 | -inf -> 1   |  1  |  1
     //   2 | 1 -> 2      |  2  |  2
@@ -99,7 +99,7 @@ public class P125_LongestConsecutiveSequence {
     //   8 |             |  2  |  4
     //   9 |             |  3  |  4    -> 4
     //
-    // COMPLEXITY: Time O(n log n), Space O(1) extra if sorting in place (O(n) for the copy).
+    // * COMPLEXITY: Time O(n log n), Space O(1) extra if sorting in place (O(n) for the copy).
     // =================================================================================
     static int longestSort(int[] nums) {
         if (nums.length == 0) return 0;
@@ -121,26 +121,26 @@ public class P125_LongestConsecutiveSequence {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: HashSet + start-of-sequence check
+    // * APPROACH 3 — OPTIMAL: HashSet + start-of-sequence check
     // =================================================================================
-    // INTUITION
-    //   Put all values in a HashSet for O(1) lookups. For each value x in the set:
-    //     - if x - 1 is in the set, x is NOT the start of its run -> skip it;
-    //     - otherwise x starts a run: count x, x+1, x+2, ... while they're in the set.
-    //   Each run is walked exactly once (from its start), so the total walking across
-    //   all runs is O(n).
+    // ? INTUITION
+    // ?   Put all values in a HashSet for O(1) lookups. For each value x in the set:
+    // ?     - if x - 1 is in the set, x is NOT the start of its run -> skip it;
+    // ?     - otherwise x starts a run: count x, x+1, x+2, ... while they're in the set.
+    // ?   Each run is walked exactly once (from its start), so the total walking across
+    // ?   all runs is O(n).
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To get linear time I put every number into a HashSet. Then I iterate over the
-    //    set, and for each number I first check whether number - 1 exists. If it does,
-    //    this number is in the middle of a sequence, so I skip it. If it doesn't, it's
-    //    the start of a sequence, and I count upward x+1, x+2, ... while they exist in the
-    //    set. Because I only walk from sequence starts, every number is visited at most
-    //    twice: once in the outer loop and once inside a walk. So it's O(n) time and O(n)
-    //    space. I iterate over the set rather than the array so duplicates don't trigger
-    //    repeated walks."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To get linear time I put every number into a HashSet. Then I iterate over the
+    // ?    set, and for each number I first check whether number - 1 exists. If it does,
+    // ?    this number is in the middle of a sequence, so I skip it. If it doesn't, it's
+    // ?    the start of a sequence, and I count upward x+1, x+2, ... while they exist in the
+    // ?    set. Because I only walk from sequence starts, every number is visited at most
+    // ?    twice: once in the outer loop and once inside a walk. So it's O(n) time and O(n)
+    // ?    space. I iterate over the set rather than the array so duplicates don't trigger
+    // ?    repeated walks."
     //
-    // DRY RUN (set = {9, 1, 4, 7, 3, 2, 8})
+    // * DRY RUN (set = {9, 1, 4, 7, 3, 2, 8})
     //   x | x-1 in set? | action
     //   9 | 8 yes       | skip
     //   1 | 0 no        | walk 1,2,3,4 -> len 4   best=4
@@ -151,7 +151,7 @@ public class P125_LongestConsecutiveSequence {
     //   8 | 7 yes       | skip
     //   Answer 4
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n) average — O(n) to build the set; each element is visited once by the
     //          outer loop and at most once more inside a walk.
     //   Space: O(n) — the set.

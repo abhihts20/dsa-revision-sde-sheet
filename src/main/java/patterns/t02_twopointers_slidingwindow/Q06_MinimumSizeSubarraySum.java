@@ -28,7 +28,7 @@ package patterns.t02_twopointers_slidingwindow;
 public class Q06_MinimumSizeSubarraySum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int target, int[] a) {
         int best = Integer.MAX_VALUE;
@@ -43,11 +43,11 @@ public class Q06_MinimumSizeSubarraySum {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: prefix sums are increasing, so binary search the end
+    // * APPROACH 2 — BETTER: prefix sums are increasing, so binary search the end
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "pre[] is strictly increasing (positive values). For each
-    //   start i, find the smallest j with pre[j] >= pre[i] + target by binary search.
-    //   O(n log n)."
+    // ? INTERVIEW SCRIPT (say this): "pre[] is strictly increasing (positive values). For each
+    // ?   start i, find the smallest j with pre[j] >= pre[i] + target by binary search.
+    // ?   O(n log n)."
     // =================================================================================
     static int better(int target, int[] a) {
         int n = a.length, best = Integer.MAX_VALUE;
@@ -63,18 +63,18 @@ public class Q06_MinimumSizeSubarraySum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: shrink while valid
+    // * APPROACH 3 — OPTIMAL: shrink while valid
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Expand r and add a[r] to the sum. While the sum >= target, the window [l..r] is
-    //    valid: record its length and try to shrink it by removing a[l++]. Each element is
-    //    added once and removed once: O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Expand r and add a[r] to the sum. While the sum >= target, the window [l..r] is
+    // ?    valid: record its length and try to shrink it by removing a[l++]. Each element is
+    // ?    added once and removed once: O(n), O(1)."
     //
-    // DRY RUN (target 7, [2,3,1,2,4,3])
+    // * DRY RUN (target 7, [2,3,1,2,4,3])
     //   r=3 sum 8 -> len 4, remove 2 -> 6
     //   r=4 sum 10 -> len 4, remove 3 -> 7 -> len 3, remove 1 -> 6
     //   r=5 sum 9 -> len 3, remove 2 -> 7 -> len 2, remove 4 -> 3   => 2
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int target, int[] a) {
         int l = 0, sum = 0, best = Integer.MAX_VALUE;

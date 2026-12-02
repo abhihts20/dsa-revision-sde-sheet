@@ -37,11 +37,11 @@ public class P398_NearestCellHavingOne {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: compare each cell with every 1
+    // * APPROACH 1 — BRUTE: compare each cell with every 1
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Collect all 1-positions; for each cell, take the min
-    //   |dr| + |dc| over them. On an obstacle-free grid the Manhattan distance equals the
-    //   BFS distance. O((n*m)^2)."
+    // ? INTERVIEW SCRIPT (say this): "Collect all 1-positions; for each cell, take the min
+    // ?   |dr| + |dc| over them. On an obstacle-free grid the Manhattan distance equals the
+    // ?   BFS distance. O((n*m)^2)."
     // =================================================================================
     static int[][] nearestBrute(int[][] grid) {
         int n = grid.length, m = grid[0].length;
@@ -58,18 +58,18 @@ public class P398_NearestCellHavingOne {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: multi-source BFS from every 1
+    // * APPROACH 2 — OPTIMAL: multi-source BFS from every 1
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put every 1 in the queue with distance 0 and mark it visited. Then a standard
-    //    BFS: when I pop a cell at distance d, each unvisited neighbour gets d + 1 and is
-    //    enqueued. Because BFS explores in increasing distance and all 1s start together,
-    //    the first time a cell is reached is its distance to the nearest 1. O(n*m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put every 1 in the queue with distance 0 and mark it visited. Then a standard
+    // ?    BFS: when I pop a cell at distance d, each unvisited neighbour gets d + 1 and is
+    // ?    enqueued. Because BFS explores in increasing distance and all 1s start together,
+    // ?    the first time a cell is reached is its distance to the nearest 1. O(n*m)."
     //
-    // DRY RUN (single 1 at the centre)
+    // * DRY RUN (single 1 at the centre)
     //   level 0: (1,1) ; level 1: (0,1),(2,1),(1,0),(1,2) ; level 2: the four corners.
     //
-    // COMPLEXITY: Time O(n*m), Space O(n*m).
+    // * COMPLEXITY: Time O(n*m), Space O(n*m).
     // =================================================================================
     static int[][] nearestBfs(int[][] grid) {
         int n = grid.length, m = grid[0].length;
@@ -94,15 +94,15 @@ public class P398_NearestCellHavingOne {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (no queue): two-pass DP
+    // * APPROACH 3 — OPTIMAL (no queue): two-pass DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Any shortest path to the nearest 1 first goes in one vertical and one horizontal
-    //    direction. Pass 1, top-left to bottom-right: dist = 0 for 1s, else
-    //    min(top, left) + 1. Pass 2, bottom-right to top-left: dist = min(dist,
-    //    bottom + 1, right + 1). Together they cover all four quadrants. O(n*m), with no
-    //    extra space beyond the output."
-    // COMPLEXITY: Time O(n*m), Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Any shortest path to the nearest 1 first goes in one vertical and one horizontal
+    // ?    direction. Pass 1, top-left to bottom-right: dist = 0 for 1s, else
+    // ?    min(top, left) + 1. Pass 2, bottom-right to top-left: dist = min(dist,
+    // ?    bottom + 1, right + 1). Together they cover all four quadrants. O(n*m), with no
+    // ?    extra space beyond the output."
+    // * COMPLEXITY: Time O(n*m), Space O(1) extra.
     // =================================================================================
     static int[][] nearestDp(int[][] grid) {
         int n = grid.length, m = grid[0].length, INF = n + m;   // larger than any real distance

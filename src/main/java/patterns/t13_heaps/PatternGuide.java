@@ -48,7 +48,7 @@ import java.util.PriorityQueue;
  */
 public class PatternGuide {
 
-    // PATTERN 1 — k largest with a min-heap of size k
+    // * PATTERN 1 — k largest with a min-heap of size k
     static List<Integer> kLargest(int[] a, int k) {
         PriorityQueue<Integer> pq = new PriorityQueue<>();
         for (int x : a) {
@@ -60,7 +60,7 @@ public class PatternGuide {
         return res;
     }
 
-    // PATTERN 2 — merge k sorted arrays
+    // * PATTERN 2 — merge k sorted arrays
     static List<Integer> mergeK(int[][] arrays) {
         PriorityQueue<int[]> pq = new PriorityQueue<>((x, y) -> Integer.compare(x[0], y[0]));   // (value, array, index)
         for (int i = 0; i < arrays.length; i++) if (arrays[i].length > 0) pq.add(new int[]{arrays[i][0], i, 0});
@@ -73,7 +73,7 @@ public class PatternGuide {
         return out;
     }
 
-    // PATTERN 3 — running median with two heaps
+    // * PATTERN 3 — running median with two heaps
     static double[] runningMedian(int[] a) {
         PriorityQueue<Integer> low = new PriorityQueue<>(Collections.reverseOrder()), high = new PriorityQueue<>();
         double[] res = new double[a.length];

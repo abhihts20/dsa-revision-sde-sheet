@@ -28,10 +28,10 @@ import java.util.Arrays;
 public class P421_FloydWarshall {
 
     // =================================================================================
-    // APPROACH 1 — Dijkstra from every source (no negative weights)
+    // * APPROACH 1 — Dijkstra from every source (no negative weights)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each source run O(V^2) array Dijkstra on the matrix:
-    //   O(V^3) total, the same as Floyd here but it can't handle negatives."
+    // ? INTERVIEW SCRIPT (say this): "For each source run O(V^2) array Dijkstra on the matrix:
+    // ?   O(V^3) total, the same as Floyd here but it can't handle negatives."
     // =================================================================================
     static int[][] allPairsDijkstra(int[][] matrix) {
         int n = matrix.length;
@@ -55,19 +55,19 @@ public class P421_FloydWarshall {
     }
 
     // =================================================================================
-    // APPROACH 2 — Floyd-Warshall
+    // * APPROACH 2 — Floyd-Warshall
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Replace -1 with a large INF. For each intermediate k, then each i, then each j,
-    //    relax via k. Convert INF back to -1. Three nested loops: O(V^3) time, O(1) extra
-    //    space (in place). If any dist[i][i] < 0 afterwards, there's a negative cycle."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Replace -1 with a large INF. For each intermediate k, then each i, then each j,
+    // ?    relax via k. Convert INF back to -1. Three nested loops: O(V^3) time, O(1) extra
+    // ?    space (in place). If any dist[i][i] < 0 afterwards, there's a negative cycle."
     //
-    // DRY RUN
+    // * DRY RUN
     //   k=0: dist[1][2] = min(6, 1 + 43) = 6
     //   k=1: dist[0][2] = min(43, dist[0][1] + dist[1][2] = 1 + 6) = 7
     //   k=2: row 2 is unreachable, nothing changes -> [[0,1,7],[1,0,6],[-1,-1,0]]
     //
-    // COMPLEXITY: Time O(V^3), Space O(1) extra.
+    // * COMPLEXITY: Time O(V^3), Space O(1) extra.
     // =================================================================================
     static void floydWarshall(int[][] m) {
         int n = m.length, INF = (int) 1e9;

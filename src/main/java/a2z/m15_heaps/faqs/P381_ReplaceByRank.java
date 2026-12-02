@@ -27,12 +27,12 @@ import java.util.PriorityQueue;
 public class P381_ReplaceByRank {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: count distinct smaller values
+    // * APPROACH 1 — BRUTE: count distinct smaller values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Rank = 1 + the number of distinct values smaller than the element. For each element
-    //    I collect smaller values in a set and use its size. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Rank = 1 + the number of distinct values smaller than the element. For each element
+    // ?    I collect smaller values in a set and use its size. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int[] rankBrute(int[] arr) {
         int[] res = new int[arr.length];
@@ -45,19 +45,19 @@ public class P381_ReplaceByRank {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: min-heap (or sort) to assign ranks to distinct values
+    // * APPROACH 2 — OPTIMAL: min-heap (or sort) to assign ranks to distinct values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I push all values into a min-heap and pop them in increasing order. Each time I see
-    //    a value that isn't in my rank map yet, I give it the next rank. Then I replace each
-    //    array element with map[value]. The heap operations dominate: O(n log n). Sorting a
-    //    copy instead of the heap works the same way."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push all values into a min-heap and pop them in increasing order. Each time I see
+    // ?    a value that isn't in my rank map yet, I give it the next rank. Then I replace each
+    // ?    array element with map[value]. The heap operations dominate: O(n log n). Sorting a
+    // ?    copy instead of the heap works the same way."
     //
-    // DRY RUN ([40, 10, 20, 10])
+    // * DRY RUN ([40, 10, 20, 10])
     //   pops: 10 -> rank 1 ; 10 (seen) ; 20 -> rank 2 ; 40 -> rank 3
     //   map {10:1, 20:2, 40:3} -> [3, 1, 2, 1]
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int[] rank(int[] arr) {
         PriorityQueue<Integer> pq = new PriorityQueue<>();

@@ -34,7 +34,7 @@ import java.util.PriorityQueue;
 public class Q03_MinimumObstacleRemoval {
 
     // =================================================================================
-    // APPROACH 1 — Dijkstra
+    // * APPROACH 1 — Dijkstra
     // =================================================================================
     static int dijkstra(int[][] g) {
         int n = g.length, m = g[0].length;
@@ -57,18 +57,18 @@ public class Q03_MinimumObstacleRemoval {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 0-1 BFS
+    // * APPROACH 2 — OPTIMAL: 0-1 BFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dist = INF ; dist[start] = 0 ; deque [start]. Pop from the front. For each
-    //    neighbour, the edge weight w = grid value. If dist + w improves it, update; push to
-    //    the FRONT if w == 0, else to the BACK. Because the deque holds at most two distinct
-    //    distances (d and d+1) in order, popping the front always gives the minimum, which
-    //    is Dijkstra without the log. O(nm)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dist = INF ; dist[start] = 0 ; deque [start]. Pop from the front. For each
+    // ?    neighbour, the edge weight w = grid value. If dist + w improves it, update; push to
+    // ?    the FRONT if w == 0, else to the BACK. Because the deque holds at most two distinct
+    // ?    distances (d and d+1) in order, popping the front always gives the minimum, which
+    // ?    is Dijkstra without the log. O(nm)."
     //
-    // DRY RUN: the start is free ; any route must cross at least two obstacles to reach the
+    // * DRY RUN: the start is free ; any route must cross at least two obstacles to reach the
     //   right column -> 2
-    // COMPLEXITY: Time O(n*m), Space O(n*m).
+    // * COMPLEXITY: Time O(n*m), Space O(n*m).
     // =================================================================================
     static int zeroOneBfs(int[][] g) {
         int n = g.length, m = g[0].length;

@@ -37,22 +37,22 @@ public class P297_InfixToPrefix {
     }
 
     // =================================================================================
-    // APPROACH 1 — Reverse, modified infix->postfix, reverse
+    // * APPROACH 1 — Reverse, modified infix->postfix, reverse
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I reverse the expression and swap the brackets, so the rightmost operand is read
-    //    first. Then I run infix-to-postfix with one tweak: for normal left-associative
-    //    operators I only pop strictly higher precedence, because reversing flips
-    //    associativity, while for '^' I pop equal precedence too. Reversing that output
-    //    gives the prefix expression. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I reverse the expression and swap the brackets, so the rightmost operand is read
+    // ?    first. Then I run infix-to-postfix with one tweak: for normal left-associative
+    // ?    operators I only pop strictly higher precedence, because reversing flips
+    // ?    associativity, while for '^' I pop equal precedence too. Reversing that output
+    // ?    gives the prefix expression. O(n)."
     //
-    // DRY RUN ("a+b*c")
+    // * DRY RUN ("a+b*c")
     //   reversed: "c*b+a"
     //   postfix of it: c -> out c ; * push ; b -> cb ; + (prec 1 < 2) -> pop * -> cb* ; push + ;
     //                  a -> cb*a ; end pop + -> "cb*a+"
     //   reverse -> "+a*bc"
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static String infixToPrefix(String s) {
         StringBuilder rev = new StringBuilder();
@@ -83,15 +83,15 @@ public class P297_InfixToPrefix {
     }
 
     // =================================================================================
-    // APPROACH 2 — Two stacks: operators and operand-expressions
+    // * APPROACH 2 — Two stacks: operators and operand-expressions
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Without reversing, I can use two stacks: one of operators, one of partial prefix
-    //    strings. Operands are pushed as strings. Whenever an operator is applied, I pop
-    //    two operand strings B and A and push op + A + B. The precedence handling is the
-    //    same as infix-to-postfix. O(n) stack operations, though string concatenation adds
-    //    copying cost."
-    // COMPLEXITY: Time O(n^2) worst (string building), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Without reversing, I can use two stacks: one of operators, one of partial prefix
+    // ?    strings. Operands are pushed as strings. Whenever an operator is applied, I pop
+    // ?    two operand strings B and A and push op + A + B. The precedence handling is the
+    // ?    same as infix-to-postfix. O(n) stack operations, though string concatenation adds
+    // ?    copying cost."
+    // * COMPLEXITY: Time O(n^2) worst (string building), Space O(n).
     // =================================================================================
     static String infixToPrefixTwoStacks(String s) {
         Deque<Character> ops = new ArrayDeque<>();

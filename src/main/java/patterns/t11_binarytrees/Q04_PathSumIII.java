@@ -30,10 +30,10 @@ import java.util.Map;
 public class Q04_PathSumIII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: start a downward DFS from every node
+    // * APPROACH 1 — BRUTE: start a downward DFS from every node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "count(root) = pathsStartingAt(root) + count(left) +
-    //   count(right). pathsStartingAt walks down with a running sum. O(n * h)."
+    // ? INTERVIEW SCRIPT (say this): "count(root) = pathsStartingAt(root) + count(left) +
+    // ?   count(right). pathsStartingAt walks down with a running sum. O(n * h)."
     // =================================================================================
     static int brute(TreeNode root, int target) {
         if (root == null) return 0;
@@ -47,19 +47,19 @@ public class Q04_PathSumIII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: prefix-sum map on the current path
+    // * APPROACH 2 — OPTIMAL: prefix-sum map on the current path
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "cur = the sum from the root to this node. A downward path ending here with sum
-    //    target exists for every ancestor prefix equal to cur - target, so add
-    //    freq[cur - target]. Then add cur to the map, recurse into both children, and
-    //    REMOVE cur on the way back up. The map always reflects exactly the current
-    //    root-to-node path. Seed freq[0] = 1 for paths starting at the root. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "cur = the sum from the root to this node. A downward path ending here with sum
+    // ?    target exists for every ancestor prefix equal to cur - target, so add
+    // ?    freq[cur - target]. Then add cur to the map, recurse into both children, and
+    // ?    REMOVE cur on the way back up. The map always reflects exactly the current
+    // ?    root-to-node path. Seed freq[0] = 1 for paths starting at the root. O(n)."
     //
-    // DRY RUN (target 8): path 10 -> 5 -> 3: prefixes 0,10,15,18 ; at 18 look for 10 -> found
+    // * DRY RUN (target 8): path 10 -> 5 -> 3: prefixes 0,10,15,18 ; at 18 look for 10 -> found
     //   (5 + 3) ; path 10 -> 5 -> 2 -> 1: prefix 18, look for 10 -> (5 + 2 + 1) ;
     //   path 10 -> -3 -> 11: prefix 18 -> (-3 + 11) ; total 3
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int optimal(TreeNode root, int target) {
         Map<Long, Integer> freq = new HashMap<>();

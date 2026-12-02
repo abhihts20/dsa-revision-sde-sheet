@@ -33,18 +33,18 @@ package a2z.m07_recursion.hard;
 public class P191_SudokuSolver {
 
     // =================================================================================
-    // APPROACH 1 — Backtracking with an O(9) scan for validity
+    // * APPROACH 1 — Backtracking with an O(9) scan for validity
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan the board for the first empty cell. For digits 1 to 9, if placing the
-    //    digit doesn't clash in the row, column or 3x3 box, I place it and recursively
-    //    solve the rest. If the recursion returns true, the board is solved. Otherwise I
-    //    undo and try the next digit. If no digit fits, I return false so the caller can
-    //    backtrack. If there are no empty cells, the board is solved. The validity check
-    //    loops i from 0 to 8, checking row cell (r, i), column cell (i, c) and box cell
-    //    (3*(r/3) + i/3, 3*(c/3) + i%3) at once."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan the board for the first empty cell. For digits 1 to 9, if placing the
+    // ?    digit doesn't clash in the row, column or 3x3 box, I place it and recursively
+    // ?    solve the rest. If the recursion returns true, the board is solved. Otherwise I
+    // ?    undo and try the next digit. If no digit fits, I return false so the caller can
+    // ?    backtrack. If there are no empty cells, the board is solved. The validity check
+    // ?    loops i from 0 to 8, checking row cell (r, i), column cell (i, c) and box cell
+    // ?    (3*(r/3) + i/3, 3*(c/3) + i%3) at once."
     //
-    // COMPLEXITY: Time O(9^E * 9) worst, Space O(E) recursion.
+    // * COMPLEXITY: Time O(9^E * 9) worst, Space O(E) recursion.
     // =================================================================================
     static boolean solve(char[][] board) {
         for (int r = 0; r < 9; r++) {
@@ -73,15 +73,15 @@ public class P191_SudokuSolver {
     }
 
     // =================================================================================
-    // APPROACH 2 — Backtracking with O(1) validity via used[][] arrays
+    // * APPROACH 2 — Backtracking with O(1) validity via used[][] arrays
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To speed up the check, I precompute three boolean tables: rowUsed[r][d],
-    //    colUsed[c][d] and boxUsed[b][d], where b = (r/3)*3 + c/3. Placing a digit sets
-    //    three flags and undoing clears them, so each validity check is O(1). I also walk
-    //    cells by a linear index 0..80, so I don't rescan the board from the start."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To speed up the check, I precompute three boolean tables: rowUsed[r][d],
+    // ?    colUsed[c][d] and boxUsed[b][d], where b = (r/3)*3 + c/3. Placing a digit sets
+    // ?    three flags and undoing clears them, so each validity check is O(1). I also walk
+    // ?    cells by a linear index 0..80, so I don't rescan the board from the start."
     //
-    // COMPLEXITY: Time O(9^E) worst, Space O(81) tables + O(E) recursion.
+    // * COMPLEXITY: Time O(9^E) worst, Space O(81) tables + O(E) recursion.
     // =================================================================================
     static boolean solveFast(char[][] board) {
         boolean[][] row = new boolean[9][10], col = new boolean[9][10], box = new boolean[9][10];

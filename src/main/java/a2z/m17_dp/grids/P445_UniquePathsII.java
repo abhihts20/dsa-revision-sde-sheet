@@ -24,9 +24,9 @@ import java.util.Arrays;
 public class P445_UniquePathsII {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "f(i,j) = 0 if blocked; 1 at the origin; else up + left. O(m*n)."
+    // ? INTERVIEW SCRIPT (say this): "f(i,j) = 0 if blocked; 1 at the origin; else up + left. O(m*n)."
     // =================================================================================
     static int memo(int[][] g) {
         int m = g.length, n = g[0].length;
@@ -44,9 +44,9 @@ public class P445_UniquePathsII {
     }
 
     // =================================================================================
-    // APPROACH 2 — Tabulation
+    // * APPROACH 2 — Tabulation
     // =================================================================================
-    // DRY RUN ([[0,0],[1,0]]): dp = [[1,1],[0,1]] -> 1
+    // * DRY RUN ([[0,0],[1,0]]): dp = [[1,1],[0,1]] -> 1
     // =================================================================================
     static int tabulation(int[][] g) {
         int m = g.length, n = g[0].length;
@@ -61,10 +61,10 @@ public class P445_UniquePathsII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: one row
+    // * APPROACH 3 — OPTIMAL: one row
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dp[j] holds 'up'; reset it to 0 on obstacles; add left.
-    //   O(m*n) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this): "dp[j] holds 'up'; reset it to 0 on obstacles; add left.
+    // ?   O(m*n) time, O(n) space."
     // =================================================================================
     static int oneRow(int[][] g) {
         int n = g[0].length;

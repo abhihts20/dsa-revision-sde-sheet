@@ -34,21 +34,21 @@ import java.util.Queue;
 public class P417_CheapestFlightsKStops {
 
     // =================================================================================
-    // APPROACH 1 — BFS by number of stops
+    // * APPROACH 1 — BFS by number of stops
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Queue holds (stops, node, cost), starting with (0, src, 0). Pop; if stops > k, skip
-    //    it (we can't extend further). For each flight u -> v with price p, if cost + p <
-    //    dist[v], update dist[v] and push (stops + 1, v, cost + p). Because the queue is
-    //    ordered by stops, a cheaper-but-longer path never blocks a valid shorter one. The
-    //    answer is dist[dst]."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Queue holds (stops, node, cost), starting with (0, src, 0). Pop; if stops > k, skip
+    // ?    it (we can't extend further). For each flight u -> v with price p, if cost + p <
+    // ?    dist[v], update dist[v] and push (stops + 1, v, cost + p). Because the queue is
+    // ?    ordered by stops, a cheaper-but-longer path never blocks a valid shorter one. The
+    // ?    answer is dist[dst]."
     //
-    // DRY RUN (k = 0): pop (0,0,0): dist1=100 push (1,1,100) ; dist2=500 push (1,2,500)
+    // * DRY RUN (k = 0): pop (0,0,0): dist1=100 push (1,1,100) ; dist2=500 push (1,2,500)
     //   pop (1,1,100): stops 1 > k=0 -> skip ; pop (1,2,500) skip -> dist2 = 500
     //
     // NOTE: pushing (stops+1) for v then skipping when stops > k means the last edge used has
     //   stops <= k intermediate cities: correct.
-    // COMPLEXITY: Time O(E * k) in practice, Space O(n + E).
+    // * COMPLEXITY: Time O(E * k) in practice, Space O(n + E).
     // =================================================================================
     static int cheapestBfs(int n, int[][] flights, int src, int dst, int k) {
         List<List<int[]>> adj = new ArrayList<>();
@@ -74,13 +74,13 @@ public class P417_CheapestFlightsKStops {
     }
 
     // =================================================================================
-    // APPROACH 2 — Bellman-Ford with k + 1 rounds
+    // * APPROACH 2 — Bellman-Ford with k + 1 rounds
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "After round i, dist holds the cheapest cost using at most i edges, provided each
-    //    round reads from the PREVIOUS round's array (otherwise one round could chain
-    //    several edges). k stops = k + 1 edges = k + 1 rounds. O(k * E)."
-    // COMPLEXITY: Time O(k * E), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After round i, dist holds the cheapest cost using at most i edges, provided each
+    // ?    round reads from the PREVIOUS round's array (otherwise one round could chain
+    // ?    several edges). k stops = k + 1 edges = k + 1 rounds. O(k * E)."
+    // * COMPLEXITY: Time O(k * E), Space O(n).
     // =================================================================================
     static int cheapestBellman(int n, int[][] flights, int src, int dst, int k) {
         int[] dist = new int[n];

@@ -30,10 +30,10 @@ package a2z.m05_binarysearch.logicbuilding;
 public class P139_MinimumInRotatedSortedArray {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear minimum
+    // * APPROACH 1 — BRUTE: linear minimum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Take the minimum over all elements: O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Take the minimum over all elements: O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int findMinLinear(int[] nums) {
         int min = Integer.MAX_VALUE;
@@ -42,21 +42,21 @@ public class P139_MinimumInRotatedSortedArray {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL #1: pick the min of the sorted half, discard it
+    // * APPROACH 2 — OPTIMAL #1: pick the min of the sorted half, discard it
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "At each step, if the whole range is sorted (nums[low] <= nums[high]), nums[low] is
-    //    the smallest there, so I take it and stop. Otherwise I find which half is sorted.
-    //    If the left half is sorted, its minimum is nums[low]; I record it and search the
-    //    right half. If the right half is sorted, its minimum is nums[mid]; I record it and
-    //    search the left half. O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "At each step, if the whole range is sorted (nums[low] <= nums[high]), nums[low] is
+    // ?    the smallest there, so I take it and stop. Otherwise I find which half is sorted.
+    // ?    If the left half is sorted, its minimum is nums[low]; I record it and search the
+    // ?    right half. If the right half is sorted, its minimum is nums[mid]; I record it and
+    // ?    search the left half. O(log n)."
     //
-    // DRY RUN (nums = [5, 6, 7, 2, 3])        ans = +inf
+    // * DRY RUN (nums = [5, 6, 7, 2, 3])        ans = +inf
     //   low high mid | sorted? / half         | ans | move
     //    0    4   2  | 5 > 3 no; left [5,6,7] sorted -> ans=min(inf,5)=5 | low = 3
     //    3    4   3  | nums[3]=2 <= nums[4]=3 -> range sorted -> ans=min(5,2)=2 -> stop
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int findMin(int[] nums) {
         int low = 0, high = nums.length - 1, ans = Integer.MAX_VALUE;
@@ -78,16 +78,16 @@ public class P139_MinimumInRotatedSortedArray {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL #2: compare nums[mid] with nums[high]
+    // * APPROACH 3 — OPTIMAL #2: compare nums[mid] with nums[high]
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Another clean version: if nums[mid] > nums[high], the drop is to the right of mid,
-    //    so the minimum is in (mid, high]: low = mid + 1. Otherwise mid..high is sorted and
-    //    the minimum is mid or something to its left: high = mid. When low == high, that's
-    //    the minimum."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Another clean version: if nums[mid] > nums[high], the drop is to the right of mid,
+    // ?    so the minimum is in (mid, high]: low = mid + 1. Otherwise mid..high is sorted and
+    // ?    the minimum is mid or something to its left: high = mid. When low == high, that's
+    // ?    the minimum."
     //
-    // DRY RUN ([5,6,7,2,3]): (0,4,2) 7 > 3 -> low=3 ; (3,4,3) 2 <= 3 -> high=3 -> nums[3]=2
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * DRY RUN ([5,6,7,2,3]): (0,4,2) 7 > 3 -> low=3 ; (3,4,3) 2 <= 3 -> high=3 -> nums[3]=2
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int findMinCompareHigh(int[] nums) {
         int low = 0, high = nums.length - 1;

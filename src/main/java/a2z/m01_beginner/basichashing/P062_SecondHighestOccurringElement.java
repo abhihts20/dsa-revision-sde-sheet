@@ -35,19 +35,19 @@ import java.util.TreeMap;
 public class P062_SecondHighestOccurringElement {
 
     // =================================================================================
-    // APPROACH 1 — Count, then group values by frequency in a TreeMap
+    // * APPROACH 1 — Count, then group values by frequency in a TreeMap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First I count frequencies. Then I build a TreeMap from frequency to the
-    //    smallest value having that frequency. The TreeMap keeps frequencies sorted, so
-    //    the key just below the largest key is the second-highest frequency, and its
-    //    value is my answer. If there's only one distinct frequency, I return -1. That's
-    //    O(n log n) because of the TreeMap."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First I count frequencies. Then I build a TreeMap from frequency to the
+    // ?    smallest value having that frequency. The TreeMap keeps frequencies sorted, so
+    // ?    the key just below the largest key is the second-highest frequency, and its
+    // ?    value is my answer. If there's only one distinct frequency, I return -1. That's
+    // ?    O(n log n) because of the TreeMap."
     //
-    // DRY RUN ([5,5,5,2,2,9]): freq {5:3, 2:2, 9:1} -> byFreq {1:9, 2:2, 3:5}
+    // * DRY RUN ([5,5,5,2,2,9]): freq {5:3, 2:2, 9:1} -> byFreq {1:9, 2:2, 3:5}
     //   last key 3 -> lower key 2 -> value 2
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int secondMostFrequentTree(int[] arr) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -62,30 +62,30 @@ public class P062_SecondHighestOccurringElement {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: count, then track the top-2 frequencies in one pass
+    // * APPROACH 2 — OPTIMAL: count, then track the top-2 frequencies in one pass
     // =================================================================================
-    // INTUITION
-    //   Keep (maxF, maxV) and (secF, secV). For each (value v, frequency f):
-    //     f > maxF   -> old max becomes second; (f, v) becomes max
-    //     f == maxF  -> tie for highest: keep the smaller value as maxV
-    //     f > secF   -> new second
-    //     f == secF  -> tie for second: keep the smaller value
+    // ? INTUITION
+    // ?   Keep (maxF, maxV) and (secF, secV). For each (value v, frequency f):
+    // ?     f > maxF   -> old max becomes second; (f, v) becomes max
+    // ?     f == maxF  -> tie for highest: keep the smaller value as maxV
+    // ?     f > secF   -> new second
+    // ?     f == secF  -> tie for second: keep the smaller value
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "After counting, I scan the map once like the 'second largest element' problem,
-    //    but on frequencies. When I see a frequency higher than the current max, the old
-    //    max becomes the second. If it equals the max, I just keep the smaller value as
-    //    the max's representative. If it's between second and max, it becomes the new
-    //    second, and on a tie with second I keep the smaller value. If second was never
-    //    set, I return -1. O(n) time, O(k) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After counting, I scan the map once like the 'second largest element' problem,
+    // ?    but on frequencies. When I see a frequency higher than the current max, the old
+    // ?    max becomes the second. If it equals the max, I just keep the smaller value as
+    // ?    the max's representative. If it's between second and max, it becomes the new
+    // ?    second, and on a tie with second I keep the smaller value. If second was never
+    // ?    set, I return -1. O(n) time, O(k) space."
     //
-    // DRY RUN (entries {5:3, 2:2, 9:1}, in some order)
+    // * DRY RUN (entries {5:3, 2:2, 9:1}, in some order)
     //   (5,3): max=(3,5)
     //   (2,2): 2 < 3 and > 0 -> sec=(2,2)
     //   (9,1): nothing
     //   -> secV = 2
     //
-    // COMPLEXITY: Time O(n), Space O(k).
+    // * COMPLEXITY: Time O(n), Space O(k).
     // =================================================================================
     static int secondMostFrequent(int[] arr) {
         Map<Integer, Integer> freq = new HashMap<>();

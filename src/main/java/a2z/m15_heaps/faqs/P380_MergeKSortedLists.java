@@ -37,10 +37,10 @@ public class P380_MergeKSortedLists {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: collect, sort, rebuild
+    // * APPROACH 1 — BRUTE: collect, sort, rebuild
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Dump every value into an array, sort, and build a new list. O(N log N), O(N) space."
-    // COMPLEXITY: Time O(N log N), Space O(N).
+    // ? INTERVIEW SCRIPT (say this): "Dump every value into an array, sort, and build a new list. O(N log N), O(N) space."
+    // * COMPLEXITY: Time O(N log N), Space O(N).
     // =================================================================================
     static Node mergeBrute(Node[] lists) {
         List<Integer> vals = new ArrayList<>();
@@ -52,12 +52,12 @@ public class P380_MergeKSortedLists {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: merge one list at a time
+    // * APPROACH 2 — BETTER: merge one list at a time
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I merge list 1 into list 0, then list 2 into the result, and so on, using the
-    //    two-list merge. The result keeps growing, so total work is about N * k."
-    // COMPLEXITY: Time O(N * k), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I merge list 1 into list 0, then list 2 into the result, and so on, using the
+    // ?    two-list merge. The result keeps growing, so total work is about N * k."
+    // * COMPLEXITY: Time O(N * k), Space O(1).
     // =================================================================================
     static Node mergeSequential(Node[] lists) {
         Node res = null;
@@ -66,19 +66,19 @@ public class P380_MergeKSortedLists {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: min-heap of current heads
+    // * APPROACH 3 — OPTIMAL: min-heap of current heads
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put the head of every list into a min-heap ordered by value. Repeatedly, I pop
-    //    the smallest node, append it to the result, and push its next node if any. The
-    //    heap never has more than k nodes, so each of the N pops/pushes is O(log k):
-    //    O(N log k) total, O(k) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put the head of every list into a min-heap ordered by value. Repeatedly, I pop
+    // ?    the smallest node, append it to the result, and push its next node if any. The
+    // ?    heap never has more than k nodes, so each of the N pops/pushes is O(log k):
+    // ?    O(N log k) total, O(k) space."
     //
-    // DRY RUN ([1->4, 2->3, 0->5])
+    // * DRY RUN ([1->4, 2->3, 0->5])
     //   heap {1,2,0} -> pop 0 (push 5) -> pop 1 (push 4) -> pop 2 (push 3) -> pop 3 -> pop 4 -> pop 5
     //   -> 0 1 2 3 4 5
     //
-    // COMPLEXITY: Time O(N log k), Space O(k).
+    // * COMPLEXITY: Time O(N log k), Space O(k).
     // =================================================================================
     static Node mergeHeap(Node[] lists) {
         PriorityQueue<Node> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val));
@@ -94,13 +94,13 @@ public class P380_MergeKSortedLists {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: divide and conquer pairwise merging
+    // * APPROACH 4 — OPTIMAL: divide and conquer pairwise merging
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Like merge sort over lists: merge lists in pairs, then pairs of results, and so on.
-    //    There are log k rounds and each round touches all N nodes once: O(N log k), with no
-    //    heap."
-    // COMPLEXITY: Time O(N log k), Space O(log k) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Like merge sort over lists: merge lists in pairs, then pairs of results, and so on.
+    // ?    There are log k rounds and each round touches all N nodes once: O(N log k), with no
+    // ?    heap."
+    // * COMPLEXITY: Time O(N log k), Space O(log k) recursion.
     // =================================================================================
     static Node mergeDivide(Node[] lists) {
         if (lists.length == 0) return null;

@@ -45,17 +45,17 @@ import java.util.Arrays;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — OPPOSITE ENDS
+    // * PATTERN 1 — OPPOSITE ENDS
     // =================================================================================
-    // TEMPLATE
+    // * TEMPLATE
     //   l = 0, r = n-1 ; while l < r: evaluate(l, r); move the pointer that CANNOT be part
     //   of a better answer.
     // WHY IT WORKS (pair sum on a sorted array): if a[l] + a[r] < target, then a[l] paired
     //   with ANY element <= a[r] is also too small, so l can be discarded forever. The
     //   symmetric argument applies to r.
-    // PITFALLS: needs sorted input (or a monotone property) ; skip duplicates when
-    //   returning unique tuples.
-    // COMPLEXITY: O(n) after an O(n log n) sort.
+    // ! PITFALLS: needs sorted input (or a monotone property) ; skip duplicates when
+    // !   returning unique tuples.
+    // * COMPLEXITY: O(n) after an O(n log n) sort.
     // =================================================================================
     static int[] pairWithSum(int[] sorted, int target) {
         int l = 0, r = sorted.length - 1;
@@ -69,12 +69,12 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 2 — SAME-DIRECTION READ / WRITE
+    // * PATTERN 2 — SAME-DIRECTION READ / WRITE
     // =================================================================================
-    // TEMPLATE: write = 0 ; for read in 0..n-1: if keep(a[read]) a[write++] = a[read]
+    // * TEMPLATE: write = 0 ; for read in 0..n-1: if keep(a[read]) a[write++] = a[read]
     //   The prefix a[0..write) is always the answer built so far.
     // WHY IT WORKS: write <= read always, so we never overwrite an unread element.
-    // COMPLEXITY: O(n), O(1).
+    // * COMPLEXITY: O(n), O(1).
     // =================================================================================
     static int removeElement(int[] a, int val) {
         int write = 0;
@@ -84,14 +84,14 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 3 — FAST & SLOW (Floyd) ON AN ARRAY
+    // * PATTERN 3 — FAST & SLOW (Floyd) ON AN ARRAY
     // =================================================================================
-    // WHAT IT IS: treat i -> a[i] as "next" pointers. With values in [1..n] and n+1 slots,
+    // * WHAT IT IS: treat i -> a[i] as "next" pointers. With values in [1..n] and n+1 slots,
     //   following next from index 0 must enter a cycle, and the cycle's entry is the
     //   duplicate value.
-    // TEMPLATE: phase 1, slow = a[slow], fast = a[a[fast]] until they meet ; phase 2,
+    // * TEMPLATE: phase 1, slow = a[slow], fast = a[a[fast]] until they meet ; phase 2,
     //   reset one to the start and move both 1 step: they meet at the cycle entrance.
-    // COMPLEXITY: O(n), O(1).
+    // * COMPLEXITY: O(n), O(1).
     // =================================================================================
     static int cycleEntrance(int[] next) {
         int slow = next[0], fast = next[next[0]];
@@ -102,11 +102,11 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 4 — FIXED-SIZE WINDOW
+    // * PATTERN 4 — FIXED-SIZE WINDOW
     // =================================================================================
-    // TEMPLATE: add a[i] ; if i >= k remove a[i-k] ; if i >= k-1 record the window.
+    // * TEMPLATE: add a[i] ; if i >= k remove a[i-k] ; if i >= k-1 record the window.
     // WHY IT WORKS: consecutive windows share k-1 elements, so update in O(1).
-    // COMPLEXITY: O(n).
+    // * COMPLEXITY: O(n).
     // =================================================================================
     static int maxSumOfK(int[] a, int k) {
         int sum = 0, best = Integer.MIN_VALUE;
@@ -119,12 +119,12 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 5 — VARIABLE WINDOW (expand right, shrink left while invalid)
+    // * PATTERN 5 — VARIABLE WINDOW (expand right, shrink left while invalid)
     // =================================================================================
-    // TEMPLATE (longest valid window):
+    // * TEMPLATE (longest valid window):
     //   l = 0 ; for r in 0..n-1: add a[r] ; while (window invalid) remove a[l++] ;
     //   best = max(best, r - l + 1)
-    // TEMPLATE (shortest window satisfying a condition):
+    // * TEMPLATE (shortest window satisfying a condition):
     //   for r: add a[r] ; while (window valid) { best = min(best, r-l+1) ; remove a[l++] }
     // WHY IT WORKS: by monotonicity, once [l..r] is invalid every [l..r'] with r' > r is
     //   invalid too, so l never needs to move back. Each index enters and leaves once: O(n).
@@ -140,7 +140,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 6 — COUNTING SUBARRAYS: "atMost" trick
+    // * PATTERN 6 — COUNTING SUBARRAYS: "atMost" trick
     // =================================================================================
     // Let l and r be the window's left and right indices (inclusive). Once the window
     //   [l..r] is valid (shrunk from the left as far as needed), every subarray ENDING at

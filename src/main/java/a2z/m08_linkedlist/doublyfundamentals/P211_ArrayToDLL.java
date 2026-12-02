@@ -33,19 +33,19 @@ public class P211_ArrayToDLL {
     }
 
     // =================================================================================
-    // APPROACH — iterative build with a tail ("back") pointer (optimal)
+    // * APPROACH — iterative build with a tail ("back") pointer (optimal)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I create the head from arr[0] and keep a pointer 'back' to the last node built.
-    //    For each next value I create a node whose prev is back, set back.next to it, and
-    //    advance back. Each element is linked in O(1), so O(n) overall."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I create the head from arr[0] and keep a pointer 'back' to the last node built.
+    // ?    For each next value I create a node whose prev is back, set back.next to it, and
+    // ?    advance back. Each element is linked in O(1), so O(n) overall."
     //
-    // DRY RUN ([7, 3, 5])
+    // * DRY RUN ([7, 3, 5])
     //   head = 7, back = 7
     //   3: node.prev = 7, 7.next = 3, back = 3
     //   5: node.prev = 3, 3.next = 5, back = 5      -> 7 <-> 3 <-> 5
     //
-    // COMPLEXITY: Time O(n), Space O(n) (the list itself).
+    // * COMPLEXITY: Time O(n), Space O(n) (the list itself).
     // =================================================================================
     static Node arrayToDll(int[] arr) {
         if (arr.length == 0) return null;

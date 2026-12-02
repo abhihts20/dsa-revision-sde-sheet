@@ -27,7 +27,7 @@ import java.util.Arrays;
 public class P473_LongestCommonSubsequence {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
     static int recursion(String a, String b) {
         return rec(a.length() - 1, b.length() - 1, a, b);
@@ -40,7 +40,7 @@ public class P473_LongestCommonSubsequence {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
     static int memo(String a, String b) {
         int[][] dp = new int[a.length()][b.length()];
@@ -56,9 +56,9 @@ public class P473_LongestCommonSubsequence {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation (1-indexed)
+    // * APPROACH 3 — Tabulation (1-indexed)
     // =================================================================================
-    // DRY RUN ("abcde" vs "ace"): last row of dp = [0,1,2,3] -> 3
+    // * DRY RUN ("abcde" vs "ace"): last row of dp = [0,1,2,3] -> 3
     // =================================================================================
     static int tabulation(String a, String b) {
         int n = a.length(), m = b.length();
@@ -70,9 +70,9 @@ public class P473_LongestCommonSubsequence {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: two rows
+    // * APPROACH 4 — OPTIMAL: two rows
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Row i needs only row i-1. O(n*m) time, O(m) space."
+    // ? INTERVIEW SCRIPT (say this): "Row i needs only row i-1. O(n*m) time, O(m) space."
     // =================================================================================
     static int optimal(String a, String b) {
         int m = b.length();

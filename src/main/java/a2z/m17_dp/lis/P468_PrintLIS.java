@@ -31,14 +31,14 @@ import java.util.List;
 public class P468_PrintLIS {
 
     // =================================================================================
-    // APPROACH 1 — dp ending at i + parent pointers (Striver's method)
+    // * APPROACH 1 — dp ending at i + parent pointers (Striver's method)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[i] = LIS ending at i, parent[i] = previous index (itself initially). Update only
-    //    on STRICT improvement so the earliest j wins. Backtrack from the first index with
-    //    max dp. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[i] = LIS ending at i, parent[i] = previous index (itself initially). Update only
+    // ?    on STRICT improvement so the earliest j wins. Backtrack from the first index with
+    // ?    max dp. O(n^2)."
     //
-    // DRY RUN: dp = [1,1,2,1,3,2], parent[2]=0, parent[4]=2 -> 4 -> 2 -> 0 -> [5, 11, 16]
+    // * DRY RUN: dp = [1,1,2,1,3,2], parent[2]=0, parent[4]=2 -> 4 -> 2 -> 0 -> [5, 11, 16]
     // =================================================================================
     static List<Integer> lisParent(int[] a) {
         int n = a.length, best = 0, last = 0;
@@ -61,13 +61,13 @@ public class P468_PrintLIS {
     }
 
     // =================================================================================
-    // APPROACH 2 — Lexicographically smallest indices via LIS-starting-at-i
+    // * APPROACH 2 — Lexicographically smallest indices via LIS-starting-at-i
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "start[i] = LIS beginning at i (computed right-to-left). The answer length is
-    //    max start. I walk left-to-right, taking index i if start[i] equals the remaining
-    //    length needed and a[i] is larger than the last taken value. The first such index
-    //    is always the smallest possible choice. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "start[i] = LIS beginning at i (computed right-to-left). The answer length is
+    // ?    max start. I walk left-to-right, taking index i if start[i] equals the remaining
+    // ?    length needed and a[i] is larger than the last taken value. The first such index
+    // ?    is always the smallest possible choice. O(n^2)."
     // =================================================================================
     static List<Integer> lisLexSmallest(int[] a) {
         int n = a.length, best = 0;

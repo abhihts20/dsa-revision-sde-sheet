@@ -31,7 +31,7 @@ import java.util.PriorityQueue;
 public class Q05_IPO {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int k, int w, int[] profits, int[] capital) {
         boolean[] done = new boolean[profits.length];
@@ -47,18 +47,18 @@ public class Q05_IPO {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort project indices by required capital. A pointer pushes every project with
-    //    capital <= w into a max-heap of profits. Each of the k rounds: push the newly
-    //    affordable ones, then pop the max profit and add it to w. If the heap is empty,
-    //    stop early. O(n log n + k log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort project indices by required capital. A pointer pushes every project with
+    // ?    capital <= w into a max-heap of profits. Each of the k rounds: push the newly
+    // ?    affordable ones, then pop the max profit and add it to w. If the heap is empty,
+    // ?    stop early. O(n log n + k log n)."
     //
-    // DRY RUN: sorted by capital: p0(c0), p1(c1), p2(c1)
+    // * DRY RUN: sorted by capital: p0(c0), p1(c1), p2(c1)
     //   round 1 (w=0): push p0 -> take 1 -> w=1
     //   round 2 (w=1): push p1, p2 -> take 3 -> w=4
-    // COMPLEXITY: Time O((n + k) log n), Space O(n).
+    // * COMPLEXITY: Time O((n + k) log n), Space O(n).
     // =================================================================================
     static int optimal(int k, int w, int[] profits, int[] capital) {
         int n = profits.length;

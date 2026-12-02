@@ -20,15 +20,15 @@ package a2z.m01_beginner.patterns;
 public class P033_Pattern21 {
 
     // =================================================================================
-    // APPROACH 1 — Border check per cell
+    // * APPROACH 1 — Border check per cell
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I loop over every cell of the n x n grid. If the row is 0 or n-1, or the column
-    //    is 0 or n-1, it's on the border and I print a star; otherwise a space. O(n^2)
-    //    time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I loop over every cell of the n x n grid. If the row is 0 or n-1, or the column
+    // ?    is 0 or n-1, it's on the border and I print a star; otherwise a space. O(n^2)
+    // ?    time, O(1) space."
     //
-    // DRY RUN (n = 4, row 1): j=0 border '*' ; j=1 ' ' ; j=2 ' ' ; j=3 border '*' -> "*  *"
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 4, row 1): j=0 border '*' ; j=1 ' ' ; j=2 ' ' ; j=3 border '*' -> "*  *"
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printBorderCheck(int n) {
         for (int i = 0; i < n; i++) {
@@ -41,13 +41,13 @@ public class P033_Pattern21 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Only two row types exist
+    // * APPROACH 2 — Only two row types exist
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The first and last rows are full, and every middle row is a star, n-2 spaces
-    //    and a star. I build both strings once and print the right one per row. n = 1 is
-    //    a special case: just one star."
-    // COMPLEXITY: Time O(n^2) output, Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The first and last rows are full, and every middle row is a star, n-2 spaces
+    // ?    and a star. I build both strings once and print the right one per row. n = 1 is
+    // ?    a special case: just one star."
+    // * COMPLEXITY: Time O(n^2) output, Space O(n).
     // =================================================================================
     static void printTwoRowTypes(int n) {
         String full = "*".repeat(n);

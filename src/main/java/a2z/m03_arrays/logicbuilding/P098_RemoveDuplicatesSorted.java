@@ -34,15 +34,15 @@ import java.util.Set;
 public class P098_RemoveDuplicatesSorted {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: set of distinct values
+    // * APPROACH 1 — BRUTE: set of distinct values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I can put every element in a LinkedHashSet, which removes duplicates and keeps
-    //    insertion order, then write the set back into the front of the array. That's
-    //    O(n) time but O(n) space, and it ignores that the array is sorted."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can put every element in a LinkedHashSet, which removes duplicates and keeps
+    // ?    insertion order, then write the set back into the front of the array. That's
+    // ?    O(n) time but O(n) space, and it ignores that the array is sorted."
     //
-    // DRY RUN: set = {1, 2, 4} -> nums[0..2] = 1, 2, 4 -> k = 3
-    // COMPLEXITY: Time O(n) average, Space O(n).
+    // * DRY RUN: set = {1, 2, 4} -> nums[0..2] = 1, 2, 4 -> k = 3
+    // * COMPLEXITY: Time O(n) average, Space O(n).
     // =================================================================================
     static int removeDuplicatesSet(int[] nums) {
         Set<Integer> seen = new LinkedHashSet<>();  // distinct + insertion order
@@ -53,21 +53,21 @@ public class P098_RemoveDuplicatesSorted {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two pointers (slow writer i, fast reader j)
+    // * APPROACH 2 — OPTIMAL: two pointers (slow writer i, fast reader j)
     // =================================================================================
-    // INTUITION
-    //   nums[0..i] always holds the unique values found so far, and nums[i] is the
-    //   latest one. Reader j scans ahead. Sorted order means a value different from
-    //   nums[i] must be new, so write it at i+1.
+    // ? INTUITION
+    // ?   nums[0..i] always holds the unique values found so far, and nums[i] is the
+    // ?   latest one. Reader j scans ahead. Sorted order means a value different from
+    // ?   nums[i] must be new, so write it at i+1.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Because the array is sorted, all copies of a value sit together. I keep i
-    //    pointing at the last unique element I've placed, starting at 0. A second
-    //    pointer j scans from 1. If nums[j] differs from nums[i], it's a new value, so I
-    //    increment i and copy nums[j] there. At the end the first i+1 elements are the
-    //    unique values. One pass, O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Because the array is sorted, all copies of a value sit together. I keep i
+    // ?    pointing at the last unique element I've placed, starting at 0. A second
+    // ?    pointer j scans from 1. If nums[j] differs from nums[i], it's a new value, so I
+    // ?    increment i and copy nums[j] there. At the end the first i+1 elements are the
+    // ?    unique values. One pass, O(n) time, O(1) space."
     //
-    // DRY RUN  ([1, 1, 2, 4, 4, 4])
+    // * DRY RUN  ([1, 1, 2, 4, 4, 4])
     //   i=0 (value 1)
     //   j | nums[j] | != nums[i]? | action          | array prefix
     //   1 |    1    |    no       | -               | [1]
@@ -77,8 +77,8 @@ public class P098_RemoveDuplicatesSorted {
     //   5 |    4    |    no       | -               |
     //   return i+1 = 3
     //
-    // COMPLEXITY: Time O(n), Space O(1).
-    // EDGE CASES: empty array -> 0; all equal -> 1; already unique -> n.
+    // * COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: empty array -> 0; all equal -> 1; already unique -> n.
     // =================================================================================
     static int removeDuplicates(int[] nums) {
         if (nums.length == 0) return 0;

@@ -31,17 +31,17 @@ import java.util.Deque;
 public class P301_PostfixToPrefix {
 
     // =================================================================================
-    // APPROACH — left-to-right scan, combine op t2 t1
+    // * APPROACH — left-to-right scan, combine op t2 t1
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Reading the postfix left to right, operands are pushed. When an operator arrives I
-    //    pop its right operand t1, then its left operand t2, and push operator + t2 + t1,
-    //    which is prefix order. The last remaining string is the answer."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Reading the postfix left to right, operands are pushed. When an operator arrives I
+    // ?    pop its right operand t1, then its left operand t2, and push operator + t2 + t1,
+    // ?    which is prefix order. The last remaining string is the answer."
     //
-    // DRY RUN ("abc*+")
+    // * DRY RUN ("abc*+")
     //   a, b, c ; * -> t1 = c, t2 = b -> "*bc" ; + -> t1 = "*bc", t2 = "a" -> "+a*bc"
     //
-    // COMPLEXITY: Time O(n) stack ops, Space O(n).
+    // * COMPLEXITY: Time O(n) stack ops, Space O(n).
     // =================================================================================
     static String postfixToPrefix(String s) {
         Deque<String> st = new ArrayDeque<>();

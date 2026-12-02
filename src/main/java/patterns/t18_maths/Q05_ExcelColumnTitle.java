@@ -25,7 +25,7 @@ package patterns.t18_maths;
  */
 public class Q05_ExcelColumnTitle {
 
-    // APPROACH 1 — brute increment (like an odometer)
+    // * APPROACH 1 — brute increment (like an odometer)
     static String brute(int n) {
         char[] t = {'A'};
         for (int i = 1; i < n; i++) t = increment(t);
@@ -43,14 +43,14 @@ public class Q05_ExcelColumnTitle {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Digits run 1..26, so I shift to 0..25 by decrementing before each step: append
-    //    'A' + (n-1) % 26, then n = (n-1) / 26. The digits come out least significant first,
-    //    so reverse at the end. O(log_26 n)."
-    // DRY RUN (701): 700 % 26 = 24 -> 'Y', n = 26 ; 25 % 26 = 25 -> 'Z', n = 0 -> "ZY"
-    // COMPLEXITY: Time O(log n), Space O(log n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Digits run 1..26, so I shift to 0..25 by decrementing before each step: append
+    // ?    'A' + (n-1) % 26, then n = (n-1) / 26. The digits come out least significant first,
+    // ?    so reverse at the end. O(log_26 n)."
+    // * DRY RUN (701): 700 % 26 = 24 -> 'Y', n = 26 ; 25 % 26 = 25 -> 'Z', n = 0 -> "ZY"
+    // * COMPLEXITY: Time O(log n), Space O(log n).
     // =================================================================================
     static String toTitle(int n) {
         StringBuilder sb = new StringBuilder();

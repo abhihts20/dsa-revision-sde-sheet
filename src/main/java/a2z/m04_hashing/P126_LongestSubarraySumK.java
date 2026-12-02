@@ -55,12 +55,12 @@ import java.util.Map;
 public class P126_LongestSubarraySumK {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every subarray, sum computed from scratch
+    // * APPROACH 1 — BRUTE: every subarray, sum computed from scratch
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I try every start i and end j, sum nums[i..j] with a third loop, and if it equals
-    //    k I update the maximum length j - i + 1. O(n^3)."
-    // COMPLEXITY: Time O(n^3), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I try every start i and end j, sum nums[i..j] with a third loop, and if it equals
+    // ?    k I update the maximum length j - i + 1. O(n^3)."
+    // * COMPLEXITY: Time O(n^3), Space O(1).
     // =================================================================================
     static int longestBrute(int[] nums, long k) {
         int best = 0;
@@ -75,20 +75,20 @@ public class P126_LongestSubarraySumK {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: every subarray with a running sum
+    // * APPROACH 2 — BETTER: every subarray with a running sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For a fixed start i, I extend j and keep a running sum, so each subarray costs
-    //    O(1). O(n^2) time, O(1) space. To go faster I need to avoid enumerating every
-    //    start, and prefix sums let me look up the right start directly."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For a fixed start i, I extend j and keep a running sum, so each subarray costs
+    // ?    O(1). O(n^2) time, O(1) space. To go faster I need to avoid enumerating every
+    // ?    start, and prefix sums let me look up the right start directly."
     //
-    // DRY RUN ([1,2,3,1,1,1,1], k=3)
+    // * DRY RUN ([1,2,3,1,1,1,1], k=3)
     //   i=0: 1, 3 (len 2) ...
     //   i=2: 3 (len 1) ...
     //   i=3: 1, 2, 3 (len 3) ...
     //   i=4: 1, 2, 3 (len 3)       -> best 3
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int longestBetter(int[] nums, long k) {
         int best = 0;
@@ -103,30 +103,30 @@ public class P126_LongestSubarraySumK {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (any integers): prefix sum + HashMap of FIRST occurrence
+    // * APPROACH 3 — OPTIMAL (any integers): prefix sum + HashMap of FIRST occurrence
     // =================================================================================
-    // INTUITION
-    //   Let prefix(j) = nums[0] + ... + nums[j]. A subarray (i, j] has sum k iff
-    //   prefix(i) = prefix(j) - k. While scanning, store each prefix sum with the FIRST
-    //   index where it appeared. At index j, if (prefix - k) was seen at index i, the
-    //   subarray i+1..j has sum k and length j - i. The earliest i gives the longest.
-    //   Two details:
-    //     - prefix == k itself means the subarray 0..j works (length j + 1). Equivalently,
-    //       pre-store prefix 0 at index -1.
-    //     - Do NOT overwrite an existing prefix's index. Later indices give SHORTER
-    //       subarrays. (This matters when zeros or negatives repeat prefix sums.)
+    // ? INTUITION
+    // ?   Let prefix(j) = nums[0] + ... + nums[j]. A subarray (i, j] has sum k iff
+    // ?   prefix(i) = prefix(j) - k. While scanning, store each prefix sum with the FIRST
+    // ?   index where it appeared. At index j, if (prefix - k) was seen at index i, the
+    // ?   subarray i+1..j has sum k and length j - i. The earliest i gives the longest.
+    // ?   Two details:
+    // ?     - prefix == k itself means the subarray 0..j works (length j + 1). Equivalently,
+    // ?       pre-store prefix 0 at index -1.
+    // ?     - Do NOT overwrite an existing prefix's index. Later indices give SHORTER
+    // ?       subarrays. (This matters when zeros or negatives repeat prefix sums.)
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll use prefix sums. If the sum up to index j is S, a subarray ending at j has
-    //    sum k exactly when some earlier prefix sum equals S - k. I store each prefix sum
-    //    in a HashMap with the first index where it occurred. At each j I check whether
-    //    S - k is in the map; if so, the subarray after that index up to j works, and I
-    //    update the max length. Then I insert S only if it isn't already there, because
-    //    keeping the earliest index gives the longest subarray. I also seed the map with
-    //    sum 0 at index -1 to handle subarrays starting at 0. This works with negatives
-    //    and zeros: O(n) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll use prefix sums. If the sum up to index j is S, a subarray ending at j has
+    // ?    sum k exactly when some earlier prefix sum equals S - k. I store each prefix sum
+    // ?    in a HashMap with the first index where it occurred. At each j I check whether
+    // ?    S - k is in the map; if so, the subarray after that index up to j works, and I
+    // ?    update the max length. Then I insert S only if it isn't already there, because
+    // ?    keeping the earliest index gives the longest subarray. I also seed the map with
+    // ?    sum 0 at index -1 to handle subarrays starting at 0. This works with negatives
+    // ?    and zeros: O(n) time, O(n) space."
     //
-    // DRY RUN (nums = [1, 2, 3, 1, 1, 1, 1], k = 3)   map starts {0: -1}
+    // * DRY RUN (nums = [1, 2, 3, 1, 1, 1, 1], k = 3)   map starts {0: -1}
     //   j | x | S  | S-k | found at | len | map insert
     //   0 | 1 | 1  | -2  |   -      |  -  | 1:0
     //   1 | 2 | 3  |  0  |  -1      |  2  | 3:1
@@ -137,7 +137,7 @@ public class P126_LongestSubarraySumK {
     //   6 | 1 | 10 |  7  |   3      |  3  | 10:6
     //   best = 3
     //
-    // COMPLEXITY: Time O(n) average (O(n log n) with TreeMap), Space O(n).
+    // * COMPLEXITY: Time O(n) average (O(n log n) with TreeMap), Space O(n).
     // =================================================================================
     static int longestPrefixHash(int[] nums, long k) {
         Map<Long, Integer> firstIdx = new HashMap<>();
@@ -154,27 +154,27 @@ public class P126_LongestSubarraySumK {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL (non-negative numbers only): two pointers / sliding window
+    // * APPROACH 4 — OPTIMAL (non-negative numbers only): two pointers / sliding window
     // =================================================================================
-    // INTUITION
-    //   With non-negative numbers, extending the window can only increase (or keep) the
-    //   sum, and shrinking it can only decrease it. So:
-    //     - expand right one step at a time, adding nums[right];
-    //     - while sum > k, shrink from the left;
-    //     - if sum == k, record the window length.
-    //   Each pointer moves at most n times -> O(n), with O(1) space.
-    //   Breaks with negatives: a negative could later reduce an oversized sum, so
-    //   shrinking eagerly may skip the answer.
+    // ? INTUITION
+    // ?   With non-negative numbers, extending the window can only increase (or keep) the
+    // ?   sum, and shrinking it can only decrease it. So:
+    // ?     - expand right one step at a time, adding nums[right];
+    // ?     - while sum > k, shrink from the left;
+    // ?     - if sum == k, record the window length.
+    // ?   Each pointer moves at most n times -> O(n), with O(1) space.
+    // ?   Breaks with negatives: a negative could later reduce an oversized sum, so
+    // ?   shrinking eagerly may skip the answer.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If all numbers are non-negative, I can do better on space with a sliding window.
-    //    I move right forward and add each element. If the sum exceeds k, I move left
-    //    forward, subtracting, until it's at most k. Whenever the sum equals k I record the
-    //    window length. Both pointers only move forward, so it's O(2n) = O(n) time and
-    //    O(1) space. This doesn't work with negatives, because a sum that's too large could
-    //    still come back down."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If all numbers are non-negative, I can do better on space with a sliding window.
+    // ?    I move right forward and add each element. If the sum exceeds k, I move left
+    // ?    forward, subtracting, until it's at most k. Whenever the sum equals k I record the
+    // ?    window length. Both pointers only move forward, so it's O(2n) = O(n) time and
+    // ?    O(1) space. This doesn't work with negatives, because a sum that's too large could
+    // ?    still come back down."
     //
-    // DRY RUN (nums = [1, 2, 3, 1, 1, 1, 1], k = 3)
+    // * DRY RUN (nums = [1, 2, 3, 1, 1, 1, 1], k = 3)
     //   right | add | sum | shrink?                 | window      | ==k? best
     //   0     | 1   | 1   |                         | [0,0]       |
     //   1     | 2   | 3   |                         | [0,1]       | ✓ 2
@@ -184,7 +184,7 @@ public class P126_LongestSubarraySumK {
     //   5     | 1   | 3   |                         | [3,5]       | ✓ 3
     //   6     | 1   | 4   | -1 ->3 (left=4)         | [4,6]       | ✓ 3
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int longestTwoPointers(int[] nums, long k) {
         int left = 0, best = 0;

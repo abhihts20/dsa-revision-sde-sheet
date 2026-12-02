@@ -30,7 +30,7 @@ import java.util.Arrays;
 public class P485_BurstBalloons {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every burst order (backtracking on a list)
+    // * APPROACH 1 — BRUTE: try every burst order (backtracking on a list)
     // =================================================================================
     static int brute(int[] nums) {
         java.util.List<Integer> list = new java.util.ArrayList<>();
@@ -51,7 +51,7 @@ public class P485_BurstBalloons {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation on "last balloon burst"
+    // * APPROACH 2 — Memoisation on "last balloon burst"
     // =================================================================================
     static int memo(int[] nums) {
         int n = nums.length;
@@ -71,9 +71,9 @@ public class P485_BurstBalloons {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (iterative): tabulation
+    // * APPROACH 3 — OPTIMAL (iterative): tabulation
     // =================================================================================
-    // DRY RUN ([1,5] -> padded [1,1,5,1]): dp[1][1] = 1*1*5 = 5 ; dp[2][2] = 1*5*1 = 5 ;
+    // * DRY RUN ([1,5] -> padded [1,1,5,1]): dp[1][1] = 1*1*5 = 5 ; dp[2][2] = 1*5*1 = 5 ;
     //   dp[1][2] = max(k=1: 1*1*1 + 0 + dp[2][2] = 6 ; k=2: 1*5*1 + dp[1][1] = 10) = 10
     // =================================================================================
     static int tabulation(int[] nums) {

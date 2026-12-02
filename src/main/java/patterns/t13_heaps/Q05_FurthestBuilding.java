@@ -31,11 +31,11 @@ import java.util.PriorityQueue;
 public class Q05_FurthestBuilding {
 
     // =================================================================================
-    // APPROACH 2 — BETTER: binary search the furthest index
+    // * APPROACH 2 — BETTER: binary search the furthest index
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Can I reach index m? Take the climbs in [0..m], put
-    //   ladders on the L largest, and check the rest's sum <= bricks. That's monotonic in m,
-    //   so binary search. O(n log^2 n)."
+    // ? INTERVIEW SCRIPT (say this): "Can I reach index m? Take the climbs in [0..m], put
+    // ?   ladders on the L largest, and check the rest's sum <= bricks. That's monotonic in m,
+    // ?   so binary search. O(n log^2 n)."
     // =================================================================================
     static int binarySearch(int[] h, int bricks, int ladders) {
         int lo = 0, hi = h.length - 1;
@@ -56,18 +56,18 @@ public class Q05_FurthestBuilding {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: min-heap of climbs currently on ladders
+    // * APPROACH 3 — OPTIMAL: min-heap of climbs currently on ladders
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each climb d > 0, push d into a min-heap (tentatively a ladder). If the heap
-    //    has more than 'ladders' entries, the smallest climb in it shouldn't have a ladder,
-    //    so pop it and pay bricks. If the bricks go below 0, I can't make this step, so the
-    //    answer is i. The ladders always end up on the largest climbs seen so far.
-    //    O(n log ladders)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each climb d > 0, push d into a min-heap (tentatively a ladder). If the heap
+    // ?    has more than 'ladders' entries, the smallest climb in it shouldn't have a ladder,
+    // ?    so pop it and pay bricks. If the bricks go below 0, I can't make this step, so the
+    // ?    answer is i. The ladders always end up on the largest climbs seen so far.
+    // ?    O(n log ladders)."
     //
-    // DRY RUN (bricks 5, ladders 1): 4->2 free ; 2->7 d5 heap[5] ; 7->6 free ;
+    // * DRY RUN (bricks 5, ladders 1): 4->2 free ; 2->7 d5 heap[5] ; 7->6 free ;
     //   6->9 d3 heap[3,5] > 1 -> pop 3 -> bricks 2 ; 9->14 d5 heap[5,5] -> pop 5 -> bricks -3 -> stop at 4
-    // COMPLEXITY: Time O(n log L), Space O(L).
+    // * COMPLEXITY: Time O(n log L), Space O(L).
     // =================================================================================
     static int optimal(int[] h, int bricks, int ladders) {
         PriorityQueue<Integer> ladderClimbs = new PriorityQueue<>();

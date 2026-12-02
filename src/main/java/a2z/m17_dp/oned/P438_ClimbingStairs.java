@@ -48,12 +48,12 @@ import java.util.Arrays;
 public class P438_ClimbingStairs {
 
     // =================================================================================
-    // APPROACH 1 — Plain recursion
+    // * APPROACH 1 — Plain recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "ways(i) = ways(i-1) + ways(i-2), with ways(0) = ways(1) = 1. The recursion tree
-    //    branches twice per level, so O(2^n). Notice that ways(n-2) is computed both from
-    //    ways(n) and from ways(n-1). That overlap is why DP helps."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "ways(i) = ways(i-1) + ways(i-2), with ways(0) = ways(1) = 1. The recursion tree
+    // ?    branches twice per level, so O(2^n). Notice that ways(n-2) is computed both from
+    // ?    ways(n) and from ways(n-1). That overlap is why DP helps."
     // =================================================================================
     static int recursion(int n) {
         if (n <= 1) return 1;                        // one way: do nothing / one single step
@@ -61,12 +61,12 @@ public class P438_ClimbingStairs {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation (top-down)
+    // * APPROACH 2 — Memoisation (top-down)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same recursion, but I store each ways(i) in dp[i] the first time and return it
-    //    directly afterwards. There are n + 1 states, each O(1): O(n) time, O(n) dp plus
-    //    O(n) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same recursion, but I store each ways(i) in dp[i] the first time and return it
+    // ?    directly afterwards. There are n + 1 states, each O(1): O(n) time, O(n) dp plus
+    // ?    O(n) stack."
     // =================================================================================
     static int memo(int n) {
         int[] dp = new int[n + 1];
@@ -81,13 +81,13 @@ public class P438_ClimbingStairs {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation (bottom-up)
+    // * APPROACH 3 — Tabulation (bottom-up)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Turn it inside out: dp[0] = dp[1] = 1, then for i = 2..n, dp[i] = dp[i-1] + dp[i-2].
-    //    No recursion stack. O(n) time and space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Turn it inside out: dp[0] = dp[1] = 1, then for i = 2..n, dp[i] = dp[i-1] + dp[i-2].
+    // ?    No recursion stack. O(n) time and space."
     //
-    // DRY RUN (n = 4): dp = [1, 1, 2, 3, 5] -> 5
+    // * DRY RUN (n = 4): dp = [1, 1, 2, 3, 5] -> 5
     // =================================================================================
     static int tabulation(int n) {
         int[] dp = new int[Math.max(2, n + 1)];
@@ -98,12 +98,12 @@ public class P438_ClimbingStairs {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: space-optimised (two variables)
+    // * APPROACH 4 — OPTIMAL: space-optimised (two variables)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[i] needs only the previous two values, so I keep prev2 = dp[i-2] and
-    //    prev = dp[i-1], and slide them forward. O(n) time, O(1) space."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[i] needs only the previous two values, so I keep prev2 = dp[i-2] and
+    // ?    prev = dp[i-1], and slide them forward. O(n) time, O(1) space."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int n) {
         int prev2 = 1, prev = 1;                     // dp[0], dp[1]

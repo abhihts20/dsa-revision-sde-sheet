@@ -28,15 +28,15 @@ import java.util.Arrays;
 public class P057_SumOfArray {
 
     // =================================================================================
-    // APPROACH 1 — OPTIMAL: single loop accumulator
+    // * APPROACH 1 — OPTIMAL: single loop accumulator
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a running total in a long, to be safe against overflow, and add each
-    //    element. Every element must be read anyway, so O(n) time is optimal, with O(1)
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a running total in a long, to be safe against overflow, and add each
+    // ?    element. Every element must be read anyway, so O(n) time is optimal, with O(1)
+    // ?    space."
     //
-    // DRY RUN ([4, -1, 7, 2]): 0 -> 4 -> 3 -> 10 -> 12
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN ([4, -1, 7, 2]): 0 -> 4 -> 3 -> 10 -> 12
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long sumLoop(int[] arr) {
         long sum = 0;                               // long: safe for large totals
@@ -47,12 +47,12 @@ public class P057_SumOfArray {
     }
 
     // =================================================================================
-    // APPROACH 2 — Streams (same complexity, idiomatic Java)
+    // * APPROACH 2 — Streams (same complexity, idiomatic Java)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In production Java I'd write Arrays.stream(arr).asLongStream().sum(). Same O(n);
-    //    widening to long avoids overflow."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In production Java I'd write Arrays.stream(arr).asLongStream().sum(). Same O(n);
+    // ?    widening to long avoids overflow."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long sumStream(int[] arr) {
         return Arrays.stream(arr).asLongStream().sum();

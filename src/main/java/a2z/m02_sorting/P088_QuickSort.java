@@ -45,32 +45,32 @@ import java.util.concurrent.ThreadLocalRandom;
 public class P088_QuickSort {
 
     // =================================================================================
-    // APPROACH 1 — Striver's quick sort: first element as pivot, two pointers
+    // * APPROACH 1 — Striver's quick sort: first element as pivot, two pointers
     // =================================================================================
-    // INTUITION
-    //   Choose pivot = nums[low]. Pointer i moves right past elements <= pivot, pointer
-    //   j moves left past elements > pivot. When both stop, nums[i] belongs on the right
-    //   and nums[j] on the left, so swap them. When i and j cross, j is the last index
-    //   of the "<= pivot" region. Swap the pivot into j, its final position.
+    // ? INTUITION
+    // ?   Choose pivot = nums[low]. Pointer i moves right past elements <= pivot, pointer
+    // ?   j moves left past elements > pivot. When both stop, nums[i] belongs on the right
+    // ?   and nums[j] on the left, so swap them. When i and j cross, j is the last index
+    // ?   of the "<= pivot" region. Swap the pivot into j, its final position.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Quick sort picks a pivot and partitions around it. I take the first element as
-    //    pivot. I move i from the left while elements are <= pivot, and j from the right
-    //    while elements are > pivot. If i < j, those two are on the wrong sides, so I
-    //    swap them and continue. When they cross, j marks where the pivot belongs, so I
-    //    swap the pivot there. Now everything left of j is <= pivot and everything right
-    //    is greater, and I recurse on both sides. On average the pivot splits the array
-    //    reasonably, giving O(n log n). But on an already sorted array the first-element
-    //    pivot is always the minimum, so the recursion becomes n levels deep: O(n^2).
-    //    That's why randomised pivots are used in practice."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Quick sort picks a pivot and partitions around it. I take the first element as
+    // ?    pivot. I move i from the left while elements are <= pivot, and j from the right
+    // ?    while elements are > pivot. If i < j, those two are on the wrong sides, so I
+    // ?    swap them and continue. When they cross, j marks where the pivot belongs, so I
+    // ?    swap the pivot there. Now everything left of j is <= pivot and everything right
+    // ?    is greater, and I recurse on both sides. On average the pivot splits the array
+    // ?    reasonably, giving O(n log n). But on an already sorted array the first-element
+    // ?    pivot is always the minimum, so the recursion becomes n levels deep: O(n^2).
+    // ?    That's why randomised pivots are used in practice."
     //
-    // DRY RUN  partition of [6, 2, 8, 4, 1], pivot = 6
+    // * DRY RUN  partition of [6, 2, 8, 4, 1], pivot = 6
     //   i moves: 6<=6, 2<=6, 8>6 stop at i=2 ; j moves: 1<=6 stop at j=4 -> swap -> [6,2,1,4,8]
     //   i moves: 1<=6, 4<=6, 8>6 stop at i=4 ; j moves: 8>6 -> j=3 (4<=6) stop -> i>j, no swap
     //   swap pivot (idx 0) with j=3 -> [4, 2, 1, 6, 8]   pivot 6 is final at index 3
     //   recurse on [4, 2, 1] and [8] ... -> [1, 2, 4, 6, 8]
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n log n) average, O(n^2) worst.
     //   Space: O(log n) average stack, O(n) worst.
     // =================================================================================
@@ -94,26 +94,26 @@ public class P088_QuickSort {
     }
 
     // =================================================================================
-    // APPROACH 2 — Randomised pivot + Lomuto partition
+    // * APPROACH 2 — Randomised pivot + Lomuto partition
     // =================================================================================
-    // INTUITION
-    //   The O(n^2) worst case happens when pivots are consistently extreme. A RANDOM
-    //   pivot makes that extremely unlikely for any input, so the expected time is
-    //   O(n log n). Lomuto partition: move the pivot to the end, keep a boundary
-    //   'store' such that nums[low..store-1] < pivot, and sweep k once.
+    // ? INTUITION
+    // ?   The O(n^2) worst case happens when pivots are consistently extreme. A RANDOM
+    // ?   pivot makes that extremely unlikely for any input, so the expected time is
+    // ?   O(n log n). Lomuto partition: move the pivot to the end, keep a boundary
+    // ?   'store' such that nums[low..store-1] < pivot, and sweep k once.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To protect against adversarial or sorted input, I pick a random index as the
-    //    pivot and swap it to the end. Then I sweep with k and keep a 'store' boundary:
-    //    whenever nums[k] < pivot, I swap it to store and advance store. At the end I swap
-    //    the pivot into store. The expected running time is O(n log n) regardless of
-    //    input order."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To protect against adversarial or sorted input, I pick a random index as the
+    // ?    pivot and swap it to the end. Then I sweep with k and keep a 'store' boundary:
+    // ?    whenever nums[k] < pivot, I swap it to store and advance store. At the end I swap
+    // ?    the pivot into store. The expected running time is O(n log n) regardless of
+    // ?    input order."
     //
-    // DRY RUN  (say random pivot = 4 in [6, 2, 8, 4, 1] -> moved to end: [6,2,8,1,4])
+    // * DRY RUN  (say random pivot = 4 in [6, 2, 8, 4, 1] -> moved to end: [6,2,8,1,4])
     //   k=0: 6<4? no ; k=1: 2<4 swap(1,0) -> [2,6,8,1,4] store=1 ; k=2: 8 no ;
     //   k=3: 1<4 swap(3,1) -> [2,1,8,6,4] store=2 ; place pivot: swap(2,4) -> [2,1,4,6,8]
     //
-    // COMPLEXITY: Expected Time O(n log n), Space O(log n) expected.
+    // * COMPLEXITY: Expected Time O(n log n), Space O(log n) expected.
     // =================================================================================
     static void quickSortRandom(int[] nums, int low, int high) {
         if (low >= high) return;
@@ -130,23 +130,23 @@ public class P088_QuickSort {
     }
 
     // =================================================================================
-    // APPROACH 3 — 3-way partition (Dutch flag) for many duplicates
+    // * APPROACH 3 — 3-way partition (Dutch flag) for many duplicates
     // =================================================================================
-    // INTUITION
-    //   With many equal keys, two-way partitioning keeps recursing on equal elements.
-    //   Split into three regions: < pivot | == pivot | > pivot. The middle block is
-    //   final and never recursed on. An array of all-equal values sorts in O(n).
+    // ? INTUITION
+    // ?   With many equal keys, two-way partitioning keeps recursing on equal elements.
+    // ?   Split into three regions: < pivot | == pivot | > pivot. The middle block is
+    // ?   final and never recursed on. An array of all-equal values sorts in O(n).
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If the input has lots of duplicates, I use a three-way partition, the same as
-    //    the Dutch National Flag problem. lt marks the end of the 'less' region, gt the
-    //    start of the 'greater' region, and i scans. Less goes left, greater goes right
-    //    (without advancing i, since the swapped-in element is unseen), equal stays. Then
-    //    I only recurse on the less and greater parts."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the input has lots of duplicates, I use a three-way partition, the same as
+    // ?    the Dutch National Flag problem. lt marks the end of the 'less' region, gt the
+    // ?    start of the 'greater' region, and i scans. Less goes left, greater goes right
+    // ?    (without advancing i, since the swapped-in element is unseen), equal stays. Then
+    // ?    I only recurse on the less and greater parts."
     //
-    // DRY RUN ([3,3,1,3,2,3], pivot 3): -> [1,2 | 3,3,3,3 | ] ; recurse only on [1,2]
+    // * DRY RUN ([3,3,1,3,2,3], pivot 3): -> [1,2 | 3,3,3,3 | ] ; recurse only on [1,2]
     //
-    // COMPLEXITY: Expected Time O(n log n), O(n) if all keys equal. Space O(log n).
+    // * COMPLEXITY: Expected Time O(n log n), O(n) if all keys equal. Space O(log n).
     // =================================================================================
     static void quickSort3Way(int[] nums, int low, int high) {
         if (low >= high) return;

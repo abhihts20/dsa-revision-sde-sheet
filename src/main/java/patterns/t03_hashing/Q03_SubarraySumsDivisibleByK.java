@@ -30,7 +30,7 @@ import java.util.Map;
 public class Q03_SubarraySumsDivisibleByK {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] a, int k) {
         int count = 0;
@@ -45,7 +45,7 @@ public class Q03_SubarraySumsDivisibleByK {
     }
 
     // =================================================================================
-    // APPROACH 2 — Prefix remainder counts with a HashMap
+    // * APPROACH 2 — Prefix remainder counts with a HashMap
     // =================================================================================
     static int optimalMap(int[] a, int k) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -60,16 +60,16 @@ public class Q03_SubarraySumsDivisibleByK {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: remainders are 0..k-1, so use an array
+    // * APPROACH 3 — OPTIMAL: remainders are 0..k-1, so use an array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "cnt[r] = how many prefixes so far have remainder r; cnt[0] = 1 for the empty
-    //    prefix. For each new prefix remainder r, every earlier prefix with the same r forms
-    //    a divisible subarray, so add cnt[r] and then increment it. O(n + k)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "cnt[r] = how many prefixes so far have remainder r; cnt[0] = 1 for the empty
+    // ?    prefix. For each new prefix remainder r, every earlier prefix with the same r forms
+    // ?    a divisible subarray, so add cnt[r] and then increment it. O(n + k)."
     //
-    // DRY RUN ([4,5,0,-2,-3,1], k=5): remainders 4,4,4,2,4,0
+    // * DRY RUN ([4,5,0,-2,-3,1], k=5): remainders 4,4,4,2,4,0
     //   4: +0 (cnt4=1) ; 4: +1 ; 4: +2 ; 2: +0 ; 4: +3 ; 0: +1 (the empty prefix)  => 7
-    // COMPLEXITY: Time O(n + k), Space O(k).
+    // * COMPLEXITY: Time O(n + k), Space O(k).
     // =================================================================================
     static int optimal(int[] a, int k) {
         int[] cnt = new int[k];

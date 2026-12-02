@@ -27,12 +27,12 @@ import java.util.Queue;
 public class P291_StackUsingQueue {
 
     // =================================================================================
-    // APPROACH 1 — Two queues (costly push)
+    // * APPROACH 1 — Two queues (costly push)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep the newest element at the front of q1. To push x, I add x to the empty q2,
-    //    move all of q1 into q2 behind it, then swap q1 and q2. Now q1's front is the
-    //    newest element, so pop and top just read the front. push O(n), the rest O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep the newest element at the front of q1. To push x, I add x to the empty q2,
+    // ?    move all of q1 into q2 behind it, then swap q1 and q2. Now q1's front is the
+    // ?    newest element, so pop and top just read the front. push O(n), the rest O(1)."
     // =================================================================================
     static class TwoQueueStack {
         private Queue<Integer> q1 = new ArrayDeque<>(), q2 = new ArrayDeque<>();
@@ -49,14 +49,14 @@ public class P291_StackUsingQueue {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (space): one queue with rotation on push
+    // * APPROACH 2 — OPTIMAL (space): one queue with rotation on push
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With a single queue: push x at the back, then rotate size - 1 times, polling from
-    //    the front and adding to the back. After that, x is at the front, and the queue
-    //    front is always the stack top. push O(n), pop/top/isEmpty O(1), only one queue."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With a single queue: push x at the back, then rotate size - 1 times, polling from
+    // ?    the front and adding to the back. After that, x is at the front, and the queue
+    // ?    front is always the stack top. push O(n), pop/top/isEmpty O(1), only one queue."
     //
-    // DRY RUN: push 1 -> [1] ; push 5 -> [1,5] -> rotate 1: [5,1] ; pop -> 5 ; top -> 1
+    // * DRY RUN: push 1 -> [1] ; push 5 -> [1,5] -> rotate 1: [5,1] ; pop -> 5 ; top -> 1
     // =================================================================================
     static class OneQueueStack {
         private final Queue<Integer> q = new ArrayDeque<>();

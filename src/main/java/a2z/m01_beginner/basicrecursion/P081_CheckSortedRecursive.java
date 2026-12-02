@@ -24,15 +24,15 @@ package a2z.m01_beginner.basicrecursion;
 public class P081_CheckSortedRecursive {
 
     // =================================================================================
-    // APPROACH 1 — Forward recursion on adjacent pairs
+    // * APPROACH 1 — Forward recursion on adjacent pairs
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "isSorted(i) returns true if there's at most one element left. If nums[i] >
-    //    nums[i+1], it's not sorted. Otherwise I check the rest with isSorted(i+1). It
-    //    stops early at the first drop. O(n) time, O(n) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "isSorted(i) returns true if there's at most one element left. If nums[i] >
+    // ?    nums[i+1], it's not sorted. Otherwise I check the rest with isSorted(i+1). It
+    // ?    stops early at the first drop. O(n) time, O(n) stack."
     //
-    // DRY RUN ([2, 5, 4]): i=0: 2<=5 ✓ -> i=1: 5>4 ✗ -> false
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN ([2, 5, 4]): i=0: 2<=5 ✓ -> i=1: 5>4 ✗ -> false
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean isSorted(int[] nums, int i) {
         if (i >= nums.length - 1) return true;      // 0 or 1 element left
@@ -41,15 +41,15 @@ public class P081_CheckSortedRecursive {
     }
 
     // =================================================================================
-    // APPROACH 2 — Recursion on prefix length n
+    // * APPROACH 2 — Recursion on prefix length n
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Alternatively: the first n elements are sorted iff the first n-1 are sorted and
-    //    the last two of them are in order. Base case n <= 1. It's the same logic
-    //    expressed from the other end."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Alternatively: the first n elements are sorted iff the first n-1 are sorted and
+    // ?    the last two of them are in order. Base case n <= 1. It's the same logic
+    // ?    expressed from the other end."
     //
-    // DRY RUN ([2,5,4], n=3): nums[1]=5 <= nums[2]=4? no -> false
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN ([2,5,4], n=3): nums[1]=5 <= nums[2]=4? no -> false
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean isSortedPrefix(int[] nums, int n) {
         if (n <= 1) return true;

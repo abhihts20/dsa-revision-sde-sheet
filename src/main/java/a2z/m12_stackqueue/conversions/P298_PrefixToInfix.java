@@ -27,20 +27,20 @@ import java.util.Deque;
 public class P298_PrefixToInfix {
 
     // =================================================================================
-    // APPROACH — right-to-left scan with a stack of strings
+    // * APPROACH — right-to-left scan with a stack of strings
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I traverse the prefix string from the end. Operands are pushed as strings. For an
-    //    operator, the top of the stack is its first operand and the next is its second,
-    //    because I'm scanning backwards, so I pop t1 then t2 and push (t1 op t2). At the end
-    //    the stack holds the full infix expression."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I traverse the prefix string from the end. Operands are pushed as strings. For an
+    // ?    operator, the top of the stack is its first operand and the next is its second,
+    // ?    because I'm scanning backwards, so I pop t1 then t2 and push (t1 op t2). At the end
+    // ?    the stack holds the full infix expression."
     //
-    // DRY RUN ("*+abc")   scan right to left: c, b, a, +, *
+    // * DRY RUN ("*+abc")   scan right to left: c, b, a, +, *
     //   c -> [c] ; b -> [c, b] ; a -> [c, b, a]
     //   + -> t1 = a, t2 = b -> "(a+b)"          stack [c, (a+b)]
     //   * -> t1 = (a+b), t2 = c -> "((a+b)*c)"  stack [((a+b)*c)]
     //
-    // COMPLEXITY: Time O(n) stack ops (+ string building), Space O(n).
+    // * COMPLEXITY: Time O(n) stack ops (+ string building), Space O(n).
     // =================================================================================
     static String prefixToInfix(String s) {
         Deque<String> st = new ArrayDeque<>();

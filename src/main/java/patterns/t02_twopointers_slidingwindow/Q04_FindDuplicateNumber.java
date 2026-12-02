@@ -32,7 +32,7 @@ import java.util.Arrays;
 public class Q04_FindDuplicateNumber {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] a) {
         for (int i = 0; i < a.length; i++)
@@ -41,7 +41,7 @@ public class Q04_FindDuplicateNumber {
     }
 
     // =================================================================================
-    // APPROACH 2 — Sort a copy
+    // * APPROACH 2 — Sort a copy
     // =================================================================================
     static int sortCopy(int[] a) {
         int[] b = a.clone();
@@ -51,12 +51,12 @@ public class Q04_FindDuplicateNumber {
     }
 
     // =================================================================================
-    // APPROACH 3 — BETTER: binary search on the VALUE (pigeonhole)
+    // * APPROACH 3 — BETTER: binary search on the VALUE (pigeonhole)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Let cnt(m) = the number of elements <= m. Without a duplicate at or below m,
-    //    cnt(m) <= m. The smallest m with cnt(m) > m is the duplicate. The predicate is
-    //    monotonic, so binary search: O(n log n), O(1), read-only."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Let cnt(m) = the number of elements <= m. Without a duplicate at or below m,
+    // ?    cnt(m) <= m. The smallest m with cnt(m) > m is the duplicate. The predicate is
+    // ?    monotonic, so binary search: O(n log n), O(1), read-only."
     // =================================================================================
     static int binarySearch(int[] a) {
         int lo = 1, hi = a.length - 1;
@@ -69,22 +69,22 @@ public class Q04_FindDuplicateNumber {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: Floyd's tortoise and hare
+    // * APPROACH 4 — OPTIMAL: Floyd's tortoise and hare
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Treat a[i] as the next pointer of node i. Index 0 isn't a target of any value, so
-    //    starting there we walk into a cycle whose entrance is the duplicate (two nodes
-    //    point to it). Phase 1: slow moves 1 step, fast 2, until they meet inside the
-    //    cycle. Phase 2: reset slow to 0 and move both 1 step; they meet at the entrance.
-    //    O(n), O(1), read-only."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Treat a[i] as the next pointer of node i. Index 0 isn't a target of any value, so
+    // ?    starting there we walk into a cycle whose entrance is the duplicate (two nodes
+    // ?    point to it). Phase 1: slow moves 1 step, fast 2, until they meet inside the
+    // ?    cycle. Phase 2: reset slow to 0 and move both 1 step; they meet at the entrance.
+    // ?    O(n), O(1), read-only."
     //
-    // DRY RUN [1,3,4,2,2]: path 0 -> 1 -> 3 -> 2 -> 4 -> 2 -> 4 ... (cycle 2 <-> 4, entrance 2)
+    // * DRY RUN [1,3,4,2,2]: path 0 -> 1 -> 3 -> 2 -> 4 -> 2 -> 4 ... (cycle 2 <-> 4, entrance 2)
     //   phase 1 meets inside the cycle ; phase 2 from 0 and the meeting point -> both reach 2
     //
     // WHY PHASE 2 WORKS: if the distance from the start to the entrance is F, the meeting
     //   point is C - F (mod C) into the cycle, so walking F more steps from there lands
     //   exactly on the entrance.
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] a) {
         return PatternGuide.cycleEntrance(a);

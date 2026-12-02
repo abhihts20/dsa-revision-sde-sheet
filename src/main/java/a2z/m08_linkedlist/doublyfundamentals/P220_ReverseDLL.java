@@ -37,14 +37,14 @@ public class P220_ReverseDLL {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: stack of values, rewrite data
+    // * APPROACH 1 — BRUTE: stack of values, rewrite data
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First pass: push every value onto a stack. Second pass: walk the list again and
-    //    overwrite each node's value with stack.pop(). Values come out in reverse. O(n)
-    //    time but O(n) extra space, and interviewers usually want links changed, not data."
-    // DRY RUN: stack [1,2,3,4] -> rewrite 4,3,2,1
-    // COMPLEXITY: Time O(2n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First pass: push every value onto a stack. Second pass: walk the list again and
+    // ?    overwrite each node's value with stack.pop(). Values come out in reverse. O(n)
+    // ?    time but O(n) extra space, and interviewers usually want links changed, not data."
+    // * DRY RUN: stack [1,2,3,4] -> rewrite 4,3,2,1
+    // * COMPLEXITY: Time O(2n), Space O(n).
     // =================================================================================
     static Node reverseByValues(Node head) {
         Deque<Integer> st = new ArrayDeque<>();
@@ -54,26 +54,26 @@ public class P220_ReverseDLL {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: swap prev and next of every node
+    // * APPROACH 2 — OPTIMAL: swap prev and next of every node
     // =================================================================================
-    // INTUITION
-    //   For each node, swap its prev and next. Since "next" is now the old prev, move
-    //   forward using the OLD next, which is now stored in cur.prev. The last node
-    //   processed (old tail) is the new head.
+    // ? INTUITION
+    // ?   For each node, swap its prev and next. Since "next" is now the old prev, move
+    // ?   forward using the OLD next, which is now stored in cur.prev. The last node
+    // ?   processed (old tail) is the new head.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk the list with cur. For each node I swap its prev and next pointers. After
-    //    the swap, the original next is in cur.prev, so I move cur = cur.prev. I remember
-    //    the last node I processed; that's the old tail and becomes the new head. One
-    //    pass, O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk the list with cur. For each node I swap its prev and next pointers. After
+    // ?    the swap, the original next is in cur.prev, so I move cur = cur.prev. I remember
+    // ?    the last node I processed; that's the old tail and becomes the new head. One
+    // ?    pass, O(n) time, O(1) space."
     //
-    // DRY RUN (1 <-> 2 <-> 3)
+    // * DRY RUN (1 <-> 2 <-> 3)
     //   cur=1: prev/next (null,2) -> (2,null) ; last=1 ; cur = 1.prev = 2
     //   cur=2: (1,3) -> (3,1) ; last=2 ; cur = 3
     //   cur=3: (2,null) -> (null,2) ; last=3 ; cur = null
     //   new head = 3 -> 3 <-> 2 <-> 1
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node reverse(Node head) {
         Node cur = head, last = null;

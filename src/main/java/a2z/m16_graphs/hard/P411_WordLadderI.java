@@ -34,10 +34,10 @@ import java.util.Set;
 public class P411_WordLadderI {
 
     // =================================================================================
-    // APPROACH 1 — BFS, neighbours by comparing with every word
+    // * APPROACH 1 — BFS, neighbours by comparing with every word
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "BFS over words; for each popped word, scan the whole list for
-    //   unvisited words at distance 1. O(N^2 * L)."
+    // ? INTERVIEW SCRIPT (say this): "BFS over words; for each popped word, scan the whole list for
+    // ?   unvisited words at distance 1. O(N^2 * L)."
     // =================================================================================
     static int ladderCompare(String start, String target, List<String> words) {
         boolean[] used = new boolean[words.size()];
@@ -68,21 +68,21 @@ public class P411_WordLadderI {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: BFS with 26-letter mutation + HashSet
+    // * APPROACH 2 — OPTIMAL: BFS with 26-letter mutation + HashSet
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put wordList in a HashSet and BFS from start with (word, steps). For each popped
-    //    word, at every position I try all 26 letters; if the new word is in the set, I
-    //    remove it from the set (acts as visited) and enqueue it with steps + 1. The first
-    //    time I pop the target, its steps is the answer. O(N * L * 26 * L) time with string
-    //    building, O(N * L) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put wordList in a HashSet and BFS from start with (word, steps). For each popped
+    // ?    word, at every position I try all 26 letters; if the new word is in the set, I
+    // ?    remove it from the set (acts as visited) and enqueue it with steps + 1. The first
+    // ?    time I pop the target, its steps is the answer. O(N * L * 26 * L) time with string
+    // ?    building, O(N * L) space."
     //
-    // DRY RUN
+    // * DRY RUN
     //   (hit,1) -> hot (2) ; (hot,2) -> dot, lot (3) ; (dot,3) -> dog (4) ; (lot,3) -> log (4)
     //   (dog,4) -> cog (5) ; pop cog -> 5
     //
-    // EDGE CASES: target not in wordList -> 0 ; start == target -> 1 (by this definition).
-    // COMPLEXITY: Time O(N * L^2 * 26), Space O(N * L).
+    // ! EDGE CASES: target not in wordList -> 0 ; start == target -> 1 (by this definition).
+    // * COMPLEXITY: Time O(N * L^2 * 26), Space O(N * L).
     // =================================================================================
     static int ladder(String start, String target, List<String> wordList) {
         Set<String> set = new HashSet<>(wordList);

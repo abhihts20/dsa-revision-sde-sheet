@@ -27,9 +27,9 @@ import java.util.Arrays;
 public class P441_MaxSumNonAdjacent {
 
     // =================================================================================
-    // APPROACH 1 — Recursion (pick / not pick)
+    // * APPROACH 1 — Recursion (pick / not pick)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "f(i) = max(nums[i] + f(i-2), f(i-1)). O(2^n)."
+    // ? INTERVIEW SCRIPT (say this): "f(i) = max(nums[i] + f(i-2), f(i-1)). O(2^n)."
     // =================================================================================
     static int recursion(int[] a) {
         return rec(a.length - 1, a);
@@ -42,9 +42,9 @@ public class P441_MaxSumNonAdjacent {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Cache f(i). O(n) time, O(n) space + stack."
+    // ? INTERVIEW SCRIPT (say this): "Cache f(i). O(n) time, O(n) space + stack."
     // =================================================================================
     static int memo(int[] a) {
         int[] dp = new int[a.length];
@@ -60,9 +60,9 @@ public class P441_MaxSumNonAdjacent {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation
+    // * APPROACH 3 — Tabulation
     // =================================================================================
-    // DRY RUN ([2,1,4,9]): dp0=2, dp1=max(1+0, 2)=2, dp2=max(4+2, 2)=6, dp3=max(9+2, 6)=11
+    // * DRY RUN ([2,1,4,9]): dp0=2, dp1=max(1+0, 2)=2, dp2=max(4+2, 2)=6, dp3=max(9+2, 6)=11
     // =================================================================================
     static int tabulation(int[] a) {
         int n = a.length;
@@ -77,9 +77,9 @@ public class P441_MaxSumNonAdjacent {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: O(1) space
+    // * APPROACH 4 — OPTIMAL: O(1) space
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Keep prev = dp[i-1], prev2 = dp[i-2]. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this): "Keep prev = dp[i-1], prev2 = dp[i-2]. O(n) time, O(1) space."
     // =================================================================================
     static int optimal(int[] a) {
         int prev = a[0], prev2 = 0;

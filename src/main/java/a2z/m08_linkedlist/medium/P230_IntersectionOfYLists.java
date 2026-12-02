@@ -44,12 +44,12 @@ public class P230_IntersectionOfYLists {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: check every node of A against every node of B
+    // * APPROACH 1 — BRUTE: check every node of A against every node of B
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each node in A, I walk B and compare references. The first match is the
-    //    intersection. O(n*m) time."
-    // COMPLEXITY: Time O(n*m), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each node in A, I walk B and compare references. The first match is the
+    // ?    intersection. O(n*m) time."
+    // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static Node intersectBrute(Node a, Node b) {
         for (Node x = a; x != null; x = x.next) {
@@ -61,12 +61,12 @@ public class P230_IntersectionOfYLists {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: HashSet of A's nodes
+    // * APPROACH 2 — BETTER: HashSet of A's nodes
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I store every node of A in a HashSet of node references, then walk B and return
-    //    the first node that's in the set. O(n+m) time but O(n) space."
-    // COMPLEXITY: Time O(n+m), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I store every node of A in a HashSet of node references, then walk B and return
+    // ?    the first node that's in the set. O(n+m) time but O(n) space."
+    // * COMPLEXITY: Time O(n+m), Space O(n).
     // =================================================================================
     static Node intersectHash(Node a, Node b) {
         Set<Node> seen = new HashSet<>();
@@ -78,16 +78,16 @@ public class P230_IntersectionOfYLists {
     }
 
     // =================================================================================
-    // APPROACH 3 — BETTER: align by length difference
+    // * APPROACH 3 — BETTER: align by length difference
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "After the intersection, both lists share the same tail, so any length
-    //    difference comes before it. I compute both lengths, advance the longer list by
-    //    the difference, then move both pointers together until they're the same node.
-    //    O(n+m) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After the intersection, both lists share the same tail, so any length
+    // ?    difference comes before it. I compute both lengths, advance the longer list by
+    // ?    the difference, then move both pointers together until they're the same node.
+    // ?    O(n+m) time, O(1) space."
     //
-    // DRY RUN: A len 4, B len 3 -> advance A by 1 (to 1) ; then 1 vs 6, 8 vs 8 -> meet at 8
-    // COMPLEXITY: Time O(2(n+m)), Space O(1).
+    // * DRY RUN: A len 4, B len 3 -> advance A by 1 (to 1) ; then 1 vs 6, 8 vs 8 -> meet at 8
+    // * COMPLEXITY: Time O(2(n+m)), Space O(1).
     // =================================================================================
     static Node intersectLength(Node a, Node b) {
         int la = 0, lb = 0;
@@ -103,26 +103,26 @@ public class P230_IntersectionOfYLists {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: two pointers that switch heads
+    // * APPROACH 4 — OPTIMAL: two pointers that switch heads
     // =================================================================================
-    // INTUITION
-    //   Pointer p walks A then B; pointer q walks B then A. Each travels
-    //   lenA + lenB nodes in total, so they reach the intersection at the same step.
-    //   If there's no intersection they both become null after lenA + lenB steps.
+    // ? INTUITION
+    // ?   Pointer p walks A then B; pointer q walks B then A. Each travels
+    // ?   lenA + lenB nodes in total, so they reach the intersection at the same step.
+    // ?   If there's no intersection they both become null after lenA + lenB steps.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I start p at A and q at B. Each step both move forward; when one reaches the end
-    //    of its list, it jumps to the head of the OTHER list. Both pointers therefore
-    //    travel exactly a + c + b nodes, where c is the shared tail, before meeting at the
-    //    intersection. With no intersection, they both reach null at the same time and the
-    //    loop exits. O(n+m) time, O(1) space, and no length calculation."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I start p at A and q at B. Each step both move forward; when one reaches the end
+    // ?    of its list, it jumps to the head of the OTHER list. Both pointers therefore
+    // ?    travel exactly a + c + b nodes, where c is the shared tail, before meeting at the
+    // ?    intersection. With no intersection, they both reach null at the same time and the
+    // ?    loop exits. O(n+m) time, O(1) space, and no length calculation."
     //
-    // DRY RUN  A = 4 -> 1 -> [8 -> 5], B = 6 -> [8 -> 5]
+    // * DRY RUN  A = 4 -> 1 -> [8 -> 5], B = 6 -> [8 -> 5]
     //   p: 4, 1, 8, 5, (switch) 6, 8
     //   q: 6, 8, 5, (switch) 4, 1, 8
     //   step 6: both at node 8 -> return 8
     //
-    // COMPLEXITY: Time O(n+m), Space O(1).
+    // * COMPLEXITY: Time O(n+m), Space O(1).
     // =================================================================================
     static Node intersect(Node a, Node b) {
         if (a == null || b == null) return null;

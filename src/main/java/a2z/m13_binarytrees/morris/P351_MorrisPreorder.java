@@ -33,10 +33,10 @@ public class P351_MorrisPreorder {
     }
 
     // =================================================================================
-    // APPROACH 1 — Iterative stack (baseline)
+    // * APPROACH 1 — Iterative stack (baseline)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Pop, visit, push right then left. O(h) space."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this): "Pop, visit, push right then left. O(h) space."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> preorderStack(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -53,16 +53,16 @@ public class P351_MorrisPreorder {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Morris preorder
+    // * APPROACH 2 — OPTIMAL: Morris preorder
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same threading as Morris inorder. The only change is the visit point: when cur has
-    //    a left child and its predecessor's right is null, I visit cur right then, because
-    //    in preorder the root comes before its left subtree, and then create the thread and
-    //    go left. When I return via the thread, I just remove it and go right, without
-    //    visiting again. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same threading as Morris inorder. The only change is the visit point: when cur has
+    // ?    a left child and its predecessor's right is null, I visit cur right then, because
+    // ?    in preorder the root comes before its left subtree, and then create the thread and
+    // ?    go left. When I return via the thread, I just remove it and go right, without
+    // ?    visiting again. O(n) time, O(1) space."
     //
-    // DRY RUN ([4, 2, 6, 1, 3])
+    // * DRY RUN ([4, 2, 6, 1, 3])
     //   cur=4: pred 3 free -> visit 4, thread, go 2
     //   cur=2: pred 1 free -> visit 2, thread, go 1
     //   cur=1: no left -> visit 1, go (thread) 2
@@ -71,7 +71,7 @@ public class P351_MorrisPreorder {
     //   cur=4: pred 3 threaded -> remove, go 6
     //   cur=6: visit 6                        -> [4, 2, 1, 3, 6]
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static List<Integer> morrisPreorder(TreeNode root) {
         List<Integer> res = new ArrayList<>();

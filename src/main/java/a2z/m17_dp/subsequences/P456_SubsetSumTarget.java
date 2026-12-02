@@ -27,9 +27,9 @@ import java.util.Arrays;
 public class P456_SubsetSumTarget {
 
     // =================================================================================
-    // APPROACH 1 — Recursion (take / not take)
+    // * APPROACH 1 — Recursion (take / not take)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Each element is in or out: 2^n subsets. O(2^n)."
+    // ? INTERVIEW SCRIPT (say this): "Each element is in or out: 2^n subsets. O(2^n)."
     // =================================================================================
     static boolean recursion(int[] a, int target) {
         return rec(a.length - 1, target, a);
@@ -44,9 +44,9 @@ public class P456_SubsetSumTarget {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation dp[i][t]
+    // * APPROACH 2 — Memoisation dp[i][t]
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "n*(T+1) states, O(1) each: O(n*T) time and space."
+    // ? INTERVIEW SCRIPT (say this): "n*(T+1) states, O(1) each: O(n*T) time and space."
     // =================================================================================
     static boolean memo(int[] a, int target) {
         int[][] dp = new int[a.length][target + 1];  // -1 unknown, 0 false, 1 true
@@ -64,11 +64,11 @@ public class P456_SubsetSumTarget {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation
+    // * APPROACH 3 — Tabulation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[i][0] = true for all i; dp[0][a[0]] = true (if a[0] <= T). Then fill the rows
-    //    with dp[i][t] = dp[i-1][t] || dp[i-1][t-a[i]]. O(n*T)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[i][0] = true for all i; dp[0][a[0]] = true (if a[0] <= T). Then fill the rows
+    // ?    with dp[i][t] = dp[i-1][t] || dp[i-1][t-a[i]]. O(n*T)."
     // =================================================================================
     static boolean tabulation(int[] a, int target) {
         int n = a.length;
@@ -82,14 +82,14 @@ public class P456_SubsetSumTarget {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: 1D array, iterate t downward
+    // * APPROACH 4 — OPTIMAL: 1D array, iterate t downward
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Keep one boolean row. For each element, iterate t from T down to a[i] so that
-    //    dp[t - a[i]] still holds the PREVIOUS row's value (each item used at most once).
-    //    O(n*T) time, O(T) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Keep one boolean row. For each element, iterate t from T down to a[i] so that
+    // ?    dp[t - a[i]] still holds the PREVIOUS row's value (each item used at most once).
+    // ?    O(n*T) time, O(T) space."
     //
-    // DRY RUN (target 9): start {0} ; +3 -> {0,3} ; +34 skip ; +4 -> {0,3,4,7} ; +12 skip ;
+    // * DRY RUN (target 9): start {0} ; +3 -> {0,3} ; +34 skip ; +4 -> {0,3,4,7} ; +12 skip ;
     //   +5 -> {...,5,8,9,12>9} -> 9 reachable -> true
     // =================================================================================
     static boolean optimal(int[] a, int target) {

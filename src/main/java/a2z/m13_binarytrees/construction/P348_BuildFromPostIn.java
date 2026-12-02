@@ -31,12 +31,12 @@ public class P348_BuildFromPostIn {
     }
 
     // =================================================================================
-    // APPROACH 1 — Linear search for the root in inorder
+    // * APPROACH 1 — Linear search for the root in inorder
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The root is post[postEnd]. I scan inorder for it to split the left and right
-    //    subtrees, and recurse with the matching postorder ranges. O(n^2) worst case."
-    // COMPLEXITY: Time O(n^2), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The root is post[postEnd]. I scan inorder for it to split the left and right
+    // ?    subtrees, and recurse with the matching postorder ranges. O(n^2) worst case."
+    // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static TreeNode buildLinear(int[] post, int[] in) {
         return linear(post, 0, post.length - 1, in, 0, in.length - 1);
@@ -54,21 +54,21 @@ public class P348_BuildFromPostIn {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: HashMap of inorder positions
+    // * APPROACH 2 — OPTIMAL: HashMap of inorder positions
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With a map from value to inorder index: the root is the last element of the
-    //    postorder range; its inorder index k gives leftSize = k - inStart. Left subtree:
-    //    postorder [postStart, postStart + leftSize - 1] with inorder [inStart, k-1]. Right
-    //    subtree: postorder [postStart + leftSize, postEnd - 1] with inorder [k+1, inEnd].
-    //    O(n) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With a map from value to inorder index: the root is the last element of the
+    // ?    postorder range; its inorder index k gives leftSize = k - inStart. Left subtree:
+    // ?    postorder [postStart, postStart + leftSize - 1] with inorder [inStart, k-1]. Right
+    // ?    subtree: postorder [postStart + leftSize, postEnd - 1] with inorder [k+1, inEnd].
+    // ?    O(n) time."
     //
-    // DRY RUN (post [4,2,3,1], in [4,2,1,3])
+    // * DRY RUN (post [4,2,3,1], in [4,2,1,3])
     //   root 1, k=2, leftSize 2 -> left: post[0..1]=[4,2], in[0..1]=[4,2] ; right: post[2..2]=[3]
     //   left root 2, k=1, leftSize 1 -> left 4, right none
     //   -> 1 (left 2 (left 4), right 3) = [1, 2, 3, 4]
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static TreeNode buildTree(int[] post, int[] in) {
         Map<Integer, Integer> idx = new HashMap<>();

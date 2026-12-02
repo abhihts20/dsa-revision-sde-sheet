@@ -38,15 +38,15 @@ import java.util.List;
 public class P192_ExpressionAddOperators {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: build every expression string, then evaluate it
+    // * APPROACH 1 — BRUTE: build every expression string, then evaluate it
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Between each pair of adjacent digits I have four options: '+', '-', '*', or
-    //    nothing, which joins the digits into a longer operand. I generate all 4^(n-1)
-    //    strings, skip those with operands that have leading zeros, and evaluate each with
-    //    a small precedence-aware evaluator: products are folded first, then summed. Keep
-    //    those equal to the target."
-    // COMPLEXITY: Time O(4^n * n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Between each pair of adjacent digits I have four options: '+', '-', '*', or
+    // ?    nothing, which joins the digits into a longer operand. I generate all 4^(n-1)
+    // ?    strings, skip those with operands that have leading zeros, and evaluate each with
+    // ?    a small precedence-aware evaluator: products are folded first, then summed. Keep
+    // ?    those equal to the target."
+    // * COMPLEXITY: Time O(4^n * n), Space O(n).
     // =================================================================================
     static List<String> addOperatorsBrute(String num, int target) {
         List<String> res = new ArrayList<>();
@@ -97,27 +97,27 @@ public class P192_ExpressionAddOperators {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: backtracking with running value and last operand
+    // * APPROACH 2 — OPTIMAL: backtracking with running value and last operand
     // =================================================================================
-    // INTUITION
-    //   dfs(pos, expr, value, last): choose the next operand num[pos..i] for each i.
-    //     first operand  -> value = x, last = x
-    //     '+' x          -> value + x,               last = x
-    //     '-' x          -> value - x,               last = -x
-    //     '*' x          -> value - last + last * x, last = last * x
-    //   Stop extending an operand once it starts with '0' and has length > 1.
+    // ? INTUITION
+    // ?   dfs(pos, expr, value, last): choose the next operand num[pos..i] for each i.
+    // ?     first operand  -> value = x, last = x
+    // ?     '+' x          -> value + x,               last = x
+    // ?     '-' x          -> value - x,               last = -x
+    // ?     '*' x          -> value - last + last * x, last = last * x
+    // ?   Stop extending an operand once it starts with '0' and has length > 1.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I build the expression left to right. At position pos I choose how long the next
-    //    operand is, taking digits pos..i, and skip operands with leading zeros. For the
-    //    very first operand there's no operator. Otherwise I try plus, minus and times.
-    //    To evaluate as I go despite precedence, I carry the current value and the last
-    //    operand I added. For plus and minus that's straightforward. For multiply, the
-    //    last operand should have been multiplied, so I subtract it and add last * x back,
-    //    and the new last becomes last * x. When pos reaches the end, I check whether the
-    //    value equals the target. Exponential, but no separate evaluation step."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I build the expression left to right. At position pos I choose how long the next
+    // ?    operand is, taking digits pos..i, and skip operands with leading zeros. For the
+    // ?    very first operand there's no operator. Otherwise I try plus, minus and times.
+    // ?    To evaluate as I go despite precedence, I carry the current value and the last
+    // ?    operand I added. For plus and minus that's straightforward. For multiply, the
+    // ?    last operand should have been multiplied, so I subtract it and add last * x back,
+    // ?    and the new last becomes last * x. When pos reaches the end, I check whether the
+    // ?    value equals the target. Exponential, but no separate evaluation step."
     //
-    // DRY RUN (num = "232", target = 8) — the two successful paths
+    // * DRY RUN (num = "232", target = 8) — the two successful paths
     //   "2"        value 2,  last 2
     //   "2*3"      value 2 - 2 + 2*3 = 6,  last 6
     //   "2*3+2"    value 6 + 2 = 8 ✓
@@ -125,7 +125,7 @@ public class P192_ExpressionAddOperators {
     //   "2+3"      value 5,  last 3
     //   "2+3*2"    value 5 - 3 + 3*2 = 8 ✓
     //
-    // COMPLEXITY: Time O(4^n * n) worst, Space O(n) recursion.
+    // * COMPLEXITY: Time O(4^n * n) worst, Space O(n) recursion.
     // =================================================================================
     static List<String> addOperators(String num, int target) {
         List<String> res = new ArrayList<>();

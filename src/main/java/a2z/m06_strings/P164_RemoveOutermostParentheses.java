@@ -32,19 +32,19 @@ package a2z.m06_strings;
 public class P164_RemoveOutermostParentheses {
 
     // =================================================================================
-    // APPROACH 1 — Find each primitive's boundaries, append its inside
+    // * APPROACH 1 — Find each primitive's boundaries, append its inside
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan with a balance counter. Each time the balance returns to zero, I've found
-    //    a complete primitive from 'start' to i. I append the substring without its first
-    //    and last characters, then set start = i + 1. O(n) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan with a balance counter. Each time the balance returns to zero, I've found
+    // ?    a complete primitive from 'start' to i. I append the substring without its first
+    // ?    and last characters, then set start = i + 1. O(n) time."
     //
-    // DRY RUN ("(()())(())")
+    // * DRY RUN ("(()())(())")
     //   balance hits 0 at i=5 -> primitive [0..5] "(()())" -> append "()()"
     //   balance hits 0 at i=9 -> primitive [6..9] "(())"   -> append "()"
     //   -> "()()()"
     //
-    // COMPLEXITY: Time O(n), Space O(n) for the result.
+    // * COMPLEXITY: Time O(n), Space O(n) for the result.
     // =================================================================================
     static String removeOuterSplit(String s) {
         StringBuilder res = new StringBuilder();
@@ -60,21 +60,21 @@ public class P164_RemoveOutermostParentheses {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: one pass with a depth counter
+    // * APPROACH 2 — OPTIMAL: one pass with a depth counter
     // =================================================================================
-    // INTUITION
-    //   For '(' : append it only if depth > 0 BEFORE incrementing (not the outermost).
-    //   For ')' : decrement first, then append only if depth > 0 (not the outermost).
+    // ? INTUITION
+    // ?   For '(' : append it only if depth > 0 BEFORE incrementing (not the outermost).
+    // ?   For ')' : decrement first, then append only if depth > 0 (not the outermost).
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a depth counter. For an opening bracket, if depth is already positive,
-    //    it's an inner bracket, so I keep it; then I increment depth. For a closing
-    //    bracket, I decrement depth first, and if it's still positive it's inner, so I
-    //    keep it. The brackets that take depth from 0 to 1 and from 1 to 0 are exactly
-    //    the outermost ones, and they're skipped. One pass, O(n) time, O(1) extra space
-    //    besides the output."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a depth counter. For an opening bracket, if depth is already positive,
+    // ?    it's an inner bracket, so I keep it; then I increment depth. For a closing
+    // ?    bracket, I decrement depth first, and if it's still positive it's inner, so I
+    // ?    keep it. The brackets that take depth from 0 to 1 and from 1 to 0 are exactly
+    // ?    the outermost ones, and they're skipped. One pass, O(n) time, O(1) extra space
+    // ?    besides the output."
     //
-    // DRY RUN ("(()())(())")
+    // * DRY RUN ("(()())(())")
     //   i ch | depth before | keep? | depth after | result
     //   0 (  |      0       |  no   |     1       | ""
     //   1 (  |      1       |  yes  |     2       | "("
@@ -87,7 +87,7 @@ public class P164_RemoveOutermostParentheses {
     //   8 )  |      2       |  yes  |     1       | "()()()"
     //   9 )  |      1       |  no   |     0       | "()()()"
     //
-    // COMPLEXITY: Time O(n), Space O(1) extra.
+    // * COMPLEXITY: Time O(n), Space O(1) extra.
     // =================================================================================
     static String removeOuter(String s) {
         StringBuilder res = new StringBuilder();

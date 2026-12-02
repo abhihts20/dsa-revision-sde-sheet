@@ -29,12 +29,12 @@ import java.util.Arrays;
 public class P467_LongestIncreasingSubsequence {
 
     // =================================================================================
-    // APPROACH 1 — Memoised recursion f(i, prev)
+    // * APPROACH 1 — Memoised recursion f(i, prev)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "At index i with the previously taken index prev (-1 = none): skip -> f(i+1, prev);
-    //    take if prev == -1 or a[i] > a[prev] -> 1 + f(i+1, i). I shift prev by +1 to index
-    //    the dp. O(n^2) states x O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "At index i with the previously taken index prev (-1 = none): skip -> f(i+1, prev);
+    // ?    take if prev == -1 or a[i] > a[prev] -> 1 + f(i+1, i). I shift prev by +1 to index
+    // ?    the dp. O(n^2) states x O(1)."
     // =================================================================================
     static int memo(int[] a) {
         int n = a.length;
@@ -52,13 +52,13 @@ public class P467_LongestIncreasingSubsequence {
     }
 
     // =================================================================================
-    // APPROACH 2 — dp[i] = LIS ending at i
+    // * APPROACH 2 — dp[i] = LIS ending at i
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every element alone is length 1. For each i, look at all j < i with a[j] < a[i]
-    //    and extend: dp[i] = max(dp[i], dp[j] + 1). The answer is max dp. O(n^2), O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every element alone is length 1. For each i, look at all j < i with a[j] < a[i]
+    // ?    and extend: dp[i] = max(dp[i], dp[j] + 1). The answer is max dp. O(n^2), O(n)."
     //
-    // DRY RUN ([0,1,0,3,2,3]): dp = [1, 2, 1, 3, 3, 4] -> 4
+    // * DRY RUN ([0,1,0,3,2,3]): dp = [1, 2, 1, 3, 3, 4] -> 4
     // =================================================================================
     static int quadratic(int[] a) {
         int n = a.length, best = 0;
@@ -72,15 +72,15 @@ public class P467_LongestIncreasingSubsequence {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search on tails
+    // * APPROACH 3 — OPTIMAL: binary search on tails
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "tails is sorted. For each x, find the first index with tails[idx] >= x. If idx ==
-    //    size, append (x extends the longest). Else overwrite tails[idx] = x (same length,
-    //    smaller tail, which is better for the future). Size at the end = LIS length.
-    //    O(n log n), O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "tails is sorted. For each x, find the first index with tails[idx] >= x. If idx ==
+    // ?    size, append (x extends the longest). Else overwrite tails[idx] = x (same length,
+    // ?    smaller tail, which is better for the future). Size at the end = LIS length.
+    // ?    O(n log n), O(n)."
     //
-    // DRY RUN: 0 -> [0] ; 1 -> [0,1] ; 0 -> [0,1] ; 3 -> [0,1,3] ; 2 -> [0,1,2] ; 3 -> [0,1,2,3] -> 4
+    // * DRY RUN: 0 -> [0] ; 1 -> [0,1] ; 0 -> [0,1] ; 3 -> [0,1,3] ; 2 -> [0,1,2] ; 3 -> [0,1,2,3] -> 4
     // =================================================================================
     static int optimal(int[] a) {
         int[] tails = new int[a.length];

@@ -34,13 +34,13 @@ import java.util.Arrays;
 public class P318_CountGreaterToRight {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: scan to the right for each query
+    // * APPROACH 1 — BRUTE: scan to the right for each query
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each query index i, I scan j from i + 1 to the end and count values greater
-    //    than arr[i]. O(n) per query, so O(q * n) overall."
-    // DRY RUN: index 0 (5): [2,10,4] -> 10 -> 1 ; index 1 (2): [10,4] -> 2
-    // COMPLEXITY: Time O(q * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each query index i, I scan j from i + 1 to the end and count values greater
+    // ?    than arr[i]. O(n) per query, so O(q * n) overall."
+    // * DRY RUN: index 0 (5): [2,10,4] -> 10 -> 1 ; index 1 (2): [10,4] -> 2
+    // * COMPLEXITY: Time O(q * n), Space O(1).
     // =================================================================================
     static int[] countBrute(int[] arr, int[] indices) {
         int[] res = new int[indices.length];
@@ -53,23 +53,23 @@ public class P318_CountGreaterToRight {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL for many queries: Fenwick tree over compressed values
+    // * APPROACH 2 — OPTIMAL for many queries: Fenwick tree over compressed values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I compress the values to ranks 1..m so a Fenwick tree can index them. Scanning
-    //    from the right, before inserting arr[i], the tree contains exactly the elements to
-    //    its right. The count greater than arr[i] is the number inserted so far minus the
-    //    prefix count up to arr[i]'s rank. I store that for every index, then answer each
-    //    query in O(1). Precomputation is O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I compress the values to ranks 1..m so a Fenwick tree can index them. Scanning
+    // ?    from the right, before inserting arr[i], the tree contains exactly the elements to
+    // ?    its right. The count greater than arr[i] is the number inserted so far minus the
+    // ?    prefix count up to arr[i]'s rank. I store that for every index, then answer each
+    // ?    query in O(1). Precomputation is O(n log n)."
     //
-    // DRY RUN (arr = [5, 2, 10, 4]) ranks: 2->1, 4->2, 5->3, 10->4
+    // * DRY RUN (arr = [5, 2, 10, 4]) ranks: 2->1, 4->2, 5->3, 10->4
     //   i=3 (4) : seen 0 -> greater 0 ; insert rank 2
     //   i=2 (10): seen 1, <=10 is 1 -> 0 ; insert rank 4
     //   i=1 (2) : seen 2, <=2 is 0  -> 2 ; insert rank 1
     //   i=0 (5) : seen 3, <=5 is 2 (ranks 1,2) -> 1
     //   answers for indices [0, 1] -> [1, 2]
     //
-    // COMPLEXITY: Time O(n log n + q), Space O(n).
+    // * COMPLEXITY: Time O(n log n + q), Space O(n).
     // =================================================================================
     static int[] countFenwick(int[] arr, int[] indices) {
         int n = arr.length;

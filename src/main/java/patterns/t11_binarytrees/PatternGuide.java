@@ -46,7 +46,7 @@ import java.util.Queue;
  */
 public class PatternGuide {
 
-    // PATTERN 1 — bottom-up: height, and the diameter as a global through-path
+    // * PATTERN 1 — bottom-up: height, and the diameter as a global through-path
     private static int diameter;
 
     static int height(TreeNode n) {
@@ -56,7 +56,7 @@ public class PatternGuide {
         return 1 + Math.max(l, r);                    // best DOWNWARD chain for the parent
     }
 
-    // PATTERN 2 — top-down: collect root-to-leaf paths
+    // * PATTERN 2 — top-down: collect root-to-leaf paths
     static void paths(TreeNode n, List<Integer> path, List<List<Integer>> out) {
         if (n == null) return;
         path.add(n.val);
@@ -66,7 +66,7 @@ public class PatternGuide {
         path.remove(path.size() - 1);                 // backtrack
     }
 
-    // PATTERN 3 — BFS: snapshot the queue size to process exactly one level
+    // * PATTERN 3 — BFS: snapshot the queue size to process exactly one level
     static List<List<Integer>> levels(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();
         if (root == null) return res;

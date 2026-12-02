@@ -31,7 +31,7 @@ import java.util.TreeMap;
  */
 public class Q02_DeleteAndEarn {
 
-    // APPROACH 1 — brute over distinct values
+    // * APPROACH 1 — brute over distinct values
     static int brute(int[] a) {
         TreeMap<Integer, Integer> sum = new TreeMap<>();
         for (int x : a) sum.merge(x, x, Integer::sum);
@@ -47,11 +47,11 @@ public class Q02_DeleteAndEarn {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: house robber over 0..max
+    // * APPROACH 2 — BETTER: house robber over 0..max
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "points[v] = v * count(v), then rob houses 0..max with no
-    //   two adjacent: dp = max(dp[v-1], dp[v-2] + points[v]). O(n + max)."
-    // DRY RUN ([2,2,3,3,3,4]): points [0,0,4,9,4] -> robber: 0,0,4,9,9 -> 9
+    // ? INTERVIEW SCRIPT (say this): "points[v] = v * count(v), then rob houses 0..max with no
+    // ?   two adjacent: dp = max(dp[v-1], dp[v-2] + points[v]). O(n + max)."
+    // * DRY RUN ([2,2,3,3,3,4]): points [0,0,4,9,4] -> robber: 0,0,4,9,9 -> 9
     // =================================================================================
     static int better(int[] a) {
         int max = Arrays.stream(a).max().getAsInt();
@@ -67,13 +67,13 @@ public class Q02_DeleteAndEarn {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL for sparse large values: robber over sorted distinct values
+    // * APPROACH 3 — OPTIMAL for sparse large values: robber over sorted distinct values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "When the values are huge but few, walk the sorted distinct values. If v is
-    //    adjacent to the previous distinct value (prev + 1), it's a real robber choice;
-    //    otherwise there's no conflict, so just add. O(n + d log d)."
-    // COMPLEXITY: Time O(n + d log d), Space O(d).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "When the values are huge but few, walk the sorted distinct values. If v is
+    // ?    adjacent to the previous distinct value (prev + 1), it's a real robber choice;
+    // ?    otherwise there's no conflict, so just add. O(n + d log d)."
+    // * COMPLEXITY: Time O(n + d log d), Space O(d).
     // =================================================================================
     static int optimal(int[] a) {
         TreeMap<Integer, Integer> sum = new TreeMap<>();

@@ -27,7 +27,7 @@ import java.util.Arrays;
 public class P488_MinCostCutStick {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int n, int[] cuts) {
         int m = cuts.length;
@@ -47,9 +47,9 @@ public class P488_MinCostCutStick {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (iterative): tabulation
+    // * APPROACH 2 — OPTIMAL (iterative): tabulation
     // =================================================================================
-    // DRY RUN: c = [0,1,3,4,5,7] ; the best order is cut 3 first (cost 7), then the left
+    // * DRY RUN: c = [0,1,3,4,5,7] ; the best order is cut 3 first (cost 7), then the left
     //   piece [0,3] at 1 (cost 3), the right piece [3,7] at 5 (cost 4), then 4 (cost 2) -> 16
     // =================================================================================
     static int tabulation(int n, int[] cuts) {

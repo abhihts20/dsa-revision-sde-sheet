@@ -18,15 +18,15 @@ package a2z.m01_beginner.patterns;
 public class P028_Pattern16 {
 
     // =================================================================================
-    // APPROACH 1 — Nested loops
+    // * APPROACH 1 — Nested loops
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "This is Pattern 4 with letters. The letter depends only on the row, (char)('A'
-    //    + i), and row i has i + 1 copies. I compute the letter once per row and print it
-    //    in the inner loop. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "This is Pattern 4 with letters. The letter depends only on the row, (char)('A'
+    // ?    + i), and row i has i + 1 copies. I compute the letter once per row and print it
+    // ?    in the inner loop. O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 3): i=0 'A' x1 ; i=1 'B' x2 ; i=2 'C' x3
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 3): i=0 'A' x1 ; i=1 'B' x2 ; i=2 'C' x3
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int i = 0; i < n; i++) {
@@ -37,10 +37,10 @@ public class P028_Pattern16 {
     }
 
     // =================================================================================
-    // APPROACH 2 — String.repeat
+    // * APPROACH 2 — String.repeat
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Each row is one letter repeated i+1 times, so I use repeat."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this): "Each row is one letter repeated i+1 times, so I use repeat."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printRepeat(int n) {
         for (int i = 0; i < n; i++) {

@@ -38,7 +38,7 @@ import java.util.Deque;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — FREQUENCY ARRAY
+    // * PATTERN 1 — FREQUENCY ARRAY
     // =================================================================================
     // int[26] for lowercase, int[128] for ASCII. "Can s be built from letters of t?" means
     // count t, subtract s, and check none go negative.
@@ -51,7 +51,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 2 — EXPAND AROUND CENTRE
+    // * PATTERN 2 — EXPAND AROUND CENTRE
     // =================================================================================
     // Every palindrome has a centre: a character (odd length) or a gap between two
     // characters (even length). That's 2n-1 centres, each expanded while the ends match.
@@ -72,7 +72,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 3 — TWO POINTERS ON ONE OR TWO STRINGS
+    // * PATTERN 3 — TWO POINTERS ON ONE OR TWO STRINGS
     // =================================================================================
     // isSubsequence: advance the pointer in s only on a match ; s is a subsequence iff it
     // gets fully consumed. O(|t|).
@@ -84,7 +84,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 4 — STACK FOR NESTED / CANCELLING STRUCTURE
+    // * PATTERN 4 — STACK FOR NESTED / CANCELLING STRUCTURE
     // =================================================================================
     // Push characters ; when the new char "cancels" the top (matching bracket, equal
     // adjacent char), pop. The stack holds the unresolved part.

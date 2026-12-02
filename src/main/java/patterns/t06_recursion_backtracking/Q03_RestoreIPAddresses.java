@@ -40,7 +40,7 @@ public class Q03_RestoreIPAddresses {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every placement of three dots
+    // * APPROACH 1 — BRUTE: try every placement of three dots
     // =================================================================================
     static List<String> brute(String s) {
         List<String> res = new ArrayList<>();
@@ -55,16 +55,16 @@ public class Q03_RestoreIPAddresses {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: backtracking over segment ends
+    // * APPROACH 2 — OPTIMAL: backtracking over segment ends
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "bt(start, parts): if 4 parts are used, record if all characters are consumed.
-    //    Otherwise try piece lengths 1..3; skip a piece that's invalid (leading zero or
-    //    > 255). Prune when the remaining length can't fit the remaining parts. The depth
-    //    is 4 and the branching factor 3, so at most 81 leaves."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "bt(start, parts): if 4 parts are used, record if all characters are consumed.
+    // ?    Otherwise try piece lengths 1..3; skip a piece that's invalid (leading zero or
+    // ?    > 255). Prune when the remaining length can't fit the remaining parts. The depth
+    // ?    is 4 and the branching factor 3, so at most 81 leaves."
     //
-    // DRY RUN ("0000"): only length-1 pieces are valid ("00" has a leading zero) -> 0.0.0.0
-    // COMPLEXITY: Time O(3^4 * n), Space O(1) (depth 4).
+    // * DRY RUN ("0000"): only length-1 pieces are valid ("00" has a leading zero) -> 0.0.0.0
+    // * COMPLEXITY: Time O(3^4 * n), Space O(1) (depth 4).
     // =================================================================================
     static List<String> optimal(String s) {
         List<String> res = new ArrayList<>();

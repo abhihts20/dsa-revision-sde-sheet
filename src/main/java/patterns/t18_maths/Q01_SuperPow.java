@@ -29,7 +29,7 @@ public class Q01_SuperPow {
 
     static final int MOD = 1337;
 
-    // APPROACH 1 — library big integers (fine to mention, not what's being tested)
+    // * APPROACH 1 — library big integers (fine to mention, not what's being tested)
     static int brute(int a, int[] b) {
         StringBuilder sb = new StringBuilder();
         for (int d : b) sb.append(d);
@@ -37,14 +37,14 @@ public class Q01_SuperPow {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Horner over the exponent digits
+    // * APPROACH 2 — OPTIMAL: Horner over the exponent digits
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If I've computed r = a^x for the prefix x of b's digits, appending digit d gives
-    //    a^(10x + d) = r^10 * a^d. Both pieces are small exponents, so binary exponentiation
-    //    mod 1337 works. One step per digit: O(len)."
-    // DRY RUN (a=2, b=[1,0]): r = 1 -> r = 1^10 * 2^1 = 2 -> r = 2^10 * 2^0 = 1024
-    // COMPLEXITY: Time O(len), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I've computed r = a^x for the prefix x of b's digits, appending digit d gives
+    // ?    a^(10x + d) = r^10 * a^d. Both pieces are small exponents, so binary exponentiation
+    // ?    mod 1337 works. One step per digit: O(len)."
+    // * DRY RUN (a=2, b=[1,0]): r = 1 -> r = 1^10 * 2^1 = 2 -> r = 2^10 * 2^0 = 1024
+    // * COMPLEXITY: Time O(len), Space O(1).
     // =================================================================================
     static int optimal(int a, int[] b) {
         long r = 1;

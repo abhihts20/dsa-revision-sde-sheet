@@ -36,15 +36,15 @@ public class P233_LengthOfLoop {
     }
 
     // =================================================================================
-    // APPROACH 1 — HashMap: node -> time of first visit
+    // * APPROACH 1 — HashMap: node -> time of first visit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk the list with a step counter and record each node's first visit time in a
-    //    map. When I hit a node already in the map, I've gone around the loop once, so the
-    //    loop length is the current step minus the step when I first saw that node."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk the list with a step counter and record each node's first visit time in a
+    // ?    map. When I hit a node already in the map, I've gone around the loop once, so the
+    // ?    loop length is the current step minus the step when I first saw that node."
     //
-    // DRY RUN: 3@0, 2@1, 0@2, -4@3, then 2 again at step 4 -> 4 - 1 = 3
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN: 3@0, 2@1, 0@2, -4@3, then 2 again at step 4 -> 4 - 1 = 3
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int loopLengthHash(Node head) {
         Map<Node, Integer> firstSeen = new HashMap<>();
@@ -57,16 +57,16 @@ public class P233_LengthOfLoop {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Floyd meeting point, then count one lap
+    // * APPROACH 2 — OPTIMAL: Floyd meeting point, then count one lap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I run the tortoise and hare. If they meet, the meeting node is on the cycle. From
-    //    there I move one pointer around the cycle, counting steps until it gets back to the
-    //    meeting node; that count is the loop length. If fast reaches null, there's no loop
-    //    and I return 0. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I run the tortoise and hare. If they meet, the meeting node is on the cycle. From
+    // ?    there I move one pointer around the cycle, counting steps until it gets back to the
+    // ?    meeting node; that count is the loop length. If fast reaches null, there's no loop
+    // ?    and I return 0. O(n) time, O(1) space."
     //
-    // DRY RUN: meet at -4 ; walk: 2 (1), 0 (2), -4 (3) -> back -> length 3
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN: meet at -4 ; walk: 2 (1), 0 (2), -4 (3) -> back -> length 3
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int loopLength(Node head) {
         Node slow = head, fast = head;

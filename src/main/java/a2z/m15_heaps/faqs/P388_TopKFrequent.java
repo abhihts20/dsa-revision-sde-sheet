@@ -29,10 +29,10 @@ import java.util.PriorityQueue;
 public class P388_TopKFrequent {
 
     // =================================================================================
-    // APPROACH 1 — Count + sort by frequency
+    // * APPROACH 1 — Count + sort by frequency
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Count, sort the distinct values by frequency descending, take k. O(m log m)."
-    // COMPLEXITY: Time O(n + m log m), Space O(m).
+    // ? INTERVIEW SCRIPT (say this): "Count, sort the distinct values by frequency descending, take k. O(m log m)."
+    // * COMPLEXITY: Time O(n + m log m), Space O(m).
     // =================================================================================
     static List<Integer> topKSort(int[] nums, int k) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -43,13 +43,13 @@ public class P388_TopKFrequent {
     }
 
     // =================================================================================
-    // APPROACH 2 — Count + min-heap of size k
+    // * APPROACH 2 — Count + min-heap of size k
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a min-heap ordered by frequency with at most k values. For each distinct
-    //    value I push it and, if the heap exceeds k, pop the least frequent. What remains
-    //    are the k most frequent. O(m log k)."
-    // COMPLEXITY: Time O(n + m log k), Space O(m + k).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a min-heap ordered by frequency with at most k values. For each distinct
+    // ?    value I push it and, if the heap exceeds k, pop the least frequent. What remains
+    // ?    are the k most frequent. O(m log k)."
+    // * COMPLEXITY: Time O(n + m log k), Space O(m + k).
     // =================================================================================
     static List<Integer> topKHeap(int[] nums, int k) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -63,19 +63,19 @@ public class P388_TopKFrequent {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: bucket sort by frequency
+    // * APPROACH 3 — OPTIMAL: bucket sort by frequency
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Frequencies are between 1 and n, so I create n + 1 buckets where bucket f holds the
-    //    values that appear exactly f times. Then I walk from the highest bucket down,
-    //    collecting values until I have k. Counting and bucketing are linear: O(n) time,
-    //    O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Frequencies are between 1 and n, so I create n + 1 buckets where bucket f holds the
+    // ?    values that appear exactly f times. Then I walk from the highest bucket down,
+    // ?    collecting values until I have k. Counting and bucketing are linear: O(n) time,
+    // ?    O(n) space."
     //
-    // DRY RUN ([4, 4, 1, 1, 1, 2], k = 2)
+    // * DRY RUN ([4, 4, 1, 1, 1, 2], k = 2)
     //   freq {4:2, 1:3, 2:1} -> bucket[3] = [1], bucket[2] = [4], bucket[1] = [2]
     //   read from 6 down: bucket 3 -> 1 ; bucket 2 -> 4 -> have 2 -> [1, 4]
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static List<Integer> topK(int[] nums, int k) {
         Map<Integer, Integer> freq = new HashMap<>();

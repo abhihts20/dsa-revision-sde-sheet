@@ -21,13 +21,13 @@ package a2z.m15_heaps.theory;
 public class P374_CheckMinHeap {
 
     // =================================================================================
-    // APPROACH 1 — Recursive from the root
+    // * APPROACH 1 — Recursive from the root
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "isHeap(i) is true if i has no children, or it's <= each existing child and both
-    //    child subtrees are heaps. O(n) time, O(log n) recursion depth since the tree is
-    //    complete."
-    // COMPLEXITY: Time O(n), Space O(log n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "isHeap(i) is true if i has no children, or it's <= each existing child and both
+    // ?    child subtrees are heaps. O(n) time, O(log n) recursion depth since the tree is
+    // ?    complete."
+    // * COMPLEXITY: Time O(n), Space O(log n).
     // =================================================================================
     static boolean isMinHeapRecursive(int[] a, int i) {
         int l = 2 * i + 1, r = 2 * i + 2;
@@ -38,17 +38,17 @@ public class P374_CheckMinHeap {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: iterate every child, compare with its parent
+    // * APPROACH 2 — OPTIMAL: iterate every child, compare with its parent
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every non-root index i has its parent at (i-1)/2. The array is a min-heap iff each
-    //    parent is <= child, so I loop i from 1 and return false on any violation. O(n)
-    //    time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every non-root index i has its parent at (i-1)/2. The array is a min-heap iff each
+    // ?    parent is <= child, so I loop i from 1 and return false on any violation. O(n)
+    // ?    time, O(1) space."
     //
-    // DRY RUN ([1, 3, 2, 0])
+    // * DRY RUN ([1, 3, 2, 0])
     //   i=1: parent 1 <= 3 ✓ ; i=2: 1 <= 2 ✓ ; i=3: parent index 1 (3) > 0 ✗ -> false
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean isMinHeap(int[] a) {
         for (int i = 1; i < a.length; i++) {

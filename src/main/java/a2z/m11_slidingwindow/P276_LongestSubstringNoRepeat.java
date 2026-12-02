@@ -32,14 +32,14 @@ import java.util.Arrays;
 public class P276_LongestSubstringNoRepeat {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: from each start, extend until a repeat
+    // * APPROACH 1 — BRUTE: from each start, extend until a repeat
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For every start index, I extend to the right with a seen-array of 256 booleans and
-    //    stop at the first repeated character, recording the length. O(n^2) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For every start index, I extend to the right with a seen-array of 256 booleans and
+    // ?    stop at the first repeated character, recording the length. O(n^2) time."
     //
-    // DRY RUN ("pwwkew"): start 0: "pw" (w repeats) 2 ; start 2: "wke" 3 ; ... -> 3
-    // COMPLEXITY: Time O(n^2), Space O(256).
+    // * DRY RUN ("pwwkew"): start 0: "pw" (w repeats) 2 ; start 2: "wke" 3 ; ... -> 3
+    // * COMPLEXITY: Time O(n^2), Space O(256).
     // =================================================================================
     static int lengthBrute(String s) {
         int best = 0;
@@ -56,16 +56,16 @@ public class P276_LongestSubstringNoRepeat {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sliding window with last-seen indices
+    // * APPROACH 2 — OPTIMAL: sliding window with last-seen indices
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a window [l, r] with no repeats and an array storing the last index of each
-    //    character. For each r, if s[r] was seen at index p and p >= l, it's inside the
-    //    window, so I move l to p + 1, skipping straight past the duplicate. Then I update
-    //    last[s[r]] = r and the answer with r - l + 1. Each index is processed once:
-    //    O(n) time, O(256) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a window [l, r] with no repeats and an array storing the last index of each
+    // ?    character. For each r, if s[r] was seen at index p and p >= l, it's inside the
+    // ?    window, so I move l to p + 1, skipping straight past the duplicate. Then I update
+    // ?    last[s[r]] = r and the answer with r - l + 1. Each index is processed once:
+    // ?    O(n) time, O(256) space."
     //
-    // DRY RUN ("pwwkew")
+    // * DRY RUN ("pwwkew")
     //   r | ch | last[ch] | l after | window | len | best
     //   0 | p  |   -1     |   0     | p      |  1  |  1
     //   1 | w  |   -1     |   0     | pw     |  2  |  2
@@ -74,7 +74,7 @@ public class P276_LongestSubstringNoRepeat {
     //   4 | e  |   -1     |   2     | wke    |  3  |  3
     //   5 | w  |    2     |   3     | kew    |  3  |  3
     //
-    // COMPLEXITY: Time O(n), Space O(256).
+    // * COMPLEXITY: Time O(n), Space O(256).
     // =================================================================================
     static int lengthOfLongestSubstring(String s) {
         int[] last = new int[256];

@@ -30,12 +30,12 @@ package a2z.m06_strings;
 public class P170_SumOfBeautyOfSubstrings {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: recount frequencies for every substring
+    // * APPROACH 1 — BRUTE: recount frequencies for every substring
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each substring i..j I build a fresh 26-count array, then take max minus
-    //    minimum non-zero. O(n^2) substrings times O(n) counting: O(n^3)."
-    // COMPLEXITY: Time O(n^3), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each substring i..j I build a fresh 26-count array, then take max minus
+    // ?    minimum non-zero. O(n^2) substrings times O(n) counting: O(n^3)."
+    // * COMPLEXITY: Time O(n^3), Space O(1).
     // =================================================================================
     static int beautySumBrute(String s) {
         int n = s.length(), total = 0;
@@ -50,19 +50,19 @@ public class P170_SumOfBeautyOfSubstrings {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: incremental frequencies for each start
+    // * APPROACH 2 — OPTIMAL: incremental frequencies for each start
     // =================================================================================
-    // INTUITION
-    //   For a fixed start i, substring i..j+1 = substring i..j plus one character. So keep
-    //   one frequency array per start and increment a single count as j grows.
+    // ? INTUITION
+    // ?   For a fixed start i, substring i..j+1 = substring i..j plus one character. So keep
+    // ?   one frequency array per start and increment a single count as j grows.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I fix the starting index i and extend the end j one character at a time,
-    //    incrementing that character's count in a 26-size array, instead of recounting.
-    //    After each extension, I scan the 26 counts for the max and the minimum non-zero
-    //    count and add the difference. O(26 * n^2) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I fix the starting index i and extend the end j one character at a time,
+    // ?    incrementing that character's count in a 26-size array, instead of recounting.
+    // ?    After each extension, I scan the 26 counts for the max and the minimum non-zero
+    // ?    count and add the difference. O(26 * n^2) time and O(1) space."
     //
-    // DRY RUN ("aabcb"), start i = 0
+    // * DRY RUN ("aabcb"), start i = 0
     //   j | substring | freq (a,b,c) | max-min | running total
     //   0 | a         | 1,0,0        |   0     | 0
     //   1 | aa        | 2,0,0        |   0     | 0
@@ -72,7 +72,7 @@ public class P170_SumOfBeautyOfSubstrings {
     //   start 1: "abcb" -> 1 (total 4) ; start 2: "bcb" -> 1 (total 5) ; others 0
     //   Answer 5
     //
-    // COMPLEXITY: Time O(26 * n^2), Space O(26) = O(1).
+    // * COMPLEXITY: Time O(26 * n^2), Space O(26) = O(1).
     // =================================================================================
     static int beautySum(String s) {
         int n = s.length(), total = 0;

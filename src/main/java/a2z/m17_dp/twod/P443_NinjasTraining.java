@@ -29,10 +29,10 @@ import java.util.Arrays;
 public class P443_NinjasTraining {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "From the last day with last = 3, try each allowed
-    //   activity and recurse with day-1 and that activity as forbidden. O(3^n)."
+    // ? INTERVIEW SCRIPT (say this): "From the last day with last = 3, try each allowed
+    // ?   activity and recurse with day-1 and that activity as forbidden. O(3^n)."
     // =================================================================================
     static int recursion(int[][] p) {
         return rec(p.length - 1, 3, p);
@@ -49,9 +49,9 @@ public class P443_NinjasTraining {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation dp[day][last]
+    // * APPROACH 2 — Memoisation dp[day][last]
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Cache by (day, last): n*4 states x 3 work. O(12n)."
+    // ? INTERVIEW SCRIPT (say this): "Cache by (day, last): n*4 states x 3 work. O(12n)."
     // =================================================================================
     static int memo(int[][] p) {
         int[][] dp = new int[p.length][4];
@@ -70,14 +70,14 @@ public class P443_NinjasTraining {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation
+    // * APPROACH 3 — Tabulation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Base: dp[0][last] = max of points[0][act] for act != last. Then for each day and
-    //    each last, dp[day][last] = max over act != last of points[day][act] +
-    //    dp[day-1][act]. The answer is dp[n-1][3]."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Base: dp[0][last] = max of points[0][act] for act != last. Then for each day and
+    // ?    each last, dp[day][last] = max over act != last of points[day][act] +
+    // ?    dp[day-1][act]. The answer is dp[n-1][3]."
     //
-    // DRY RUN
+    // * DRY RUN
     //   day0: dp0 = [max(2,5)=5, max(1,5)=5, max(1,2)=2, 5]
     //   day1: last=0 -> max(1+5, 1+2)=6 ; last=1 -> max(3+5, 1+2)=8 ; last=2 -> max(3+5,1+5)=8 ; last=3 -> 8
     //   day2: last=3 -> max(3+6, 3+8, 3+8) = 11
@@ -96,10 +96,10 @@ public class P443_NinjasTraining {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: keep only the previous day's row
+    // * APPROACH 4 — OPTIMAL: keep only the previous day's row
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Each day depends only on the previous day, so I keep a
-    //   4-element array. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this): "Each day depends only on the previous day, so I keep a
+    // ?   4-element array. O(n) time, O(1) space."
     // =================================================================================
     static int optimal(int[][] p) {
         int[] prev = new int[4];

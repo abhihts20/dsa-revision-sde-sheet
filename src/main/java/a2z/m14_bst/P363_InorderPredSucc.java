@@ -32,12 +32,12 @@ public class P363_InorderPredSucc {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: inorder list, look at the neighbours
+    // * APPROACH 1 — BRUTE: inorder list, look at the neighbours
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The inorder list is sorted. The predecessor is the last value smaller than the
-    //    key, and the successor the first value larger. O(n)."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The inorder list is sorted. The predecessor is the last value smaller than the
+    // ?    key, and the successor the first value larger. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] predSuccInorder(TreeNode root, int key) {
         java.util.List<Integer> vals = new java.util.ArrayList<>();
@@ -58,19 +58,19 @@ public class P363_InorderPredSucc {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two O(h) walks
+    // * APPROACH 2 — OPTIMAL: two O(h) walks
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For the successor, I start at the root: if the node is greater than the key, it's
-    //    a candidate, so I record it and go left to find a smaller one that's still greater.
-    //    Otherwise I go right. The predecessor is the mirror image. Each walk is one
-    //    root-to-leaf path: O(h), O(1) space. This works even if the key isn't in the tree."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For the successor, I start at the root: if the node is greater than the key, it's
+    // ?    a candidate, so I record it and go left to find a smaller one that's still greater.
+    // ?    Otherwise I go right. The predecessor is the mirror image. Each walk is one
+    // ?    root-to-leaf path: O(h), O(1) space. This works even if the key isn't in the tree."
     //
-    // DRY RUN ([6, 3, 9, 1, 4, 7, 10], key 6)
+    // * DRY RUN ([6, 3, 9, 1, 4, 7, 10], key 6)
     //   succ: 6 <= 6 right -> 9 > 6 succ=9, left -> 7 > 6 succ=7, left -> null => 7
     //   pred: 6 >= 6 left  -> 3 < 6 pred=3, right -> 4 < 6 pred=4, right -> null => 4
     //
-    // COMPLEXITY: Time O(h), Space O(1).
+    // * COMPLEXITY: Time O(h), Space O(1).
     // =================================================================================
     static int[] predSucc(TreeNode root, int key) {
         int succ = -1, pred = -1;

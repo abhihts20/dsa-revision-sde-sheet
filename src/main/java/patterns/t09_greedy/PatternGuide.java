@@ -40,7 +40,7 @@ import java.util.PriorityQueue;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — INTERVAL SCHEDULING: max number of non-overlapping intervals
+    // * PATTERN 1 — INTERVAL SCHEDULING: max number of non-overlapping intervals
     // =================================================================================
     // RULE: sort by END time; take an interval if it starts after the last taken end.
     // WHY: the interval that ends first leaves the most room for the rest (exchange
@@ -57,7 +57,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 4 — RUNNING REACH (jump game I)
+    // * PATTERN 4 — RUNNING REACH (jump game I)
     // =================================================================================
     // Track the farthest index reachable so far; if i passes it, we're stuck.
     // =================================================================================
@@ -71,7 +71,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 5 — GREEDY + HEAP: min meeting rooms (always reuse the room freeing earliest)
+    // * PATTERN 5 — GREEDY + HEAP: min meeting rooms (always reuse the room freeing earliest)
     // =================================================================================
     static int minRooms(int[][] iv) {
         int[][] a = iv.clone();

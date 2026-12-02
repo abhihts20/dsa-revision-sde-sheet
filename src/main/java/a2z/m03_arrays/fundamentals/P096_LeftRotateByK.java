@@ -43,14 +43,14 @@ import java.util.Arrays;
 public class P096_LeftRotateByK {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: rotate by one, k times
+    // * APPROACH 1 — BRUTE: rotate by one, k times
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I already know how to rotate left by one in O(n). Doing that k times rotates
-    //    by k. After reducing k mod n, it's O(n*k), which can be O(n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I already know how to rotate left by one in O(n). Doing that k times rotates
+    // ?    by k. After reducing k mod n, it's O(n*k), which can be O(n^2)."
     //
-    // DRY RUN ([1,2,3,4,5], k=3): [2,3,4,5,1] -> [3,4,5,1,2] -> [4,5,1,2,3]
-    // COMPLEXITY: Time O(n*k), Space O(1).
+    // * DRY RUN ([1,2,3,4,5], k=3): [2,3,4,5,1] -> [3,4,5,1,2] -> [4,5,1,2,3]
+    // * COMPLEXITY: Time O(n*k), Space O(1).
     // =================================================================================
     static void rotateBrute(int[] nums, int k) {
         int n = nums.length;
@@ -64,24 +64,24 @@ public class P096_LeftRotateByK {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: temp array holding the first k elements
+    // * APPROACH 2 — BETTER: temp array holding the first k elements
     // =================================================================================
-    // INTUITION
-    //   The first k elements are the ones that wrap around. Save them, shift the other
-    //   n-k elements left by k, then write the saved block into the last k slots.
+    // ? INTUITION
+    // ?   The first k elements are the ones that wrap around. Save them, shift the other
+    // ?   n-k elements left by k, then write the saved block into the last k slots.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Instead of moving one step at a time, I move everything by k at once. I copy
-    //    the first k elements into a temp array, shift elements from index k onwards
-    //    left by k positions, and then put the temp elements into the last k positions.
-    //    That's O(n) time but O(k) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Instead of moving one step at a time, I move everything by k at once. I copy
+    // ?    the first k elements into a temp array, shift elements from index k onwards
+    // ?    left by k positions, and then put the temp elements into the last k positions.
+    // ?    That's O(n) time but O(k) extra space."
     //
-    // DRY RUN ([1,2,3,4,5], k=3)
+    // * DRY RUN ([1,2,3,4,5], k=3)
     //   temp = [1,2,3]
     //   shift: nums[0]=4, nums[1]=5      -> [4,5,3,4,5]
     //   place: nums[2..4] = 1,2,3        -> [4,5,1,2,3]
     //
-    // COMPLEXITY: Time O(n), Space O(k).
+    // * COMPLEXITY: Time O(n), Space O(k).
     // =================================================================================
     static void rotateTemp(int[] nums, int k) {
         int n = nums.length;
@@ -93,35 +93,35 @@ public class P096_LeftRotateByK {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: reversal algorithm
+    // * APPROACH 3 — OPTIMAL: reversal algorithm
     // =================================================================================
-    // INTUITION
-    //   Split nums into A = first k elements and B = the rest. Left rotation turns
-    //   [A | B] into [B | A].
-    //     reverse(A)   -> [A' | B ]
-    //     reverse(B)   -> [A' | B']
-    //     reverse(all) -> [(B')' | (A')'] = [B | A]
-    //   The final full reversal swaps the blocks, and the earlier per-block reversals
-    //   undo the internal flip it causes.
+    // ? INTUITION
+    // ?   Split nums into A = first k elements and B = the rest. Left rotation turns
+    // ?   [A | B] into [B | A].
+    // ?     reverse(A)   -> [A' | B ]
+    // ?     reverse(B)   -> [A' | B']
+    // ?     reverse(all) -> [(B')' | (A')'] = [B | A]
+    // ?   The final full reversal swaps the blocks, and the earlier per-block reversals
+    // ?   undo the internal flip it causes.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To get O(1) space, I use the reversal trick. Left-rotating by k means the first
-    //    k elements and the remaining n-k elements swap places. If I reverse the first k,
-    //    reverse the last n-k, and then reverse the whole array, each block ends up in
-    //    the right place and in the right internal order. Each reversal is a two-pointer
-    //    swap, so it's O(n) time and O(1) space. For a right rotation I'd reverse the
-    //    last k and the first n-k instead."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To get O(1) space, I use the reversal trick. Left-rotating by k means the first
+    // ?    k elements and the remaining n-k elements swap places. If I reverse the first k,
+    // ?    reverse the last n-k, and then reverse the whole array, each block ends up in
+    // ?    the right place and in the right internal order. Each reversal is a two-pointer
+    // ?    swap, so it's O(n) time and O(1) space. For a right rotation I'd reverse the
+    // ?    last k and the first n-k instead."
     //
-    // DRY RUN  ([1, 2, 3, 4, 5], k = 3)
+    // * DRY RUN  ([1, 2, 3, 4, 5], k = 3)
     //   reverse(0..2) : [3, 2, 1, 4, 5]
     //   reverse(3..4) : [3, 2, 1, 5, 4]
     //   reverse(0..4) : [4, 5, 1, 2, 3]   ✓
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n) — each element is swapped about twice in total.
     //   Space: O(1).
     //
-    // EDGE CASES: k = 0 or k % n == 0 -> unchanged; k > n -> reduced by mod; n = 0.
+    // ! EDGE CASES: k = 0 or k % n == 0 -> unchanged; k > n -> reduced by mod; n = 0.
     // =================================================================================
     static void rotateReversal(int[] nums, int k) {
         int n = nums.length;

@@ -24,7 +24,7 @@ import java.util.Arrays;
 public class P466_RodCutting {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation f(i, len)
+    // * APPROACH 1 — Memoisation f(i, len)
     // =================================================================================
     static int memo(int[] price, int N) {
         int[][] dp = new int[price.length][N + 1];
@@ -42,11 +42,11 @@ public class P466_RodCutting {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 1D by length (classic "first cut" form)
+    // * APPROACH 2 — OPTIMAL: 1D by length (classic "first cut" form)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "best[L] = max over first piece p in 1..L of price[p-1] +
-    //   best[L-p]. O(N^2) time, O(N) space."
-    // DRY RUN: best1=2, best2=max(2+2, 5)=5, best3=max(2+5, 5+2, 7)=7, best4=max(2+7,5+5,7+2,8)=10
+    // ? INTERVIEW SCRIPT (say this): "best[L] = max over first piece p in 1..L of price[p-1] +
+    // ?   best[L-p]. O(N^2) time, O(N) space."
+    // * DRY RUN: best1=2, best2=max(2+2, 5)=5, best3=max(2+5, 5+2, 7)=7, best4=max(2+7,5+5,7+2,8)=10
     // =================================================================================
     static int optimal(int[] price, int N) {
         int[] best = new int[N + 1];

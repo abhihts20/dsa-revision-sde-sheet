@@ -46,12 +46,12 @@ package a2z.m03_arrays.hard;
 public class P121_MaxProductSubarray {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every subarray, product computed from scratch
+    // * APPROACH 1 — BRUTE: every subarray, product computed from scratch
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Try every start i and end j, multiply nums[i..j] with a third loop, and keep the
-    //    maximum. O(n^3)."
-    // COMPLEXITY: Time O(n^3), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Try every start i and end j, multiply nums[i..j] with a third loop, and keep the
+    // ?    maximum. O(n^3)."
+    // * COMPLEXITY: Time O(n^3), Space O(1).
     // =================================================================================
     static long maxProductBrute(int[] nums) {
         long best = Long.MIN_VALUE;
@@ -66,19 +66,19 @@ public class P121_MaxProductSubarray {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: every subarray, running product
+    // * APPROACH 2 — BETTER: every subarray, running product
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For a fixed start i, product(i..j) = product(i..j-1) * nums[j], so I extend a
-    //    running product instead of recomputing. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For a fixed start i, product(i..j) = product(i..j-1) * nums[j], so I extend a
+    // ?    running product instead of recomputing. O(n^2)."
     //
-    // DRY RUN ([2, 3, -2, 4])
+    // * DRY RUN ([2, 3, -2, 4])
     //   i=0: 2, 6, -12, -48
     //   i=1: 3, -6, -24
     //   i=2: -2, -8
     //   i=3: 4                -> best 6
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static long maxProductBetter(int[] nums) {
         long best = Long.MIN_VALUE;
@@ -93,40 +93,40 @@ public class P121_MaxProductSubarray {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL #1: prefix and suffix products (Striver's observation)
+    // * APPROACH 3 — OPTIMAL #1: prefix and suffix products (Striver's observation)
     // =================================================================================
-    // INTUITION
-    //   Case analysis for a segment with no zeros:
-    //     - All positive or an EVEN number of negatives -> whole segment is best.
-    //     - ODD number of negatives -> one negative must be excluded. The best subarray
-    //       then either ends just before the LAST negative (a prefix) or starts just
-    //       after the FIRST negative (a suffix).
-    //   So the answer is always some prefix product or suffix product of a zero-free
-    //   segment. Scan from both ends simultaneously; when a running product hits 0,
-    //   reset it to 1 (a zero splits the array into independent segments). Answer = max
-    //   of all prefix and suffix products seen (and 0 if a zero exists; covered because
-    //   the product of the zero itself is checked before resetting).
+    // ? INTUITION
+    // ?   Case analysis for a segment with no zeros:
+    // ?     - All positive or an EVEN number of negatives -> whole segment is best.
+    // ?     - ODD number of negatives -> one negative must be excluded. The best subarray
+    // ?       then either ends just before the LAST negative (a prefix) or starts just
+    // ?       after the FIRST negative (a suffix).
+    // ?   So the answer is always some prefix product or suffix product of a zero-free
+    // ?   segment. Scan from both ends simultaneously; when a running product hits 0,
+    // ?   reset it to 1 (a zero splits the array into independent segments). Answer = max
+    // ?   of all prefix and suffix products seen (and 0 if a zero exists; covered because
+    // ?   the product of the zero itself is checked before resetting).
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Think about a stretch with no zeros. If it has an even number of negatives, the
-    //    whole stretch has a positive product and that's best. If it has an odd number,
-    //    I must drop one negative, and the best choice is either everything before the
-    //    last negative or everything after the first negative. Those are a prefix and a
-    //    suffix. Zeros just cut the array into stretches. So I compute prefix products
-    //    from the left and suffix products from the right at the same time, reset each
-    //    to 1 after it hits zero, and take the maximum of all of them. O(n) time and O(1)
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Think about a stretch with no zeros. If it has an even number of negatives, the
+    // ?    whole stretch has a positive product and that's best. If it has an odd number,
+    // ?    I must drop one negative, and the best choice is either everything before the
+    // ?    last negative or everything after the first negative. Those are a prefix and a
+    // ?    suffix. Zeros just cut the array into stretches. So I compute prefix products
+    // ?    from the left and suffix products from the right at the same time, reset each
+    // ?    to 1 after it hits zero, and take the maximum of all of them. O(n) time and O(1)
+    // ?    space."
     //
-    // DRY RUN ([2, 3, -2, 4])
+    // * DRY RUN ([2, 3, -2, 4])
     //   i | pre (left→)     | suf (←right)     | best
     //   0 | 2               | 4                | 4
     //   1 | 6               | -8               | 6
     //   2 | -12             | -24              | 6
     //   3 | -48             | -48              | 6     -> 6
     //
-    // DRY RUN ([-2, 3, -4]): pre: -2, -6, 24 ; suf: -4, -12, 24 -> 24
+    // * DRY RUN ([-2, 3, -4]): pre: -2, -6, 24 ; suf: -4, -12, 24 -> 24
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long maxProductPrefixSuffix(int[] nums) {
         int n = nums.length;
@@ -142,31 +142,31 @@ public class P121_MaxProductSubarray {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL #2: Kadane-style DP with max AND min
+    // * APPROACH 4 — OPTIMAL #2: Kadane-style DP with max AND min
     // =================================================================================
-    // INTUITION
-    //   Let maxEnd = largest product of a subarray ending at i, minEnd = smallest one.
-    //   For the next element x, the best subarray ending at it is one of:
-    //     x alone, maxEnd * x, or minEnd * x.
-    //   If x is negative, the old minimum (most negative) times x becomes the new
-    //   maximum, so swapping max and min first keeps the formulas simple.
+    // ? INTUITION
+    // ?   Let maxEnd = largest product of a subarray ending at i, minEnd = smallest one.
+    // ?   For the next element x, the best subarray ending at it is one of:
+    // ?     x alone, maxEnd * x, or minEnd * x.
+    // ?   If x is negative, the old minimum (most negative) times x becomes the new
+    // ?   maximum, so swapping max and min first keeps the formulas simple.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "This is Kadane's idea adapted to products. At each index I track the maximum and
-    //    the minimum product of a subarray ending there. I need the minimum because a very
-    //    negative product times a negative number becomes a very large positive one. For
-    //    each element: if it's negative I swap max and min, then max = max(x, max * x) and
-    //    min = min(x, min * x). Choosing x alone means starting fresh, which also handles
-    //    zeros. The answer is the largest max seen. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "This is Kadane's idea adapted to products. At each index I track the maximum and
+    // ?    the minimum product of a subarray ending there. I need the minimum because a very
+    // ?    negative product times a negative number becomes a very large positive one. For
+    // ?    each element: if it's negative I swap max and min, then max = max(x, max * x) and
+    // ?    min = min(x, min * x). Choosing x alone means starting fresh, which also handles
+    // ?    zeros. The answer is the largest max seen. O(n) time, O(1) space."
     //
-    // DRY RUN ([2, 3, -2, 4])
+    // * DRY RUN ([2, 3, -2, 4])
     //   x  | swap? | maxEnd           | minEnd           | best
     //   2  |       | 2                | 2                | 2
     //   3  |       | max(3, 6) = 6    | min(3, 6) = 3    | 6
     //   -2 | yes   | max(-2, 3*-2=-6) = -2 | min(-2, 6*-2=-12) = -12 | 6
     //   4  |       | max(4, -8) = 4   | min(4, -48) = -48| 6     -> 6
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long maxProductDp(int[] nums) {
         long maxEnd = nums[0], minEnd = nums[0], best = nums[0];

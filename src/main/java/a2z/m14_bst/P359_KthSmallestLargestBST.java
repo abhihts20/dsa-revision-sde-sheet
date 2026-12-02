@@ -39,12 +39,12 @@ public class P359_KthSmallestLargestBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sorted inorder list
+    // * APPROACH 1 — BRUTE: sorted inorder list
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Inorder of a BST is sorted, so I collect it into a list. The k-th smallest is at
-    //    index k-1 and the k-th largest at index n-k. O(n) time and space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Inorder of a BST is sorted, so I collect it into a list. The k-th smallest is at
+    // ?    index k-1 and the k-th largest at index n-k. O(n) time and space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] kthList(TreeNode root, int k) {
         List<Integer> vals = new ArrayList<>();
@@ -60,19 +60,19 @@ public class P359_KthSmallestLargestBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: counted inorder / reverse inorder with early stop
+    // * APPROACH 2 — BETTER: counted inorder / reverse inorder with early stop
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I don't need the whole list. During inorder I count visited nodes and stop when
-    //    the count reaches k; that node is the k-th smallest. For the k-th largest, I do the
-    //    same with reverse inorder: right, node, left. The time is O(h + k), since I reach the
-    //    smallest element in O(h) and then visit k nodes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I don't need the whole list. During inorder I count visited nodes and stop when
+    // ?    the count reaches k; that node is the k-th smallest. For the k-th largest, I do the
+    // ?    same with reverse inorder: right, node, left. The time is O(h + k), since I reach the
+    // ?    smallest element in O(h) and then visit k nodes."
     //
-    // DRY RUN ([5, 3, 7, 2, 4, 6, 8], k = 2)
+    // * DRY RUN ([5, 3, 7, 2, 4, 6, 8], k = 2)
     //   inorder: 2 (count 1), 3 (count 2) -> 3
     //   reverse: 8 (1), 7 (2)             -> 7
     //
-    // COMPLEXITY: Time O(h + k), Space O(h).
+    // * COMPLEXITY: Time O(h + k), Space O(h).
     // =================================================================================
     static int[] kth(TreeNode root, int k) {
         int[] state = {0, -1};                       // {count, answer}
@@ -99,14 +99,14 @@ public class P359_KthSmallestLargestBST {
     }
 
     // =================================================================================
-    // APPROACH 3 — Morris inorder with a counter (O(1) space, k-th smallest)
+    // * APPROACH 3 — Morris inorder with a counter (O(1) space, k-th smallest)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For constant space, I use Morris inorder threading and count each visit. The k-th
-    //    visited value is the answer. I keep running to the end so all threads are removed
-    //    and the tree is restored. O(n) time, O(1) space. The k-th largest equals the
-    //    (n - k + 1)-th smallest."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For constant space, I use Morris inorder threading and count each visit. The k-th
+    // ?    visited value is the answer. I keep running to the end so all threads are removed
+    // ?    and the tree is restored. O(n) time, O(1) space. The k-th largest equals the
+    // ?    (n - k + 1)-th smallest."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int kthSmallestMorris(TreeNode root, int k) {
         int count = 0, ans = -1;

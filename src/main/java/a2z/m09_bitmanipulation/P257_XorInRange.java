@@ -32,11 +32,11 @@ package a2z.m09_bitmanipulation;
 public class P257_XorInRange {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: XOR every number in the range
+    // * APPROACH 1 — BRUTE: XOR every number in the range
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Loop from L to R XOR-ing everything: O(R - L)."
-    // DRY RUN (1..4): 1 -> 3 -> 0 -> 4
-    // COMPLEXITY: Time O(R - L), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Loop from L to R XOR-ing everything: O(R - L)."
+    // * DRY RUN (1..4): 1 -> 3 -> 0 -> 4
+    // * COMPLEXITY: Time O(R - L), Space O(1).
     // =================================================================================
     static long xorRangeBrute(long l, long r) {
         long x = 0;
@@ -45,20 +45,20 @@ public class P257_XorInRange {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: prefix XOR with the period-4 formula
+    // * APPROACH 2 — OPTIMAL: prefix XOR with the period-4 formula
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Like prefix sums, XOR(L..R) = XOR(1..R) ^ XOR(1..L-1), because the common part
-    //    1..L-1 cancels itself. XOR from 1 to n follows a cycle of 4 based on n mod 4: n,
-    //    1, n+1, 0. That's because each aligned block of four consecutive numbers XORs to
-    //    zero. So both prefixes are O(1), and the answer is O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Like prefix sums, XOR(L..R) = XOR(1..R) ^ XOR(1..L-1), because the common part
+    // ?    1..L-1 cancels itself. XOR from 1 to n follows a cycle of 4 based on n mod 4: n,
+    // ?    1, n+1, 0. That's because each aligned block of four consecutive numbers XORs to
+    // ?    zero. So both prefixes are O(1), and the answer is O(1)."
     //
-    // DRY RUN (L = 1, R = 4)
+    // * DRY RUN (L = 1, R = 4)
     //   f(4): 4 % 4 = 0 -> 4 ; f(0): 0 % 4 = 0 -> 0 ; 4 ^ 0 = 4
-    // DRY RUN (L = 3, R = 7): f(7) = 0 (7%4=3), f(2) = 3 (2%4=2 -> 2+1) -> 0 ^ 3 = 3
+    // * DRY RUN (L = 3, R = 7): f(7) = 0 (7%4=3), f(2) = 3 (2%4=2 -> 2+1) -> 0 ^ 3 = 3
     //   check: 3^4^5^6^7 = 3 ✓
     //
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static long xorRange(long l, long r) {
         return prefixXor(r) ^ prefixXor(l - 1);

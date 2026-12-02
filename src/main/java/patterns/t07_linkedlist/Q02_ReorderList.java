@@ -32,7 +32,7 @@ import java.util.List;
 public class Q02_ReorderList {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: array of nodes
+    // * APPROACH 1 — BRUTE: array of nodes
     // =================================================================================
     static void brute(ListNode head) {
         List<ListNode> nodes = new ArrayList<>();
@@ -48,7 +48,7 @@ public class Q02_ReorderList {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: stack gives the reverse order of the back half
+    // * APPROACH 2 — BETTER: stack gives the reverse order of the back half
     // =================================================================================
     static void better(ListNode head) {
         Deque<ListNode> st = new ArrayDeque<>();
@@ -65,17 +65,17 @@ public class Q02_ReorderList {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: split, reverse, merge
+    // * APPROACH 3 — OPTIMAL: split, reverse, merge
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "1) Find the FIRST middle with fast/slow so the first half is the longer one or
-    //       equal. 2) Cut after it and reverse the second half. 3) Interleave: take one
-    //       from the first, one from the reversed second, until the second runs out. All
-    //       O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "1) Find the FIRST middle with fast/slow so the first half is the longer one or
+    // ?       equal. 2) Cut after it and reverse the second half. 3) Interleave: take one
+    // ?       from the first, one from the reversed second, until the second runs out. All
+    // ?       O(n) time, O(1) space."
     //
-    // DRY RUN [1,2,3,4,5]: middle 3 -> halves [1,2,3] and [4,5] -> reversed [5,4]
+    // * DRY RUN [1,2,3,4,5]: middle 3 -> halves [1,2,3] and [4,5] -> reversed [5,4]
     //   merge: 1,5,2,4,3
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void optimal(ListNode head) {
         if (head == null || head.next == null) return;

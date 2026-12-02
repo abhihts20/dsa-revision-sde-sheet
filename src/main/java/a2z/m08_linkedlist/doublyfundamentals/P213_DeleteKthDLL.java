@@ -31,21 +31,21 @@ public class P213_DeleteKthDLL {
     }
 
     // =================================================================================
-    // APPROACH — locate the k-th node, then handle the 4 cases
+    // * APPROACH — locate the k-th node, then handle the 4 cases
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk to the k-th node. Then I look at its neighbours. If both are null, it's
-    //    the only node and the list becomes empty. If there's no previous node, it's the
-    //    head: the next node becomes the head and its prev is cleared. If there's no next
-    //    node, it's the tail: the previous node's next is cleared. Otherwise I connect
-    //    the previous and next nodes to each other. Finally I clear the removed node's
-    //    own pointers. O(k) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk to the k-th node. Then I look at its neighbours. If both are null, it's
+    // ?    the only node and the list becomes empty. If there's no previous node, it's the
+    // ?    head: the next node becomes the head and its prev is cleared. If there's no next
+    // ?    node, it's the tail: the previous node's next is cleared. Otherwise I connect
+    // ?    the previous and next nodes to each other. Finally I clear the removed node's
+    // ?    own pointers. O(k) time."
     //
-    // DRY RUN (7 <-> 3 <-> 5 <-> 1, k = 3)
+    // * DRY RUN (7 <-> 3 <-> 5 <-> 1, k = 3)
     //   target = 5, back = 3, front = 1 -> middle case -> 3.next = 1, 1.prev = 3
     //   -> 7 <-> 3 <-> 1
     //
-    // COMPLEXITY: Time O(k), Space O(1).
+    // * COMPLEXITY: Time O(k), Space O(1).
     // =================================================================================
     static Node deleteKth(Node head, int k) {
         Node target = head;

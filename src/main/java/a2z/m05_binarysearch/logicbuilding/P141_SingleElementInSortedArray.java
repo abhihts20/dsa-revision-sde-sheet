@@ -37,12 +37,12 @@ package a2z.m05_binarysearch.logicbuilding;
 public class P141_SingleElementInSortedArray {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: compare each element with its neighbours
+    // * APPROACH 1 — BRUTE: compare each element with its neighbours
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "An element is the single one if it differs from both neighbours (treating out of
-    //    bounds as different). One linear pass, O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "An element is the single one if it differs from both neighbours (treating out of
+    // ?    bounds as different). One linear pass, O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int singleLinear(int[] nums) {
         int n = nums.length;
@@ -55,13 +55,13 @@ public class P141_SingleElementInSortedArray {
     }
 
     // =================================================================================
-    // APPROACH 2 — XOR of everything
+    // * APPROACH 2 — XOR of everything
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "XOR cancels equal pairs, so XOR-ing all elements leaves the single one. O(n) and
-    //    O(1). Neat, but it doesn't use the sorted property, and we can do O(log n)."
-    // DRY RUN: 1^1^3^3^4^8^8 = 4
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "XOR cancels equal pairs, so XOR-ing all elements leaves the single one. O(n) and
+    // ?    O(1). Neat, but it doesn't use the sorted property, and we can do O(log n)."
+    // * DRY RUN: 1^1^3^3^4^8^8 = 4
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int singleXor(int[] nums) {
         int x = 0;
@@ -70,33 +70,33 @@ public class P141_SingleElementInSortedArray {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search on pair parity
+    // * APPROACH 3 — OPTIMAL: binary search on pair parity
     // =================================================================================
-    // INTUITION
-    //   Handle the edges first (single at index 0 or n-1), then search in [1, n-2] so
-    //   mid-1 and mid+1 always exist.
-    //     - If nums[mid] differs from both neighbours -> it's the answer.
-    //     - If (mid is even and nums[mid] == nums[mid+1]) or
-    //          (mid is odd  and nums[mid] == nums[mid-1])
-    //       -> pairs are still "normal" here -> we're LEFT of the single -> low = mid + 1.
-    //     - Otherwise we're RIGHT of the single -> high = mid - 1.
+    // ? INTUITION
+    // ?   Handle the edges first (single at index 0 or n-1), then search in [1, n-2] so
+    // ?   mid-1 and mid+1 always exist.
+    // ?     - If nums[mid] differs from both neighbours -> it's the answer.
+    // ?     - If (mid is even and nums[mid] == nums[mid+1]) or
+    // ?          (mid is odd  and nums[mid] == nums[mid-1])
+    // ?       -> pairs are still "normal" here -> we're LEFT of the single -> low = mid + 1.
+    // ?     - Otherwise we're RIGHT of the single -> high = mid - 1.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "In the part before the single element, each pair occupies (even, odd) indices.
-    //    After it, pairs are (odd, even). At mid, I check if nums[mid] is unequal to both
-    //    neighbours; if so, it's the answer. If mid is even and equals its right
-    //    neighbour, or mid is odd and equals its left neighbour, the pattern is still
-    //    normal, so the single element is to the right. Otherwise it's to the left. I
-    //    handle index 0 and n-1 separately so neighbours always exist. O(log n) time,
-    //    O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In the part before the single element, each pair occupies (even, odd) indices.
+    // ?    After it, pairs are (odd, even). At mid, I check if nums[mid] is unequal to both
+    // ?    neighbours; if so, it's the answer. If mid is even and equals its right
+    // ?    neighbour, or mid is odd and equals its left neighbour, the pattern is still
+    // ?    normal, so the single element is to the right. Otherwise it's to the left. I
+    // ?    handle index 0 and n-1 separately so neighbours always exist. O(log n) time,
+    // ?    O(1) space."
     //
-    // DRY RUN (nums = [1, 1, 3, 3, 4, 8, 8], n = 7)
+    // * DRY RUN (nums = [1, 1, 3, 3, 4, 8, 8], n = 7)
     //   edges: nums[0]==nums[1], nums[6]==nums[5] -> not at edges; search [1, 5]
     //   low high mid | neighbours          | pattern          | move
     //    1    5   3  | 3 == nums[2]=3      | odd & == left -> normal | low = 4
     //    4    5   4  | 4 != 3 and 4 != 8   | single found -> return 4
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int single(int[] nums) {
         int n = nums.length;

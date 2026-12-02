@@ -34,7 +34,7 @@ public class Q03_WordSearchII {
     static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: independent search per word
+    // * APPROACH 1 — BRUTE: independent search per word
     // =================================================================================
     static List<String> brute(char[][] b, String[] words) {
         TreeSet<String> res = new TreeSet<>();
@@ -59,18 +59,18 @@ public class Q03_WordSearchII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: trie-guided DFS
+    // * APPROACH 2 — OPTIMAL: trie-guided DFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Insert all words; each end node stores its word. From every cell, DFS while moving
-    //    in the trie: if the cell's letter has no trie child, stop (pruning). When a node
-    //    has a word, record it and null it out (no duplicates, and later visits skip it).
-    //    Mark the cell '#' during the DFS and restore it afterwards. Words sharing prefixes
-    //    share all the work."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Insert all words; each end node stores its word. From every cell, DFS while moving
+    // ?    in the trie: if the cell's letter has no trie child, stop (pruning). When a node
+    // ?    has a word, record it and null it out (no duplicates, and later visits skip it).
+    // ?    Mark the cell '#' during the DFS and restore it afterwards. Words sharing prefixes
+    // ?    share all the work."
     //
-    // DRY RUN: from (0,0) 'o' -> trie o -> a (0,1) -> t (1,1) -> h (2,1): "oath" recorded ;
+    // * DRY RUN: from (0,0) 'o' -> trie o -> a (0,1) -> t (1,1) -> h (2,1): "oath" recorded ;
     //   from (1,3) 'e' -> a -> t: "eat" recorded ; "pea" and "rain" are never completed
-    // COMPLEXITY: Time O(R*C * 3^L) worst case, Space O(sum of word lengths).
+    // * COMPLEXITY: Time O(R*C * 3^L) worst case, Space O(sum of word lengths).
     // =================================================================================
     static List<String> optimal(char[][] b, String[] words) {
         PatternGuide.Node root = new PatternGuide.Node();

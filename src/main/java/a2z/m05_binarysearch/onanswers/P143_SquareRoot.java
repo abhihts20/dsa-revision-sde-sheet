@@ -36,13 +36,13 @@ package a2z.m05_binarysearch.onanswers;
 public class P143_SquareRoot {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try x = 1, 2, 3 ... while x*x <= n
+    // * APPROACH 1 — BRUTE: try x = 1, 2, 3 ... while x*x <= n
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I try every x from 1 upward while x squared is at most n; the last such x is the
-    //    floor of the square root. That's O(sqrt n) iterations."
-    // DRY RUN (30): 1,2,3,4,5 ok ; 6*6=36 > 30 stop -> 5
-    // COMPLEXITY: Time O(√n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I try every x from 1 upward while x squared is at most n; the last such x is the
+    // ?    floor of the square root. That's O(sqrt n) iterations."
+    // * DRY RUN (30): 1,2,3,4,5 ok ; 6*6=36 > 30 stop -> 5
+    // * COMPLEXITY: Time O(√n), Space O(1).
     // =================================================================================
     static long sqrtLinear(long n) {
         long x = 0;
@@ -51,21 +51,21 @@ public class P143_SquareRoot {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the answer
+    // * APPROACH 2 — OPTIMAL: binary search on the answer
     // =================================================================================
-    // INTUITION
-    //   x*x <= n is true for small x and false beyond floor(sqrt n): a monotonic
-    //   predicate. Find the LAST x where it is true. Whenever mid*mid <= n, mid is a
-    //   valid answer: record it and try bigger. Otherwise try smaller.
+    // ? INTUITION
+    // ?   x*x <= n is true for small x and false beyond floor(sqrt n): a monotonic
+    // ?   predicate. Find the LAST x where it is true. Whenever mid*mid <= n, mid is a
+    // ?   valid answer: record it and try bigger. Otherwise try smaller.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The answer is between 1 and n, and the condition 'x squared is at most n' is
-    //    true up to some point and false after. So I binary search on x. If mid squared is
-    //    at most n, mid is a possible answer, so I store it and search the right half for
-    //    a larger one; otherwise I search the left half. I compute mid squared in long to
-    //    avoid overflow. O(log n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The answer is between 1 and n, and the condition 'x squared is at most n' is
+    // ?    true up to some point and false after. So I binary search on x. If mid squared is
+    // ?    at most n, mid is a possible answer, so I store it and search the right half for
+    // ?    a larger one; otherwise I search the left half. I compute mid squared in long to
+    // ?    avoid overflow. O(log n) time, O(1) space."
     //
-    // DRY RUN (n = 30)                            ans = 0
+    // * DRY RUN (n = 30)                            ans = 0
     //   low high mid | mid^2 | <= 30? | action
     //    1   30  15  |  225  |  no    | high = 14
     //    1   14   7  |   49  |  no    | high = 6
@@ -74,7 +74,7 @@ public class P143_SquareRoot {
     //    6    6   6  |   36  |  no    | high = 5
     //   return 5
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static long sqrtBinary(long n) {
         long low = 1, high = n, ans = 0;
@@ -91,13 +91,13 @@ public class P143_SquareRoot {
     }
 
     // =================================================================================
-    // APPROACH 3 — Newton's method (bonus talking point)
+    // * APPROACH 3 — Newton's method (bonus talking point)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Newton's iteration x = (x + n/x) / 2 converges quadratically to sqrt(n). With
-    //    integer division, starting from x = n, it decreases until x*x <= n. Very fast in
-    //    practice."
-    // COMPLEXITY: Time ~O(log n) iterations worst, much faster near the root. Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Newton's iteration x = (x + n/x) / 2 converges quadratically to sqrt(n). With
+    // ?    integer division, starting from x = n, it decreases until x*x <= n. Very fast in
+    // ?    practice."
+    // * COMPLEXITY: Time ~O(log n) iterations worst, much faster near the root. Space O(1).
     // =================================================================================
     static long sqrtNewton(long n) {
         if (n < 2) return n;

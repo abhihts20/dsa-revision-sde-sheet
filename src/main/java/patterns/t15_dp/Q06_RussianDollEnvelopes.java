@@ -29,7 +29,7 @@ import java.util.Arrays;
 public class Q06_RussianDollEnvelopes {
 
     // =================================================================================
-    // APPROACH 1 — sort by width, quadratic LIS with a 2D check
+    // * APPROACH 1 — sort by width, quadratic LIS with a 2D check
     // =================================================================================
     static int quadratic(int[][] env) {
         int[][] e = env.clone();
@@ -45,17 +45,17 @@ public class Q06_RussianDollEnvelopes {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort by width ascending, and for ties by height DESCENDING. Now I only need the
-    //    longest STRICTLY increasing subsequence of heights, using patience sorting with
-    //    binary search. The descending tie-break stops two same-width envelopes from both
-    //    appearing in an increasing run. O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort by width ascending, and for ties by height DESCENDING. Now I only need the
+    // ?    longest STRICTLY increasing subsequence of heights, using patience sorting with
+    // ?    binary search. The descending tie-break stops two same-width envelopes from both
+    // ?    appearing in an increasing run. O(n log n)."
     //
-    // DRY RUN: sorted [[2,3],[5,4],[6,7],[6,4]] -> heights [3,4,7,4]
+    // * DRY RUN: sorted [[2,3],[5,4],[6,7],[6,4]] -> heights [3,4,7,4]
     //   tails: [3] -> [3,4] -> [3,4,7] -> 4 replaces 4 -> length 3
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int optimal(int[][] env) {
         int[][] e = env.clone();

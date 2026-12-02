@@ -32,7 +32,7 @@ import java.util.PriorityQueue;
 public class Q01_FindKClosestElements {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort by (distance, value)
+    // * APPROACH 1 — BRUTE: sort by (distance, value)
     // =================================================================================
     static List<Integer> brute(int[] a, int k, int x) {
         List<Integer> list = new ArrayList<>();
@@ -44,11 +44,11 @@ public class Q01_FindKClosestElements {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: shrink the window from [0, n) by discarding the worse end
+    // * APPROACH 2 — BETTER: shrink the window from [0, n) by discarding the worse end
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Start with the whole array. While it's longer than k,
-    //   drop whichever end is farther from x (on a tie, drop the right, keeping the smaller
-    //   value). O(n - k)."
+    // ? INTERVIEW SCRIPT (say this): "Start with the whole array. While it's longer than k,
+    // ?   drop whichever end is farther from x (on a tie, drop the right, keeping the smaller
+    // ?   value). O(n - k)."
     // =================================================================================
     static List<Integer> better(int[] a, int k, int x) {
         int l = 0, r = a.length - 1;
@@ -70,18 +70,18 @@ public class Q01_FindKClosestElements {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search the window start in [0, n-k]
+    // * APPROACH 3 — OPTIMAL: binary search the window start in [0, n-k]
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Candidates for the start are 0..n-k. At mid, compare a[mid] (the leftmost of the
-    //    window) with a[mid+k] (the element just outside on the right). If x - a[mid] >
-    //    a[mid+k] - x, then a[mid+k] is strictly closer, so every start <= mid is worse:
-    //    lo = mid + 1. Otherwise the start is <= mid: hi = mid. Using the signed differences
-    //    (not abs) handles x lying outside the window correctly. O(log(n-k) + k)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Candidates for the start are 0..n-k. At mid, compare a[mid] (the leftmost of the
+    // ?    window) with a[mid+k] (the element just outside on the right). If x - a[mid] >
+    // ?    a[mid+k] - x, then a[mid+k] is strictly closer, so every start <= mid is worse:
+    // ?    lo = mid + 1. Otherwise the start is <= mid: hi = mid. Using the signed differences
+    // ?    (not abs) handles x lying outside the window correctly. O(log(n-k) + k)."
     //
-    // DRY RUN ([1,2,3,4,5], k=4, x=3): lo 0, hi 1 ; mid 0: x-a0 = 2 > a4-x = 2? no -> hi 0
+    // * DRY RUN ([1,2,3,4,5], k=4, x=3): lo 0, hi 1 ; mid 0: x-a0 = 2 > a4-x = 2? no -> hi 0
     //   -> start 0 -> [1,2,3,4]
-    // COMPLEXITY: Time O(log(n-k) + k), Space O(1).
+    // * COMPLEXITY: Time O(log(n-k) + k), Space O(1).
     // =================================================================================
     static List<Integer> optimal(int[] a, int k, int x) {
         int lo = 0, hi = a.length - k;

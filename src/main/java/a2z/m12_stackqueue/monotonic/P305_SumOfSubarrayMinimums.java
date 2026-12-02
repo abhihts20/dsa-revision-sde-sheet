@@ -38,12 +38,12 @@ public class P305_SumOfSubarrayMinimums {
     static final long MOD = 1_000_000_007L;
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every subarray with a running minimum
+    // * APPROACH 1 — BRUTE: every subarray with a running minimum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start i, I extend the end j, update the running minimum, and add it to
-    //    the total. O(n^2), too slow for n = 3 * 10^4."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start i, I extend the end j, update the running minimum, and add it to
+    // ?    the total. O(n^2), too slow for n = 3 * 10^4."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static long sumBrute(int[] arr) {
         long total = 0;
@@ -58,18 +58,18 @@ public class P305_SumOfSubarrayMinimums {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: contribution of each element via monotonic stacks
+    // * APPROACH 2 — OPTIMAL: contribution of each element via monotonic stacks
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Instead of enumerating subarrays, I ask: in how many subarrays is arr[i] the
-    //    minimum? It's the minimum of any subarray that starts after the previous smaller
-    //    element and ends before the next smaller element. If the previous smaller is at p
-    //    and the next smaller-or-equal is at q, there are (i - p) choices of start and
-    //    (q - i) choices of end. Using < on one side and <= on the other avoids
-    //    double-counting equal values. I find p and q for all i with monotonic stacks in
-    //    O(n), then sum arr[i] * (i - p) * (q - i) modulo 1e9+7."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Instead of enumerating subarrays, I ask: in how many subarrays is arr[i] the
+    // ?    minimum? It's the minimum of any subarray that starts after the previous smaller
+    // ?    element and ends before the next smaller element. If the previous smaller is at p
+    // ?    and the next smaller-or-equal is at q, there are (i - p) choices of start and
+    // ?    (q - i) choices of end. Using < on one side and <= on the other avoids
+    // ?    double-counting equal values. I find p and q for all i with monotonic stacks in
+    // ?    O(n), then sum arr[i] * (i - p) * (q - i) modulo 1e9+7."
     //
-    // DRY RUN ([3, 1, 2, 4])
+    // * DRY RUN ([3, 1, 2, 4])
     //   i | val | prev smaller p | next smaller-or-equal q | count (i-p)*(q-i) | contribution
     //   0 |  3  |      -1        |          1              |   1 * 1 = 1       |   3
     //   1 |  1  |      -1        |          4 (none)       |   2 * 3 = 6       |   6
@@ -77,7 +77,7 @@ public class P305_SumOfSubarrayMinimums {
     //   3 |  4  |       2        |          4              |   1 * 1 = 1       |   4
     //   total = 3 + 6 + 4 + 4 = 17
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static long sumSubarrayMins(int[] arr) {
         int n = arr.length;

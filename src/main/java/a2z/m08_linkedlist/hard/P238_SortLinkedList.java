@@ -41,12 +41,12 @@ public class P238_SortLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: values to an array, sort, rewrite
+    // * APPROACH 1 — BRUTE: values to an array, sort, rewrite
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I copy all values into a list, sort it with the library sort, and overwrite the
-    //    nodes in order. O(n log n) time and O(n) extra space."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I copy all values into a list, sort it with the library sort, and overwrite the
+    // ?    nodes in order. O(n log n) time and O(n) extra space."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static Node sortBrute(Node head) {
         List<Integer> vals = new ArrayList<>();
@@ -58,23 +58,23 @@ public class P238_SortLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: merge sort on the linked list
+    // * APPROACH 2 — OPTIMAL: merge sort on the linked list
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Merge sort is ideal for lists. If the list has zero or one node, it's sorted.
-    //    Otherwise I find the middle with slow and fast pointers, using the first middle,
-    //    and cut the list into two halves. I recursively sort each half and merge the two
-    //    sorted halves with the standard dummy-node merge. The recursion is log n deep and
-    //    each level does O(n) merging: O(n log n) time with O(log n) stack space, and no
-    //    arrays."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Merge sort is ideal for lists. If the list has zero or one node, it's sorted.
+    // ?    Otherwise I find the middle with slow and fast pointers, using the first middle,
+    // ?    and cut the list into two halves. I recursively sort each half and merge the two
+    // ?    sorted halves with the standard dummy-node merge. The recursion is log n deep and
+    // ?    each level does O(n) merging: O(n log n) time with O(log n) stack space, and no
+    // ?    arrays."
     //
-    // DRY RUN (4 -> 2 -> 1 -> 3)
+    // * DRY RUN (4 -> 2 -> 1 -> 3)
     //   split -> [4, 2] and [1, 3]
     //   [4, 2] -> [4] [2] -> merge -> [2, 4]
     //   [1, 3] -> [1] [3] -> merge -> [1, 3]
     //   merge [2, 4] & [1, 3] -> 1 -> 2 -> 3 -> 4
     //
-    // COMPLEXITY: Time O(n log n), Space O(log n) recursion.
+    // * COMPLEXITY: Time O(n log n), Space O(log n) recursion.
     // =================================================================================
     static Node sortList(Node head) {
         if (head == null || head.next == null) return head;

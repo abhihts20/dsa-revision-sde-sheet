@@ -28,18 +28,18 @@ public class P205_InsertBeforeValueX {
     }
 
     // =================================================================================
-    // APPROACH 1 — Look-ahead walk
+    // * APPROACH 1 — Look-ahead walk
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the head has value X, the new node becomes the head. Otherwise I walk temp while
-    //    temp.next exists, and when temp.next.val equals X, I splice the new node between
-    //    temp and temp.next. If X isn't found, nothing changes. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the head has value X, the new node becomes the head. Otherwise I walk temp while
+    // ?    temp.next exists, and when temp.next.val equals X, I splice the new node between
+    // ?    temp and temp.next. If X isn't found, nothing changes. O(n)."
     //
-    // DRY RUN (3 -> 8 -> 5, X = 5, val = 4)
+    // * DRY RUN (3 -> 8 -> 5, X = 5, val = 4)
     //   temp=3: next is 8 ; temp=8: next is 5 == X -> new(4).next = 5 ; 8.next = 4
     //   -> 3 -> 8 -> 4 -> 5
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node insertBefore(Node head, int x, int val) {
         if (head == null) return null;
@@ -62,12 +62,12 @@ public class P205_InsertBeforeValueX {
     }
 
     // =================================================================================
-    // APPROACH 2 — Dummy node
+    // * APPROACH 2 — Dummy node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With a dummy node, the head case disappears: walk prev from the dummy until
-    //    prev.next holds X, splice, and return dummy.next."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With a dummy node, the head case disappears: walk prev from the dummy until
+    // ?    prev.next holds X, splice, and return dummy.next."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node insertBeforeDummy(Node head, int x, int val) {
         Node dummy = new Node(0);

@@ -48,18 +48,18 @@ import java.util.Set;
 public class P113_FourSum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: four nested loops + Set of sorted quadruplets
+    // * APPROACH 1 — BRUTE FORCE: four nested loops + Set of sorted quadruplets
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The brute force tries every i < j < k < l, adds the four values as a long to
-    //    avoid overflow, and if the sum matches, sorts the quadruplet and puts it in a
-    //    HashSet to remove duplicates. That's O(n^4). As in 3-Sum, the last loop is just
-    //    a lookup for one specific value, which hashing can do in O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The brute force tries every i < j < k < l, adds the four values as a long to
+    // ?    avoid overflow, and if the sum matches, sorts the quadruplet and puts it in a
+    // ?    HashSet to remove duplicates. That's O(n^4). As in 3-Sum, the last loop is just
+    // ?    a lookup for one specific value, which hashing can do in O(1)."
     //
-    // DRY RUN ([2,2,2,2,2], 8): every choice of 4 indices sums to 8, and all sort to
+    // * DRY RUN ([2,2,2,2,2], 8): every choice of 4 indices sums to 8, and all sort to
     //   [2,2,2,2], so the set keeps one copy.
     //
-    // COMPLEXITY: Time O(n^4), Space O(#unique quadruplets).
+    // * COMPLEXITY: Time O(n^4), Space O(#unique quadruplets).
     // =================================================================================
     static List<List<Integer>> fourSumBrute(int[] nums, int target) {
         Set<List<Integer>> set = new HashSet<>();
@@ -79,21 +79,21 @@ public class P113_FourSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: fix i, j, k and look up the 4th value in a HashSet
+    // * APPROACH 2 — BETTER: fix i, j, k and look up the 4th value in a HashSet
     // =================================================================================
-    // INTUITION
-    //   For fixed i < j and a moving k, the 4th value must be target - (a[i]+a[j]+a[k]).
-    //   Keep a HashSet of the values strictly between j and k. Same trick as 3-Sum's
-    //   hashing approach, one level deeper.
+    // ? INTUITION
+    // ?   For fixed i < j and a moving k, the 4th value must be target - (a[i]+a[j]+a[k]).
+    // ?   Keep a HashSet of the values strictly between j and k. Same trick as 3-Sum's
+    // ?   hashing approach, one level deeper.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll fix i and j, then sweep k. For each k the missing value is
-    //    target - nums[i] - nums[j] - nums[k]. A hash set of the elements between j and
-    //    k tells me in O(1) whether it exists at another index. Then I add nums[k] to the
-    //    set. That's O(n^3) time, but I still need a set for uniqueness plus O(n) extra
-    //    space. Sorting removes both."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll fix i and j, then sweep k. For each k the missing value is
+    // ?    target - nums[i] - nums[j] - nums[k]. A hash set of the elements between j and
+    // ?    k tells me in O(1) whether it exists at another index. Then I add nums[k] to the
+    // ?    set. That's O(n^3) time, but I still need a set for uniqueness plus O(n) extra
+    // ?    space. Sorting removes both."
     //
-    // COMPLEXITY: Time O(n^3), Space O(n) + O(#quads).
+    // * COMPLEXITY: Time O(n^3), Space O(n) + O(#quads).
     // =================================================================================
     static List<List<Integer>> fourSumHash(int[] nums, int target) {
         Set<List<Integer>> set = new HashSet<>();
@@ -116,25 +116,25 @@ public class P113_FourSum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: sort, fix i and j, two pointers for k and l
+    // * APPROACH 3 — OPTIMAL: sort, fix i and j, two pointers for k and l
     // =================================================================================
-    // INTUITION
-    //   After sorting:
-    //     - loop i over first elements, skipping a value equal to the previous i;
-    //     - loop j > i over second elements, skipping a value equal to the previous j
-    //       (only when j > i+1, so the very first j is always allowed);
-    //     - two pointers k = j+1, l = n-1: sum too small -> k++, too big -> l--, equal ->
-    //       record, then move k and l past duplicates.
+    // ? INTUITION
+    // ?   After sorting:
+    // ?     - loop i over first elements, skipping a value equal to the previous i;
+    // ?     - loop j > i over second elements, skipping a value equal to the previous j
+    // ?       (only when j > i+1, so the very first j is always allowed);
+    // ?     - two pointers k = j+1, l = n-1: sum too small -> k++, too big -> l--, equal ->
+    // ?       record, then move k and l past duplicates.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort the array and fix the first two elements with two loops. For the
-    //    remaining two I use the sorted two-pointer technique. I compute the sum as a
-    //    long to avoid overflow. To avoid duplicate quadruplets I skip any i or j whose
-    //    value equals the previous one at the same level, and after a match I move k
-    //    and l past equal values. Sorting is O(n log n), and the loops plus two
-    //    pointers are O(n^3). No hash set needed, so extra space is O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort the array and fix the first two elements with two loops. For the
+    // ?    remaining two I use the sorted two-pointer technique. I compute the sum as a
+    // ?    long to avoid overflow. To avoid duplicate quadruplets I skip any i or j whose
+    // ?    value equals the previous one at the same level, and after a match I move k
+    // ?    and l past equal values. Sorting is O(n log n), and the loops plus two
+    // ?    pointers are O(n^3). No hash set needed, so extra space is O(1)."
     //
-    // DRY RUN  (nums = [1, 0, -1, 0, -2, 2], target = 0)
+    // * DRY RUN  (nums = [1, 0, -1, 0, -2, 2], target = 0)
     //   sorted a = [-2, -1, 0, 0, 1, 2]
     //   i=0 (-2):
     //     j=1 (-1): k=2,l=5: -2-1+0+2=-1 <0 k++ ; k=3: -1 k++ ; k=4: -2-1+1+2=0 ✓ [-2,-1,1,2]
@@ -147,7 +147,7 @@ public class P113_FourSum {
     //   i=2 (0), i=3 dupe skip, ... no more
     //   Result: [[-2,-1,1,2], [-2,0,0,2], [-1,0,0,1]]
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n^3).
     //   Space: O(1) extra (besides the output).
     // =================================================================================

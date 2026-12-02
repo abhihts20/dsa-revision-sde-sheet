@@ -26,12 +26,12 @@ import java.util.Deque;
 public class P303_NextGreaterElementII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: scan up to n-1 positions clockwise
+    // * APPROACH 1 — BRUTE: scan up to n-1 positions clockwise
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each i, I check the next n - 1 positions using (i + k) % n to wrap around, and
-    //    take the first greater value. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each i, I check the next n - 1 positions using (i + k) % n to wrap around, and
+    // ?    take the first greater value. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int[] ngeCircularBrute(int[] arr) {
         int n = arr.length;
@@ -47,16 +47,16 @@ public class P303_NextGreaterElementII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: monotonic stack over a virtual doubled array
+    // * APPROACH 2 — OPTIMAL: monotonic stack over a virtual doubled array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I pretend the array is concatenated with itself and run the standard
-    //    next-greater-element stack from index 2n-1 down to 0, accessing arr[i % n]. While
-    //    i >= n, I'm just preloading the stack with elements that will be 'to the right'
-    //    after wrapping. For i < n, I record the answer. Each index of the doubled array is
-    //    pushed and popped at most once: O(2n) = O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I pretend the array is concatenated with itself and run the standard
+    // ?    next-greater-element stack from index 2n-1 down to 0, accessing arr[i % n]. While
+    // ?    i >= n, I'm just preloading the stack with elements that will be 'to the right'
+    // ?    after wrapping. For i < n, I record the answer. Each index of the doubled array is
+    // ?    pushed and popped at most once: O(2n) = O(n)."
     //
-    // DRY RUN ([1, 2, 1], n = 3), i from 5 to 0
+    // * DRY RUN ([1, 2, 1], n = 3), i from 5 to 0
     //   i=5 (1): stack [] -> push 1               [1]
     //   i=4 (2): pop 1 -> push 2                  [2]
     //   i=3 (1): push 1                           [2,1]
@@ -65,7 +65,7 @@ public class P303_NextGreaterElementII {
     //   i=0 (1): ans[0] = 2                        [2,1]
     //   -> [2, -1, 2]
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] nextGreaterCircular(int[] arr) {
         int n = arr.length;

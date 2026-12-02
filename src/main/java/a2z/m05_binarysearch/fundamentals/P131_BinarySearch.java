@@ -36,12 +36,12 @@ package a2z.m05_binarysearch.fundamentals;
 public class P131_BinarySearch {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear search
+    // * APPROACH 1 — BRUTE: linear search
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Ignoring sortedness, I can scan left to right: O(n). The sorted order lets me do
-    //    much better."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Ignoring sortedness, I can scan left to right: O(n). The sorted order lets me do
+    // ?    much better."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int linearSearch(int[] nums, int target) {
         for (int i = 0; i < nums.length; i++) {
@@ -51,32 +51,32 @@ public class P131_BinarySearch {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: iterative binary search
+    // * APPROACH 2 — OPTIMAL: iterative binary search
     // =================================================================================
-    // INTUITION
-    //   Compare target with the middle element:
-    //     equal   -> found
-    //     target > nums[mid] -> everything at or left of mid is too small -> low = mid + 1
-    //     target < nums[mid] -> everything at or right of mid is too big   -> high = mid - 1
-    //   When low > high, the range is empty: not present.
+    // ? INTUITION
+    // ?   Compare target with the middle element:
+    // ?     equal   -> found
+    // ?     target > nums[mid] -> everything at or left of mid is too small -> low = mid + 1
+    // ?     target < nums[mid] -> everything at or right of mid is too big   -> high = mid - 1
+    // ?   When low > high, the range is empty: not present.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Since the array is sorted, I keep a search range [low, high]. I look at the middle
-    //    element. If it equals the target, I return mid. If the target is bigger, the
-    //    answer can only be to the right, so low = mid + 1. If it's smaller, high = mid -
-    //    1. I compute mid as low + (high - low) / 2 to avoid overflow. When low passes
-    //    high, the target isn't there. Each step halves the range, so it's O(log n) time
-    //    and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since the array is sorted, I keep a search range [low, high]. I look at the middle
+    // ?    element. If it equals the target, I return mid. If the target is bigger, the
+    // ?    answer can only be to the right, so low = mid + 1. If it's smaller, high = mid -
+    // ?    1. I compute mid as low + (high - low) / 2 to avoid overflow. When low passes
+    // ?    high, the target isn't there. Each step halves the range, so it's O(log n) time
+    // ?    and O(1) space."
     //
-    // DRY RUN (nums = [2, 5, 8, 12, 16], target = 12)
+    // * DRY RUN (nums = [2, 5, 8, 12, 16], target = 12)
     //   low high mid | nums[mid] | action
     //    0    4   2  |    8      | 12 > 8  -> low = 3
     //    3    4   3  |   12      | found -> return 3
     //
-    // DRY RUN (target = 6): (0,4,2) 8 > 6 -> high=1 ; (0,1,0) 2 < 6 -> low=1 ;
+    // * DRY RUN (target = 6): (0,4,2) 8 > 6 -> high=1 ; (0,1,0) 2 < 6 -> low=1 ;
     //   (1,1,1) 5 < 6 -> low=2 ; low > high -> -1
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int binarySearch(int[] nums, int target) {
         int low = 0, high = nums.length - 1;
@@ -90,13 +90,13 @@ public class P131_BinarySearch {
     }
 
     // =================================================================================
-    // APPROACH 3 — Recursive binary search (same logic, O(log n) stack)
+    // * APPROACH 3 — Recursive binary search (same logic, O(log n) stack)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The recursive version takes the range as parameters. The base case is an empty
-    //    range. Otherwise it compares with mid and recurses into one half. Same O(log n)
-    //    time, but O(log n) stack space, so the iterative one is preferred."
-    // COMPLEXITY: Time O(log n), Space O(log n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The recursive version takes the range as parameters. The base case is an empty
+    // ?    range. Otherwise it compares with mid and recurses into one half. Same O(log n)
+    // ?    time, but O(log n) stack space, so the iterative one is preferred."
+    // * COMPLEXITY: Time O(log n), Space O(log n).
     // =================================================================================
     static int binarySearchRecursive(int[] nums, int low, int high, int target) {
         if (low > high) return -1;                   // empty range

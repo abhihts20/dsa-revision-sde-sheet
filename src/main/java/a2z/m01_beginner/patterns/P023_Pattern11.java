@@ -23,20 +23,20 @@ package a2z.m01_beginner.patterns;
 public class P023_Pattern11 {
 
     // =================================================================================
-    // APPROACH 1 — Decide the start bit per row, then toggle
+    // * APPROACH 1 — Decide the start bit per row, then toggle
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "It's a right triangle of bits. Odd rows start with 1, even rows start with 0, and
-    //    inside a row the bit alternates. So for each row I set the starting value from
-    //    the row's parity and flip it with v = 1 - v after printing each cell. O(n^2)
-    //    time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "It's a right triangle of bits. Odd rows start with 1, even rows start with 0, and
+    // ?    inside a row the bit alternates. So for each row I set the starting value from
+    // ?    the row's parity and flip it with v = 1 - v after printing each cell. O(n^2)
+    // ?    time, O(1) space."
     //
-    // DRY RUN (n = 3)
+    // * DRY RUN (n = 3)
     //   i=1: v=1 -> "1"
     //   i=2: v=0 -> 0, flip -> 1 => "0 1"
     //   i=3: v=1 -> 1, 0, 1      => "1 0 1"
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printToggle(int n) {
         for (int i = 1; i <= n; i++) {
@@ -50,14 +50,14 @@ public class P023_Pattern11 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Closed formula: (i + j) % 2 == 0 -> 1
+    // * APPROACH 2 — Closed formula: (i + j) % 2 == 0 -> 1
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "There's also a direct formula: like a chessboard, cell (i, j) is 1 when i + j is
-    //    even. Row 2, column 1 gives 3, which is odd, so 0, matching the pattern. No
-    //    state is needed between cells."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There's also a direct formula: like a chessboard, cell (i, j) is 1 when i + j is
+    // ?    even. Row 2, column 1 gives 3, which is odd, so 0, matching the pattern. No
+    // ?    state is needed between cells."
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printFormula(int n) {
         for (int i = 1; i <= n; i++) {

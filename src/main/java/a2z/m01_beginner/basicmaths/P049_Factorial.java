@@ -30,15 +30,15 @@ import java.math.BigInteger;
 public class P049_Factorial {
 
     // =================================================================================
-    // APPROACH 1 — Recursion: n! = n * (n-1)!
+    // * APPROACH 1 — Recursion: n! = n * (n-1)!
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Factorial is defined recursively: n! = n * (n-1)!, with 0! = 1! = 1 as the base
-    //    case. That maps directly to a recursive function. It's O(n) time, but each call
-    //    sits on the stack, so O(n) space and a stack overflow risk for huge n."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Factorial is defined recursively: n! = n * (n-1)!, with 0! = 1! = 1 as the base
+    // ?    case. That maps directly to a recursive function. It's O(n) time, but each call
+    // ?    sits on the stack, so O(n) space and a stack overflow risk for huge n."
     //
-    // DRY RUN (5): f(5)=5*f(4)=5*4*f(3)=...=5*4*3*2*f(1)=120
-    // COMPLEXITY: Time O(n), Space O(n) stack.
+    // * DRY RUN (5): f(5)=5*f(4)=5*4*f(3)=...=5*4*3*2*f(1)=120
+    // * COMPLEXITY: Time O(n), Space O(n) stack.
     // =================================================================================
     static long factorialRecursive(int n) {
         if (n <= 1) return 1;                       // base case: 0! = 1! = 1
@@ -46,20 +46,20 @@ public class P049_Factorial {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: iterative product
+    // * APPROACH 2 — OPTIMAL: iterative product
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively, I keep result = 1 and multiply by 2, 3, up to n. After multiplying
-    //    by i, result equals i!. O(n) time, O(1) space. A long is exact up to 20!."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively, I keep result = 1 and multiply by 2, 3, up to n. After multiplying
+    // ?    by i, result equals i!. O(n) time, O(1) space. A long is exact up to 20!."
     //
-    // DRY RUN (5)
+    // * DRY RUN (5)
     //   i | result
     //   2 | 2
     //   3 | 6
     //   4 | 24
     //   5 | 120
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long factorialIterative(int n) {
         long result = 1;                            // 0! = 1
@@ -70,14 +70,14 @@ public class P049_Factorial {
     }
 
     // =================================================================================
-    // APPROACH 3 — BigInteger (follow-up: "what if n = 100?")
+    // * APPROACH 3 — BigInteger (follow-up: "what if n = 100?")
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If n is large, the result doesn't fit in any primitive type; 100! has 158
-    //    digits. In Java I'd use BigInteger with the same loop. If the problem asks for
-    //    the answer modulo 1e9+7, I'd take result = result * i % MOD each step instead."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If n is large, the result doesn't fit in any primitive type; 100! has 158
+    // ?    digits. In Java I'd use BigInteger with the same loop. If the problem asks for
+    // ?    the answer modulo 1e9+7, I'd take result = result * i % MOD each step instead."
     //
-    // COMPLEXITY: Time O(n * cost of multiplying big numbers), Space O(number of digits).
+    // * COMPLEXITY: Time O(n * cost of multiplying big numbers), Space O(number of digits).
     // =================================================================================
     static BigInteger factorialBig(int n) {
         BigInteger r = BigInteger.ONE;

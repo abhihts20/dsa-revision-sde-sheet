@@ -29,12 +29,12 @@ package a2z.m05_binarysearch.onanswers;
 public class P145_SmallestDivisor {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every divisor from 1 upward
+    // * APPROACH 1 — BRUTE: try every divisor from 1 upward
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I try d = 1, 2, ... up to max(nums), compute the sum of ceilings, and return the
-    //    first d whose sum is within the limit. That's O(max * n)."
-    // COMPLEXITY: Time O(max * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I try d = 1, 2, ... up to max(nums), compute the sum of ceilings, and return the
+    // ?    first d whose sum is within the limit. That's O(max * n)."
+    // * COMPLEXITY: Time O(max * n), Space O(1).
     // =================================================================================
     static int smallestDivisorLinear(int[] nums, int limit) {
         int max = 0;
@@ -46,19 +46,19 @@ public class P145_SmallestDivisor {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the divisor
+    // * APPROACH 2 — OPTIMAL: binary search on the divisor
     // =================================================================================
-    // INTUITION
-    //   sumOfCeil(d) is non-increasing in d. So once some d satisfies the limit, all larger
-    //   d do too. Find the smallest such d: on success record and go LEFT.
+    // ? INTUITION
+    // ?   sumOfCeil(d) is non-increasing in d. So once some d satisfies the limit, all larger
+    // ?   d do too. Find the smallest such d: on success record and go LEFT.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The divisor's range is 1 to max(nums). The bigger the divisor, the smaller the
-    //    sum, so the condition 'sum <= limit' is monotonic. I binary search: if mid
-    //    satisfies it, it's a candidate and I try smaller divisors; if not, I need a bigger
-    //    divisor. Each check is O(n), so O(n log max) overall."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The divisor's range is 1 to max(nums). The bigger the divisor, the smaller the
+    // ?    sum, so the condition 'sum <= limit' is monotonic. I binary search: if mid
+    // ?    satisfies it, it's a candidate and I try smaller divisors; if not, I need a bigger
+    // ?    divisor. Each check is O(n), so O(n log max) overall."
     //
-    // DRY RUN (nums = [1, 2, 5, 9], limit = 6)       ans = -1
+    // * DRY RUN (nums = [1, 2, 5, 9], limit = 6)       ans = -1
     //   low high mid | sum of ceil               | <= 6? | action
     //    1    9   5  | 1+1+1+2 = 5               | yes   | ans=5, high=4
     //    1    4   2  | 1+1+3+5 = 10              | no    | low=3
@@ -66,7 +66,7 @@ public class P145_SmallestDivisor {
     //    4    4   4  | 1+1+2+3 = 7               | no    | low=5
     //   return 5
     //
-    // COMPLEXITY: Time O(n log max), Space O(1).
+    // * COMPLEXITY: Time O(n log max), Space O(1).
     // =================================================================================
     static int smallestDivisor(int[] nums, int limit) {
         if (nums.length > limit) return -1;          // even d = max gives sum n > limit

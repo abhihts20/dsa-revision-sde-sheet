@@ -34,15 +34,15 @@ import java.util.TreeSet;
 public class P100_UnionOfSortedArrays {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: TreeSet (ordered set)
+    // * APPROACH 1 — BRUTE: TreeSet (ordered set)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Insert every element of both arrays into a TreeSet, which keeps elements
-    //    unique and sorted, then convert to a list. Each insertion is O(log), so the
-    //    total is O((n+m) log(n+m)). It doesn't use the fact that the inputs are sorted."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Insert every element of both arrays into a TreeSet, which keeps elements
+    // ?    unique and sorted, then convert to a list. Each insertion is O(log), so the
+    // ?    total is O((n+m) log(n+m)). It doesn't use the fact that the inputs are sorted."
     //
-    // DRY RUN: insert 1,3,5,2,3,6 -> {1,2,3,5,6}
-    // COMPLEXITY: Time O((n+m) log(n+m)), Space O(n+m).
+    // * DRY RUN: insert 1,3,5,2,3,6 -> {1,2,3,5,6}
+    // * COMPLEXITY: Time O((n+m) log(n+m)), Space O(n+m).
     // =================================================================================
     static List<Integer> unionSet(int[] a, int[] b) {
         TreeSet<Integer> set = new TreeSet<>();     // sorted + distinct
@@ -52,23 +52,23 @@ public class P100_UnionOfSortedArrays {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two-pointer merge, skipping duplicates
+    // * APPROACH 2 — OPTIMAL: two-pointer merge, skipping duplicates
     // =================================================================================
-    // INTUITION
-    //   Compare the current heads a[i] and b[j]; the smaller (or either, if equal)
-    //   is the next value in sorted order. Append it only if it isn't equal to the last
-    //   appended value. When one array is exhausted, drain the other with the same check.
+    // ? INTUITION
+    // ?   Compare the current heads a[i] and b[j]; the smaller (or either, if equal)
+    // ?   is the next value in sorted order. Append it only if it isn't equal to the last
+    // ?   appended value. When one array is exhausted, drain the other with the same check.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Both arrays are sorted, so I can merge them like in merge sort with pointers i
-    //    and j. At each step I take the smaller head and advance that pointer. On a tie
-    //    I take from the first array; the equal element in the second array will be
-    //    skipped later by the duplicate check. Before appending, I check it's different
-    //    from the last element in my result, which removes duplicates both within and
-    //    across arrays. Then I drain whichever array still has elements. O(n+m) time and
-    //    O(1) extra space apart from the output."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Both arrays are sorted, so I can merge them like in merge sort with pointers i
+    // ?    and j. At each step I take the smaller head and advance that pointer. On a tie
+    // ?    I take from the first array; the equal element in the second array will be
+    // ?    skipped later by the duplicate check. Before appending, I check it's different
+    // ?    from the last element in my result, which removes duplicates both within and
+    // ?    across arrays. Then I drain whichever array still has elements. O(n+m) time and
+    // ?    O(1) extra space apart from the output."
     //
-    // DRY RUN  (a = [1, 1, 2, 3], b = [2, 2, 4])
+    // * DRY RUN  (a = [1, 1, 2, 3], b = [2, 2, 4])
     //   i j | a[i] b[j] | take | res
     //   0 0 |  1    2   |  1   | [1]
     //   1 0 |  1    2   |  1   | dup skip
@@ -78,7 +78,7 @@ public class P100_UnionOfSortedArrays {
     //   3 2 |  3    4   |  3   | [1,2,3]
     //   a done; drain b: 4    | [1,2,3,4]
     //
-    // COMPLEXITY: Time O(n + m), Space O(1) extra (output excluded).
+    // * COMPLEXITY: Time O(n + m), Space O(1) extra (output excluded).
     // =================================================================================
     static List<Integer> union(int[] a, int[] b) {
         List<Integer> res = new ArrayList<>();

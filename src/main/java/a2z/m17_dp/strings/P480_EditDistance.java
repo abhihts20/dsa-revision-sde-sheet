@@ -27,7 +27,7 @@ import java.util.Arrays;
 public class P480_EditDistance {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(String a, String b) {
         int[][] dp = new int[a.length()][b.length()];
@@ -45,7 +45,7 @@ public class P480_EditDistance {
     }
 
     // =================================================================================
-    // APPROACH 2 — Tabulation
+    // * APPROACH 2 — Tabulation
     // =================================================================================
     static int tabulation(String a, String b) {
         int n = a.length(), m = b.length();
@@ -60,7 +60,7 @@ public class P480_EditDistance {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: two rows
+    // * APPROACH 3 — OPTIMAL: two rows
     // =================================================================================
     static int optimal(String a, String b) {
         int m = b.length();

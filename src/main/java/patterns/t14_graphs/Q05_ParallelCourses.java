@@ -36,7 +36,7 @@ import java.util.Queue;
 public class Q05_ParallelCourses {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: each semester, take every course whose prerequisites are all done
+    // * APPROACH 1 — BRUTE: each semester, take every course whose prerequisites are all done
     // =================================================================================
     static int brute(int n, int[][] rel) {
         boolean[] done = new boolean[n + 1];
@@ -58,17 +58,17 @@ public class Q05_ParallelCourses {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Kahn's algorithm, counting levels
+    // * APPROACH 2 — OPTIMAL: Kahn's algorithm, counting levels
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Compute in-degrees and enqueue all zero in-degree courses: that's semester 1. Process
-    //    the queue one LEVEL at a time (size snapshot); each level is one semester, and
-    //    finishing a course decrements its dependants' in-degrees, enqueuing those that hit
-    //    zero for the next level. If the processed count < n, there's a cycle: -1.
-    //    O(n + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Compute in-degrees and enqueue all zero in-degree courses: that's semester 1. Process
+    // ?    the queue one LEVEL at a time (size snapshot); each level is one semester, and
+    // ?    finishing a course decrements its dependants' in-degrees, enqueuing those that hit
+    // ?    zero for the next level. If the processed count < n, there's a cycle: -1.
+    // ?    O(n + E)."
     //
-    // DRY RUN (n=3, [[1,3],[2,3]]): level 1 = {1, 2} ; then 3's in-degree hits 0 -> level 2 = {3} -> 2
-    // COMPLEXITY: Time O(n + E), Space O(n + E).
+    // * DRY RUN (n=3, [[1,3],[2,3]]): level 1 = {1, 2} ; then 3's in-degree hits 0 -> level 2 = {3} -> 2
+    // * COMPLEXITY: Time O(n + E), Space O(n + E).
     // =================================================================================
     static int kahn(int n, int[][] rel) {
         List<List<Integer>> adj = new ArrayList<>();
@@ -90,11 +90,11 @@ public class Q05_ParallelCourses {
     }
 
     // =================================================================================
-    // APPROACH 3 — DFS longest path (memo) with 3-colour cycle detection
+    // * APPROACH 3 — DFS longest path (memo) with 3-colour cycle detection
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "depth(u) = 1 + max depth(v) over the courses depending
-    //   on u. Memoise; a back edge (state 'visiting') means a cycle. The answer is the max
-    //   over all u."
+    // ? INTERVIEW SCRIPT (say this): "depth(u) = 1 + max depth(v) over the courses depending
+    // ?   on u. Memoise; a back edge (state 'visiting') means a cycle. The answer is the max
+    // ?   over all u."
     // =================================================================================
     static int dfs(int n, int[][] rel) {
         List<List<Integer>> adj = new ArrayList<>();

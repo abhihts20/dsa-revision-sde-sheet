@@ -36,12 +36,12 @@ package a2z.m07_recursion.implementation;
 public class P171_PowXN {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: multiply |n| times
+    // * APPROACH 1 — BRUTE: multiply |n| times
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Multiply x by itself |n| times, then invert if n is negative. O(n), which is
-    //    about 2 billion steps for the largest n, so too slow."
-    // COMPLEXITY: Time O(|n|), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Multiply x by itself |n| times, then invert if n is negative. O(n), which is
+    // ?    about 2 billion steps for the largest n, so too slow."
+    // * COMPLEXITY: Time O(|n|), Space O(1).
     // =================================================================================
     static double powBrute(double x, int n) {
         long e = Math.abs((long) n);                 // long: |MIN_VALUE| doesn't fit in int
@@ -51,28 +51,28 @@ public class P171_PowXN {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (recursive): divide the exponent by 2 each call
+    // * APPROACH 2 — OPTIMAL (recursive): divide the exponent by 2 each call
     // =================================================================================
-    // INTUITION
-    //   x^n = (x^(n/2))^2           if n is even
-    //   x^n = x * x^(n-1)           if n is odd
-    //   Compute half = pow(x, n/2) ONCE and square it. Calling it twice would make the
-    //   recursion O(n) again.
+    // ? INTUITION
+    // ?   x^n = (x^(n/2))^2           if n is even
+    // ?   x^n = x * x^(n-1)           if n is odd
+    // ?   Compute half = pow(x, n/2) ONCE and square it. Calling it twice would make the
+    // ?   recursion O(n) again.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Recursively: if n is 0, return 1. Otherwise compute half = pow(x, n / 2) once.
-    //    If n is even, the answer is half * half; if odd, half * half * x. The exponent
-    //    halves each call, so there are log n calls. Negative n is handled by computing
-    //    with |n| as a long and inverting at the end."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Recursively: if n is 0, return 1. Otherwise compute half = pow(x, n / 2) once.
+    // ?    If n is even, the answer is half * half; if odd, half * half * x. The exponent
+    // ?    halves each call, so there are log n calls. Negative n is handled by computing
+    // ?    with |n| as a long and inverting at the end."
     //
-    // DRY RUN (x = 3, n = 5)
+    // * DRY RUN (x = 3, n = 5)
     //   p(5) -> half = p(2)
     //           p(2) -> half = p(1)
     //                   p(1) -> half = p(0) = 1 -> odd -> 1*1*3 = 3
     //           p(2) even -> 3*3 = 9
     //   p(5) odd -> 9*9*3 = 243
     //
-    // COMPLEXITY: Time O(log n), Space O(log n) recursion.
+    // * COMPLEXITY: Time O(log n), Space O(log n) recursion.
     // =================================================================================
     static double powRecursive(double x, int n) {
         long e = n;
@@ -90,25 +90,25 @@ public class P171_PowXN {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (iterative): binary exponentiation
+    // * APPROACH 3 — OPTIMAL (iterative): binary exponentiation
     // =================================================================================
-    // INTUITION
-    //   Process the bits of e from least significant: if the bit is 1, multiply the
-    //   answer by the current base; square the base each step; shift e right.
+    // ? INTUITION
+    // ?   Process the bits of e from least significant: if the bit is 1, multiply the
+    // ?   answer by the current base; square the base each step; shift e right.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively, I keep ans = 1 and base = x. While e > 0: if e is odd, I multiply
-    //    ans by base; then I square base and halve e. This multiplies together exactly the
-    //    powers x^(2^k) for the set bits of e. O(log n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively, I keep ans = 1 and base = x. While e > 0: if e is odd, I multiply
+    // ?    ans by base; then I square base and halve e. This multiplies together exactly the
+    // ?    powers x^(2^k) for the set bits of e. O(log n) time and O(1) space."
     //
-    // DRY RUN (x = 3, n = 5 = 101b)
+    // * DRY RUN (x = 3, n = 5 = 101b)
     //   e | e odd? | ans        | base after squaring
     //   5 | yes    | 1*3 = 3    | 9
     //   2 | no     | 3          | 81
     //   1 | yes    | 3*81 = 243 | 6561
     //   0 -> stop -> 243
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static double pow(double x, int n) {
         long e = n;

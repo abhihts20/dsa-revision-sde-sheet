@@ -33,18 +33,18 @@ public class P199_DeleteTail {
     }
 
     // =================================================================================
-    // APPROACH 1 — Iterative: stop at the second-last node
+    // * APPROACH 1 — Iterative: stop at the second-last node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the list has zero or one node, the result is empty. Otherwise I walk temp until
-    //    temp.next.next is null; temp is then the second-last node. I set temp.next = null,
-    //    which drops the tail. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the list has zero or one node, the result is empty. Otherwise I walk temp until
+    // ?    temp.next.next is null; temp is then the second-last node. I set temp.next = null,
+    // ?    which drops the tail. O(n) time, O(1) space."
     //
-    // DRY RUN (6 -> 2 -> 8)
+    // * DRY RUN (6 -> 2 -> 8)
     //   temp=6: 6.next.next = 8 (not null) -> temp=2
     //   temp=2: 2.next.next = null -> stop ; 2.next = null -> 6 -> 2
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node deleteTail(Node head) {
         if (head == null || head.next == null) return null;  // 0 or 1 node
@@ -55,13 +55,13 @@ public class P199_DeleteTail {
     }
 
     // =================================================================================
-    // APPROACH 2 — Recursive
+    // * APPROACH 2 — Recursive
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Recursively, deleteTail(node) returns the list starting at node without its last
-    //    element: if node is the last node, return null; otherwise set node.next =
-    //    deleteTail(node.next) and return node."
-    // COMPLEXITY: Time O(n), Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Recursively, deleteTail(node) returns the list starting at node without its last
+    // ?    element: if node is the last node, return null; otherwise set node.next =
+    // ?    deleteTail(node.next) and return node."
+    // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static Node deleteTailRecursive(Node node) {
         if (node == null || node.next == null) return null;  // this node is the tail

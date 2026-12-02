@@ -25,15 +25,15 @@ import java.util.Queue;
 public class P394_NumberOfIslands {
 
     // =================================================================================
-    // APPROACH 1 — BFS flood from each new land cell
+    // * APPROACH 1 — BFS flood from each new land cell
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan the grid. When I hit a land cell not visited yet, that's a new island: I
-    //    increment the count and BFS from it, visiting all 8 neighbours that are in bounds,
-    //    land, and unvisited. Every cell is enqueued at most once: O(n*m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan the grid. When I hit a land cell not visited yet, that's a new island: I
+    // ?    increment the count and BFS from it, visiting all 8 neighbours that are in bounds,
+    // ?    land, and unvisited. Every cell is enqueued at most once: O(n*m)."
     //
-    // DRY RUN: (0,0) land -> count 1 -> BFS reaches (1,1) diagonally, then (2,2) -> done
-    // COMPLEXITY: Time O(n * m * 8), Space O(n * m).
+    // * DRY RUN: (0,0) land -> count 1 -> BFS reaches (1,1) diagonally, then (2,2) -> done
+    // * COMPLEXITY: Time O(n * m * 8), Space O(n * m).
     // =================================================================================
     static int islandsBfs(char[][] grid) {
         int n = grid.length, m = grid[0].length, count = 0;
@@ -64,13 +64,13 @@ public class P394_NumberOfIslands {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS that sinks the island (in-place marking)
+    // * APPROACH 2 — DFS that sinks the island (in-place marking)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Alternatively, DFS from each land cell and overwrite visited land with '0' so it
-    //    isn't counted again. No separate visited array, but it mutates the input, so I
-    //    work on a copy. O(n*m)."
-    // COMPLEXITY: Time O(n * m), Space O(n * m) recursion worst case.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Alternatively, DFS from each land cell and overwrite visited land with '0' so it
+    // ?    isn't counted again. No separate visited array, but it mutates the input, so I
+    // ?    work on a copy. O(n*m)."
+    // * COMPLEXITY: Time O(n * m), Space O(n * m) recursion worst case.
     // =================================================================================
     static int islandsDfs(char[][] grid) {
         char[][] g = new char[grid.length][];

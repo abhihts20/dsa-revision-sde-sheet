@@ -28,7 +28,7 @@ package a2z.m18_tries;
 public class P496_MaximumXorTwoNumbers {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: all pairs
+    // * APPROACH 1 — BRUTE: all pairs
     // =================================================================================
     static int brute(int[] a) {
         int best = 0;
@@ -38,15 +38,15 @@ public class P496_MaximumXorTwoNumbers {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary trie + greedy opposite bits
+    // * APPROACH 2 — OPTIMAL: binary trie + greedy opposite bits
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Insert every number's 31 bits (bit 30 down to 0; inputs are non-negative). Then for
-    //    each x: at bit i, if x's bit is b, prefer the child 1 - b. If it exists, set bit i
-    //    in the result and go there; otherwise follow b. The max over all x is the answer.
-    //    O(31 n) time, O(31 n) nodes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Insert every number's 31 bits (bit 30 down to 0; inputs are non-negative). Then for
+    // ?    each x: at bit i, if x's bit is b, prefer the child 1 - b. If it exists, set bit i
+    // ?    in the result and go there; otherwise follow b. The max over all x is the answer.
+    // ?    O(31 n) time, O(31 n) nodes."
     //
-    // DRY RUN (x = 5 = 00101, best partner 25 = 11001): bit4: 5 has 0 -> go to 1 (25 has it)
+    // * DRY RUN (x = 5 = 00101, best partner 25 = 11001): bit4: 5 has 0 -> go to 1 (25 has it)
     //   -> +16 ; bit3: 5 has 0 -> want 1 -> 25 has 1 -> +8 ; bit2: 5 has 1 -> want 0 -> 25 has 0
     //   -> +4 ; bit1: want 1, only 0 exists below -> +0 ; bit0: 5 has 1, want 0, 25 has 1 -> +0
     //   -> 28

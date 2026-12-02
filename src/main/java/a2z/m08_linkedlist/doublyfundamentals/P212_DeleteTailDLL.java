@@ -27,16 +27,16 @@ public class P212_DeleteTailDLL {
     }
 
     // =================================================================================
-    // APPROACH — walk to the tail, detach it via its prev
+    // * APPROACH — walk to the tail, detach it via its prev
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the list has zero or one node, the result is empty. Otherwise I walk to the
-    //    last node. Unlike a singly list, I don't need the second-last while walking,
-    //    because tail.prev gives it to me. I cut both links: newTail.next = null and
-    //    tail.prev = null. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the list has zero or one node, the result is empty. Otherwise I walk to the
+    // ?    last node. Unlike a singly list, I don't need the second-last while walking,
+    // ?    because tail.prev gives it to me. I cut both links: newTail.next = null and
+    // ?    tail.prev = null. O(n) time, O(1) space."
     //
-    // DRY RUN (7 <-> 3 <-> 5): tail = 5, newTail = 3 ; 3.next = null ; 5.prev = null
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN (7 <-> 3 <-> 5): tail = 5, newTail = 3 ; 3.next = null ; 5.prev = null
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node deleteTail(Node head) {
         if (head == null || head.next == null) return null;

@@ -30,7 +30,7 @@ import java.util.Arrays;
 public class Q04_StringCompression {
 
     // =================================================================================
-    // APPROACH 1 — Extra buffer
+    // * APPROACH 1 — Extra buffer
     // =================================================================================
     static int withBuffer(char[] c) {
         StringBuilder sb = new StringBuilder();
@@ -47,16 +47,16 @@ public class Q04_StringCompression {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: in place
+    // * APPROACH 2 — OPTIMAL: in place
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "read finds each run [read, j). I write the character, then if the run is longer
-    //    than 1, I write the digits of its length (Integer.toString). write <= read always
-    //    holds because the encoding is never longer than the run. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "read finds each run [read, j). I write the character, then if the run is longer
+    // ?    than 1, I write the digits of its length (Integer.toString). write <= read always
+    // ?    holds because the encoding is never longer than the run. O(n), O(1)."
     //
-    // DRY RUN (a a b b c c c): run a(2) -> "a2" ; run b(2) -> "b2" ; run c(3) -> "c3" -> 6
-    // EDGE CASES: a single char -> unchanged ; runs >= 10 -> multiple digits.
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN (a a b b c c c): run a(2) -> "a2" ; run b(2) -> "b2" ; run c(3) -> "c3" -> 6
+    // ! EDGE CASES: a single char -> unchanged ; runs >= 10 -> multiple digits.
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(char[] c) {
         int write = 0, read = 0;

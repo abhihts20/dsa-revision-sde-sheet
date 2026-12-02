@@ -27,15 +27,15 @@ import java.util.Queue;
 public class P406_CourseScheduleI {
 
     // =================================================================================
-    // APPROACH 1 — Kahn's algorithm (BFS topological sort)
+    // * APPROACH 1 — Kahn's algorithm (BFS topological sort)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Build edges b -> a and in-degrees. Start with courses that have no prerequisites.
-    //    Taking a course decrements the in-degree of courses depending on it; when one hits
-    //    zero it becomes takeable. If I end up taking all N, return true."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Build edges b -> a and in-degrees. Start with courses that have no prerequisites.
+    // ?    Taking a course decrements the in-degree of courses depending on it; when one hits
+    // ?    zero it becomes takeable. If I end up taking all N, return true."
     //
-    // DRY RUN ([[1,0],[0,1]]): indeg [1,1] -> no zero-in-degree start -> taken 0 < 2 -> false
-    // COMPLEXITY: Time O(N + P), Space O(N + P).
+    // * DRY RUN ([[1,0],[0,1]]): indeg [1,1] -> no zero-in-degree start -> taken 0 < 2 -> false
+    // * COMPLEXITY: Time O(N + P), Space O(N + P).
     // =================================================================================
     static boolean canFinish(int N, int[][] prereq) {
         List<List<Integer>> adj = new ArrayList<>();
@@ -54,10 +54,10 @@ public class P406_CourseScheduleI {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS cycle detection
+    // * APPROACH 2 — DFS cycle detection
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Same graph; a DFS with an on-path state finds a back edge
-    //   iff there's a cyclic dependency. Return !hasCycle. O(N + P)."
+    // ? INTERVIEW SCRIPT (say this): "Same graph; a DFS with an on-path state finds a back edge
+    // ?   iff there's a cyclic dependency. Return !hasCycle. O(N + P)."
     // =================================================================================
     static boolean canFinishDfs(int N, int[][] prereq) {
         List<List<Integer>> adj = new ArrayList<>();

@@ -33,13 +33,13 @@ import java.util.Map;
 public class P070_ValidAnagram {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort both strings and compare
+    // * APPROACH 1 — BRUTE: sort both strings and compare
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Anagrams become identical once their characters are sorted. I sort both char
-    //    arrays and compare. O(n log n) time, O(n) space for the arrays."
-    // DRY RUN: "listen" -> "eilnst", "silent" -> "eilnst" -> equal
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Anagrams become identical once their characters are sorted. I sort both char
+    // ?    arrays and compare. O(n log n) time, O(n) space for the arrays."
+    // * DRY RUN: "listen" -> "eilnst", "silent" -> "eilnst" -> equal
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static boolean isAnagramSort(String s, String t) {
         if (s.length() != t.length()) return false;
@@ -50,14 +50,14 @@ public class P070_ValidAnagram {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER (general alphabet): HashMap counts
+    // * APPROACH 2 — BETTER (general alphabet): HashMap counts
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count the characters of s in a HashMap, then for each character of t I
-    //    decrement its count. If any count would go below zero, t has an extra character,
-    //    so false. With equal lengths and no negatives, all counts end at zero. This
-    //    handles any character set."
-    // COMPLEXITY: Time O(n), Space O(k).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count the characters of s in a HashMap, then for each character of t I
+    // ?    decrement its count. If any count would go below zero, t has an extra character,
+    // ?    so false. With equal lengths and no negatives, all counts end at zero. This
+    // ?    handles any character set."
+    // * COMPLEXITY: Time O(n), Space O(k).
     // =================================================================================
     static boolean isAnagramMap(String s, String t) {
         if (s.length() != t.length()) return false;
@@ -72,17 +72,17 @@ public class P070_ValidAnagram {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (lowercase): one int[26]
+    // * APPROACH 3 — OPTIMAL (lowercase): one int[26]
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For lowercase letters I use a single 26-size array. In one loop, I increment for
-    //    s's character and decrement for t's character at the same index. At the end,
-    //    every count must be zero. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For lowercase letters I use a single 26-size array. In one loop, I increment for
+    // ?    s's character and decrement for t's character at the same index. At the end,
+    // ?    every count must be zero. O(n) time, O(1) space."
     //
-    // DRY RUN ("rat","car")
+    // * DRY RUN ("rat","car")
     //   r:+1 c:-1 ; a:+1 a:-1 ; t:+1 r:-1  -> counts t=+1, c=-1 -> not all zero -> false
     //
-    // COMPLEXITY: Time O(n), Space O(26) = O(1).
+    // * COMPLEXITY: Time O(n), Space O(26) = O(1).
     // =================================================================================
     static boolean isAnagram(String s, String t) {
         if (s.length() != t.length()) return false;

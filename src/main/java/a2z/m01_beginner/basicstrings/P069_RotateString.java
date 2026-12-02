@@ -32,15 +32,15 @@ package a2z.m01_beginner.basicstrings;
 public class P069_RotateString {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: build every rotation
+    // * APPROACH 1 — BRUTE: build every rotation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "There are only n distinct rotations. Rotation k is s.substring(k) followed by
-    //    s.substring(0, k). I build each one and compare with goal. Each build and
-    //    compare is O(n), so O(n^2) total."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There are only n distinct rotations. Rotation k is s.substring(k) followed by
+    // ?    s.substring(0, k). I build each one and compare with goal. Each build and
+    // ?    compare is O(n), so O(n^2) total."
     //
-    // DRY RUN ("abcde" vs "cdeab"): k=0 abcde ✗, k=1 bcdea ✗, k=2 cdeab ✓
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // * DRY RUN ("abcde" vs "cdeab"): k=0 abcde ✗, k=1 bcdea ✗, k=2 cdeab ✓
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static boolean rotateBrute(String s, String goal) {
         if (s.length() != goal.length()) return false;
@@ -53,37 +53,37 @@ public class P069_RotateString {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: goal must be a substring of s + s
+    // * APPROACH 2 — BETTER: goal must be a substring of s + s
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Concatenating s with itself lays out every rotation as a window of length n. So
-    //    goal is a rotation of s iff the lengths match and goal appears inside s + s.
-    //    It's a one-liner with contains, which is fast in practice but not guaranteed
-    //    linear."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Concatenating s with itself lays out every rotation as a window of length n. So
+    // ?    goal is a rotation of s iff the lengths match and goal appears inside s + s.
+    // ?    It's a one-liner with contains, which is fast in practice but not guaranteed
+    // ?    linear."
     //
-    // DRY RUN: "waterbottle" + "waterbottle" = "waterbottlewaterbottle" contains "erbottlewat" ✓
-    // COMPLEXITY: Time O(n*m) worst for naive search, Space O(n).
+    // * DRY RUN: "waterbottle" + "waterbottle" = "waterbottlewaterbottle" contains "erbottlewat" ✓
+    // * COMPLEXITY: Time O(n*m) worst for naive search, Space O(n).
     // =================================================================================
     static boolean rotateConcat(String s, String goal) {
         return s.length() == goal.length() && (s + s).contains(goal);
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: KMP search for goal inside s + s
+    // * APPROACH 3 — OPTIMAL: KMP search for goal inside s + s
     // =================================================================================
-    // INTUITION
-    //   KMP never re-reads text characters. On a mismatch, the LPS array (longest proper
-    //   prefix that is also a suffix) says how far the pattern can safely shift.
+    // ? INTUITION
+    // ?   KMP never re-reads text characters. On a mismatch, the LPS array (longest proper
+    // ?   prefix that is also a suffix) says how far the pattern can safely shift.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To guarantee linear time I search with KMP. First I build the LPS array for
-    //    goal: lps[i] is the length of the longest proper prefix of goal[0..i] that's
-    //    also its suffix. Then I scan the text s + s. On a match both pointers advance.
-    //    On a mismatch I fall back in the pattern using lps instead of moving back in the
-    //    text. If the pattern pointer reaches m, goal was found. O(n) time and O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To guarantee linear time I search with KMP. First I build the LPS array for
+    // ?    goal: lps[i] is the length of the longest proper prefix of goal[0..i] that's
+    // ?    also its suffix. Then I scan the text s + s. On a match both pointers advance.
+    // ?    On a mismatch I fall back in the pattern using lps instead of moving back in the
+    // ?    text. If the pattern pointer reaches m, goal was found. O(n) time and O(n) space."
     //
-    // DRY RUN (LPS of "aabaa"): [0,1,0,1,2]
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN (LPS of "aabaa"): [0,1,0,1,2]
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean rotateKmp(String s, String goal) {
         if (s.length() != goal.length()) return false;

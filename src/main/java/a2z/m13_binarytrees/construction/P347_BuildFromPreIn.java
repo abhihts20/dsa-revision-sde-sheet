@@ -38,13 +38,13 @@ public class P347_BuildFromPreIn {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursion with a linear search for the root in inorder
+    // * APPROACH 1 — Recursion with a linear search for the root in inorder
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The first preorder element of a range is that subtree's root. I scan the inorder
-    //    range for it, which splits inorder into left and right parts, and their sizes tell
-    //    me how to split the preorder range. Scanning makes it O(n^2) on skewed trees."
-    // COMPLEXITY: Time O(n^2), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The first preorder element of a range is that subtree's root. I scan the inorder
+    // ?    range for it, which splits inorder into left and right parts, and their sizes tell
+    // ?    me how to split the preorder range. Scanning makes it O(n^2) on skewed trees."
+    // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static TreeNode buildLinear(int[] pre, int[] in) {
         return linear(pre, 0, pre.length - 1, in, 0, in.length - 1);
@@ -62,22 +62,22 @@ public class P347_BuildFromPreIn {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: HashMap for O(1) root lookup
+    // * APPROACH 2 — OPTIMAL: HashMap for O(1) root lookup
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I precompute a map from value to its index in inorder. Then build(preStart, preEnd,
-    //    inStart, inEnd) creates the root from pre[preStart], looks up its inorder index k
-    //    in O(1), and computes leftSize = k - inStart. The left subtree uses preorder
-    //    [preStart+1, preStart+leftSize] with inorder [inStart, k-1]; the right uses
-    //    preorder [preStart+leftSize+1, preEnd] with inorder [k+1, inEnd]. Each node is
-    //    created once: O(n) time, O(n) for the map."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I precompute a map from value to its index in inorder. Then build(preStart, preEnd,
+    // ?    inStart, inEnd) creates the root from pre[preStart], looks up its inorder index k
+    // ?    in O(1), and computes leftSize = k - inStart. The left subtree uses preorder
+    // ?    [preStart+1, preStart+leftSize] with inorder [inStart, k-1]; the right uses
+    // ?    preorder [preStart+leftSize+1, preEnd] with inorder [k+1, inEnd]. Each node is
+    // ?    created once: O(n) time, O(n) for the map."
     //
-    // DRY RUN (pre [3,9,20,15,7], in [9,3,15,20,7])
+    // * DRY RUN (pre [3,9,20,15,7], in [9,3,15,20,7])
     //   root 3, k=1, leftSize 1 -> left: pre[1..1]=[9], in[0..0] ; right: pre[2..4], in[2..4]
     //   right subtree root 20, k=3, leftSize 1 -> left 15, right 7
     //   -> [3, 9, 20, null, null, 15, 7]
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static TreeNode buildTree(int[] pre, int[] in) {
         Map<Integer, Integer> idx = new HashMap<>();

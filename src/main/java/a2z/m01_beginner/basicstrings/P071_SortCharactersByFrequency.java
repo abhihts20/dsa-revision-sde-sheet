@@ -34,16 +34,16 @@ import java.util.List;
 public class P071_SortCharactersByFrequency {
 
     // =================================================================================
-    // APPROACH 1 — Count, then sort with a custom comparator
+    // * APPROACH 1 — Count, then sort with a custom comparator
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count each character in a 26-size array. Then I collect the characters that
-    //    appear and sort them with a comparator: higher frequency first, and for equal
-    //    frequency the alphabetically smaller first. Counting is O(n) and sorting at
-    //    most 26 items is tiny."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count each character in a 26-size array. Then I collect the characters that
+    // ?    appear and sort them with a comparator: higher frequency first, and for equal
+    // ?    frequency the alphabetically smaller first. Counting is O(n) and sorting at
+    // ?    most 26 items is tiny."
     //
-    // DRY RUN ("banana"): freq a=3, b=1, n=2 -> sort -> a(3), n(2), b(1)
-    // COMPLEXITY: Time O(n + k log k), Space O(k).
+    // * DRY RUN ("banana"): freq a=3, b=1, n=2 -> sort -> a(3), n(2), b(1)
+    // * COMPLEXITY: Time O(n + k log k), Space O(k).
     // =================================================================================
     static List<Character> sortBySorting(String s) {
         int[] freq = new int[26];
@@ -59,23 +59,23 @@ public class P071_SortCharactersByFrequency {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: bucket sort by frequency
+    // * APPROACH 2 — OPTIMAL: bucket sort by frequency
     // =================================================================================
-    // INTUITION
-    //   bucket[f] holds characters whose frequency is exactly f. Insert characters in
-    //   a..z order, so each bucket is already alphabetical. Walk buckets from n down to 1.
+    // ? INTUITION
+    // ?   bucket[f] holds characters whose frequency is exactly f. Insert characters in
+    // ?   a..z order, so each bucket is already alphabetical. Walk buckets from n down to 1.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Since a frequency is between 1 and n, I can bucket sort. I create n+1 buckets;
-    //    bucket f stores characters with frequency f. I fill them by iterating a to z, so
-    //    ties are already alphabetical within each bucket. Then I read buckets from the
-    //    highest frequency down. O(n) time, no comparison sort."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since a frequency is between 1 and n, I can bucket sort. I create n+1 buckets;
+    // ?    bucket f stores characters with frequency f. I fill them by iterating a to z, so
+    // ?    ties are already alphabetical within each bucket. Then I read buckets from the
+    // ?    highest frequency down. O(n) time, no comparison sort."
     //
-    // DRY RUN ("banana", n = 6)
+    // * DRY RUN ("banana", n = 6)
     //   bucket[3] = [a], bucket[2] = [n], bucket[1] = [b]
     //   read f = 6..1 -> [a, n, b]
     //
-    // COMPLEXITY: Time O(n + 26), Space O(n) buckets.
+    // * COMPLEXITY: Time O(n + 26), Space O(n) buckets.
     // =================================================================================
     static List<Character> sortByBuckets(String s) {
         int n = s.length();

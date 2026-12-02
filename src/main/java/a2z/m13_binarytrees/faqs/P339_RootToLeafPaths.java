@@ -33,19 +33,19 @@ public class P339_RootToLeafPaths {
     }
 
     // =================================================================================
-    // APPROACH 1 — Backtracking DFS with one shared path list
+    // * APPROACH 1 — Backtracking DFS with one shared path list
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep one list for the current path. Entering a node, I append it. If it's a
-    //    leaf, I save a copy of the path. Otherwise I recurse left and right. When
-    //    returning, I remove the node so the list reflects the parent's path again. Every
-    //    node is visited once; copying at leaves costs up to h each: O(n * h)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep one list for the current path. Entering a node, I append it. If it's a
+    // ?    leaf, I save a copy of the path. Otherwise I recurse left and right. When
+    // ?    returning, I remove the node so the list reflects the parent's path again. Every
+    // ?    node is visited once; copying at leaves costs up to h each: O(n * h)."
     //
-    // DRY RUN ([5, 3, 8, null, 4])
+    // * DRY RUN ([5, 3, 8, null, 4])
     //   [5] -> [5,3] -> 3.left null ; [5,3,4] leaf -> record ; backtrack -> [5,3] -> [5]
     //   [5,8] leaf -> record
     //
-    // COMPLEXITY: Time O(n * h), Space O(h).
+    // * COMPLEXITY: Time O(n * h), Space O(h).
     // =================================================================================
     static List<List<Integer>> paths(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();
@@ -66,13 +66,13 @@ public class P339_RootToLeafPaths {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative with a stack of (node, path)
+    // * APPROACH 2 — Iterative with a stack of (node, path)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively, each stack entry holds a node and a copy of the path to it. Popping a
-    //    leaf records its path; otherwise I push the children with extended copies, right
-    //    first so the left paths come out first."
-    // COMPLEXITY: Time O(n * h), Space O(n * h) for stored paths.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively, each stack entry holds a node and a copy of the path to it. Popping a
+    // ?    leaf records its path; otherwise I push the children with extended copies, right
+    // ?    first so the left paths come out first."
+    // * COMPLEXITY: Time O(n * h), Space O(n * h) for stored paths.
     // =================================================================================
     static List<List<Integer>> pathsIterative(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();

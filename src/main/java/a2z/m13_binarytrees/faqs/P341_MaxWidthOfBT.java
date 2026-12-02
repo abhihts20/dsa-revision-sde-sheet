@@ -36,13 +36,13 @@ public class P341_MaxWidthOfBT {
     }
 
     // =================================================================================
-    // APPROACH 1 — DFS: remember the leftmost index at each depth
+    // * APPROACH 1 — DFS: remember the leftmost index at each depth
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With DFS visiting left first, the first node I meet at each depth is the leftmost,
-    //    so I store its index. For every node, width = index - leftmost[depth] + 1, and I
-    //    track the maximum. I use long indices to delay overflow. O(n)."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With DFS visiting left first, the first node I meet at each depth is the leftmost,
+    // ?    so I store its index. For every node, width = index - leftmost[depth] + 1, and I
+    // ?    track the maximum. I use long indices to delay overflow. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int widthDfs(TreeNode root) {
         List<Long> leftmost = new ArrayList<>();
@@ -61,20 +61,20 @@ public class P341_MaxWidthOfBT {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS with per-level normalised indices
+    // * APPROACH 2 — BFS with per-level normalised indices
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I do level-order traversal storing (node, index). For each level I take the first
-    //    node's index as min. Each node's index is shifted by min before computing its
-    //    children's indices 2i+1 and 2i+2, which keeps numbers small. The level width is
-    //    last - first + 1, and the answer is the max over levels. O(n) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I do level-order traversal storing (node, index). For each level I take the first
+    // ?    node's index as min. Each node's index is shifted by min before computing its
+    // ?    children's indices 2i+1 and 2i+2, which keeps numbers small. The level width is
+    // ?    last - first + 1, and the answer is the max over levels. O(n) time."
     //
-    // DRY RUN ([1, 2, 3, 4, null, null, 5])
+    // * DRY RUN ([1, 2, 3, 4, null, null, 5])
     //   level 0: (1,0)              width 1
     //   level 1: (2,1) (3,2)        width 2 ; normalised by 1 -> 0, 1
     //   level 2: (4, 2*0+1=1) (5, 2*1+2=4) width 4 - 1 + 1 = 4
     //
-    // COMPLEXITY: Time O(n), Space O(w).
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static int widthOfBinaryTree(TreeNode root) {
         if (root == null) return 0;

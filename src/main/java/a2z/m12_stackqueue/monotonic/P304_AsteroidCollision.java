@@ -35,13 +35,13 @@ import java.util.Deque;
 public class P304_AsteroidCollision {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: repeatedly resolve the first colliding adjacent pair
+    // * APPROACH 1 — BRUTE: repeatedly resolve the first colliding adjacent pair
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a list and repeatedly look for the first adjacent pair (positive, negative),
-    //    resolve it by removing the smaller or both, and start over, until no such pair
-    //    exists. Each resolution is O(n) and there are up to n of them: O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a list and repeatedly look for the first adjacent pair (positive, negative),
+    // ?    resolve it by removing the smaller or both, and start over, until no such pair
+    // ?    exists. Each resolution is O(n) and there are up to n of them: O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int[] collideBrute(int[] ast) {
         java.util.List<Integer> list = new java.util.ArrayList<>();
@@ -64,23 +64,23 @@ public class P304_AsteroidCollision {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: stack of survivors
+    // * APPROACH 2 — OPTIMAL: stack of survivors
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan left to right with a stack of survivors. A right-moving asteroid is always
-    //    pushed. A left-moving asteroid collides with right-movers on top of the stack:
-    //    while the top is positive and smaller than its size, the top explodes and I pop.
-    //    If the top is positive and equal, both explode. If the top is positive and bigger,
-    //    the new asteroid explodes. If the stack is empty or its top is also moving left,
-    //    the new asteroid survives and is pushed. Each asteroid is pushed and popped at most
-    //    once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan left to right with a stack of survivors. A right-moving asteroid is always
+    // ?    pushed. A left-moving asteroid collides with right-movers on top of the stack:
+    // ?    while the top is positive and smaller than its size, the top explodes and I pop.
+    // ?    If the top is positive and equal, both explode. If the top is positive and bigger,
+    // ?    the new asteroid explodes. If the stack is empty or its top is also moving left,
+    // ?    the new asteroid survives and is pushed. Each asteroid is pushed and popped at most
+    // ?    once: O(n)."
     //
-    // DRY RUN ([10, 2, -5])
+    // * DRY RUN ([10, 2, -5])
     //   10 -> push [10] ; 2 -> push [10, 2]
     //   -5: top 2 < 5 -> pop [10] ; top 10 > 5 -> -5 explodes
     //   -> [10]
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] asteroidCollision(int[] ast) {
         Deque<Integer> st = new ArrayDeque<>();

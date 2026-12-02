@@ -25,14 +25,14 @@ package a2z.m01_beginner.basicarrays;
 public class P058_CountOddNumbers {
 
     // =================================================================================
-    // APPROACH 1 — Modulo check
+    // * APPROACH 1 — Modulo check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each element I check x % 2 != 0. I compare with != 0 rather than == 1
-    //    because Java's remainder keeps the sign, so -3 % 2 is -1. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each element I check x % 2 != 0. I compare with != 0 rather than == 1
+    // ?    because Java's remainder keeps the sign, so -3 % 2 is -1. O(n) time, O(1) space."
     //
-    // DRY RUN ([2, 9, 11, 4, 7]): 9, 11, 7 are odd -> 3
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN ([2, 9, 11, 4, 7]): 9, 11, 7 are odd -> 3
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int countModulo(int[] arr) {
         int count = 0;
@@ -43,14 +43,14 @@ public class P058_CountOddNumbers {
     }
 
     // =================================================================================
-    // APPROACH 2 — Bit trick: add the lowest bit
+    // * APPROACH 2 — Bit trick: add the lowest bit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The lowest bit is 1 exactly for odd numbers, including negatives in two's
-    //    complement. So I can add x & 1 to the count without any branch."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The lowest bit is 1 exactly for odd numbers, including negatives in two's
+    // ?    complement. So I can add x & 1 to the count without any branch."
     //
-    // DRY RUN: 2&1=0, 9&1=1, 11&1=1, 4&1=0, 7&1=1, -3&1=1 -> 4
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN: 2&1=0, 9&1=1, 11&1=1, 4&1=0, 7&1=1, -3&1=1 -> 4
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int countBits(int[] arr) {
         int count = 0;

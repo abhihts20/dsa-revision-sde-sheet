@@ -42,18 +42,18 @@ package a2z.m03_arrays.hard;
 public class P120_ReversePairs {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: check every pair
+    // * APPROACH 1 — BRUTE FORCE: check every pair
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I check every pair i < j and count those with nums[i] > 2 * nums[j], doing the
-    //    multiplication in long to avoid overflow. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I check every pair i < j and count those with nums[i] > 2 * nums[j], doing the
+    // ?    multiplication in long to avoid overflow. O(n^2) time, O(1) space."
     //
-    // DRY RUN ([1, 3, 2, 3, 1])
+    // * DRY RUN ([1, 3, 2, 3, 1])
     //   i=1 (3): vs 2 (4) no, vs 3 (6) no, vs 1 (2) yes -> 1
     //   i=3 (3): vs 1 (2) yes                          -> 1
     //   total 2
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int reversePairsBrute(int[] nums) {
         int cnt = 0;
@@ -66,28 +66,28 @@ public class P120_ReversePairs {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: merge sort with a separate counting pass
+    // * APPROACH 2 — OPTIMAL: merge sort with a separate counting pass
     // =================================================================================
-    // INTUITION
-    //   As in Count Inversions: total = left-half pairs + right-half pairs + cross pairs.
-    //   For cross pairs, both halves [low..mid] and [mid+1..high] are sorted. For each i
-    //   in the left half, move a pointer `right` forward while a[i] > 2 * a[right]. Then
-    //   (right - (mid + 1)) right-half elements pair with a[i].
-    //   Because the left half is sorted ascending, the next i is at least as large, so
-    //   every right element that worked for a[i] also works for a[i+1]. The pointer
-    //   never needs to move back, so the pass is linear.
-    //   After counting, do a normal merge so parents receive sorted halves.
+    // ? INTUITION
+    // ?   As in Count Inversions: total = left-half pairs + right-half pairs + cross pairs.
+    // ?   For cross pairs, both halves [low..mid] and [mid+1..high] are sorted. For each i
+    // ?   in the left half, move a pointer `right` forward while a[i] > 2 * a[right]. Then
+    // ?   (right - (mid + 1)) right-half elements pair with a[i].
+    // ?   Because the left half is sorted ascending, the next i is at least as large, so
+    // ?   every right element that worked for a[i] also works for a[i+1]. The pointer
+    // ?   never needs to move back, so the pass is linear.
+    // ?   After counting, do a normal merge so parents receive sorted halves.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I reuse the merge sort framework from Count Inversions. After recursively
-    //    sorting both halves, and before merging, I count the cross pairs. I keep a
-    //    pointer into the right half. For each element in the left half, I advance that
-    //    pointer while the left element is more than twice the right element. Everything
-    //    before the pointer forms a valid pair, so I add right minus (mid + 1). Since the
-    //    left half is sorted, the pointer only moves forward, which makes the count step
-    //    O(n). Then I merge normally. The total is O(n log n) time with O(n) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I reuse the merge sort framework from Count Inversions. After recursively
+    // ?    sorting both halves, and before merging, I count the cross pairs. I keep a
+    // ?    pointer into the right half. For each element in the left half, I advance that
+    // ?    pointer while the left element is more than twice the right element. Everything
+    // ?    before the pointer forms a valid pair, so I add right minus (mid + 1). Since the
+    // ?    left half is sorted, the pointer only moves forward, which makes the count step
+    // ?    O(n). Then I merge normally. The total is O(n log n) time with O(n) extra space."
     //
-    // DRY RUN ([1, 3, 2, 3, 1])
+    // * DRY RUN ([1, 3, 2, 3, 1])
     //   split [1,3,2] | [3,1]
     //     [1,3,2] -> [1] | [3,2]
     //        count [3] vs [2]: 3 > 4? no -> 0 ; merge -> [2,3]
@@ -99,7 +99,7 @@ public class P120_ReversePairs {
     //     i=3: 3 > 2 yes (right -> 1), 3 > 6? no -> +1
     //   total = 0 + 0 + 1 + 1 = 2 ✓
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n log n) — each level does O(n) counting + O(n) merging.
     //   Space: O(n) temp arrays + O(log n) recursion.
     // =================================================================================

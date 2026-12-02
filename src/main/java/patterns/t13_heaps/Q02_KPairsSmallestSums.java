@@ -31,7 +31,7 @@ import java.util.PriorityQueue;
 public class Q02_KPairsSmallestSums {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static List<List<Integer>> brute(int[] A, int[] B, int k) {
         List<int[]> all = new ArrayList<>();
@@ -43,7 +43,7 @@ public class Q02_KPairsSmallestSums {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: bounded max-heap over all pairs (with early break)
+    // * APPROACH 2 — BETTER: bounded max-heap over all pairs (with early break)
     // =================================================================================
     static List<List<Integer>> better(int[] A, int[] B, int k) {
         PriorityQueue<int[]> pq = new PriorityQueue<>((x, y) -> Integer.compare(y[0] + y[1], x[0] + x[1]));
@@ -61,17 +61,17 @@ public class Q02_KPairsSmallestSums {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: k-way merge
+    // * APPROACH 3 — OPTIMAL: k-way merge
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each A[i] defines a sorted list over j. I push (i, 0) for i < min(n, k): these are
-    //    the heads of the lists. Pop the smallest (i, j), output it, and push (i, j+1), its
-    //    successor in the same list. After k pops I'm done. The heap never exceeds
-    //    min(n, k): O(k log min(n, k))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each A[i] defines a sorted list over j. I push (i, 0) for i < min(n, k): these are
+    // ?    the heads of the lists. Pop the smallest (i, j), output it, and push (i, j+1), its
+    // ?    successor in the same list. After k pops I'm done. The heap never exceeds
+    // ?    min(n, k): O(k log min(n, k))."
     //
-    // DRY RUN: heap {(1+2), (7+2), (11+2)} -> pop [1,2], push 1+4 -> pop [1,4], push 1+6 ->
+    // * DRY RUN: heap {(1+2), (7+2), (11+2)} -> pop [1,2], push 1+4 -> pop [1,4], push 1+6 ->
     //   pop [1,6] -> done
-    // COMPLEXITY: Time O(k log min(n,k)), Space O(min(n,k)).
+    // * COMPLEXITY: Time O(k log min(n,k)), Space O(min(n,k)).
     // =================================================================================
     static List<List<Integer>> optimal(int[] A, int[] B, int k) {
         List<List<Integer>> res = new ArrayList<>();

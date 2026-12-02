@@ -38,21 +38,21 @@ import java.util.Arrays;
 public class P085_BubbleSort {
 
     // =================================================================================
-    // APPROACH 1 — Plain bubble sort
+    // * APPROACH 1 — Plain bubble sort
     // =================================================================================
-    // INTUITION
-    //   Comparing neighbours left to right carries the largest element along with it
-    //   until it reaches the end, like a bubble rising. After that pass, the last slot
-    //   is final, so the next pass can stop one index earlier.
+    // ? INTUITION
+    // ?   Comparing neighbours left to right carries the largest element along with it
+    // ?   until it reaches the end, like a bubble rising. After that pass, the last slot
+    // ?   is final, so the next pass can stop one index earlier.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Bubble sort makes passes over the array. In each pass I compare every pair of
-    //    neighbours and swap them if the left one is bigger. By the end of the first
-    //    pass the maximum has bubbled to the last index. The next pass handles one fewer
-    //    element, and so on. That's (n-1) + (n-2) + ... comparisons, so O(n^2), O(1)
-    //    space, and it's stable because I only swap when the left is strictly greater."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Bubble sort makes passes over the array. In each pass I compare every pair of
+    // ?    neighbours and swap them if the left one is bigger. By the end of the first
+    // ?    pass the maximum has bubbled to the last index. The next pass handles one fewer
+    // ?    element, and so on. That's (n-1) + (n-2) + ... comparisons, so O(n^2), O(1)
+    // ?    space, and it's stable because I only swap when the left is strictly greater."
     //
-    // DRY RUN  ([5, 1, 4, 2])
+    // * DRY RUN  ([5, 1, 4, 2])
     //   Pass i=3 (compare up to j=2):
     //     j=0: 5>1 swap -> [1,5,4,2]
     //     j=1: 5>4 swap -> [1,4,5,2]
@@ -62,7 +62,7 @@ public class P085_BubbleSort {
     //   Pass i=1:
     //     j=0: 1<2 ok                    -> [1,2,4,5]
     //
-    // COMPLEXITY: Time O(n^2) always, Space O(1).
+    // * COMPLEXITY: Time O(n^2) always, Space O(1).
     // =================================================================================
     static void bubbleSort(int[] nums) {
         int n = nums.length;
@@ -78,22 +78,22 @@ public class P085_BubbleSort {
     }
 
     // =================================================================================
-    // APPROACH 2 — Optimised: stop when a pass makes no swaps
+    // * APPROACH 2 — Optimised: stop when a pass makes no swaps
     // =================================================================================
-    // INTUITION
-    //   If an entire pass performs zero swaps, every adjacent pair is in order, and
-    //   that means the whole array is sorted. Stop immediately.
+    // ? INTUITION
+    // ?   If an entire pass performs zero swaps, every adjacent pair is in order, and
+    // ?   that means the whole array is sorted. Stop immediately.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I add a flag that records whether any swap happened during a pass. If a pass
-    //    completes without swapping, every adjacent pair is in order, so the array is
-    //    sorted and I can break. Worst case is still O(n^2), but on already-sorted input
-    //    it's one pass, O(n). That's the version to quote for 'best case O(n)'."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I add a flag that records whether any swap happened during a pass. If a pass
+    // ?    completes without swapping, every adjacent pair is in order, so the array is
+    // ?    sorted and I can break. Worst case is still O(n^2), but on already-sorted input
+    // ?    it's one pass, O(n). That's the version to quote for 'best case O(n)'."
     //
-    // DRY RUN  ([1, 2, 3, 4])
+    // * DRY RUN  ([1, 2, 3, 4])
     //   Pass 1: no swaps -> break. Total n-1 comparisons -> O(n).
     //
-    // COMPLEXITY: Best O(n), Average/Worst O(n^2), Space O(1).
+    // * COMPLEXITY: Best O(n), Average/Worst O(n^2), Space O(1).
     // =================================================================================
     static void bubbleSortOptimised(int[] nums) {
         int n = nums.length;

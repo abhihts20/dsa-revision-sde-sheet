@@ -29,7 +29,7 @@ package patterns.t09_greedy;
 public class Q03_GasStation {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] gas, int[] cost) {
         int n = gas.length;
@@ -46,17 +46,17 @@ public class Q03_GasStation {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I track total = the overall surplus, and tank = the surplus since the current
-    //    candidate start. If tank drops below 0 at i, no start in [start..i] works (fact 2),
-    //    so start = i + 1 and tank = 0. At the end, if total >= 0 the candidate is valid
-    //    (fact 1); else -1. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I track total = the overall surplus, and tank = the surplus since the current
+    // ?    candidate start. If tank drops below 0 at i, no start in [start..i] works (fact 2),
+    // ?    so start = i + 1 and tank = 0. At the end, if total >= 0 the candidate is valid
+    // ?    (fact 1); else -1. O(n), O(1)."
     //
-    // DRY RUN: diffs [-2,-2,-2,3,3]
+    // * DRY RUN: diffs [-2,-2,-2,3,3]
     //   i0 tank -2 -> start 1 ; i1 -2 -> start 2 ; i2 -2 -> start 3 ; i3 3 ; i4 6 ; total 0 >= 0 -> 3
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] gas, int[] cost) {
         int total = 0, tank = 0, start = 0;

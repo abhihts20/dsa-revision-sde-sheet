@@ -25,9 +25,9 @@ public class P460_CountPartitionsWithDifference {
     static final int MOD = 1_000_000_007;
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: enumerate assignments
+    // * APPROACH 1 — BRUTE: enumerate assignments
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Put each element in S1 or S2 and count the matches. O(2^n)."
+    // ? INTERVIEW SCRIPT (say this): "Put each element in S1 or S2 and count the matches. O(2^n)."
     // =================================================================================
     static int brute(int[] a, int diff) {
         return rec(0, 0, a, diff);
@@ -39,10 +39,10 @@ public class P460_CountPartitionsWithDifference {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: reduce to count-subsets(target = (total - diff) / 2)
+    // * APPROACH 2 — OPTIMAL: reduce to count-subsets(target = (total - diff) / 2)
     // =================================================================================
-    // DRY RUN: total 17, diff 3 -> S2 = 7 -> subsets summing to 7: {5,2} -> 1
-    // COMPLEXITY: Time O(n * S2), Space O(S2).
+    // * DRY RUN: total 17, diff 3 -> S2 = 7 -> subsets summing to 7: {5,2} -> 1
+    // * COMPLEXITY: Time O(n * S2), Space O(S2).
     // =================================================================================
     static int optimal(int[] a, int diff) {
         int total = Arrays.stream(a).sum();

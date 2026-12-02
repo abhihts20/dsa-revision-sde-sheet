@@ -27,7 +27,7 @@ package patterns.t05_strings;
 public class Q01_PalindromicSubstrings {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(String s) {
         int count = 0;
@@ -41,10 +41,10 @@ public class Q01_PalindromicSubstrings {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: interval DP
+    // * APPROACH 2 — BETTER: interval DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "isPal[i][j] = s[i]==s[j] && (length <= 2 || isPal[i+1][j-1]).
-    //   Fill i from the back and count trues. O(n^2) time and space."
+    // ? INTERVIEW SCRIPT (say this): "isPal[i][j] = s[i]==s[j] && (length <= 2 || isPal[i+1][j-1]).
+    // ?   Fill i from the back and count trues. O(n^2) time and space."
     // =================================================================================
     static int better(String s) {
         int n = s.length(), count = 0;
@@ -58,16 +58,16 @@ public class Q01_PalindromicSubstrings {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: expand around centres
+    // * APPROACH 3 — OPTIMAL: expand around centres
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every palindrome is determined by its centre and radius. For each of the 2n-1
-    //    centres (n characters plus n-1 gaps), I expand outwards while the ends match;
-    //    each successful step is one more palindrome. O(n^2) worst case ("aaaa"), O(1)
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every palindrome is determined by its centre and radius. For each of the 2n-1
+    // ?    centres (n characters plus n-1 gaps), I expand outwards while the ends match;
+    // ?    each successful step is one more palindrome. O(n^2) worst case ("aaaa"), O(1)
+    // ?    space."
     //
-    // DRY RUN ("aaa"): centres a0 (1), gap01 (1: "aa"), a1 (2: "a", "aaa"), gap12 (1), a2 (1) -> 6
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN ("aaa"): centres a0 (1), gap01 (1: "aa"), a1 (2: "a", "aaa"), gap12 (1), a2 (1) -> 6
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int optimal(String s) {
         int count = 0;

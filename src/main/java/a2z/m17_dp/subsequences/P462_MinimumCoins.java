@@ -28,7 +28,7 @@ public class P462_MinimumCoins {
     static final int INF = (int) 1e9;
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int[] coins, int amount) {
         int[][] dp = new int[coins.length][amount + 1];
@@ -46,15 +46,15 @@ public class P462_MinimumCoins {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 1D DP over amounts
+    // * APPROACH 2 — OPTIMAL: 1D DP over amounts
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[t] = fewest coins for amount t; dp[0] = 0, others INF. For each coin, sweep t
-    //    UPWARD from coin to amount: dp[t] = min(dp[t], dp[t - coin] + 1). Upward means
-    //    dp[t - coin] may already include this coin, which is exactly unlimited use.
-    //    O(n*amount), O(amount)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[t] = fewest coins for amount t; dp[0] = 0, others INF. For each coin, sweep t
+    // ?    UPWARD from coin to amount: dp[t] = min(dp[t], dp[t - coin] + 1). Upward means
+    // ?    dp[t - coin] may already include this coin, which is exactly unlimited use.
+    // ?    O(n*amount), O(amount)."
     //
-    // DRY RUN ([1,2,5], 11): after coin 1: dp[t] = t ; coin 2: dp[t] = ceil(t/2) ;
+    // * DRY RUN ([1,2,5], 11): after coin 1: dp[t] = t ; coin 2: dp[t] = ceil(t/2) ;
     //   coin 5: dp[5]=1, dp[10]=2, dp[11]=dp[6]+1 = 2+1 = 3 -> 3
     // =================================================================================
     static int optimal(int[] coins, int amount) {

@@ -43,7 +43,7 @@ import java.util.function.IntPredicate;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — LOWER / UPPER BOUND
+    // * PATTERN 1 — LOWER / UPPER BOUND
     // =================================================================================
     // On a SORTED array a[] and a value x:
     //   lowerBound(x) = the first index i with a[i] >= x   (n if every element is < x)
@@ -77,7 +77,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 2 — ROTATED SORTED ARRAY
+    // * PATTERN 2 — ROTATED SORTED ARRAY
     // =================================================================================
     // At any mid, at least one half [lo..mid] or [mid..hi] is sorted. Decide which, check
     // whether the target lies inside that sorted half, and discard the other.
@@ -100,7 +100,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 3 — BINARY SEARCH ON THE ANSWER
+    // * PATTERN 3 — BINARY SEARCH ON THE ANSWER
     // =================================================================================
     // RECIPE
     //   1. Identify the answer range [low, high] (e.g. max(a) .. sum(a)).
@@ -110,7 +110,7 @@ public class PatternGuide {
     //   4. firstTrue(feasible) for minimisation ; for maximisation find the first
     //      infeasible and subtract 1.
     // Example: smallest ship capacity to ship all weights within D days.
-    // COMPLEXITY: O(n log(range)).
+    // * COMPLEXITY: O(n log(range)).
     // =================================================================================
     static int shipWithinDays(int[] w, int days) {
         int lo = 0, hi = 0;
@@ -126,7 +126,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 4 — REAL-VALUED SEARCH
+    // * PATTERN 4 — REAL-VALUED SEARCH
     // =================================================================================
     // No "+1" exists for doubles: loop ~100 times (each halves the interval) or until
     // hi - lo < eps.

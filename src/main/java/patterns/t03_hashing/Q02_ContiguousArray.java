@@ -30,7 +30,7 @@ import java.util.Map;
 public class Q02_ContiguousArray {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] a) {
         int best = 0;
@@ -45,17 +45,17 @@ public class Q02_ContiguousArray {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (map): first occurrence of every prefix balance
+    // * APPROACH 2 — OPTIMAL (map): first occurrence of every prefix balance
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Running balance: +1 for 1, -1 for 0. If the balance at r was already seen at l,
-    //    then a[l+1..r] has equal counts. To make it LONGEST, I keep only the first index
-    //    of each balance. Seed balance 0 at index -1 so subarrays starting at 0 count.
-    //    O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Running balance: +1 for 1, -1 for 0. If the balance at r was already seen at l,
+    // ?    then a[l+1..r] has equal counts. To make it LONGEST, I keep only the first index
+    // ?    of each balance. Seed balance 0 at index -1 so subarrays starting at 0 count.
+    // ?    O(n)."
     //
-    // DRY RUN [0,1,0]: bal -1 (first at 0) ; 0 (seen at -1 -> len 2) ; -1 (seen at 0 -> len 2) -> 2
-    // EDGE CASES: no valid subarray -> 0.
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN [0,1,0]: bal -1 (first at 0) ; 0 (seen at -1 -> len 2) ; -1 (seen at 0 -> len 2) -> 2
+    // ! EDGE CASES: no valid subarray -> 0.
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int optimalMap(int[] a) {
         Map<Integer, Integer> first = new HashMap<>();
@@ -70,9 +70,9 @@ public class Q02_ContiguousArray {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (array): the balance lies in [-n, n], so index with an offset
+    // * APPROACH 3 — OPTIMAL (array): the balance lies in [-n, n], so index with an offset
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Same logic without hashing overhead: first[bal + n]."
+    // ? INTERVIEW SCRIPT (say this): "Same logic without hashing overhead: first[bal + n]."
     // =================================================================================
     static int optimalArray(int[] a) {
         int n = a.length;

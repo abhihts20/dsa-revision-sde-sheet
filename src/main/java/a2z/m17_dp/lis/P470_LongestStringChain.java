@@ -28,13 +28,13 @@ import java.util.Map;
 public class P470_LongestStringChain {
 
     // =================================================================================
-    // APPROACH 1 — Sort by length + LIS with a predecessor check
+    // * APPROACH 1 — Sort by length + LIS with a predecessor check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "isPred(s, t): |t| == |s| + 1; walk both with pointers; on a mismatch advance only
-    //    t; at the end all of s must be matched. The LIS dp over sorted words gives
-    //    the answer."
-    // DRY RUN: dp: a1 b1 ba2 bca3 bda3 bdca4 -> 4
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "isPred(s, t): |t| == |s| + 1; walk both with pointers; on a mismatch advance only
+    // ?    t; at the end all of s must be matched. The LIS dp over sorted words gives
+    // ?    the answer."
+    // * DRY RUN: dp: a1 b1 ba2 bca3 bda3 bdca4 -> 4
     // =================================================================================
     static int lisStyle(String[] words) {
         String[] w = words.clone();
@@ -60,12 +60,12 @@ public class P470_LongestStringChain {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: HashMap + delete-one-char
+    // * APPROACH 2 — OPTIMAL: HashMap + delete-one-char
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Process words by increasing length. For word w, try removing each position i; if
-    //    the result exists in the map, dp[w] = max(dp[w], dp[that] + 1). O(n * L^2) (string
-    //    building), which beats O(n^2 L) when n is large."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Process words by increasing length. For word w, try removing each position i; if
+    // ?    the result exists in the map, dp[w] = max(dp[w], dp[that] + 1). O(n * L^2) (string
+    // ?    building), which beats O(n^2 L) when n is large."
     // =================================================================================
     static int optimal(String[] words) {
         String[] w = words.clone();

@@ -28,12 +28,12 @@ import java.util.Queue;
 public class P410_ShortestPathUnitWeights {
 
     // =================================================================================
-    // APPROACH 1 — DFS exploring all paths with distance pruning (illustrates why BFS wins)
+    // * APPROACH 1 — DFS exploring all paths with distance pruning (illustrates why BFS wins)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A DFS that updates dist[v] whenever it finds a shorter path and re-explores from v
-    //    does reach the right answer, but it may revisit vertices many times, which is
-    //    exponential in the worst case. That's why BFS is preferred."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A DFS that updates dist[v] whenever it finds a shorter path and re-explores from v
+    // ?    does reach the right answer, but it may revisit vertices many times, which is
+    // ?    exponential in the worst case. That's why BFS is preferred."
     // =================================================================================
     static int[] shortestDfs(int N, int[][] edges) {
         List<List<Integer>> adj = adjacency(N, edges);
@@ -51,15 +51,15 @@ public class P410_ShortestPathUnitWeights {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: BFS
+    // * APPROACH 2 — OPTIMAL: BFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dist[] = infinity, dist[0] = 0, queue [0]. Pop u; for each neighbour v with
-    //    dist[v] still infinity, set dist[v] = dist[u] + 1 and enqueue it. The infinity
-    //    check doubles as the visited array. Unreached vertices become -1. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dist[] = infinity, dist[0] = 0, queue [0]. Pop u; for each neighbour v with
+    // ?    dist[v] still infinity, set dist[v] = dist[u] + 1 and enqueue it. The infinity
+    // ?    check doubles as the visited array. Unreached vertices become -1. O(V + E)."
     //
-    // DRY RUN: 0 -> dist1=1, dist3=1 ; 1 -> dist2=2 ; 3 -> 2 already set ; 2 ; 4 never -> -1
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * DRY RUN: 0 -> dist1=1, dist3=1 ; 1 -> dist2=2 ; 3 -> 2 already set ; 2 ; 4 never -> -1
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static int[] shortestBfs(int N, int[][] edges) {
         List<List<Integer>> adj = adjacency(N, edges);

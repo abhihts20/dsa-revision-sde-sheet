@@ -46,22 +46,22 @@ import java.util.List;
 public class P105_SpiralMatrix {
 
     // =================================================================================
-    // APPROACH 1 — SIMULATION: walk and turn right when blocked
+    // * APPROACH 1 — SIMULATION: walk and turn right when blocked
     // =================================================================================
-    // INTUITION
-    //   Imagine a robot that walks right. Whenever the next cell is outside the matrix
-    //   or already visited, it turns 90° clockwise (right -> down -> left -> up -> right).
-    //   It stops after collecting m*n cells.
+    // ? INTUITION
+    // ?   Imagine a robot that walks right. Whenever the next cell is outside the matrix
+    // ?   or already visited, it turns 90° clockwise (right -> down -> left -> up -> right).
+    // ?   It stops after collecting m*n cells.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll simulate the spiral. I keep direction vectors for right, down, left, up,
-    //    and a visited matrix. At each step I record the current cell, mark it visited,
-    //    and look at the next cell in the current direction. If it's out of bounds or
-    //    already visited, I rotate the direction clockwise. I repeat exactly m*n times.
-    //    It's O(m*n) time but also O(m*n) extra space for the visited array, which I can
-    //    remove with the boundary approach."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll simulate the spiral. I keep direction vectors for right, down, left, up,
+    // ?    and a visited matrix. At each step I record the current cell, mark it visited,
+    // ?    and look at the next cell in the current direction. If it's out of bounds or
+    // ?    already visited, I rotate the direction clockwise. I repeat exactly m*n times.
+    // ?    It's O(m*n) time but also O(m*n) extra space for the visited array, which I can
+    // ?    remove with the boundary approach."
     //
-    // DRY RUN  ([[1,2],[3,4],[5,6]])
+    // * DRY RUN  ([[1,2],[3,4],[5,6]])
     //   step | cell  | value | next in dir      | turn?
     //   1    | (0,0) |  1    | (0,1) ok         |
     //   2    | (0,1) |  2    | (0,2) out        | -> down, next (1,1)
@@ -71,7 +71,7 @@ public class P105_SpiralMatrix {
     //   6    | (1,0) |  3    | done (6 = m*n)   |
     //   -> [1, 2, 4, 6, 5, 3]
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(m*n) — each cell is visited once, O(1) work per cell.
     //   Space: O(m*n) — visited matrix.
     // =================================================================================
@@ -99,28 +99,28 @@ public class P105_SpiralMatrix {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: four shrinking boundaries
+    // * APPROACH 2 — OPTIMAL: four shrinking boundaries
     // =================================================================================
-    // INTUITION
-    //   The spiral is a sequence of rectangular "rings". Keep the current ring as four
-    //   boundaries. Each loop iteration prints the ring's four sides and shrinks it:
-    //     1. top row, left -> right            then top++
-    //     2. right column, top -> bottom       then right--
-    //     3. bottom row, right -> left         then bottom--   (only if top <= bottom)
-    //     4. left column, bottom -> top        then left++     (only if left <= right)
-    //   The two guards matter when only one row or one column remains. Without them,
-    //   steps 3/4 would walk back over cells already printed by steps 1/2.
+    // ? INTUITION
+    // ?   The spiral is a sequence of rectangular "rings". Keep the current ring as four
+    // ?   boundaries. Each loop iteration prints the ring's four sides and shrinks it:
+    // ?     1. top row, left -> right            then top++
+    // ?     2. right column, top -> bottom       then right--
+    // ?     3. bottom row, right -> left         then bottom--   (only if top <= bottom)
+    // ?     4. left column, bottom -> top        then left++     (only if left <= right)
+    // ?   The two guards matter when only one row or one column remains. Without them,
+    // ?   steps 3/4 would walk back over cells already printed by steps 1/2.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll maintain four pointers: top, bottom, left, right. While top <= bottom and
-    //    left <= right: I print the top row from left to right and move top down; print
-    //    the right column from top to bottom and move right inward. Then, only if a row
-    //    still remains, I print the bottom row from right to left and move bottom up.
-    //    Only if a column still remains, I print the left column from bottom to top and
-    //    move left inward. Those two checks handle matrices like a single row or column.
-    //    Every element is printed once: O(m*n) time and O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll maintain four pointers: top, bottom, left, right. While top <= bottom and
+    // ?    left <= right: I print the top row from left to right and move top down; print
+    // ?    the right column from top to bottom and move right inward. Then, only if a row
+    // ?    still remains, I print the bottom row from right to left and move bottom up.
+    // ?    Only if a column still remains, I print the left column from bottom to top and
+    // ?    move left inward. Those two checks handle matrices like a single row or column.
+    // ?    Every element is printed once: O(m*n) time and O(1) extra space."
     //
-    // DRY RUN  (3 x 4 matrix)
+    // * DRY RUN  (3 x 4 matrix)
     //    1  2  3  4
     //    5  6  7  8
     //    9 10 11 12
@@ -136,14 +136,14 @@ public class P105_SpiralMatrix {
     //     ↑ left<=right ✓ but loop range empty
     //   Result: 1 2 3 4 8 12 11 10 9 5 6 7
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(m*n) — every cell is output exactly once.
     //   Space: O(1) extra (output list not counted).
     //
-    // EDGE CASES
-    //   - Single row [[1,2,3]] -> guards stop the reverse walk -> [1,2,3].
-    //   - Single column -> [top..bottom] printed once.
-    //   - Empty matrix -> return [].
+    // ! EDGE CASES
+    // !   - Single row [[1,2,3]] -> guards stop the reverse walk -> [1,2,3].
+    // !   - Single column -> [top..bottom] printed once.
+    // !   - Empty matrix -> return [].
     // =================================================================================
     static List<Integer> spiral(int[][] mat) {
         List<Integer> res = new ArrayList<>();

@@ -35,12 +35,12 @@ import java.util.Map;
 public class P284_BinarySubarraysWithSum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every subarray with a running sum
+    // * APPROACH 1 — BRUTE: every subarray with a running sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start, I extend the end with a running sum and count when it equals the
-    //    goal; since values are non-negative, I can stop once the sum exceeds goal. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start, I extend the end with a running sum and count when it equals the
+    // ?    goal; since values are non-negative, I can stop once the sum exceeds goal. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int countBrute(int[] nums, int goal) {
         int cnt = 0;
@@ -56,13 +56,13 @@ public class P284_BinarySubarraysWithSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: prefix sum + HashMap of counts
+    // * APPROACH 2 — BETTER: prefix sum + HashMap of counts
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Exactly the 'count subarrays with sum k' technique: at each index add the number
-    //    of earlier prefix sums equal to prefix - goal, then record the current prefix.
-    //    O(n) time, O(n) space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Exactly the 'count subarrays with sum k' technique: at each index add the number
+    // ?    of earlier prefix sums equal to prefix - goal, then record the current prefix.
+    // ?    O(n) time, O(n) space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int countPrefix(int[] nums, int goal) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -77,21 +77,21 @@ public class P284_BinarySubarraysWithSum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: atMost(goal) - atMost(goal - 1)
+    // * APPROACH 3 — OPTIMAL: atMost(goal) - atMost(goal - 1)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I write a helper atMost(k) that counts subarrays with sum at most k: expand r, and
-    //    while the sum exceeds k, shrink l. Then every subarray ending at r and starting
-    //    between l and r is valid, which is r - l + 1 of them. The number with sum exactly
-    //    goal is atMost(goal) - atMost(goal - 1). If goal - 1 is negative, atMost returns 0.
-    //    Two linear passes, O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I write a helper atMost(k) that counts subarrays with sum at most k: expand r, and
+    // ?    while the sum exceeds k, shrink l. Then every subarray ending at r and starting
+    // ?    between l and r is valid, which is r - l + 1 of them. The number with sum exactly
+    // ?    goal is atMost(goal) - atMost(goal - 1). If goal - 1 is negative, atMost returns 0.
+    // ?    Two linear passes, O(1) extra space."
     //
-    // DRY RUN (nums = [1, 0, 1, 0, 1], goal = 2)
+    // * DRY RUN (nums = [1, 0, 1, 0, 1], goal = 2)
     //   atMost(2): r=0 +1, r=1 +2, r=2 +3, r=3 +4, r=4 (sum 3 -> shrink to l=1) +4 -> 14
     //   atMost(1): r=0 +1, r=1 +2, r=2 (sum 2 -> l=1) +2, r=3 +3, r=4 (sum 2 -> l=3) +2 -> 10
     //   answer = 14 - 10 = 4
     //
-    // COMPLEXITY: Time O(2 * 2n), Space O(1).
+    // * COMPLEXITY: Time O(2 * 2n), Space O(1).
     // =================================================================================
     static int numSubarraysWithSum(int[] nums, int goal) {
         return atMost(nums, goal) - atMost(nums, goal - 1);

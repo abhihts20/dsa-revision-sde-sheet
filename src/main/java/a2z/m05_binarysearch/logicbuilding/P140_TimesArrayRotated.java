@@ -27,10 +27,10 @@ package a2z.m05_binarysearch.logicbuilding;
 public class P140_TimesArrayRotated {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: index of the minimum by linear scan
+    // * APPROACH 1 — BRUTE: index of the minimum by linear scan
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Scan for the index of the minimum value: O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Scan for the index of the minimum value: O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int rotationsLinear(int[] nums) {
         int idx = 0;
@@ -39,21 +39,21 @@ public class P140_TimesArrayRotated {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search for the minimum, tracking its index
+    // * APPROACH 2 — OPTIMAL: binary search for the minimum, tracking its index
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same algorithm as finding the minimum of a rotated array, but whenever I update
-    //    the minimum value I also store its index. If the current range is sorted, its
-    //    first element is the candidate; otherwise I take the sorted half's first element
-    //    as a candidate and move to the other half. O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same algorithm as finding the minimum of a rotated array, but whenever I update
+    // ?    the minimum value I also store its index. If the current range is sorted, its
+    // ?    first element is the candidate; otherwise I take the sorted half's first element
+    // ?    as a candidate and move to the other half. O(log n)."
     //
-    // DRY RUN (nums = [15, 18, 2, 3, 6, 12])
+    // * DRY RUN (nums = [15, 18, 2, 3, 6, 12])
     //   (0,5) 15 > 12 not sorted ; mid=2 ; nums[0]=15 <= nums[2]=2? no -> right half sorted:
     //         candidate nums[2]=2 at idx 2 ; high = 1
     //   (0,1) 15 <= 18 range sorted -> candidate 15 (not smaller) -> stop
     //   answer idx 2
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int rotations(int[] nums) {
         int low = 0, high = nums.length - 1;

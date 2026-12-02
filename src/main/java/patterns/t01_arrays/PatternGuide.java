@@ -38,9 +38,9 @@ import java.util.Arrays;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — PREFIX / SUFFIX AGGREGATES
+    // * PATTERN 1 — PREFIX / SUFFIX AGGREGATES
     // =================================================================================
-    // WHAT IT IS
+    // * WHAT IT IS
     //   Build a helper array pre[] (the "prefix sums") where pre[i] holds the sum of the
     //   FIRST i elements: pre[i] = a[0] + a[1] + ... + a[i-1]. pre[0] = 0 (an empty prefix).
     //   The array has n+1 entries, one more than a[].
@@ -63,16 +63,16 @@ public class PatternGuide {
     //   prefix array AND a suffix array and co8mbine them: "everything except i" =
     //   prefix[i-1] (op) suffix[i+1]  (see Q01 Product Except Self).
     //
-    // RECOGNISE IT WHEN
-    //   - repeated range-sum queries on an array that does not change
-    //   - "for each index, aggregate of all OTHER elements"
-    //   - "count subarrays with sum/xor = K": prefix sums + a hashmap (see t03_hashing)
+    // ? RECOGNISE IT WHEN
+    // ?   - repeated range-sum queries on an array that does not change
+    // ?   - "for each index, aggregate of all OTHER elements"
+    // ?   - "count subarrays with sum/xor = K": prefix sums + a hashmap (see t03_hashing)
     //
     // WHY IT WORKS: a contiguous range is the difference of two prefixes:
     //   (a[0] + ... + a[r]) - (a[0] + ... + a[l-1]) = a[l] + ... + a[r].
-    // PITFALLS: off-by-one. Using an n+1 sized array with pre[0] = 0 means "r+1" and "l"
-    //   are always valid indices, even for l = 0. Sums can overflow int -> use long.
-    // COMPLEXITY: O(n) to build, O(1) per query.
+    // ! PITFALLS: off-by-one. Using an n+1 sized array with pre[0] = 0 means "r+1" and "l"
+    // !   are always valid indices, even for l = 0. Sums can overflow int -> use long.
+    // * COMPLEXITY: O(n) to build, O(1) per query.
     // =================================================================================
     static long[] prefixSums(int[] a) {
         long[] pre = new long[a.length + 1];         // pre[0] = 0 = empty prefix
@@ -84,7 +84,7 @@ public class PatternGuide {
         return pre[r + 1] - pre[l];
     }
 
-    // 2D VERSION
+    // * 2D VERSION
     //   P[i][j] = sum of the rectangle whose top-left corner is (0,0) and bottom-right
     //   corner is (i-1, j-1), i.e. the first i rows and first j columns. P has an extra
     //   zero row and zero column so that P[0][*] = P[*][0] = 0.
@@ -115,9 +115,9 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 2 — DIFFERENCE ARRAY (the inverse of prefix sums)
+    // * PATTERN 2 — DIFFERENCE ARRAY (the inverse of prefix sums)
     // =================================================================================
-    // WHAT IT IS
+    // * WHAT IT IS
     //   An update means "add the value v to every element from index l to index r
     //   (inclusive)". Instead of touching all r - l + 1 elements, record only the two
     //   boundaries in a helper array diff[] (size n+1, all zeros initially):
@@ -134,12 +134,12 @@ public class PatternGuide {
     //     check by hand: index 1 got only the +2, indices 2 and 3 got +2 and +3, index 4
     //     got only the +3. Correct.
     //
-    // RECOGNISE IT WHEN: many range-increment updates followed by ONE read (bookings,
-    //   car pooling, flights, "how many intervals cover point x", sweep line).
+    // ? RECOGNISE IT WHEN: many range-increment updates followed by ONE read (bookings,
+    // ?   car pooling, flights, "how many intervals cover point x", sweep line).
     // WHY IT WORKS: the prefix sum carries every +v forward from index l; the -v at r+1
     //   cancels it for all later indices, so exactly the indices l..r see the +v.
-    // PITFALLS: size diff as n+1 so r+1 never goes out of bounds.
-    // COMPLEXITY: O(1) per update, O(n) to materialise.
+    // ! PITFALLS: size diff as n+1 so r+1 never goes out of bounds.
+    // * COMPLEXITY: O(1) per update, O(n) to materialise.
     // =================================================================================
     static int[] applyRangeAdds(int n, int[][] updates) {   // updates: [l, r, v]
         int[] diff = new int[n + 1];
@@ -154,21 +154,21 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 3 — KADANE (best subarray ending here)
+    // * PATTERN 3 — KADANE (best subarray ending here)
     // =================================================================================
-    // WHAT IT IS
+    // * WHAT IT IS
     //   bestEndingHere = max(a[i], bestEndingHere + a[i]): either extend the previous
     //   subarray or start fresh at i. The global answer is the max of bestEndingHere.
     //   It is really a 1D DP whose state is "best subarray that ENDS at i".
     //
-    // RECOGNISE IT WHEN: "maximum (or minimum) sum contiguous subarray", and its variants:
-    //   - circular array -> max(normal Kadane, total - minimum subarray)
-    //   - product        -> track max AND min ending here (negatives swap them)
-    //   - "at most one deletion" -> two states (deleted / not deleted)
+    // ? RECOGNISE IT WHEN: "maximum (or minimum) sum contiguous subarray", and its variants:
+    // ?   - circular array -> max(normal Kadane, total - minimum subarray)
+    // ?   - product        -> track max AND min ending here (negatives swap them)
+    // ?   - "at most one deletion" -> two states (deleted / not deleted)
     //
     // WHY IT WORKS: a negative running prefix can never help a future subarray, so drop it.
-    // PITFALLS: all-negative arrays (initialise with a[0], not 0, unless empty is allowed).
-    // COMPLEXITY: O(n), O(1).
+    // ! PITFALLS: all-negative arrays (initialise with a[0], not 0, unless empty is allowed).
+    // * COMPLEXITY: O(n), O(1).
     // =================================================================================
     static int kadane(int[] a) {
         int cur = a[0], best = a[0];
@@ -180,21 +180,21 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 4 — CYCLIC SORT / INDEX AS HASH
+    // * PATTERN 4 — CYCLIC SORT / INDEX AS HASH
     // =================================================================================
-    // WHAT IT IS
+    // * WHAT IT IS
     //   If the values are in [1..n], value v "belongs" at index v-1. Swap each element into
     //   its home until every position holds its own value or a value that can't be placed
     //   (duplicate / out of range). Then one scan finds the missing or duplicate numbers.
     //   Alternative: "mark" index v-1 by negating it (sign flip), so the array doubles as a
     //   boolean visited set.
     //
-    // RECOGNISE IT WHEN: "numbers from 1 to n", "find missing/duplicate", with an
-    //   O(1)-extra-space requirement.
+    // ? RECOGNISE IT WHEN: "numbers from 1 to n", "find missing/duplicate", with an
+    // ?   O(1)-extra-space requirement.
     // WHY IT WORKS: each swap places at least one element permanently, so at most n swaps.
-    // PITFALLS: use a while loop (not if) when swapping ; guard duplicates
-    //   (a[a[i]-1] != a[i]) to avoid infinite loops ; the input is modified.
-    // COMPLEXITY: O(n) time, O(1) extra.
+    // ! PITFALLS: use a while loop (not if) when swapping ; guard duplicates
+    // !   (a[a[i]-1] != a[i]) to avoid infinite loops ; the input is modified.
+    // * COMPLEXITY: O(n) time, O(1) extra.
     // =================================================================================
     static void cyclicSort(int[] a) {                // values 1..n, may have dups/out-of-range
         int i = 0;
@@ -209,15 +209,15 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 5 — MATRIX TRAVERSAL BY LAYERS / BOUNDARIES
+    // * PATTERN 5 — MATRIX TRAVERSAL BY LAYERS / BOUNDARIES
     // =================================================================================
-    // WHAT IT IS
+    // * WHAT IT IS
     //   Keep four boundaries top, bottom, left, right. Walk one side, then shrink that
     //   boundary. For rotation, transpose and then reverse each row (90 degrees clockwise).
-    // RECOGNISE IT WHEN: spiral order, rotate image, print in waves or diagonals.
-    // PITFALLS: re-check top <= bottom and left <= right before the 3rd and 4th side
-    //   (single row/column).
-    // COMPLEXITY: O(n*m).
+    // ? RECOGNISE IT WHEN: spiral order, rotate image, print in waves or diagonals.
+    // ! PITFALLS: re-check top <= bottom and left <= right before the 3rd and 4th side
+    // !   (single row/column).
+    // * COMPLEXITY: O(n*m).
     // =================================================================================
     static int[] spiral(int[][] g) {
         int top = 0, bottom = g.length - 1, left = 0, right = g[0].length - 1, k = 0;

@@ -37,10 +37,10 @@ import java.util.Arrays;
 public class P161_FindPeakElementII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: check every cell against its 4 neighbours
+    // * APPROACH 1 — BRUTE: check every cell against its 4 neighbours
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For every cell, compare with up/down/left/right: O(n*m)."
-    // COMPLEXITY: Time O(n*m), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "For every cell, compare with up/down/left/right: O(n*m)."
+    // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static int[] peakBrute(int[][] mat) {
         int n = mat.length, m = mat[0].length;
@@ -62,12 +62,12 @@ public class P161_FindPeakElementII {
     }
 
     // =================================================================================
-    // APPROACH 2 — Global maximum is always a peak
+    // * APPROACH 2 — Global maximum is always a peak
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The largest element in the whole matrix is bigger than all its neighbours, so
-    //    it's a peak. Finding it is O(n*m), simpler but no faster."
-    // COMPLEXITY: Time O(n*m), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The largest element in the whole matrix is bigger than all its neighbours, so
+    // ?    it's a peak. Finding it is O(n*m), simpler but no faster."
+    // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static int[] peakGlobalMax(int[][] mat) {
         int bi = 0, bj = 0;
@@ -78,23 +78,23 @@ public class P161_FindPeakElementII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search on columns
+    // * APPROACH 3 — OPTIMAL: binary search on columns
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I binary search over columns. For the middle column I find the row of its
-    //    maximum element in O(n). That cell beats its vertical neighbours. Then I compare
-    //    it with the left and right neighbours. If it beats both, it's a peak. If the
-    //    left neighbour is larger, I search the left half of the columns; if the right is
-    //    larger, the right half. As in the 1D peak problem, moving toward a larger
-    //    neighbour always leads to a peak. log m iterations, O(n) each: O(n log m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I binary search over columns. For the middle column I find the row of its
+    // ?    maximum element in O(n). That cell beats its vertical neighbours. Then I compare
+    // ?    it with the left and right neighbours. If it beats both, it's a peak. If the
+    // ?    left neighbour is larger, I search the left half of the columns; if the right is
+    // ?    larger, the right half. As in the 1D peak problem, moving toward a larger
+    // ?    neighbour always leads to a peak. log m iterations, O(n) each: O(n log m)."
     //
-    // DRY RUN (mat = [[1, 4], [3, 2]])
+    // * DRY RUN (mat = [[1, 4], [3, 2]])
     //   low=0 high=1 mid=0 : column 0 = [1, 3] -> max at row 1 (3)
     //     left = -1, right = mat[1][1] = 2 -> 3 > both -> peak [1, 0]
     //   ([1, 0] is a valid peak: 3 > 1 above, 3 > 2 right. The example's [0, 1] is another
     //    valid peak; ANY peak is accepted.)
     //
-    // COMPLEXITY: Time O(n log m), Space O(1).
+    // * COMPLEXITY: Time O(n log m), Space O(1).
     // =================================================================================
     static int[] peak(int[][] mat) {
         int n = mat.length, m = mat[0].length;

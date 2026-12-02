@@ -22,7 +22,7 @@ package a2z.m17_dp.strings;
 public class P477_MinInsertDeleteAToB {
 
     // =================================================================================
-    // APPROACH 1 — Direct DP (edit distance without replace)
+    // * APPROACH 1 — Direct DP (edit distance without replace)
     // =================================================================================
     static int direct(String a, String b) {
         int n = a.length(), m = b.length();
@@ -36,9 +36,9 @@ public class P477_MinInsertDeleteAToB {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: n + m - 2*LCS
+    // * APPROACH 2 — OPTIMAL: n + m - 2*LCS
     // =================================================================================
-    // DRY RUN: LCS("heap","pea") = "ea" = 2 -> 4 + 3 - 4 = 3
+    // * DRY RUN: LCS("heap","pea") = "ea" = 2 -> 4 + 3 - 4 = 3
     // =================================================================================
     static int optimal(String a, String b) {
         return a.length() + b.length() - 2 * P473_LongestCommonSubsequence.optimal(a, b);

@@ -28,10 +28,10 @@ import java.util.Arrays;
 public class P439_FrogJump {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "f(i) tries arriving from i-1 and from i-2 and takes the
-    //   min. O(2^n)."
+    // ? INTERVIEW SCRIPT (say this): "f(i) tries arriving from i-1 and from i-2 and takes the
+    // ?   min. O(2^n)."
     // =================================================================================
     static int recursion(int[] h) {
         return rec(h.length - 1, h);
@@ -45,9 +45,9 @@ public class P439_FrogJump {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Cache f(i) in dp[i]; n states x O(1) = O(n)."
+    // ? INTERVIEW SCRIPT (say this): "Cache f(i) in dp[i]; n states x O(1) = O(n)."
     // =================================================================================
     static int memo(int[] h) {
         int[] dp = new int[h.length];
@@ -64,10 +64,10 @@ public class P439_FrogJump {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation
+    // * APPROACH 3 — Tabulation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dp[0] = 0; for i = 1..n-1 apply the recurrence. O(n)."
-    // DRY RUN ([10,20,30,10]): dp0=0, dp1=10, dp2=min(10+10, 0+20)=20, dp3=min(20+20, 10+10)=20
+    // ? INTERVIEW SCRIPT (say this): "dp[0] = 0; for i = 1..n-1 apply the recurrence. O(n)."
+    // * DRY RUN ([10,20,30,10]): dp0=0, dp1=10, dp2=min(10+10, 0+20)=20, dp3=min(20+20, 10+10)=20
     // =================================================================================
     static int tabulation(int[] h) {
         int n = h.length;
@@ -81,10 +81,10 @@ public class P439_FrogJump {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: O(1) space
+    // * APPROACH 4 — OPTIMAL: O(1) space
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Only dp[i-1] and dp[i-2] are used, so keep two variables."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Only dp[i-1] and dp[i-2] are used, so keep two variables."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] h) {
         int prev = 0, prev2 = 0;                     // dp[i-1], dp[i-2]

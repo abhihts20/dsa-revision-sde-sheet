@@ -39,14 +39,14 @@ public class P222_SegregateOddEven {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: collect values by position parity, rewrite
+    // * APPROACH 1 — BRUTE: collect values by position parity, rewrite
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk the list jumping two at a time from the 1st node to collect odd-position
-    //    values, then from the 2nd node to collect even-position values. Then I overwrite
-    //    the node values in that order. O(n) time, O(n) extra space."
-    // DRY RUN: odd [10,30], even [20,40] -> rewrite 10,30,20,40
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk the list jumping two at a time from the 1st node to collect odd-position
+    // ?    values, then from the 2nd node to collect even-position values. Then I overwrite
+    // ?    the node values in that order. O(n) time, O(n) extra space."
+    // * DRY RUN: odd [10,30], even [20,40] -> rewrite 10,30,20,40
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static Node segregateBrute(Node head) {
         if (head == null) return null;
@@ -59,22 +59,22 @@ public class P222_SegregateOddEven {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: weave two chains, then join
+    // * APPROACH 2 — OPTIMAL: weave two chains, then join
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep two pointers: odd at the first node and even at the second, and remember
-    //    evenHead. While even and even.next exist, I link odd to the node after even and
-    //    advance odd, then link even to the node after the new odd and advance even. This
-    //    pulls out the odd and even chains in one pass. Finally I attach evenHead after
-    //    the last odd node. Only pointers change: O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep two pointers: odd at the first node and even at the second, and remember
+    // ?    evenHead. While even and even.next exist, I link odd to the node after even and
+    // ?    advance odd, then link even to the node after the new odd and advance even. This
+    // ?    pulls out the odd and even chains in one pass. Finally I attach evenHead after
+    // ?    the last odd node. Only pointers change: O(n) time, O(1) space."
     //
-    // DRY RUN (10 -> 20 -> 30 -> 40)
+    // * DRY RUN (10 -> 20 -> 30 -> 40)
     //   odd=10, even=20, evenHead=20
     //   odd.next = 30, odd=30 ; even.next = 40, even=40
     //   even.next == null -> stop ; odd(30).next = evenHead(20)
     //   -> 10 -> 30 -> 20 -> 40
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node segregate(Node head) {
         if (head == null || head.next == null) return head;

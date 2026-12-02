@@ -29,12 +29,12 @@ import java.util.Arrays;
 public class P064_ReverseStringII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: copy reversed into a new array (violates O(1) space)
+    // * APPROACH 1 — BRUTE: copy reversed into a new array (violates O(1) space)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The naive way is to fill a new array from the back and copy it over. That's
-    //    O(n) extra space, which the problem forbids, so it's only a starting point."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The naive way is to fill a new array from the back and copy it over. That's
+    // ?    O(n) extra space, which the problem forbids, so it's only a starting point."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static void reverseCopy(char[] s) {
         char[] t = new char[s.length];
@@ -43,19 +43,19 @@ public class P064_ReverseStringII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two pointers
+    // * APPROACH 2 — OPTIMAL: two pointers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put l at the start and r at the end, swap s[l] and s[r], then move l right
-    //    and r left until they meet. Each swap places two characters correctly, so n/2
-    //    swaps: O(n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put l at the start and r at the end, swap s[l] and s[r], then move l right
+    // ?    and r left until they meet. Each swap places two characters correctly, so n/2
+    // ?    swaps: O(n) time and O(1) space."
     //
-    // DRY RUN (['c','o','d','e'])
+    // * DRY RUN (['c','o','d','e'])
     //   l=0, r=3: swap c,e -> [e,o,d,c]
     //   l=1, r=2: swap o,d -> [e,d,o,c]
     //   l=2 > r=1 -> stop
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void reverseTwoPointers(char[] s) {
         int l = 0, r = s.length - 1;

@@ -27,7 +27,7 @@ public class P464_CoinChangeII {
     static final int MOD = 1_000_000_007;
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int[] coins, int amount) {
         int[][] dp = new int[coins.length][amount + 1];
@@ -44,11 +44,11 @@ public class P464_CoinChangeII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 1D, coins outer / amounts ascending inner
+    // * APPROACH 2 — OPTIMAL: 1D, coins outer / amounts ascending inner
     // =================================================================================
-    // DRY RUN (amount 5): coin1: dp = [1,1,1,1,1,1] ; coin2: dp = [1,1,2,2,3,3] ;
+    // * DRY RUN (amount 5): coin1: dp = [1,1,1,1,1,1] ; coin2: dp = [1,1,2,2,3,3] ;
     //   coin5: dp[5] += dp[0] -> 4
-    // COMPLEXITY: Time O(n*amount), Space O(amount).
+    // * COMPLEXITY: Time O(n*amount), Space O(amount).
     // =================================================================================
     static int optimal(int[] coins, int amount) {
         int[] dp = new int[amount + 1];

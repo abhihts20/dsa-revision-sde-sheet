@@ -28,12 +28,12 @@ package a2z.m01_beginner.basicarrays;
 public class P059_CheckArraySorted {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: compare every pair (i < j)
+    // * APPROACH 1 — BRUTE: compare every pair (i < j)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "By definition, sorted means arr[i] <= arr[j] for all i < j. I can check all
-    //    pairs with two loops and return false on any violation. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "By definition, sorted means arr[i] <= arr[j] for all i < j. I can check all
+    // ?    pairs with two loops and return false on any violation. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static boolean isSortedBrute(int[] arr) {
         for (int i = 0; i < arr.length; i++) {
@@ -45,16 +45,16 @@ public class P059_CheckArraySorted {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: check only neighbours
+    // * APPROACH 2 — OPTIMAL: check only neighbours
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Since <= is transitive, I only need to check each element against the one
-    //    before it. If any arr[i-1] > arr[i], it's not sorted; otherwise it is. One pass,
-    //    O(n) time, O(1) space, with an early exit at the first drop."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since <= is transitive, I only need to check each element against the one
+    // ?    before it. If any arr[i-1] > arr[i], it's not sorted; otherwise it is. One pass,
+    // ?    O(n) time, O(1) space, with an early exit at the first drop."
     //
-    // DRY RUN ([1, 5, 2]): i=1: 1<=5 ok ; i=2: 5>2 -> false
-    // COMPLEXITY: Time O(n), Space O(1).
-    // EDGE CASES: empty or single element -> true.
+    // * DRY RUN ([1, 5, 2]): i=1: 1<=5 ok ; i=2: 5>2 -> false
+    // * COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: empty or single element -> true.
     // =================================================================================
     static boolean isSorted(int[] arr) {
         for (int i = 1; i < arr.length; i++) {

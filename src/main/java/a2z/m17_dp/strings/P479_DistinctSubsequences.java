@@ -28,7 +28,7 @@ public class P479_DistinctSubsequences {
     static final int MOD = 1_000_000_007;
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(String s, String t) {
         int[][] dp = new int[s.length()][t.length()];
@@ -46,10 +46,10 @@ public class P479_DistinctSubsequences {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 1D, j descending
+    // * APPROACH 2 — OPTIMAL: 1D, j descending
     // =================================================================================
-    // DRY RUN: the three b's in s pick any 2 of 3 for "bb" -> C(3,2) = 3
-    // COMPLEXITY: Time O(n*m), Space O(m).
+    // * DRY RUN: the three b's in s pick any 2 of 3 for "bb" -> C(3,2) = 3
+    // * COMPLEXITY: Time O(n*m), Space O(m).
     // =================================================================================
     static int optimal(String s, String t) {
         int m = t.length();

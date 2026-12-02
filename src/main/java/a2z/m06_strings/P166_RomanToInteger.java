@@ -32,14 +32,14 @@ public class P166_RomanToInteger {
             'I', 1, 'V', 5, 'X', 10, 'L', 50, 'C', 100, 'D', 500, 'M', 1000);
 
     // =================================================================================
-    // APPROACH 1 — Explicitly match subtractive pairs first
+    // * APPROACH 1 — Explicitly match subtractive pairs first
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "At each position I first check whether the next two characters form one of the
-    //    six subtractive pairs. If so, I add its value and skip two characters; otherwise
-    //    I add the single symbol's value. It's very explicit and easy to verify. O(n)."
-    // DRY RUN ("MCMXCIV"): M=1000 ; CM=900 ; XC=90 ; IV=4 -> 1994
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "At each position I first check whether the next two characters form one of the
+    // ?    six subtractive pairs. If so, I add its value and skip two characters; otherwise
+    // ?    I add the single symbol's value. It's very explicit and easy to verify. O(n)."
+    // * DRY RUN ("MCMXCIV"): M=1000 ; CM=900 ; XC=90 ; IV=4 -> 1994
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int romanPairs(String s) {
         Map<String, Integer> pairs = Map.of("IV", 4, "IX", 9, "XL", 40, "XC", 90, "CD", 400, "CM", 900);
@@ -57,14 +57,14 @@ public class P166_RomanToInteger {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: compare each symbol with the next one
+    // * APPROACH 2 — OPTIMAL: compare each symbol with the next one
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan left to right. If the current symbol's value is less than the next
-    //    symbol's value, it's part of a subtractive pair, so I subtract it; otherwise I
-    //    add it. The last symbol is always added. One pass, O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan left to right. If the current symbol's value is less than the next
+    // ?    symbol's value, it's part of a subtractive pair, so I subtract it; otherwise I
+    // ?    add it. The last symbol is always added. One pass, O(n) time, O(1) space."
     //
-    // DRY RUN ("MCMXCIV")
+    // * DRY RUN ("MCMXCIV")
     //   i | sym | val | next val | op  | total
     //   0 |  M  | 1000|  100     |  +  | 1000
     //   1 |  C  | 100 |  1000    |  -  | 900
@@ -74,7 +74,7 @@ public class P166_RomanToInteger {
     //   5 |  I  | 1   |  5       |  -  | 1989
     //   6 |  V  | 5   |  (end)   |  +  | 1994
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int romanToInt(String s) {
         int total = 0;
@@ -90,12 +90,12 @@ public class P166_RomanToInteger {
     }
 
     // =================================================================================
-    // APPROACH 3 — Right-to-left with the previous value
+    // * APPROACH 3 — Right-to-left with the previous value
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Equivalently, I can go right to left remembering the last value added: if the
-    //    current value is smaller than it, subtract; otherwise add. Same O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Equivalently, I can go right to left remembering the last value added: if the
+    // ?    current value is smaller than it, subtract; otherwise add. Same O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int romanRightToLeft(String s) {
         int total = 0, prev = 0;

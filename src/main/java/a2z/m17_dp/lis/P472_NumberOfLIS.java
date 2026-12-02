@@ -26,7 +26,7 @@ package a2z.m17_dp.lis;
 public class P472_NumberOfLIS {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: all subsequences
+    // * APPROACH 1 — BRUTE: all subsequences
     // =================================================================================
     static int brute(int[] a) {
         int n = a.length, bestLen = 0, count = 0;
@@ -47,11 +47,11 @@ public class P472_NumberOfLIS {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: len[] + cnt[]
+    // * APPROACH 2 — OPTIMAL: len[] + cnt[]
     // =================================================================================
-    // DRY RUN ([1,3,5,4,7])
+    // * DRY RUN ([1,3,5,4,7])
     //   len = [1,2,3,3,4], cnt = [1,1,1,1, (from 5:1)+(from 4:1)=2] -> maxLen 4 -> 2
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int optimal(int[] a) {
         int n = a.length, maxLen = 0, ans = 0;

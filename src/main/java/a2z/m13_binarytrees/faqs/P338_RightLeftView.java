@@ -34,13 +34,13 @@ public class P338_RightLeftView {
     }
 
     // =================================================================================
-    // APPROACH 1 — BFS: last node of each level
+    // * APPROACH 1 — BFS: last node of each level
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In a level-order traversal, the rightmost node of each level is the last one I
-    //    poll for that level, so I record it. O(n) time, O(width) space."
-    // DRY RUN ([1,2,3,4]): levels [1], [2,3], [4] -> last of each: 1, 3, 4
-    // COMPLEXITY: Time O(n), Space O(w).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In a level-order traversal, the rightmost node of each level is the last one I
+    // ?    poll for that level, so I record it. O(n) time, O(width) space."
+    // * DRY RUN ([1,2,3,4]): levels [1], [2,3], [4] -> last of each: 1, 3, 4
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static List<Integer> rightViewBfs(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -60,18 +60,18 @@ public class P338_RightLeftView {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS, right child first, first node per depth
+    // * APPROACH 2 — DFS, right child first, first node per depth
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With DFS, I visit the right subtree before the left and pass the depth. The first
-    //    time I reach a depth I haven't recorded yet, when the result size equals the
-    //    depth, that node is the rightmost at that depth, so I add it. For the left view I
-    //    just visit the left child first. O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With DFS, I visit the right subtree before the left and pass the depth. The first
+    // ?    time I reach a depth I haven't recorded yet, when the result size equals the
+    // ?    depth, that node is the rightmost at that depth, so I add it. For the left view I
+    // ?    just visit the left child first. O(n) time, O(h) space."
     //
-    // DRY RUN ([1, 2, 3, 4]) right-first
+    // * DRY RUN ([1, 2, 3, 4]) right-first
     //   1 depth 0 -> add 1 ; 3 depth 1 -> add 3 ; 2 depth 1 -> skip ; 4 depth 2 -> add 4
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> rightView(TreeNode root) {
         List<Integer> res = new ArrayList<>();

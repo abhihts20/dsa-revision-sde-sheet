@@ -35,18 +35,18 @@ public class P226_AddOneToNumber {
     }
 
     // =================================================================================
-    // APPROACH 1 — Reverse, add with carry, reverse back
+    // * APPROACH 1 — Reverse, add with carry, reverse back
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I reverse the list so the least significant digit comes first. Then I walk with
-    //    carry = 1: each digit becomes (digit + carry) % 10 and carry becomes the quotient.
-    //    I can stop early once the carry is 0. If the carry remains after the last digit,
-    //    I append a node 1. Finally I reverse back. Three linear passes, O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I reverse the list so the least significant digit comes first. Then I walk with
+    // ?    carry = 1: each digit becomes (digit + carry) % 10 and carry becomes the quotient.
+    // ?    I can stop early once the carry is 0. If the carry remains after the last digit,
+    // ?    I append a node 1. Finally I reverse back. Three linear passes, O(1) extra space."
     //
-    // DRY RUN (9 -> 9): reverse 9 -> 9 ; 9+1=10 -> 0 carry 1 ; 9+1=10 -> 0 carry 1 ;
+    // * DRY RUN (9 -> 9): reverse 9 -> 9 ; 9+1=10 -> 0 carry 1 ; 9+1=10 -> 0 carry 1 ;
     //   append 1 -> 0 -> 0 -> 1 ; reverse -> 1 -> 0 -> 0
     //
-    // COMPLEXITY: Time O(3n), Space O(1).
+    // * COMPLEXITY: Time O(3n), Space O(1).
     // =================================================================================
     static Node addOneReverse(Node head) {
         head = reverse(head);
@@ -75,27 +75,27 @@ public class P226_AddOneToNumber {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (one pass): recursion returns the carry
+    // * APPROACH 2 — OPTIMAL (one pass): recursion returns the carry
     // =================================================================================
-    // INTUITION
-    //   addCarry(node) = carry produced by adding 1 to the number formed from node to the
-    //   end. Base: null returns 1 (the "+1" injected at the end). Each node adds the
-    //   carry returned from the rest, keeps the digit, and returns its own carry upward.
+    // ? INTUITION
+    // ?   addCarry(node) = carry produced by adding 1 to the number formed from node to the
+    // ?   end. Base: null returns 1 (the "+1" injected at the end). Each node adds the
+    // ?   carry returned from the rest, keeps the digit, and returns its own carry upward.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "With recursion I can process from the last digit backward without reversing. The
-    //    helper returns the carry: for null it returns 1, which is the 1 being added. Each
-    //    node adds the carry from its right side, stores sum % 10, and returns sum / 10.
-    //    If the head returns a carry of 1, I create a new head node with value 1. One
-    //    pass, O(n) recursion stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With recursion I can process from the last digit backward without reversing. The
+    // ?    helper returns the carry: for null it returns 1, which is the 1 being added. Each
+    // ?    node adds the carry from its right side, stores sum % 10, and returns sum / 10.
+    // ?    If the head returns a carry of 1, I create a new head node with value 1. One
+    // ?    pass, O(n) recursion stack."
     //
-    // DRY RUN (1 -> 2 -> 9)
+    // * DRY RUN (1 -> 2 -> 9)
     //   carry(null) = 1
     //   node 9: 9+1 = 10 -> 0, return 1
     //   node 2: 2+1 = 3  -> 3, return 0
     //   node 1: 1+0 = 1  -> 1, return 0     -> 1 -> 3 -> 0
     //
-    // COMPLEXITY: Time O(n), Space O(n) recursion.
+    // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static Node addOne(Node head) {
         int carry = addCarry(head);

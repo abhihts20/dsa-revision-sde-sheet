@@ -27,10 +27,10 @@ import java.util.List;
 public class P428_MakeNetworkConnected {
 
     // =================================================================================
-    // APPROACH 1 — DFS component count
+    // * APPROACH 1 — DFS component count
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "If E < n - 1 return -1; else count components C with DFS
-    //   and return C - 1. O(n + E)."
+    // ? INTERVIEW SCRIPT (say this): "If E < n - 1 return -1; else count components C with DFS
+    // ?   and return C - 1. O(n + E)."
     // =================================================================================
     static int makeConnectedDfs(int n, int[][] edges) {
         if (edges.length < n - 1) return -1;
@@ -49,16 +49,16 @@ public class P428_MakeNetworkConnected {
     }
 
     // =================================================================================
-    // APPROACH 2 — DSU: count extra edges and components
+    // * APPROACH 2 — DSU: count extra edges and components
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each edge: if both ends already share a root, it's an extra (removable) edge;
-    //    otherwise union them. Components = number of i with parent[i] == i. If extra >=
-    //    C - 1, the answer is C - 1, else -1. O(E α(n))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each edge: if both ends already share a root, it's an extra (removable) edge;
+    // ?    otherwise union them. Components = number of i with parent[i] == i. If extra >=
+    // ?    C - 1, the answer is C - 1, else -1. O(E α(n))."
     //
-    // DRY RUN: (0,1) union ; (0,2) union ; (1,2) same root -> extra = 1 ; components {0,1,2},{3}
+    // * DRY RUN: (0,1) union ; (0,2) union ; (1,2) same root -> extra = 1 ; components {0,1,2},{3}
     //   C = 2 -> need 1 <= extra 1 -> 1
-    // COMPLEXITY: Time O(n + E α(n)), Space O(n).
+    // * COMPLEXITY: Time O(n + E α(n)), Space O(n).
     // =================================================================================
     static int makeConnected(int n, int[][] edges) {
         int[] p = new int[n];

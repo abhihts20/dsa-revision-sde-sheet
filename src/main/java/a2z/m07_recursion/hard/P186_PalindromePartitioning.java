@@ -35,22 +35,22 @@ import java.util.List;
 public class P186_PalindromePartitioning {
 
     // =================================================================================
-    // APPROACH 1 — Backtracking with an on-the-fly palindrome check
+    // * APPROACH 1 — Backtracking with an on-the-fly palindrome check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "My recursion takes a start index. I try each possible end from start to n-1; if
-    //    s[start..end] is a palindrome, which I check with two pointers, I add it to the
-    //    current partition, recurse from end + 1, and remove it afterwards. When start
-    //    equals n, I've partitioned the whole string, so I record a copy. The number of
-    //    partitions can be exponential, so the time is O(n * 2^n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "My recursion takes a start index. I try each possible end from start to n-1; if
+    // ?    s[start..end] is a palindrome, which I check with two pointers, I add it to the
+    // ?    current partition, recurse from end + 1, and remove it afterwards. When start
+    // ?    equals n, I've partitioned the whole string, so I record a copy. The number of
+    // ?    partitions can be exponential, so the time is O(n * 2^n)."
     //
-    // DRY RUN ("aab")
+    // * DRY RUN ("aab")
     //   start=0: "a" ✓ -> start=1: "a" ✓ -> start=2: "b" ✓ -> start=3 -> record [a,a,b]
     //                               "ab" ✗
     //            "aa" ✓ -> start=2: "b" ✓ -> start=3 -> record [aa,b]
     //            "aab" ✗
     //
-    // COMPLEXITY: Time O(n * 2^n) (times an O(n) check factor), Space O(n) recursion.
+    // * COMPLEXITY: Time O(n * 2^n) (times an O(n) check factor), Space O(n) recursion.
     // =================================================================================
     static List<List<String>> partition(String s) {
         List<List<String>> res = new ArrayList<>();
@@ -59,18 +59,18 @@ public class P186_PalindromePartitioning {
     }
 
     // =================================================================================
-    // APPROACH 2 — Backtracking with a precomputed palindrome table
+    // * APPROACH 2 — Backtracking with a precomputed palindrome table
     // =================================================================================
-    // INTUITION
-    //   isPal[i][j] = s[i] == s[j] && (j - i < 2 || isPal[i+1][j-1]).
-    //   Fill i from n-1 down to 0 so isPal[i+1][...] is ready.
+    // ? INTUITION
+    // ?   isPal[i][j] = s[i] == s[j] && (j - i < 2 || isPal[i+1][j-1]).
+    // ?   Fill i from n-1 down to 0 so isPal[i+1][...] is ready.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The same palindrome checks repeat across branches, so I precompute a table
-    //    isPal[i][j] in O(n^2): a substring is a palindrome if its ends match and the
-    //    inside is a palindrome. Then the backtracking checks are O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The same palindrome checks repeat across branches, so I precompute a table
+    // ?    isPal[i][j] in O(n^2): a substring is a palindrome if its ends match and the
+    // ?    inside is a palindrome. Then the backtracking checks are O(1)."
     //
-    // COMPLEXITY: Time O(n^2 + n * 2^n), Space O(n^2).
+    // * COMPLEXITY: Time O(n^2 + n * 2^n), Space O(n^2).
     // =================================================================================
     static List<List<String>> partitionDp(String s) {
         int n = s.length();

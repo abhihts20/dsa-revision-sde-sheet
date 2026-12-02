@@ -41,7 +41,7 @@ public class Q01_DecodeWays {
         return v >= 10 && v <= 26;
     }
 
-    // APPROACH 1 — recursion
+    // * APPROACH 1 — recursion
     static int recursion(String s) { return rec(s, 0); }
 
     private static int rec(String s, int i) {
@@ -50,7 +50,7 @@ public class Q01_DecodeWays {
         return rec(s, i + 1) + (twoOk(s, i) ? rec(s, i + 2) : 0);
     }
 
-    // APPROACH 2 — memoisation
+    // * APPROACH 2 — memoisation
     static int memo(String s) {
         int[] dp = new int[s.length() + 1];
         Arrays.fill(dp, -1);
@@ -65,9 +65,9 @@ public class Q01_DecodeWays {
     }
 
     // =================================================================================
-    // APPROACH 3 — tabulation from the right
+    // * APPROACH 3 — tabulation from the right
     // =================================================================================
-    // DRY RUN ("226"): dp[3]=1 ; dp[2] ('6') = 1 ; dp[1] ('2', "26" ok) = 1 + 1 = 2 ;
+    // * DRY RUN ("226"): dp[3]=1 ; dp[2] ('6') = 1 ; dp[1] ('2', "26" ok) = 1 + 1 = 2 ;
     //   dp[0] ('2', "22" ok) = 2 + 1 = 3
     // =================================================================================
     static int tabulation(String s) {
@@ -82,13 +82,13 @@ public class Q01_DecodeWays {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: O(1) space
+    // * APPROACH 4 — OPTIMAL: O(1) space
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "f(i) needs only f(i+1) and f(i+2), so I keep next1 and next2 while scanning from
-    //    the right. Zeros are the main edge case: a '0' can't start a code (f = 0), but can
-    //    end a two-digit code like '10' or '20'. O(n), O(1)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "f(i) needs only f(i+1) and f(i+2), so I keep next1 and next2 while scanning from
+    // ?    the right. Zeros are the main edge case: a '0' can't start a code (f = 0), but can
+    // ?    end a two-digit code like '10' or '20'. O(n), O(1)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(String s) {
         int next1 = 1, next2 = 0;                     // f(i+1), f(i+2) starting at i = n-1

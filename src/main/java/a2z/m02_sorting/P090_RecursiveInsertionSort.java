@@ -31,22 +31,22 @@ import java.util.Arrays;
 public class P090_RecursiveInsertionSort {
 
     // =================================================================================
-    // APPROACH 1 — Forward recursion over i, recursive insert
+    // * APPROACH 1 — Forward recursion over i, recursive insert
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "insertionSort(i) assumes nums[0..i-1] is sorted. It inserts nums[i] into place
-    //    and then calls insertionSort(i+1). The base case is i == n. The insert helper
-    //    is also recursive: insert(j) swaps nums[j] with nums[j-1] if the left one is
-    //    bigger, then calls insert(j-1). It stops at index 0 or when the left neighbour
-    //    is not bigger. Same O(n^2) worst and O(n) best as iterative insertion sort, but
-    //    O(n) recursion depth."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "insertionSort(i) assumes nums[0..i-1] is sorted. It inserts nums[i] into place
+    // ?    and then calls insertionSort(i+1). The base case is i == n. The insert helper
+    // ?    is also recursive: insert(j) swaps nums[j] with nums[j-1] if the left one is
+    // ?    bigger, then calls insert(j-1). It stops at index 0 or when the left neighbour
+    // ?    is not bigger. Same O(n^2) worst and O(n) best as iterative insertion sort, but
+    // ?    O(n) recursion depth."
     //
-    // DRY RUN  ([10, -1, 5])
+    // * DRY RUN  ([10, -1, 5])
     //   i=1: insert(1): 10 > -1 swap -> [-1,10,5]; insert(0) stops
     //   i=2: insert(2): 10 > 5 swap -> [-1,5,10]; insert(1): -1 <= 5 stop
     //   i=3: base case
     //
-    // COMPLEXITY: Time O(n^2) worst / O(n) best, Space O(n) stack.
+    // * COMPLEXITY: Time O(n^2) worst / O(n) best, Space O(n) stack.
     // =================================================================================
     static void insertionSort(int[] nums, int i) {
         if (i >= nums.length) return;               // every element inserted
@@ -63,15 +63,15 @@ public class P090_RecursiveInsertionSort {
     }
 
     // =================================================================================
-    // APPROACH 2 — "Sort the first n-1, then insert the last" (classic formulation)
+    // * APPROACH 2 — "Sort the first n-1, then insert the last" (classic formulation)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Alternatively, sort(n) first calls sort(n-1), trusting it to sort the first n-1
-    //    elements, and then inserts element n-1 into that sorted prefix. This is the
-    //    textbook recursive formulation and mirrors the induction proof of correctness."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Alternatively, sort(n) first calls sort(n-1), trusting it to sort the first n-1
+    // ?    elements, and then inserts element n-1 into that sorted prefix. This is the
+    // ?    textbook recursive formulation and mirrors the induction proof of correctness."
     //
-    // DRY RUN: sort(3) -> sort(2) -> sort(1) base; insert(1): [-1,10,5]; insert(2): [-1,5,10]
-    // COMPLEXITY: Time O(n^2), Space O(n) stack.
+    // * DRY RUN: sort(3) -> sort(2) -> sort(1) base; insert(1): [-1,10,5]; insert(2): [-1,5,10]
+    // * COMPLEXITY: Time O(n^2), Space O(n) stack.
     // =================================================================================
     static void insertionSortPrefix(int[] nums, int n) {
         if (n <= 1) return;

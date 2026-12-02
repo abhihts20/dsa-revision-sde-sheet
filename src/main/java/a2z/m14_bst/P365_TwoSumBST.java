@@ -42,13 +42,13 @@ public class P365_TwoSumBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — Sorted inorder list + two pointers
+    // * APPROACH 1 — Sorted inorder list + two pointers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Inorder gives a sorted list. Then it's Two Sum on a sorted array: left and right
-    //    pointers, move left if the sum is too small, right if it's too big. O(n) time and
-    //    O(n) space for the list."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Inorder gives a sorted list. Then it's Two Sum on a sorted array: left and right
+    // ?    pointers, move left if the sum is too small, right if it's too big. O(n) time and
+    // ?    O(n) space for the list."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean findTargetList(TreeNode root, int k) {
         List<Integer> v = new ArrayList<>();
@@ -70,13 +70,13 @@ public class P365_TwoSumBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — HashSet of seen values
+    // * APPROACH 2 — HashSet of seen values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "During any traversal, for each value x I check whether k - x is already in a
-    //    HashSet; if so, return true; otherwise add x. Works for any tree: O(n) time and
-    //    space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "During any traversal, for each value x I check whether k - x is already in a
+    // ?    HashSet; if so, return true; otherwise add x. Works for any tree: O(n) time and
+    // ?    space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean findTargetHash(TreeNode root, int k) {
         return dfs(root, k, new HashSet<>());
@@ -90,21 +90,21 @@ public class P365_TwoSumBST {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL space: two iterators (next smallest & next largest)
+    // * APPROACH 3 — OPTIMAL space: two iterators (next smallest & next largest)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To get two pointers without storing the inorder list, I use two BST iterators.
-    //    The forward one yields values in increasing order using the left-spine stack. The
-    //    backward one yields values in decreasing order using a right-spine stack. I start
-    //    with i = the smallest and j = the largest. While i < j: if the sum equals k,
-    //    return true; if it's smaller, advance the forward iterator; else advance the
-    //    backward one. Each iterator uses O(h) memory, and the total time is O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To get two pointers without storing the inorder list, I use two BST iterators.
+    // ?    The forward one yields values in increasing order using the left-spine stack. The
+    // ?    backward one yields values in decreasing order using a right-spine stack. I start
+    // ?    with i = the smallest and j = the largest. While i < j: if the sum equals k,
+    // ?    return true; if it's smaller, advance the forward iterator; else advance the
+    // ?    backward one. Each iterator uses O(h) memory, and the total time is O(n)."
     //
-    // DRY RUN ([5, 3, 6, 2, 4, null, 7], k = 9)
+    // * DRY RUN ([5, 3, 6, 2, 4, null, 7], k = 9)
     //   i=2, j=7 -> 9 ✓ true
-    // DRY RUN (k = 28): i=2,j=7 (9<28) -> i=3 (10) -> 4 (11) -> 5 (12) -> 6 (13) -> 7 = j -> stop -> false
+    // * DRY RUN (k = 28): i=2,j=7 (9<28) -> i=3 (10) -> 4 (11) -> 5 (12) -> 6 (13) -> 7 = j -> stop -> false
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static boolean findTarget(TreeNode root, int k) {
         Deque<TreeNode> fwd = new ArrayDeque<>(), bwd = new ArrayDeque<>();

@@ -25,15 +25,15 @@ package a2z.m01_beginner.patterns;
 public class P016_Pattern4 {
 
     // =================================================================================
-    // APPROACH 1 — Nested loops, print the row index
+    // * APPROACH 1 — Nested loops, print the row index
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "It's a right triangle again, so row i has i cells. Every cell in row i shows
-    //    the number i itself, which depends on the row, not the column. So the inner
-    //    loop runs i times and prints i. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "It's a right triangle again, so row i has i cells. Every cell in row i shows
+    // ?    the number i itself, which depends on the row, not the column. So the inner
+    // ?    loop runs i times and prints i. O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 3): i=1 -> "1"; i=2 -> "22"; i=3 -> "333"
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 3): i=1 -> "1"; i=2 -> "22"; i=3 -> "333"
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int i = 1; i <= n; i++) {
@@ -45,13 +45,13 @@ public class P016_Pattern4 {
     }
 
     // =================================================================================
-    // APPROACH 2 — String.repeat per row
+    // * APPROACH 2 — String.repeat per row
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Row i is literally the string of i repeated i times, so I can use repeat. Same
-    //    complexity, cleaner code."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Row i is literally the string of i repeated i times, so I can use repeat. Same
+    // ?    complexity, cleaner code."
     //
-    // COMPLEXITY: Time O(n^2), Space O(n) per row.
+    // * COMPLEXITY: Time O(n^2), Space O(n) per row.
     // =================================================================================
     static void printRepeat(int n) {
         StringBuilder out = new StringBuilder();

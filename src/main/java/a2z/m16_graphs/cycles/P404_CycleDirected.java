@@ -31,19 +31,19 @@ import java.util.Queue;
 public class P404_CycleDirected {
 
     // =================================================================================
-    // APPROACH 1 — DFS with path-visited (3-state colouring)
+    // * APPROACH 1 — DFS with path-visited (3-state colouring)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "state[u]: 0 = unvisited, 1 = on the current path, 2 = fully explored. In dfs(u) I
-    //    set state 1, then for each neighbour: state 1 means a back edge into the current
-    //    path, so a cycle; state 0 means recurse. When u finishes I set it to 2, because
-    //    paths through a finished vertex were already proven cycle-free. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "state[u]: 0 = unvisited, 1 = on the current path, 2 = fully explored. In dfs(u) I
+    // ?    set state 1, then for each neighbour: state 1 means a back edge into the current
+    // ?    path, so a cycle; state 0 means recurse. When u finishes I set it to 2, because
+    // ?    paths through a finished vertex were already proven cycle-free. O(V + E)."
     //
-    // DRY RUN (0->1->2->0): dfs0 state[0]=1 -> dfs1 state[1]=1 -> dfs2 state[2]=1 ->
+    // * DRY RUN (0->1->2->0): dfs0 state[0]=1 -> dfs1 state[1]=1 -> dfs2 state[2]=1 ->
     //   neighbour 0 has state 1 -> cycle.
-    // DRY RUN (0->1, 0->2, 2->1): dfs0 -> dfs1 (done, 2) -> dfs2 -> neighbour 1 state 2, not 1
+    // * DRY RUN (0->1, 0->2, 2->1): dfs0 -> dfs1 (done, 2) -> dfs2 -> neighbour 1 state 2, not 1
     //   -> no cycle (the undirected trick would wrongly say yes).
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static boolean hasCycleDfs(int V, List<List<Integer>> adj) {
         int[] state = new int[V];
@@ -63,13 +63,13 @@ public class P404_CycleDirected {
     }
 
     // =================================================================================
-    // APPROACH 2 — Kahn's algorithm count
+    // * APPROACH 2 — Kahn's algorithm count
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Run Kahn's topological sort and count the vertices popped. Vertices on a cycle
-    //    always keep in-degree >= 1, so they never get popped. count < V means a cycle.
-    //    O(V + E), iterative, no recursion depth risk."
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Run Kahn's topological sort and count the vertices popped. Vertices on a cycle
+    // ?    always keep in-degree >= 1, so they never get popped. count < V means a cycle.
+    // ?    O(V + E), iterative, no recursion depth risk."
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static boolean hasCycleKahn(int V, List<List<Integer>> adj) {
         int[] indeg = new int[V];

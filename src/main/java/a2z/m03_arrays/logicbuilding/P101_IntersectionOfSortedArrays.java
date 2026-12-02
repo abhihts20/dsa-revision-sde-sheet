@@ -34,26 +34,26 @@ import java.util.List;
 public class P101_IntersectionOfSortedArrays {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: match each a[i] with an unused equal b[j]
+    // * APPROACH 1 — BRUTE: match each a[i] with an unused equal b[j]
     // =================================================================================
-    // INTUITION
-    //   Each element of b can be matched at most once, so track used elements with a
-    //   visited array. Since b is sorted, stop scanning once b[j] > a[i].
+    // ? INTUITION
+    // ?   Each element of b can be matched at most once, so track used elements with a
+    // ?   visited array. Since b is sorted, stop scanning once b[j] > a[i].
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "For every element in a, I search b for an equal element I haven't used yet.
-    //    A visited array marks b's elements once matched, so duplicates are counted the
-    //    right number of times. Because b is sorted I can break early when b[j] exceeds
-    //    a[i]. Still O(n*m) in the worst case plus O(m) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For every element in a, I search b for an equal element I haven't used yet.
+    // ?    A visited array marks b's elements once matched, so duplicates are counted the
+    // ?    right number of times. Because b is sorted I can break early when b[j] exceeds
+    // ?    a[i]. Still O(n*m) in the worst case plus O(m) space."
     //
-    // DRY RUN (a=[1,2,2,4,5], b=[2,2,5,7])
+    // * DRY RUN (a=[1,2,2,4,5], b=[2,2,5,7])
     //   1: b[0]=2 > 1 break       -> none
     //   2: match b[0] (mark)      -> [2]
     //   2: b[0] used, match b[1]  -> [2,2]
     //   4: b[2]=5 > 4 break       -> none
     //   5: match b[2]             -> [2,2,5]
     //
-    // COMPLEXITY: Time O(n*m), Space O(m).
+    // * COMPLEXITY: Time O(n*m), Space O(m).
     // =================================================================================
     static List<Integer> intersectionBrute(int[] a, int[] b) {
         List<Integer> res = new ArrayList<>();
@@ -72,23 +72,23 @@ public class P101_IntersectionOfSortedArrays {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two pointers
+    // * APPROACH 2 — OPTIMAL: two pointers
     // =================================================================================
-    // INTUITION
-    //   Compare heads:
-    //     a[i] < b[j] -> a[i] can't match anything left in b -> i++
-    //     a[i] > b[j] -> b[j] can't match anything left in a -> j++
-    //     equal       -> common element; record it and advance BOTH (each copy matched once)
+    // ? INTUITION
+    // ?   Compare heads:
+    // ?     a[i] < b[j] -> a[i] can't match anything left in b -> i++
+    // ?     a[i] > b[j] -> b[j] can't match anything left in a -> j++
+    // ?     equal       -> common element; record it and advance BOTH (each copy matched once)
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Using sortedness, I walk both arrays with pointers i and j. If a[i] is smaller,
-    //    it's smaller than everything remaining in b, so it can't be in the intersection
-    //    and I move i. If b[j] is smaller I move j. If they're equal, it's a common
-    //    element: I add it and advance both pointers, so each copy is used once and
-    //    duplicates are counted correctly. Each step advances at least one pointer, so
-    //    it's O(n+m) time and O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Using sortedness, I walk both arrays with pointers i and j. If a[i] is smaller,
+    // ?    it's smaller than everything remaining in b, so it can't be in the intersection
+    // ?    and I move i. If b[j] is smaller I move j. If they're equal, it's a common
+    // ?    element: I add it and advance both pointers, so each copy is used once and
+    // ?    duplicates are counted correctly. Each step advances at least one pointer, so
+    // ?    it's O(n+m) time and O(1) extra space."
     //
-    // DRY RUN  (a = [1, 2, 2, 4, 5], b = [2, 2, 5, 7])
+    // * DRY RUN  (a = [1, 2, 2, 4, 5], b = [2, 2, 5, 7])
     //   i j | a[i] b[j] | action
     //   0 0 |  1    2   | i++
     //   1 0 |  2    2   | add 2, i++ j++
@@ -97,7 +97,7 @@ public class P101_IntersectionOfSortedArrays {
     //   4 2 |  5    5   | add 5, i++ j++
     //   i == n -> stop      result [2, 2, 5]
     //
-    // COMPLEXITY: Time O(n + m), Space O(1) extra.
+    // * COMPLEXITY: Time O(n + m), Space O(1) extra.
     // =================================================================================
     static List<Integer> intersection(int[] a, int[] b) {
         List<Integer> res = new ArrayList<>();

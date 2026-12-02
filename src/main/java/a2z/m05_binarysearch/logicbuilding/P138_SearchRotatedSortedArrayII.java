@@ -30,10 +30,10 @@ package a2z.m05_binarysearch.logicbuilding;
 public class P138_SearchRotatedSortedArrayII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear search
+    // * APPROACH 1 — BRUTE: linear search
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Linear scan, O(n). It's actually the worst-case bound too."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Linear scan, O(n). It's actually the worst-case bound too."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean searchLinear(int[] nums, int k) {
         for (int x : nums) if (x == k) return true;
@@ -41,22 +41,22 @@ public class P138_SearchRotatedSortedArrayII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: #137's logic + trim when the ends equal mid
+    // * APPROACH 2 — OPTIMAL: #137's logic + trim when the ends equal mid
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I use the same 'one half is sorted' binary search as before. The only new case is
-    //    when nums[low], nums[mid] and nums[high] are all equal; then I can't identify the
-    //    sorted half. Since nums[mid] isn't k, the two ends aren't k either, so I do low++
-    //    and high-- and continue. Typically that's O(log n), but in the worst case, with
-    //    many duplicates, it degrades to O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I use the same 'one half is sorted' binary search as before. The only new case is
+    // ?    when nums[low], nums[mid] and nums[high] are all equal; then I can't identify the
+    // ?    sorted half. Since nums[mid] isn't k, the two ends aren't k either, so I do low++
+    // ?    and high-- and continue. Typically that's O(log n), but in the worst case, with
+    // ?    many duplicates, it degrades to O(n)."
     //
-    // DRY RUN (nums = [3, 1, 2, 3, 3, 3, 3], k = 1)
+    // * DRY RUN (nums = [3, 1, 2, 3, 3, 3, 3], k = 1)
     //   low high mid | values low,mid,high | action
     //    0    6   3  |   3, 3, 3           | all equal -> low=1, high=5
     //    1    5   3  |   1, 3, 3           | left sorted [1..3], 1 in [1,3) -> high=2
     //    1    2   1  |   nums[1]==1 -> true
     //
-    // COMPLEXITY: Time O(log n) average, O(n) worst; Space O(1).
+    // * COMPLEXITY: Time O(log n) average, O(n) worst; Space O(1).
     // =================================================================================
     static boolean search(int[] nums, int k) {
         int low = 0, high = nums.length - 1;

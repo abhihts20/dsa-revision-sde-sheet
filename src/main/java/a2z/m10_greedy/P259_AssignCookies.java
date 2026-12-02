@@ -34,13 +34,13 @@ import java.util.Arrays;
 public class P259_AssignCookies {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE-ish: least greedy student first, scan for smallest fitting cookie
+    // * APPROACH 1 — BRUTE-ish: least greedy student first, scan for smallest fitting cookie
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Processing students from least greedy, for each one I scan all unused cookies to
-    //    find the smallest that satisfies them and mark it used. O(n * m) after sorting
-    //    the students."
-    // COMPLEXITY: Time O(n log n + n*m), Space O(m).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Processing students from least greedy, for each one I scan all unused cookies to
+    // ?    find the smallest that satisfies them and mark it used. O(n * m) after sorting
+    // ?    the students."
+    // * COMPLEXITY: Time O(n log n + n*m), Space O(m).
     // =================================================================================
     static int assignBrute(int[] student, int[] cookie) {
         int[] s = student.clone();
@@ -61,17 +61,17 @@ public class P259_AssignCookies {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort both, two pointers
+    // * APPROACH 2 — OPTIMAL: sort both, two pointers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort the students' greed and the cookie sizes. Pointer l walks cookies and r
-    //    walks students. If the current cookie satisfies the current student, I assign it
-    //    and move to the next student. Either way I move to the next cookie, since a cookie
-    //    too small for this student is too small for every later, greedier student. The
-    //    count of students reached is the answer. Sorting dominates:
-    //    O(n log n + m log m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort the students' greed and the cookie sizes. Pointer l walks cookies and r
+    // ?    walks students. If the current cookie satisfies the current student, I assign it
+    // ?    and move to the next student. Either way I move to the next cookie, since a cookie
+    // ?    too small for this student is too small for every later, greedier student. The
+    // ?    count of students reached is the answer. Sorting dominates:
+    // ?    O(n log n + m log m)."
     //
-    // DRY RUN (student [1, 2], cookie [1, 2, 3])
+    // * DRY RUN (student [1, 2], cookie [1, 2, 3])
     //   cookie 1 vs student 1 -> fits -> satisfied=1
     //   cookie 2 vs student 2 -> fits -> satisfied=2 (all students done)
     //
@@ -79,7 +79,7 @@ public class P259_AssignCookies {
     //   If an optimal answer gives the least greedy student a bigger cookie, swap it with
     //   the smallest sufficient one: the satisfied set is unchanged or better.
     //
-    // COMPLEXITY: Time O(n log n + m log m), Space O(1) (sorting in place).
+    // * COMPLEXITY: Time O(n log n + m log m), Space O(1) (sorting in place).
     // =================================================================================
     static int assign(int[] student, int[] cookie) {
         int[] s = student.clone(), c = cookie.clone();

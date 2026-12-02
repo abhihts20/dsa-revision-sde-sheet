@@ -36,11 +36,11 @@ public class P435_ArticulationPoints {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: remove each vertex, count components
+    // * APPROACH 1 — BRUTE: remove each vertex, count components
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Count components C0 initially. For each u, mark u as
-    //   removed and recount over the other vertices; if the count grows beyond C0, u is an
-    //   articulation point. O(V*(V+E))."
+    // ? INTERVIEW SCRIPT (say this): "Count components C0 initially. For each u, mark u as
+    // ?   removed and recount over the other vertices; if the count grows beyond C0, u is an
+    // ?   articulation point. O(V*(V+E))."
     // =================================================================================
     static List<Integer> apBrute(int V, int[][] edges) {
         List<List<Integer>> adj = adjacency(V, edges);
@@ -64,20 +64,20 @@ public class P435_ArticulationPoints {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Tarjan tin/low
+    // * APPROACH 2 — OPTIMAL: Tarjan tin/low
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same DFS as bridges, but low[u] uses tin[v] for back edges. For a non-root u and a
-    //    child v: if low[v] >= tin[u], then v's subtree can't bypass u, so u is a cut
-    //    vertex. For the root, count DFS children; 2 or more means it's a cut vertex. I
-    //    collect with a boolean array and output ascending. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same DFS as bridges, but low[u] uses tin[v] for back edges. For a non-root u and a
+    // ?    child v: if low[v] >= tin[u], then v's subtree can't bypass u, so u is a cut
+    // ?    vertex. For the root, count DFS children; 2 or more means it's a cut vertex. I
+    // ?    collect with a boolean array and output ascending. O(V + E)."
     //
-    // DRY RUN: root 0 (tin 0) has one child (1) -> not an AP
+    // * DRY RUN: root 0 (tin 0) has one child (1) -> not an AP
     //   2 -> child 3: low3 = 3 >= tin2 = 2 -> 2 is an AP
     //   3 -> child 4: low4 = 4 >= tin3 = 3 -> 3 is an AP
     //   1 -> child 2: low2 = 0 < tin1 = 1 -> 1 is not  => [2, 3]
     //
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     private static int timer;
 

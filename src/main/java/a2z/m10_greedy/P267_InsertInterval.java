@@ -34,13 +34,13 @@ import java.util.List;
 public class P267_InsertInterval {
 
     // =================================================================================
-    // APPROACH 1 — Append, sort, merge
+    // * APPROACH 1 — Append, sort, merge
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I can just add the new interval to the list, sort by start, and run the standard
-    //    merge-intervals sweep. O(n log n) because of the sort; it ignores that the input
-    //    is already sorted."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can just add the new interval to the list, sort by start, and run the standard
+    // ?    merge-intervals sweep. O(n log n) because of the sort; it ignores that the input
+    // ?    is already sorted."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int[][] insertBrute(int[][] intervals, int[] newInterval) {
         List<int[]> all = new ArrayList<>(Arrays.asList(intervals));
@@ -55,23 +55,23 @@ public class P267_InsertInterval {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: single pass, three phases
+    // * APPROACH 2 — OPTIMAL: single pass, three phases
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Since the intervals are sorted and disjoint, one pass works. Phase one: copy every
-    //    interval that ends before the new one starts. Phase two: while intervals start at
-    //    or before the new interval's end, they overlap, so I expand the new interval to
-    //    cover them with min of starts and max of ends. Then I add the merged interval.
-    //    Phase three: copy the rest. Each interval is touched once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since the intervals are sorted and disjoint, one pass works. Phase one: copy every
+    // ?    interval that ends before the new one starts. Phase two: while intervals start at
+    // ?    or before the new interval's end, they overlap, so I expand the new interval to
+    // ?    cover them with min of starts and max of ends. Then I add the merged interval.
+    // ?    Phase three: copy the rest. Each interval is touched once: O(n)."
     //
-    // DRY RUN (intervals [[1,2],[3,5],[6,7],[8,10]], new [4,8])
+    // * DRY RUN (intervals [[1,2],[3,5],[6,7],[8,10]], new [4,8])
     //   phase a: [1,2] ends 2 < 4 -> copy
     //   phase b: [3,5] start 3 <= 8 -> new = [3,8] ; [6,7] -> [3,8] ; [8,10] 8 <= 8 -> [3,10]
     //            add [3,10]
     //   phase c: nothing left
     //   -> [[1,2],[3,10]]
     //
-    // COMPLEXITY: Time O(n), Space O(n) for the result.
+    // * COMPLEXITY: Time O(n), Space O(n) for the result.
     // =================================================================================
     static int[][] insert(int[][] intervals, int[] newInterval) {
         List<int[]> res = new ArrayList<>();

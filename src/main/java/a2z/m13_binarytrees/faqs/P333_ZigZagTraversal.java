@@ -35,13 +35,13 @@ public class P333_ZigZagTraversal {
     }
 
     // =================================================================================
-    // APPROACH 1 — BFS, reverse alternate levels
+    // * APPROACH 1 — BFS, reverse alternate levels
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I do a normal level-order traversal. I keep a flag that flips after every level;
-    //    when it says right-to-left, I reverse that level's list before adding it. O(n)
-    //    time, since each level is reversed once."
-    // COMPLEXITY: Time O(n), Space O(w).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I do a normal level-order traversal. I keep a flag that flips after every level;
+    // ?    when it says right-to-left, I reverse that level's list before adding it. O(n)
+    // ?    time, since each level is reversed once."
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static List<List<Integer>> zigzagReverse(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();
@@ -65,20 +65,20 @@ public class P333_ZigZagTraversal {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS, place each value at the correct end (no reverse)
+    // * APPROACH 2 — BFS, place each value at the correct end (no reverse)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Instead of reversing, I add each polled value at the end of the level list when
-    //    going left-to-right, and at the front when going right-to-left, using a
-    //    LinkedList so both are O(1). The queue order stays the same; only placement
-    //    changes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Instead of reversing, I add each polled value at the end of the level list when
+    // ?    going left-to-right, and at the front when going right-to-left, using a
+    // ?    LinkedList so both are O(1). The queue order stays the same; only placement
+    // ?    changes."
     //
-    // DRY RUN ([3, 9, 20, null, null, 15, 7])
+    // * DRY RUN ([3, 9, 20, null, null, 15, 7])
     //   level 0 L->R: [3]
     //   level 1 R->L: poll 9 -> addFirst [9] ; poll 20 -> addFirst [20, 9]
     //   level 2 L->R: [15, 7]
     //
-    // COMPLEXITY: Time O(n), Space O(w).
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static List<List<Integer>> zigzag(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();

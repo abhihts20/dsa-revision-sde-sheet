@@ -36,13 +36,13 @@ package a2z.m05_binarysearch.faqs;
 public class P152_BookAllocation {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every limit from max to sum
+    // * APPROACH 1 — BRUTE: try every limit from max to sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If m exceeds the number of books, it's impossible. Otherwise I try every page
-    //    limit from the largest book to the total, greedily count students, and return
-    //    the first limit needing at most m students."
-    // COMPLEXITY: Time O((sum - max) * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If m exceeds the number of books, it's impossible. Otherwise I try every page
+    // ?    limit from the largest book to the total, greedily count students, and return
+    // ?    the first limit needing at most m students."
+    // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static int allocateLinear(int[] pages, int m) {
         if (m > pages.length) return -1;
@@ -55,17 +55,17 @@ public class P152_BookAllocation {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the page limit
+    // * APPROACH 2 — OPTIMAL: binary search on the page limit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First, if there are more students than books, return -1. The answer, the
-    //    smallest possible maximum, lies between the largest book and the sum of all
-    //    pages. For a candidate limit mid, I greedily allocate books in order: keep adding
-    //    to the current student until the next book would exceed mid, then start a new
-    //    student. If the number of students needed is at most m, mid is feasible, so I
-    //    record it and try a smaller limit; else larger. O(n log(sum))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First, if there are more students than books, return -1. The answer, the
+    // ?    smallest possible maximum, lies between the largest book and the sum of all
+    // ?    pages. For a candidate limit mid, I greedily allocate books in order: keep adding
+    // ?    to the current student until the next book would exceed mid, then start a new
+    // ?    student. If the number of students needed is at most m, mid is feasible, so I
+    // ?    record it and try a smaller limit; else larger. O(n log(sum))."
     //
-    // DRY RUN (pages = [10, 20, 30, 40], m = 2)    range [40, 100]
+    // * DRY RUN (pages = [10, 20, 30, 40], m = 2)    range [40, 100]
     //   low high mid | greedy allocation          | students | <=2? | action
     //   40  100  70  | [10,20,30] [40]            |    2     | yes  | ans=70, high=69
     //   40   69  54  | [10,20] [30] [40]          |    3     | no   | low=55
@@ -75,7 +75,7 @@ public class P152_BookAllocation {
     //   59   59  59  | [10,20] [30] [40]          |    3     | no   | low=60
     //   return 60
     //
-    // COMPLEXITY: Time O(n log(sum - max)), Space O(1).
+    // * COMPLEXITY: Time O(n log(sum - max)), Space O(1).
     // =================================================================================
     static int allocate(int[] pages, int m) {
         if (m > pages.length) return -1;             // someone would get no book

@@ -23,13 +23,13 @@ package a2z.m17_dp.lis;
 public class P471_LongestBitonicSubsequence {
 
     // =================================================================================
-    // APPROACH 1 — Two O(n^2) LIS passes
+    // * APPROACH 1 — Two O(n^2) LIS passes
     // =================================================================================
-    // DRY RUN
+    // * DRY RUN
     //   inc = [1, 2, 2, 3, 3, 4, 2, 1]
     //   dec = [1, 5, 2, 4, 3, 3, 2, 1]
     //   inc + dec - 1: max at i=3 (10): 3 + 4 - 1 = 6 ; i=5 (5): 4 + 3 - 1 = 6 -> 6
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int quadratic(int[] a) {
         int n = a.length, best = 0;
@@ -47,10 +47,10 @@ public class P471_LongestBitonicSubsequence {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary-search LIS lengths from both sides
+    // * APPROACH 2 — OPTIMAL: binary-search LIS lengths from both sides
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "While building tails left-to-right, the insert position + 1
-    //   is the LIS length ending at i. Do the same right-to-left for dec. O(n log n)."
+    // ? INTERVIEW SCRIPT (say this): "While building tails left-to-right, the insert position + 1
+    // ?   is the LIS length ending at i. Do the same right-to-left for dec. O(n log n)."
     // =================================================================================
     static int optimal(int[] a) {
         int n = a.length, best = 0;

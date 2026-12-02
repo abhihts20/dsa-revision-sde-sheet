@@ -36,10 +36,10 @@ import java.util.PriorityQueue;
 public class P310_SlidingWindowMaximum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: max of each window by scanning
+    // * APPROACH 1 — BRUTE: max of each window by scanning
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each of the n - k + 1 windows, scan its k elements for the max. O(n*k)."
-    // COMPLEXITY: Time O(n * k), Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this): "For each of the n - k + 1 windows, scan its k elements for the max. O(n*k)."
+    // * COMPLEXITY: Time O(n * k), Space O(1) extra.
     // =================================================================================
     static int[] maxBrute(int[] a, int k) {
         int[] res = new int[a.length - k + 1];
@@ -52,13 +52,13 @@ public class P310_SlidingWindowMaximum {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: max-heap of (value, index) with lazy deletion
+    // * APPROACH 2 — BETTER: max-heap of (value, index) with lazy deletion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I push (value, index) pairs into a max-heap. To report a window's max, I pop
-    //    entries from the top whose index has slid out of the window; the remaining top is
-    //    the maximum. Each element is pushed and popped once: O(n log n)."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push (value, index) pairs into a max-heap. To report a window's max, I pop
+    // ?    entries from the top whose index has slid out of the window; the remaining top is
+    // ?    the maximum. Each element is pushed and popped once: O(n log n)."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int[] maxHeap(int[] a, int k) {
         PriorityQueue<int[]> pq = new PriorityQueue<>((x, y) -> y[0] - x[0]);
@@ -74,18 +74,18 @@ public class P310_SlidingWindowMaximum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: monotonic decreasing deque of indices
+    // * APPROACH 3 — OPTIMAL: monotonic decreasing deque of indices
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a deque of indices whose values are in decreasing order from front to back.
-    //    For each new index i: first, if the front index has left the window (<= i - k),
-    //    I remove it from the front. Then I remove from the back every index whose value is
-    //    <= a[i], since they can never be a maximum again once a[i] is in the window. Then I
-    //    push i at the back. Once the first window is complete, the front holds the
-    //    window's maximum. Each index enters and leaves the deque once: O(n) time, O(k)
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a deque of indices whose values are in decreasing order from front to back.
+    // ?    For each new index i: first, if the front index has left the window (<= i - k),
+    // ?    I remove it from the front. Then I remove from the back every index whose value is
+    // ?    <= a[i], since they can never be a maximum again once a[i] is in the window. Then I
+    // ?    push i at the back. Once the first window is complete, the front holds the
+    // ?    window's maximum. Each index enters and leaves the deque once: O(n) time, O(k)
+    // ?    space."
     //
-    // DRY RUN ([1, 3, -1, -3, 5, 3, 6, 7], k = 3)   deque shows values
+    // * DRY RUN ([1, 3, -1, -3, 5, 3, 6, 7], k = 3)   deque shows values
     //   i | x  | evict front? | pop back (<= x) | deque        | output
     //   0 | 1  |              |                 | [1]          |
     //   1 | 3  |              | 1               | [3]          |
@@ -96,7 +96,7 @@ public class P310_SlidingWindowMaximum {
     //   6 | 6  |              | 3, 5            | [6]          | 6
     //   7 | 7  |              | 6               | [7]          | 7
     //
-    // COMPLEXITY: Time O(n), Space O(k).
+    // * COMPLEXITY: Time O(n), Space O(k).
     // =================================================================================
     static int[] maxSlidingWindow(int[] a, int k) {
         int[] res = new int[a.length - k + 1];

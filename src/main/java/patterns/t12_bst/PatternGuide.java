@@ -66,14 +66,14 @@ public class PatternGuide {
         return out;
     }
 
-    // PATTERN 4: validate with bounds (long to allow Integer.MIN/MAX values)
+    // * PATTERN 4: validate with bounds (long to allow Integer.MIN/MAX values)
     static boolean isValid(Node n, long lo, long hi) {
         if (n == null) return true;
         if (n.val <= lo || n.val >= hi) return false;
         return isValid(n.left, lo, n.val) && isValid(n.right, n.val, hi);
     }
 
-    // PATTERN 3: floor = the largest value <= x, walking down in O(h)
+    // * PATTERN 3: floor = the largest value <= x, walking down in O(h)
     static int floor(Node n, int x) {
         int ans = -1;
         while (n != null) {

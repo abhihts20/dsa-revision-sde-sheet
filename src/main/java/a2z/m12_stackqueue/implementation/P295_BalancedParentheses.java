@@ -32,13 +32,13 @@ import java.util.Deque;
 public class P295_BalancedParentheses {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: repeatedly remove adjacent matching pairs
+    // * APPROACH 1 — BRUTE: repeatedly remove adjacent matching pairs
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A balanced string always has an innermost adjacent pair like '()' somewhere.
-    //    Removing all such pairs repeatedly reduces any balanced string to empty. Each round
-    //    is O(n) and there can be n/2 rounds: O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A balanced string always has an innermost adjacent pair like '()' somewhere.
+    // ?    Removing all such pairs repeatedly reduces any balanced string to empty. Each round
+    // ?    is O(n) and there can be n/2 rounds: O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static boolean isBalancedBrute(String s) {
         String prev;
@@ -50,19 +50,19 @@ public class P295_BalancedParentheses {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: stack of openers
+    // * APPROACH 2 — OPTIMAL: stack of openers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan left to right. Openers go on a stack. For a closer, the stack must be
-    //    non-empty and its top must be the matching opener; if so I pop, otherwise it's
-    //    unbalanced. At the end the stack must be empty, or some opener was never closed.
-    //    O(n) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan left to right. Openers go on a stack. For a closer, the stack must be
+    // ?    non-empty and its top must be the matching opener; if so I pop, otherwise it's
+    // ?    unbalanced. At the end the stack must be empty, or some opener was never closed.
+    // ?    O(n) time, O(n) space."
     //
-    // DRY RUN ("{[()]}(")
+    // * DRY RUN ("{[()]}(")
     //   { push ; [ push ; ( push ; ) matches ( pop ; ] matches [ pop ; } matches { pop ;
     //   ( push -> end: stack has "(" -> false
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean isBalanced(String s) {
         Deque<Character> st = new ArrayDeque<>();

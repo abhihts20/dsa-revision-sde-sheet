@@ -30,19 +30,19 @@ public class P420_BellmanFord {
     static final int INF = (int) 1e8;
 
     // =================================================================================
-    // APPROACH — Bellman-Ford with early exit + negative-cycle check
+    // * APPROACH — Bellman-Ford with early exit + negative-cycle check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dist = 1e8, dist[S] = 0. Repeat V - 1 times: for each edge (u, v, w), if dist[u] is
-    //    reachable and dist[u] + w < dist[v], update. If a full round changes nothing I can
-    //    stop. Then do one more pass; any improvement proves a negative cycle, so return [-1]."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dist = 1e8, dist[S] = 0. Repeat V - 1 times: for each edge (u, v, w), if dist[u] is
+    // ?    reachable and dist[u] + w < dist[v], update. If a full round changes nothing I can
+    // ?    stop. Then do one more pass; any improvement proves a negative cycle, so return [-1]."
     //
-    // DRY RUN
+    // * DRY RUN
     //   round 1: 0->1: 5 ; 1->2: 5-2=3 ; 0->2: 4 no improvement -> [0,5,3]
     //   round 2: no change -> early stop ; check pass: no change -> [0, 5, 3]
     //
     // WHY IT WORKS: induction on the number of edges in the shortest path.
-    // COMPLEXITY: Time O(V * E), Space O(V).
+    // * COMPLEXITY: Time O(V * E), Space O(V).
     // =================================================================================
     static int[] bellmanFord(int V, int[][] edges, int S) {
         int[] dist = new int[V];

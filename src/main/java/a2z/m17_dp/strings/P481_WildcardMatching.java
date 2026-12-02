@@ -29,7 +29,7 @@ import java.util.Arrays;
 public class P481_WildcardMatching {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static boolean memo(String s, String p) {
         int[][] dp = new int[p.length()][s.length()];
@@ -55,7 +55,7 @@ public class P481_WildcardMatching {
     }
 
     // =================================================================================
-    // APPROACH 2 — Tabulation (1-indexed)
+    // * APPROACH 2 — Tabulation (1-indexed)
     // =================================================================================
     static boolean tabulation(String s, String p) {
         int n = p.length(), m = s.length();
@@ -72,12 +72,12 @@ public class P481_WildcardMatching {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (space): greedy two pointers with star backtracking
+    // * APPROACH 3 — OPTIMAL (space): greedy two pointers with star backtracking
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Walk both strings. On a match/'?', advance both. On '*', remember its position and
-    //    the current str index and let it match empty first. On a mismatch, if a previous '*'
-    //    exists, let it absorb one more char (backtrack to just after the star, str index
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Walk both strings. On a match/'?', advance both. On '*', remember its position and
+    // ?    the current str index and let it match empty first. On a mismatch, if a previous '*'
+    // ?    exists, let it absorb one more char (backtrack to just after the star, str index
     //    = saved + 1). At the end only '*'s may remain in the pattern. O(1) extra space."
     // =================================================================================
     static boolean greedy(String s, String p) {

@@ -27,13 +27,13 @@ public class P241_RemoveDuplicatesSortedDLL {
     }
 
     // =================================================================================
-    // APPROACH 1 — HashSet of seen values (works even if unsorted)
+    // * APPROACH 1 — HashSet of seen values (works even if unsorted)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk the list with a set of seen values. A node whose value is already in the
-    //    set is unlinked using its prev and next. O(n) time, O(n) space. It ignores
-    //    sortedness."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk the list with a set of seen values. A node whose value is already in the
+    // ?    set is unlinked using its prev and next. O(n) time, O(n) space. It ignores
+    // ?    sortedness."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static Node removeDupHash(Node head) {
         java.util.Set<Integer> seen = new java.util.HashSet<>();
@@ -50,21 +50,21 @@ public class P241_RemoveDuplicatesSortedDLL {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: skip runs of equal values (uses sortedness)
+    // * APPROACH 2 — OPTIMAL: skip runs of equal values (uses sortedness)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Since the list is sorted, equal values are consecutive. For the current node I
-    //    move a pointer forward while it has the same value, which finds the next distinct
-    //    node. I link current.next to it and, if it exists, its prev back to current. Then
-    //    I move current to that node. Every node is visited once: O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since the list is sorted, equal values are consecutive. For the current node I
+    // ?    move a pointer forward while it has the same value, which finds the next distinct
+    // ?    node. I link current.next to it and, if it exists, its prev back to current. Then
+    // ?    I move current to that node. Every node is visited once: O(n) time, O(1) space."
     //
-    // DRY RUN (1 <-> 1 <-> 1 <-> 2 <-> 3 <-> 3)
+    // * DRY RUN (1 <-> 1 <-> 1 <-> 2 <-> 3 <-> 3)
     //   cur=1: skip 1,1 -> nextDistinct=2 ; link 1 <-> 2
     //   cur=2: next is 3 (distinct)      ; link 2 <-> 3
     //   cur=3: skip 3 -> null            ; 3.next = null
     //   -> 1 <-> 2 <-> 3
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node removeDuplicates(Node head) {
         Node cur = head;

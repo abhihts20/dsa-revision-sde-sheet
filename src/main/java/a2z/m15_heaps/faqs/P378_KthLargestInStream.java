@@ -28,12 +28,12 @@ import java.util.PriorityQueue;
 public class P378_KthLargestInStream {
 
     // =================================================================================
-    // APPROACH 1 — Sorted list
+    // * APPROACH 1 — Sorted list
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep all values in a sorted list. For each add I binary-search the insertion
-    //    point and insert, which shifts elements in O(n), then return the element at
-    //    size - k. Memory grows with the whole stream."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep all values in a sorted list. For each add I binary-search the insertion
+    // ?    point and insert, which shifts elements in O(n), then return the element at
+    // ?    size - k. Memory grows with the whole stream."
     // =================================================================================
     static class SortedListKth {
         private final int k;
@@ -57,15 +57,15 @@ public class P378_KthLargestInStream {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: min-heap holding the k largest
+    // * APPROACH 2 — OPTIMAL: min-heap holding the k largest
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I maintain a min-heap with at most k elements, the k largest seen so far. Its root
-    //    is the smallest of those, which is exactly the k-th largest overall. In add, I push
-    //    the value; if the heap has more than k elements, I pop the root, since it can no
-    //    longer be among the top k. Then I return the root. O(log k) per add, O(k) memory."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I maintain a min-heap with at most k elements, the k largest seen so far. Its root
+    // ?    is the smallest of those, which is exactly the k-th largest overall. In add, I push
+    // ?    the value; if the heap has more than k elements, I pop the root, since it can no
+    // ?    longer be among the top k. Then I return the root. O(log k) per add, O(k) memory."
     //
-    // DRY RUN (k = 2, initial [4, 8])
+    // * DRY RUN (k = 2, initial [4, 8])
     //   heap {4, 8}
     //   add 3  -> {3,4,8} pop 3 -> {4,8} -> 4
     //   add 10 -> {4,8,10} pop 4 -> {8,10} -> 8

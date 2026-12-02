@@ -35,18 +35,18 @@ package a2z.m03_arrays.fundamentals;
 public class P094_MaxConsecutiveOnes {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: from every start, count how far the 1s go
+    // * APPROACH 1 — BRUTE: from every start, count how far the 1s go
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each index i I count how many consecutive 1s start there, by walking right
-    //    until I hit a 0 or the end, and keep the maximum. On an all-ones array, that's
-    //    n + (n-1) + ... = O(n^2). The waste is that a streak starting at i+1 is just
-    //    the streak at i minus one; I'm recounting the same ones."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each index i I count how many consecutive 1s start there, by walking right
+    // ?    until I hit a 0 or the end, and keep the maximum. On an all-ones array, that's
+    // ?    n + (n-1) + ... = O(n^2). The waste is that a streak starting at i+1 is just
+    // ?    the streak at i minus one; I'm recounting the same ones."
     //
-    // DRY RUN  ([1,0,1,1,1,0,1])
+    // * DRY RUN  ([1,0,1,1,1,0,1])
     //   i=0 -> 1 ; i=1 -> 0 ; i=2 -> 3 ; i=3 -> 2 ; i=4 -> 1 ; i=5 -> 0 ; i=6 -> 1  => 3
     //
-    // COMPLEXITY: Time O(n^2) worst, Space O(1).
+    // * COMPLEXITY: Time O(n^2) worst, Space O(1).
     // =================================================================================
     static int maxOnesBrute(int[] nums) {
         int best = 0;
@@ -61,20 +61,20 @@ public class P094_MaxConsecutiveOnes {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: one running counter
+    // * APPROACH 2 — OPTIMAL: one running counter
     // =================================================================================
-    // INTUITION
-    //   count = length of the streak of 1s ENDING at the current index.
-    //   A 1 extends the streak (count + 1). A 0 breaks it (count = 0).
-    //   The answer is the largest count ever reached.
+    // ? INTUITION
+    // ?   count = length of the streak of 1s ENDING at the current index.
+    // ?   A 1 extends the streak (count + 1). A 0 breaks it (count = 0).
+    // ?   The answer is the largest count ever reached.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll keep a counter for the current run of ones. Walking through the array, if
-    //    I see a 1, I increment the counter and update the maximum. If I see a 0, the
-    //    run is broken, so I reset the counter to zero. Each element is processed once:
-    //    O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll keep a counter for the current run of ones. Walking through the array, if
+    // ?    I see a 1, I increment the counter and update the maximum. If I see a 0, the
+    // ?    run is broken, so I reset the counter to zero. Each element is processed once:
+    // ?    O(n) time, O(1) space."
     //
-    // DRY RUN  ([1, 0, 1, 1, 1, 0, 1])
+    // * DRY RUN  ([1, 0, 1, 1, 1, 0, 1])
     //   i | x | count | best
     //   0 | 1 |   1   |  1
     //   1 | 0 |   0   |  1
@@ -84,8 +84,8 @@ public class P094_MaxConsecutiveOnes {
     //   5 | 0 |   0   |  3
     //   6 | 1 |   1   |  3   -> answer 3
     //
-    // COMPLEXITY: Time O(n), Space O(1).
-    // EDGE CASES: all zeros -> 0; all ones -> n; empty -> 0.
+    // * COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: all zeros -> 0; all ones -> n; empty -> 0.
     // =================================================================================
     static int maxOnes(int[] nums) {
         int count = 0;                              // current streak length

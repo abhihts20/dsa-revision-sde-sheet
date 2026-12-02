@@ -27,7 +27,7 @@ import java.util.Set;
 public class P495_DistinctSubstrings {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: HashSet of substrings
+    // * APPROACH 1 — BRUTE: HashSet of substrings
     // =================================================================================
     static int brute(String s) {
         Set<String> set = new HashSet<>();
@@ -37,14 +37,14 @@ public class P495_DistinctSubstrings {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Trie of suffixes, count new nodes
+    // * APPROACH 2 — OPTIMAL: Trie of suffixes, count new nodes
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start i, walk from the root adding s[i], s[i+1], ...; whenever a child
-    //    doesn't exist I create it and count +1, because that's a substring never seen
-    //    before. The answer is count + 1 for the empty string. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start i, walk from the root adding s[i], s[i+1], ...; whenever a child
+    // ?    doesn't exist I create it and count +1, because that's a substring never seen
+    // ?    before. The answer is count + 1 for the empty string. O(n^2)."
     //
-    // DRY RUN ("aba"): i=0: a, ab, aba (3 new) ; i=1: b, ba (2 new) ; i=2: a exists (0) -> 5 + 1 = 6
+    // * DRY RUN ("aba"): i=0: a, ab, aba (3 new) ; i=1: b, ba (2 new) ; i=2: a exists (0) -> 5 + 1 = 6
     // =================================================================================
     static int optimal(String s) {
         P492_TrieImplementation.Trie.Node root = new P492_TrieImplementation.Trie.Node();

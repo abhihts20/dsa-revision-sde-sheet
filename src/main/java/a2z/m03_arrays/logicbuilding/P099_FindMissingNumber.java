@@ -42,14 +42,14 @@ package a2z.m03_arrays.logicbuilding;
 public class P099_FindMissingNumber {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear search for every candidate
+    // * APPROACH 1 — BRUTE: linear search for every candidate
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each candidate value from 0 to n, I scan the array to see if it's present.
-    //    The first one that isn't is the answer. That's O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each candidate value from 0 to n, I scan the array to see if it's present.
+    // ?    The first one that isn't is the answer. That's O(n^2) time, O(1) space."
     //
-    // DRY RUN ([3,0,1]): 0 found, 1 found, 2 NOT found -> 2
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN ([3,0,1]): 0 found, 1 found, 2 NOT found -> 2
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int missingBrute(int[] nums) {
         int n = nums.length;
@@ -67,15 +67,15 @@ public class P099_FindMissingNumber {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: presence (hash) array
+    // * APPROACH 2 — BETTER: presence (hash) array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Values are in 0..n, so I can use a boolean array of size n+1 as a hash table.
-    //    I mark each value I see, then scan for the unmarked index. O(n) time, but O(n)
-    //    extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Values are in 0..n, so I can use a boolean array of size n+1 as a hash table.
+    // ?    I mark each value I see, then scan for the unmarked index. O(n) time, but O(n)
+    // ?    extra space."
     //
-    // DRY RUN ([3,0,1]): present = [T, T, F, T] -> index 2
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN ([3,0,1]): present = [T, T, F, T] -> index 2
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int missingHash(int[] nums) {
         int n = nums.length;
@@ -88,18 +88,18 @@ public class P099_FindMissingNumber {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL #1: sum formula
+    // * APPROACH 3 — OPTIMAL #1: sum formula
     // =================================================================================
-    // INTUITION
-    //   Sum of 0..n = n(n+1)/2. The array's sum is that minus the missing value.
+    // ? INTUITION
+    // ?   Sum of 0..n = n(n+1)/2. The array's sum is that minus the missing value.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If no number were missing, the sum would be n(n+1)/2. The actual sum is short
-    //    by exactly the missing number, so the answer is expected minus actual. I use a
-    //    long so the sum doesn't overflow for large n. O(n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If no number were missing, the sum would be n(n+1)/2. The actual sum is short
+    // ?    by exactly the missing number, so the answer is expected minus actual. I use a
+    // ?    long so the sum doesn't overflow for large n. O(n) time and O(1) space."
     //
-    // DRY RUN ([3,0,1], n=3): expected = 3*4/2 = 6, actual = 4 -> 2
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN ([3,0,1], n=3): expected = 3*4/2 = 6, actual = 4 -> 2
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int missingSum(int[] nums) {
         long n = nums.length;
@@ -110,29 +110,29 @@ public class P099_FindMissingNumber {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL #2: XOR
+    // * APPROACH 4 — OPTIMAL #2: XOR
     // =================================================================================
-    // INTUITION
-    //   XOR facts: a ^ a = 0, a ^ 0 = a, and XOR is commutative/associative.
-    //   XOR every value 0..n with every array element. Each present value appears
-    //   twice (once from the range, once from the array) and cancels. The missing value
-    //   appears once and survives.
+    // ? INTUITION
+    // ?   XOR facts: a ^ a = 0, a ^ 0 = a, and XOR is commutative/associative.
+    // ?   XOR every value 0..n with every array element. Each present value appears
+    // ?   twice (once from the range, once from the array) and cancels. The missing value
+    // ?   appears once and survives.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid any overflow concern, I use XOR. I XOR together all numbers 0 to n and
-    //    all array elements. Every number that's present shows up twice and cancels to
-    //    zero; the missing one shows up only once, so it's the result. I can do it in
-    //    one loop: start with n, and for each index i XOR in i and nums[i]. O(n) time,
-    //    O(1) space, no overflow."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid any overflow concern, I use XOR. I XOR together all numbers 0 to n and
+    // ?    all array elements. Every number that's present shows up twice and cancels to
+    // ?    zero; the missing one shows up only once, so it's the result. I can do it in
+    // ?    one loop: start with n, and for each index i XOR in i and nums[i]. O(n) time,
+    // ?    O(1) space, no overflow."
     //
-    // DRY RUN  ([3, 0, 1], n = 3)
+    // * DRY RUN  ([3, 0, 1], n = 3)
     //   xor = 3
     //   i=0: xor ^= 0 ^ 3  -> 3 ^ 0 ^ 3 = 0
     //   i=1: xor ^= 1 ^ 0  -> 0 ^ 1 ^ 0 = 1
     //   i=2: xor ^= 2 ^ 1  -> 1 ^ 2 ^ 1 = 2   -> answer 2
     //
-    // COMPLEXITY: Time O(n), Space O(1).
-    // EDGE CASES: missing 0 ([1]) -> 0; missing n ([0]) -> 1.
+    // * COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: missing 0 ([1]) -> 0; missing n ([0]) -> 1.
     // =================================================================================
     static int missingXor(int[] nums) {
         int n = nums.length;

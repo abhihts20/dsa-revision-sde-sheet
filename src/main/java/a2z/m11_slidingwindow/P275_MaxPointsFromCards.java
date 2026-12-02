@@ -38,12 +38,12 @@ package a2z.m11_slidingwindow;
 public class P275_MaxPointsFromCards {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every split, sum from scratch
+    // * APPROACH 1 — BRUTE: try every split, sum from scratch
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each i from 0 to k, I take the first i cards and the last k - i cards and sum
-    //    them directly. There are k + 1 splits, each costing O(k): O(k^2)."
-    // COMPLEXITY: Time O(k^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each i from 0 to k, I take the first i cards and the last k - i cards and sum
+    // ?    them directly. There are k + 1 splits, each costing O(k): O(k^2)."
+    // * COMPLEXITY: Time O(k^2), Space O(1).
     // =================================================================================
     static int maxScoreBrute(int[] cards, int k) {
         int n = cards.length, best = 0;
@@ -57,21 +57,21 @@ public class P275_MaxPointsFromCards {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: slide from "all left" to "all right"
+    // * APPROACH 2 — OPTIMAL: slide from "all left" to "all right"
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I start by taking the first k cards and record that sum. Then, k times, I give
-    //    back the innermost left card and take the next card from the right end instead.
-    //    Each trade updates the sum in O(1): subtract cards[i], add cards[r]. I track the
-    //    best sum. O(k) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I start by taking the first k cards and record that sum. Then, k times, I give
+    // ?    back the innermost left card and take the next card from the right end instead.
+    // ?    Each trade updates the sum in O(1): subtract cards[i], add cards[r]. I track the
+    // ?    best sum. O(k) time, O(1) space."
     //
-    // DRY RUN ([1, 2, 3, 4, 5, 6, 1], k = 3)
+    // * DRY RUN ([1, 2, 3, 4, 5, 6, 1], k = 3)
     //   all left: 1+2+3 = 6
     //   drop 3, add 1 (last)   -> 4
     //   drop 2, add 6          -> 8
     //   drop 1, add 5          -> 12  <- best
     //
-    // COMPLEXITY: Time O(k), Space O(1).
+    // * COMPLEXITY: Time O(k), Space O(1).
     // =================================================================================
     static int maxScore(int[] cards, int k) {
         int n = cards.length, lsum = 0;
@@ -86,13 +86,13 @@ public class P275_MaxPointsFromCards {
     }
 
     // =================================================================================
-    // APPROACH 3 — Equivalent view: minimise the untouched middle window of size n - k
+    // * APPROACH 3 — Equivalent view: minimise the untouched middle window of size n - k
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The cards I DON'T take always form one contiguous block of length n - k. So the
-    //    answer is total sum minus the minimum-sum window of size n - k, found with a fixed
-    //    sliding window in O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The cards I DON'T take always form one contiguous block of length n - k. So the
+    // ?    answer is total sum minus the minimum-sum window of size n - k, found with a fixed
+    // ?    sliding window in O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int maxScoreMiddle(int[] cards, int k) {
         int n = cards.length, w = n - k, total = 0;

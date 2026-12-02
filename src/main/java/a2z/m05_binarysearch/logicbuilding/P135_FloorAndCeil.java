@@ -30,12 +30,12 @@ import java.util.Arrays;
 public class P135_FloorAndCeil {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: one linear scan
+    // * APPROACH 1 — BRUTE: one linear scan
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Scan everything. Track the largest value <= x as the floor; the first value >= x
-    //    is the ceil. O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Scan everything. Track the largest value <= x as the floor; the first value >= x
+    // ?    is the ceil. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int[] floorCeilLinear(int[] nums, int x) {
         int floor = -1, ceil = -1;
@@ -47,25 +47,25 @@ public class P135_FloorAndCeil {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two binary searches
+    // * APPROACH 2 — OPTIMAL: two binary searches
     // =================================================================================
-    // INTUITION
-    //   Floor: if nums[mid] <= x, it's a valid floor; record it and try for a larger one
-    //          on the right. Otherwise go left.
-    //   Ceil : if nums[mid] >= x, it's a valid ceil; record it and try for a smaller one
-    //          on the left. Otherwise go right.
+    // ? INTUITION
+    // ?   Floor: if nums[mid] <= x, it's a valid floor; record it and try for a larger one
+    // ?          on the right. Otherwise go left.
+    // ?   Ceil : if nums[mid] >= x, it's a valid ceil; record it and try for a smaller one
+    // ?          on the left. Otherwise go right.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I do two binary searches with the answer-variable pattern. For the floor, any
-    //    element <= x is a candidate, and I want the largest, so on success I record it
-    //    and move right. For the ceil, any element >= x is a candidate, and I want the
-    //    smallest, so on success I record and move left. Each is O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I do two binary searches with the answer-variable pattern. For the floor, any
+    // ?    element <= x is a candidate, and I want the largest, so on success I record it
+    // ?    and move right. For the ceil, any element >= x is a candidate, and I want the
+    // ?    smallest, so on success I record and move left. Each is O(log n)."
     //
-    // DRY RUN (nums = [2, 4, 6, 8], x = 5)
+    // * DRY RUN (nums = [2, 4, 6, 8], x = 5)
     //   FLOOR: (0,3,1) 4<=5 floor=4 low=2 ; (2,3,2) 6>5 high=1 -> floor 4
     //   CEIL : (0,3,1) 4<5 low=2 ; (2,3,2) 6>=5 ceil=6 high=1 -> ceil 6
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int[] floorCeil(int[] nums, int x) {
         return new int[]{floor(nums, x), ceil(nums, x)};

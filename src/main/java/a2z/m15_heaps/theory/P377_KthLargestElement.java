@@ -34,10 +34,10 @@ import java.util.concurrent.ThreadLocalRandom;
 public class P377_KthLargestElement {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort
+    // * APPROACH 1 — BRUTE: sort
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Sort ascending and return nums[n - k]. O(n log n)."
-    // COMPLEXITY: Time O(n log n), Space O(1) / O(n) for a copy.
+    // ? INTERVIEW SCRIPT (say this): "Sort ascending and return nums[n - k]. O(n log n)."
+    // * COMPLEXITY: Time O(n log n), Space O(1) / O(n) for a copy.
     // =================================================================================
     static int kthSort(int[] nums, int k) {
         int[] a = nums.clone();
@@ -46,19 +46,19 @@ public class P377_KthLargestElement {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: min-heap of size k
+    // * APPROACH 2 — BETTER: min-heap of size k
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a min-heap holding the k largest elements seen so far. For each number I
-    //    add it, and if the heap grows beyond k, I remove the smallest. At the end, the heap
-    //    holds the k largest and its top, the smallest of them, is the k-th largest.
-    //    O(n log k) time, O(k) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a min-heap holding the k largest elements seen so far. For each number I
+    // ?    add it, and if the heap grows beyond k, I remove the smallest. At the end, the heap
+    // ?    holds the k largest and its top, the smallest of them, is the k-th largest.
+    // ?    O(n log k) time, O(k) space."
     //
-    // DRY RUN ([3,2,1,5,6,4], k=2)
+    // * DRY RUN ([3,2,1,5,6,4], k=2)
     //   3 -> {3} ; 2 -> {2,3} ; 1 -> {1,2,3} pop 1 ; 5 -> pop 2 -> {3,5} ; 6 -> pop 3 -> {5,6} ;
     //   4 -> pop 4 -> {5,6} -> top 5
     //
-    // COMPLEXITY: Time O(n log k), Space O(k).
+    // * COMPLEXITY: Time O(n log k), Space O(k).
     // =================================================================================
     static int kthHeap(int[] nums, int k) {
         PriorityQueue<Integer> pq = new PriorityQueue<>();
@@ -70,19 +70,19 @@ public class P377_KthLargestElement {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (average): Quickselect with a random pivot
+    // * APPROACH 3 — OPTIMAL (average): Quickselect with a random pivot
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The k-th largest sits at index n - k in sorted order. Quickselect partitions around
-    //    a random pivot exactly like quicksort, which puts the pivot at its final index p.
-    //    If p equals the target index, done; otherwise I continue in only the side
-    //    containing the target. Each step discards a constant fraction on average, so
-    //    expected O(n) time with O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The k-th largest sits at index n - k in sorted order. Quickselect partitions around
+    // ?    a random pivot exactly like quicksort, which puts the pivot at its final index p.
+    // ?    If p equals the target index, done; otherwise I continue in only the side
+    // ?    containing the target. Each step discards a constant fraction on average, so
+    // ?    expected O(n) time with O(1) extra space."
     //
-    // DRY RUN ([3,2,1,5,6,4], target index 4): e.g. pivot 4 -> [3,2,1,4,6,5] p=3 < 4 ->
+    // * DRY RUN ([3,2,1,5,6,4], target index 4): e.g. pivot 4 -> [3,2,1,4,6,5] p=3 < 4 ->
     //   search right part [6,5]: pivot 5 -> [..,5,6] p=4 -> answer 5
     //
-    // COMPLEXITY: Time O(n) average, O(n^2) worst; Space O(1).
+    // * COMPLEXITY: Time O(n) average, O(n^2) worst; Space O(1).
     // =================================================================================
     static int kthQuickselect(int[] nums, int k) {
         int[] a = nums.clone();

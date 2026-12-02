@@ -29,9 +29,9 @@ import java.util.Arrays;
 public class P451_BuySellStockII {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation f(i, buy)
+    // * APPROACH 1 — Memoisation f(i, buy)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Two choices per state: transact or skip. 2n states. O(n)."
+    // ? INTERVIEW SCRIPT (say this): "Two choices per state: transact or skip. 2n states. O(n)."
     // =================================================================================
     static int memo(int[] a) {
         int[][] dp = new int[a.length][2];
@@ -49,7 +49,7 @@ public class P451_BuySellStockII {
     }
 
     // =================================================================================
-    // APPROACH 2 — Tabulation (from the back)
+    // * APPROACH 2 — Tabulation (from the back)
     // =================================================================================
     static int tabulation(int[] a) {
         int n = a.length;
@@ -62,9 +62,9 @@ public class P451_BuySellStockII {
     }
 
     // =================================================================================
-    // APPROACH 3 — Space-optimised (2 variables ahead)
+    // * APPROACH 3 — Space-optimised (2 variables ahead)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Row i needs only row i+1: aheadBuy, aheadSell. O(1) space."
+    // ? INTERVIEW SCRIPT (say this): "Row i needs only row i+1: aheadBuy, aheadSell. O(1) space."
     // =================================================================================
     static int spaceOptimised(int[] a) {
         int aheadBuy = 0, aheadSell = 0;
@@ -78,12 +78,12 @@ public class P451_BuySellStockII {
     }
 
     // =================================================================================
-    // APPROACH 4 — Greedy: collect every upward step
+    // * APPROACH 4 — Greedy: collect every upward step
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Profit of buying at a valley and selling at the next peak
+    // ? INTERVIEW SCRIPT (say this): "Profit of buying at a valley and selling at the next peak
     //   = the sum of the positive daily differences in between. So just add each positive
     //   difference."
-    // DRY RUN: diffs -6, +4, -2, +3, -2 -> 4 + 3 = 7
+    // * DRY RUN: diffs -6, +4, -2, +3, -2 -> 4 + 3 = 7
     // =================================================================================
     static int greedy(int[] a) {
         int profit = 0;

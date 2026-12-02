@@ -37,10 +37,10 @@ public class P325_AllTraversalsOnePass {
     }
 
     // =================================================================================
-    // APPROACH 1 — Three separate recursive traversals
+    // * APPROACH 1 — Three separate recursive traversals
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "The simple way is three recursive traversals, each O(n)."
-    // COMPLEXITY: Time O(3n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this): "The simple way is three recursive traversals, each O(n)."
+    // * COMPLEXITY: Time O(3n), Space O(h).
     // =================================================================================
     static List<List<Integer>> threeSeparate(TreeNode root) {
         List<Integer> in = new ArrayList<>(), pre = new ArrayList<>(), post = new ArrayList<>();
@@ -58,24 +58,24 @@ public class P325_AllTraversalsOnePass {
     }
 
     // =================================================================================
-    // APPROACH 2 — One iterative pass with visit counters
+    // * APPROACH 2 — One iterative pass with visit counters
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I push the root with count 1. I look at the top of the stack. With count 1, it's
-    //    the first visit, so it goes into preorder, I bump the count to 2 and push its left
-    //    child with count 1. With count 2, the left subtree is done, so it goes into
-    //    inorder, I bump to 3 and push the right child. With count 3, both subtrees are
-    //    done, so it goes into postorder and I pop it. Each node is handled three times:
-    //    O(n) time, O(h) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push the root with count 1. I look at the top of the stack. With count 1, it's
+    // ?    the first visit, so it goes into preorder, I bump the count to 2 and push its left
+    // ?    child with count 1. With count 2, the left subtree is done, so it goes into
+    // ?    inorder, I bump to 3 and push the right child. With count 3, both subtrees are
+    // ?    done, so it goes into postorder and I pop it. Each node is handled three times:
+    // ?    O(n) time, O(h) stack."
     //
-    // DRY RUN (root [1, 2, 3])
+    // * DRY RUN (root [1, 2, 3])
     //   (1,1): pre [1] -> (1,2), push (2,1)
     //   (2,1): pre [1,2] -> (2,2) ; (2,2): in [2] -> (2,3) ; (2,3): post [2], pop
     //   (1,2): in [2,1] -> (1,3), push (3,1)
     //   (3,1): pre [1,2,3] ; (3,2): in [2,1,3] ; (3,3): post [2,3], pop
     //   (1,3): post [2,3,1], pop
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<List<Integer>> onePass(TreeNode root) {
         List<Integer> in = new ArrayList<>(), pre = new ArrayList<>(), post = new ArrayList<>();

@@ -39,21 +39,21 @@ public class P343_MinTimeToBurnTree {
     }
 
     // =================================================================================
-    // APPROACH 1 — Parent map + BFS (level count)
+    // * APPROACH 1 — Parent map + BFS (level count)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I record each node's parent so fire can spread upward too. Then I BFS from the
-    //    target over left, right and parent edges with a visited set. Each BFS level is one
-    //    second; I count the levels during which the fire reached at least one new node.
-    //    That's the burn time. O(n) time and space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I record each node's parent so fire can spread upward too. Then I BFS from the
+    // ?    target over left, right and parent edges with a visited set. Each BFS level is one
+    // ?    second; I count the levels during which the fire reached at least one new node.
+    // ?    That's the burn time. O(n) time and space."
     //
-    // DRY RUN ([1, 2, 3, 4, 5], target 4)
+    // * DRY RUN ([1, 2, 3, 4, 5], target 4)
     //   t=0: {4}
     //   t=1: {2}          (parent of 4)
     //   t=2: {5, 1}       (children/parent of 2)
     //   t=3: {3}          (child of 1)  -> nothing new afterwards -> 3 seconds
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int burnTimeBfs(TreeNode root, TreeNode target) {
         Map<TreeNode, TreeNode> parent = new HashMap<>();
@@ -85,16 +85,16 @@ public class P343_MinTimeToBurnTree {
     }
 
     // =================================================================================
-    // APPROACH 2 — Single DFS (distance to target + heights)
+    // * APPROACH 2 — Single DFS (distance to target + heights)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In one DFS, each call returns the height of its subtree, and also tells whether
-    //    the target is below it and at what distance (I encode that as a negative value).
-    //    At the target, the answer is at least its own subtree height. At an ancestor that
-    //    is d edges above the target, the fire reaches the far side of that ancestor in d
-    //    plus the height of the other subtree, so I update the answer with that. O(n) time,
-    //    O(h) space, no maps."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In one DFS, each call returns the height of its subtree, and also tells whether
+    // ?    the target is below it and at what distance (I encode that as a negative value).
+    // ?    At the target, the answer is at least its own subtree height. At an ancestor that
+    // ?    is d edges above the target, the fire reaches the far side of that ancestor in d
+    // ?    plus the height of the other subtree, so I update the answer with that. O(n) time,
+    // ?    O(h) space, no maps."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int burnTimeDfs(TreeNode root, TreeNode target) {
         int[] best = {0};

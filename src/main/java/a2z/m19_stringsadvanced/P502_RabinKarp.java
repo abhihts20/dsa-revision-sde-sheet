@@ -45,7 +45,7 @@ import java.util.List;
 public class P502_RabinKarp {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static List<Integer> brute(String t, String p) {
         List<Integer> res = new ArrayList<>();
@@ -55,16 +55,16 @@ public class P502_RabinKarp {
     }
 
     // =================================================================================
-    // APPROACH 2 — Rabin-Karp with a rolling hash + verification
+    // * APPROACH 2 — Rabin-Karp with a rolling hash + verification
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Compute hash(pattern) and the hash of the first window. Precompute
-    //    high = B^(m-1) mod M. Slide: if the hashes match, verify the chars (avoids false
-    //    positives); then remove the outgoing char's contribution, multiply by B, and add
-    //    the incoming char. Everything mod M, adding M to stay non-negative.
-    //    O(n + m) expected."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Compute hash(pattern) and the hash of the first window. Precompute
+    // ?    high = B^(m-1) mod M. Slide: if the hashes match, verify the chars (avoids false
+    // ?    positives); then remove the outgoing char's contribution, multiply by B, and add
+    // ?    the incoming char. Everything mod M, adding M to stay non-negative.
+    // ?    O(n + m) expected."
     //
-    // DRY RUN ("aaaa", "aa"): hash("aa") = h ; windows "aa","aa","aa" all equal h -> verify -> [0,1,2]
+    // * DRY RUN ("aaaa", "aa"): hash("aa") = h ; windows "aa","aa","aa" all equal h -> verify -> [0,1,2]
     // =================================================================================
     static List<Integer> rabinKarp(String t, String p) {
         final long B = 256, M = 1_000_000_007L;

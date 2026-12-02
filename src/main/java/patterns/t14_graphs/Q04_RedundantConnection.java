@@ -32,10 +32,10 @@ import java.util.List;
 public class Q04_RedundantConnection {
 
     // =================================================================================
-    // APPROACH 1 — DFS connectivity check before adding each edge
+    // * APPROACH 1 — DFS connectivity check before adding each edge
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Build the graph incrementally; before adding (u, v), DFS
-    //   from u. If v is reachable, (u, v) closes a cycle: return it. O(n) per edge -> O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "Build the graph incrementally; before adding (u, v), DFS
+    // ?   from u. If v is reachable, (u, v) closes a cycle: return it. O(n) per edge -> O(n^2)."
     // =================================================================================
     static int[] dfs(int[][] edges) {
         int n = edges.length;
@@ -57,14 +57,14 @@ public class Q04_RedundantConnection {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: union-find
+    // * APPROACH 2 — OPTIMAL: union-find
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each edge, union(u, v). If union reports they were already in the same set,
-    //    this edge creates the cycle, so return it. Path compression + union by size make
-    //    each operation near O(1)."
-    // DRY RUN [[1,2],[1,3],[2,3]]: union 1-2, union 1-3, then 2 and 3 share a root -> [2,3]
-    // COMPLEXITY: Time O(n α(n)), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each edge, union(u, v). If union reports they were already in the same set,
+    // ?    this edge creates the cycle, so return it. Path compression + union by size make
+    // ?    each operation near O(1)."
+    // * DRY RUN [[1,2],[1,3],[2,3]]: union 1-2, union 1-3, then 2 and 3 share a root -> [2,3]
+    // * COMPLEXITY: Time O(n α(n)), Space O(n).
     // =================================================================================
     static int[] optimal(int[][] edges) {
         PatternGuide.DSU dsu = new PatternGuide.DSU(edges.length + 1);

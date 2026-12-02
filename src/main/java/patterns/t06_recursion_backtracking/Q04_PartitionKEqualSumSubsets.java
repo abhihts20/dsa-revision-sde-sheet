@@ -35,7 +35,7 @@ import java.util.Arrays;
 public class Q04_PartitionKEqualSumSubsets {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every bucket for every item
+    // * APPROACH 1 — BRUTE: try every bucket for every item
     // =================================================================================
     static boolean brute(int[] a, int k) {
         int total = Arrays.stream(a).sum();
@@ -44,13 +44,13 @@ public class Q04_PartitionKEqualSumSubsets {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: same search with the pruning rules
+    // * APPROACH 2 — BETTER: same search with the pruning rules
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Target = total / k. Sort descending. Place item i into each bucket that has room,
-    //    recurse, undo. If a bucket is empty after undoing, break: any other empty bucket
-    //    is symmetric. Also skip a bucket whose sum equals the previous bucket's. With
-    //    these prunes, n = 16 runs instantly."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Target = total / k. Sort descending. Place item i into each bucket that has room,
+    // ?    recurse, undo. If a bucket is empty after undoing, break: any other empty bucket
+    // ?    is symmetric. Also skip a bucket whose sum equals the previous bucket's. With
+    // ?    these prunes, n = 16 runs instantly."
     // =================================================================================
     static boolean better(int[] input, int k) {
         int total = Arrays.stream(input).sum();
@@ -79,16 +79,16 @@ public class Q04_PartitionKEqualSumSubsets {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (guaranteed bound): bitmask DP
+    // * APPROACH 3 — OPTIMAL (guaranteed bound): bitmask DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[mask] = the fill level of the current bucket (sum of the chosen items mod
-    //    target), or -1 if mask is unreachable. From a reachable mask, add any unused item
-    //    that fits in the current bucket (dp + a[i] <= target); the new level is
-    //    (dp + a[i]) % target. The answer is dp[full] == 0. O(n * 2^n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[mask] = the fill level of the current bucket (sum of the chosen items mod
+    // ?    target), or -1 if mask is unreachable. From a reachable mask, add any unused item
+    // ?    that fits in the current bucket (dp + a[i] <= target); the new level is
+    // ?    (dp + a[i]) % target. The answer is dp[full] == 0. O(n * 2^n)."
     //
-    // DRY RUN ([1,2,3,4], k=3): total 10 % 3 != 0 -> false immediately
-    // COMPLEXITY: Time O(n * 2^n), Space O(2^n).
+    // * DRY RUN ([1,2,3,4], k=3): total 10 % 3 != 0 -> false immediately
+    // * COMPLEXITY: Time O(n * 2^n), Space O(2^n).
     // =================================================================================
     static boolean optimal(int[] a, int k) {
         int total = Arrays.stream(a).sum(), n = a.length;

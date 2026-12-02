@@ -62,12 +62,12 @@ public class P384_DesignTwitter {
         }
 
         // =============================================================================
-        // APPROACH 1 — Gather everything, sort by time
+        // * APPROACH 1 — Gather everything, sort by time
         // =============================================================================
-        // INTERVIEW SCRIPT (say this)
-        //   "For the feed, I collect every tweet from the user and their followees, sort by
-        //    timestamp descending, and take the first 10. Simple, but O(T log T) in the total
-        //    number of tweets, even though I only need 10."
+        // ? INTERVIEW SCRIPT (say this)
+        // ?   "For the feed, I collect every tweet from the user and their followees, sort by
+        // ?    timestamp descending, and take the first 10. Simple, but O(T log T) in the total
+        // ?    number of tweets, even though I only need 10."
         // =============================================================================
         List<Integer> getNewsFeedBrute(int user) {
             List<int[]> all = new ArrayList<>();
@@ -79,17 +79,17 @@ public class P384_DesignTwitter {
         }
 
         // =============================================================================
-        // APPROACH 2 — OPTIMAL: k-way merge with a max-heap
+        // * APPROACH 2 — OPTIMAL: k-way merge with a max-heap
         // =============================================================================
-        // INTERVIEW SCRIPT (say this)
-        //   "Each user's tweet list is already in time order. To get the 10 most recent
-        //    overall, I merge these lists from their ends using a max-heap keyed by
-        //    timestamp. I seed the heap with each source user's latest tweet. Each time I pop
-        //    the newest, add it to the feed, and push that user's previous tweet. After 10
-        //    pops, or when the heap is empty, I'm done. That's O(F log F) for F sources
-        //    instead of touching every tweet."
+        // ? INTERVIEW SCRIPT (say this)
+        // ?   "Each user's tweet list is already in time order. To get the 10 most recent
+        // ?    overall, I merge these lists from their ends using a max-heap keyed by
+        // ?    timestamp. I seed the heap with each source user's latest tweet. Each time I pop
+        // ?    the newest, add it to the feed, and push that user's previous tweet. After 10
+        // ?    pops, or when the heap is empty, I'm done. That's O(F log F) for F sources
+        // ?    instead of touching every tweet."
         //
-        // DRY RUN: user 1 follows 2. tweets: user1 [(0,5)], user2 [(1,6)]
+        // * DRY RUN: user 1 follows 2. tweets: user1 [(0,5)], user2 [(1,6)]
         //   heap {(1,6),(0,5)} -> pop 6, pop 5 -> [6, 5]
         // =============================================================================
         List<Integer> getNewsFeed(int user) {

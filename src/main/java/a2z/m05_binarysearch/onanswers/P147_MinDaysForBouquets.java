@@ -33,13 +33,13 @@ package a2z.m05_binarysearch.onanswers;
 public class P147_MinDaysForBouquets {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: check every day from min to max
+    // * APPROACH 1 — BRUTE: check every day from min to max
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I check each day from the earliest bloom to the latest bloom with the
-    //    feasibility function, and return the first day that works. If m*k > n, it's
-    //    impossible. O((max - min) * n)."
-    // COMPLEXITY: Time O((max-min+1) * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I check each day from the earliest bloom to the latest bloom with the
+    // ?    feasibility function, and return the first day that works. If m*k > n, it's
+    // ?    impossible. O((max - min) * n)."
+    // * COMPLEXITY: Time O((max-min+1) * n), Space O(1).
     // =================================================================================
     static int minDaysLinear(int[] nums, int m, int k) {
         if ((long) m * k > nums.length) return -1;
@@ -52,24 +52,24 @@ public class P147_MinDaysForBouquets {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the day
+    // * APPROACH 2 — OPTIMAL: binary search on the day
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First, if m times k exceeds the number of roses, it's impossible. Otherwise the
-    //    answer is between the earliest and latest bloom days, and feasibility is
-    //    monotonic in the day. I binary search: for mid, I count bouquets by scanning and
-    //    counting consecutive bloomed roses; each time the count reaches k, that's a
-    //    bouquet and I reset. If I get at least m bouquets, mid works, so I record it and
-    //    search earlier; otherwise later. O(n log(max - min))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First, if m times k exceeds the number of roses, it's impossible. Otherwise the
+    // ?    answer is between the earliest and latest bloom days, and feasibility is
+    // ?    monotonic in the day. I binary search: for mid, I count bouquets by scanning and
+    // ?    counting consecutive bloomed roses; each time the count reaches k, that's a
+    // ?    bouquet and I reset. If I get at least m bouquets, mid works, so I record it and
+    // ?    search earlier; otherwise later. O(n log(max - min))."
     //
-    // DRY RUN (nums = [1, 10, 3, 10, 2], m = 3, k = 1)   range [1, 10], ans = -1
+    // * DRY RUN (nums = [1, 10, 3, 10, 2], m = 3, k = 1)   range [1, 10], ans = -1
     //   low high mid | bloomed by mid      | bouquets | >= 3? | action
     //    1   10   5  | 1,_,3,_,2 -> 3      |    3     | yes   | ans=5, high=4
     //    1    4   2  | 1,_,_,_,2 -> 2      |    2     | no    | low=3
     //    3    4   3  | 1,_,3,_,2 -> 3      |    3     | yes   | ans=3, high=2
     //   return 3
     //
-    // COMPLEXITY: Time O(n log(max - min)), Space O(1).
+    // * COMPLEXITY: Time O(n log(max - min)), Space O(1).
     // =================================================================================
     static int minDays(int[] nums, int m, int k) {
         if ((long) m * k > nums.length) return -1;   // not enough roses at all

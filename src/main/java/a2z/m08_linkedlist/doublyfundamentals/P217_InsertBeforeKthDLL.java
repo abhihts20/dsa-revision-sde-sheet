@@ -28,18 +28,18 @@ public class P217_InsertBeforeKthDLL {
     }
 
     // =================================================================================
-    // APPROACH — locate the K-th node and splice before it
+    // * APPROACH — locate the K-th node and splice before it
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If K is 1, the new node becomes the head. Otherwise I walk to the K-th node,
-    //    take its prev as back, and insert between back and the target: the new node's
-    //    prev is back and next is the target, then back.next and target.prev point to the
-    //    new node. O(K)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If K is 1, the new node becomes the head. Otherwise I walk to the K-th node,
+    // ?    take its prev as back, and insert between back and the target: the new node's
+    // ?    prev is back and next is the target, then back.next and target.prev point to the
+    // ?    new node. O(K)."
     //
-    // DRY RUN (2 <-> 4 <-> 8, X = 5, K = 3)
+    // * DRY RUN (2 <-> 4 <-> 8, X = 5, K = 3)
     //   target = 8, back = 4 -> 4 <-> 5 <-> 8 -> 2 <-> 4 <-> 5 <-> 8
     //
-    // COMPLEXITY: Time O(K), Space O(1).
+    // * COMPLEXITY: Time O(K), Space O(1).
     // =================================================================================
     static Node insertBeforeKth(Node head, int x, int k) {
         if (k == 1) {                                // before the head

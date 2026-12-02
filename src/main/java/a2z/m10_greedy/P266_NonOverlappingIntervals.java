@@ -26,13 +26,13 @@ import java.util.Arrays;
 public class P266_NonOverlappingIntervals {
 
     // =================================================================================
-    // APPROACH 1 — DP-style: sort by start, LIS of compatible intervals (O(n^2))
+    // * APPROACH 1 — DP-style: sort by start, LIS of compatible intervals (O(n^2))
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A DP approach: sort by start; keep[i] = max number of non-overlapping intervals
-    //    ending with interval i = 1 + max keep[j] over j < i with end[j] <= start[i]. The
-    //    answer is n minus the max keep. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A DP approach: sort by start; keep[i] = max number of non-overlapping intervals
+    // ?    ending with interval i = 1 + max keep[j] over j < i with end[j] <= start[i]. The
+    // ?    answer is n minus the max keep. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int eraseDp(int[][] intervals) {
         int n = intervals.length;
@@ -52,23 +52,23 @@ public class P266_NonOverlappingIntervals {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: greedy by earliest end
+    // * APPROACH 2 — OPTIMAL: greedy by earliest end
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Instead of counting removals directly, I maximise how many intervals I keep.
-    //    That's the activity-selection greedy: sort by end time, keep the first, then keep
-    //    each next interval whose start is at least the last kept end, since touching is
-    //    allowed. Every interval I don't keep is removed, so the answer is n - kept.
-    //    O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Instead of counting removals directly, I maximise how many intervals I keep.
+    // ?    That's the activity-selection greedy: sort by end time, keep the first, then keep
+    // ?    each next interval whose start is at least the last kept end, since touching is
+    // ?    allowed. Every interval I don't keep is removed, so the answer is n - kept.
+    // ?    O(n log n)."
     //
-    // DRY RUN ([[1,2],[1,2],[1,2]])
+    // * DRY RUN ([[1,2],[1,2],[1,2]])
     //   sorted by end: same ; keep [1,2] lastEnd=2 ; [1,2]: 1 < 2 remove ; [1,2] remove
     //   kept = 1 -> removed = 3 - 1 = 2
     //
-    // DRY RUN ([[1,2],[2,3],[3,4],[1,3]]): sorted by end: [1,2] [2,3] [1,3] [3,4]
+    // * DRY RUN ([[1,2],[2,3],[3,4],[1,3]]): sorted by end: [1,2] [2,3] [1,3] [3,4]
     //   keep [1,2] ; [2,3] 2>=2 keep ; [1,3] 1<3 remove ; [3,4] keep -> kept 3 -> remove 1
     //
-    // COMPLEXITY: Time O(n log n), Space O(1) (sorting a copy here).
+    // * COMPLEXITY: Time O(n log n), Space O(1) (sorting a copy here).
     // =================================================================================
     static int eraseOverlapIntervals(int[][] intervals) {
         if (intervals.length == 0) return 0;

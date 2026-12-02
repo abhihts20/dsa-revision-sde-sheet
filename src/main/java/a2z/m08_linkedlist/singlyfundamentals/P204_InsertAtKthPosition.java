@@ -33,17 +33,17 @@ public class P204_InsertAtKthPosition {
     }
 
     // =================================================================================
-    // APPROACH 1 — Walk to node K-1 and splice
+    // * APPROACH 1 — Walk to node K-1 and splice
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If K is 1, it's a head insertion. Otherwise I walk to the (K-1)-th node. I first
-    //    point the new node at prev.next, then point prev at the new node. If I did it in
-    //    the opposite order, I'd lose the reference to the rest of the list. O(K) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If K is 1, it's a head insertion. Otherwise I walk to the (K-1)-th node. I first
+    // ?    point the new node at prev.next, then point prev at the new node. If I did it in
+    // ?    the opposite order, I'd lose the reference to the rest of the list. O(K) time."
     //
-    // DRY RUN (10 -> 20 -> 30, X = 15, K = 2)
+    // * DRY RUN (10 -> 20 -> 30, X = 15, K = 2)
     //   prev = node 1 (10) ; new(15).next = 20 ; 10.next = 15 -> 10 -> 15 -> 20 -> 30
     //
-    // COMPLEXITY: Time O(K), Space O(1).
+    // * COMPLEXITY: Time O(K), Space O(1).
     // =================================================================================
     static Node insertAtK(Node head, int x, int k) {
         if (k == 1) {
@@ -61,12 +61,12 @@ public class P204_InsertAtKthPosition {
     }
 
     // =================================================================================
-    // APPROACH 2 — Dummy node (K = 1 needs no special case)
+    // * APPROACH 2 — Dummy node (K = 1 needs no special case)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With a dummy before the head, the predecessor of position K is K-1 steps from the
-    //    dummy for every K, including 1. Splice there and return dummy.next."
-    // COMPLEXITY: Time O(K), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With a dummy before the head, the predecessor of position K is K-1 steps from the
+    // ?    dummy for every K, including 1. Splice there and return dummy.next."
+    // * COMPLEXITY: Time O(K), Space O(1).
     // =================================================================================
     static Node insertAtKDummy(Node head, int x, int k) {
         Node dummy = new Node(0);

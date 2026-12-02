@@ -35,16 +35,16 @@ public class Q06_BinaryTreeCameras {
     static final int INF = 1_000_000;
 
     // =================================================================================
-    // APPROACH 1 — Exact DP: three costs per node
+    // * APPROACH 1 — Exact DP: three costs per node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each node return:
-    //     a = min cameras if this node HAS a camera (children: any state, they're covered)
-    //     b = min if the node has no camera but is covered by at least one child camera
-    //     c = min if the node is NOT covered yet (but its subtree is), so the parent must
-    //         cover it
-    //    a = 1 + sum over children of min(a, b, c) ; b = min over 'at least one child has a
-    //    camera' ; c = sum of the children's b. The answer is min(a, b) at the root."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each node return:
+    // ?     a = min cameras if this node HAS a camera (children: any state, they're covered)
+    // ?     b = min if the node has no camera but is covered by at least one child camera
+    // ?     c = min if the node is NOT covered yet (but its subtree is), so the parent must
+    // ?         cover it
+    // ?    a = 1 + sum over children of min(a, b, c) ; b = min over 'at least one child has a
+    // ?    camera' ; c = sum of the children's b. The answer is min(a, b) at the root."
     // =================================================================================
     static int dp(TreeNode root) {
         int[] r = dpSolve(root);
@@ -63,19 +63,19 @@ public class Q06_BinaryTreeCameras {
     private static int min3(int[] x) { return Math.min(x[0], Math.min(x[1], x[2])); }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: greedy post-order
+    // * APPROACH 2 — OPTIMAL: greedy post-order
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Post-order returns a status: 0 = needs cover, 1 = has camera, 2 = covered.
-    //    null returns 2 (covered, so leaves don't force a camera). At a node: if any child
-    //    is 0, I MUST place a camera here (count++, return 1). Else if any child has a
-    //    camera, I'm covered (return 2). Else return 0, leaving it to my parent. Finally, if
-    //    the root returns 0, add one camera at the root. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Post-order returns a status: 0 = needs cover, 1 = has camera, 2 = covered.
+    // ?    null returns 2 (covered, so leaves don't force a camera). At a node: if any child
+    // ?    is 0, I MUST place a camera here (count++, return 1). Else if any child has a
+    // ?    camera, I'm covered (return 2). Else return 0, leaving it to my parent. Finally, if
+    // ?    the root returns 0, add one camera at the root. O(n)."
     //
-    // DRY RUN ([0,0,null,0,0]): the leaves return 0 -> their parent places a camera (1) ->
+    // * DRY RUN ([0,0,null,0,0]): the leaves return 0 -> their parent places a camera (1) ->
     //   the root sees a camera child -> 2 -> total 1
     // WHY GREEDY IS OPTIMAL: delaying a camera as high as possible covers the most nodes.
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     private static int cameras;
 

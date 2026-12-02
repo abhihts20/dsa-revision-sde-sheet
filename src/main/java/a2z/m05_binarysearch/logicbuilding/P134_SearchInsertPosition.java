@@ -28,12 +28,12 @@ package a2z.m05_binarysearch.logicbuilding;
 public class P134_SearchInsertPosition {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: first index with nums[i] >= target
+    // * APPROACH 1 — BRUTE: first index with nums[i] >= target
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Walk until I find the first element that's at least the target; that's either
-    //    the target's index or where it belongs. If none, it goes at the end. O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Walk until I find the first element that's at least the target; that's either
+    // ?    the target's index or where it belongs. If none, it goes at the end. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int searchInsertLinear(int[] nums, int target) {
         for (int i = 0; i < nums.length; i++) {
@@ -43,22 +43,22 @@ public class P134_SearchInsertPosition {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: lower bound by binary search
+    // * APPROACH 2 — OPTIMAL: lower bound by binary search
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "This is precisely the lower bound: the first index where nums[i] >= target. If
-    //    the target is present, that's its index; if not, it's where the target should be
-    //    inserted. Standard binary search with an answer variable initialised to n.
-    //    O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "This is precisely the lower bound: the first index where nums[i] >= target. If
+    // ?    the target is present, that's its index; if not, it's where the target should be
+    // ?    inserted. Standard binary search with an answer variable initialised to n.
+    // ?    O(log n)."
     //
-    // DRY RUN (nums = [1, 4, 6, 9], target = 7)        ans = 4
+    // * DRY RUN (nums = [1, 4, 6, 9], target = 7)        ans = 4
     //   low high mid | nums[mid] | >= 7? | action
     //    0    3   1  |    4      |  no   | low = 2
     //    2    3   2  |    6      |  no   | low = 3
     //    3    3   3  |    9      |  yes  | ans = 3, high = 2
     //   return 3
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int searchInsert(int[] nums, int target) {
         int low = 0, high = nums.length - 1, ans = nums.length;

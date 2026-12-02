@@ -49,25 +49,25 @@ import java.util.Map;
 public class P117_MajorityElementII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: count every element
+    // * APPROACH 1 — BRUTE FORCE: count every element
     // =================================================================================
-    // INTUITION
-    //   For each element not yet in the answer, count its occurrences. If the count is
-    //   above n/3, add it. Stop early once two answers are found, since there can't be
-    //   a third.
+    // ? INTUITION
+    // ?   For each element not yet in the answer, count its occurrences. If the count is
+    // ?   above n/3, add it. Stop early once two answers are found, since there can't be
+    // ?   a third.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "For every element I count how many times it appears with a second loop. If it's
-    //    more than n/3 and I haven't added it already, I add it to the result. Since at
-    //    most two elements can qualify, I break once I have two. Still O(n^2) time, O(1)
-    //    extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For every element I count how many times it appears with a second loop. If it's
+    // ?    more than n/3 and I haven't added it already, I add it to the result. Since at
+    // ?    most two elements can qualify, I break once I have two. Still O(n^2) time, O(1)
+    // ?    extra space."
     //
-    // DRY RUN ([2,2,1,3,1,1,2], n/3 = 2)
+    // * DRY RUN ([2,2,1,3,1,1,2], n/3 = 2)
     //   x=2 -> count 3 > 2 -> add [2]
     //   x=2 -> already added
     //   x=1 -> count 3 > 2 -> add [2,1] -> size 2 -> break
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static List<Integer> majorityBrute(int[] nums) {
         List<Integer> res = new ArrayList<>();
@@ -83,21 +83,21 @@ public class P117_MajorityElementII {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: HashMap frequency count
+    // * APPROACH 2 — BETTER: HashMap frequency count
     // =================================================================================
-    // INTUITION
-    //   Count in one pass. Add an element to the answer the moment its count becomes
-    //   exactly floor(n/3) + 1, so it's added once and never twice.
+    // ? INTUITION
+    // ?   Count in one pass. Add an element to the answer the moment its count becomes
+    // ?   exactly floor(n/3) + 1, so it's added once and never twice.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a HashMap of counts. While scanning, when an element's count hits exactly
-    //    n/3 + 1, it has just crossed the threshold, so I add it. Using 'exactly equal'
-    //    means I add each answer once without needing a set. O(n) time but O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a HashMap of counts. While scanning, when an element's count hits exactly
+    // ?    n/3 + 1, it has just crossed the threshold, so I add it. Using 'exactly equal'
+    // ?    means I add each answer once without needing a set. O(n) time but O(n) space."
     //
-    // DRY RUN ([2,2,1,3,1,1,2], threshold = 3)
+    // * DRY RUN ([2,2,1,3,1,1,2], threshold = 3)
     //   2:1, 2:2, 1:1, 3:1, 1:2, 1:3 -> add 1, 2:3 -> add 2   => [1, 2]
     //
-    // COMPLEXITY: Time O(n) average, Space O(n).
+    // * COMPLEXITY: Time O(n) average, Space O(n).
     // =================================================================================
     static List<Integer> majorityHash(int[] nums) {
         List<Integer> res = new ArrayList<>();
@@ -112,31 +112,31 @@ public class P117_MajorityElementII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: extended Moore's Voting (two candidates)
+    // * APPROACH 3 — OPTIMAL: extended Moore's Voting (two candidates)
     // =================================================================================
-    // INTUITION
-    //   Keep up to two candidates (el1, el2) with counters (c1, c2). For each x:
-    //     1. c1 == 0 and x != el2  -> x becomes candidate 1
-    //     2. c2 == 0 and x != el1  -> x becomes candidate 2
-    //     3. x == el1              -> c1++
-    //     4. x == el2              -> c2++
-    //     5. otherwise             -> c1--, c2--   (x cancels one vote of EACH candidate:
-    //                                              three distinct values removed together)
-    //   The "x != el2" / "x != el1" checks in 1 and 2 stop the SAME value from
-    //   occupying both candidate slots.
-    //   A true answer (> n/3 occurrences) can't be eliminated by triple cancellations,
-    //   but the survivors may be false positives, so verify with a second pass.
+    // ? INTUITION
+    // ?   Keep up to two candidates (el1, el2) with counters (c1, c2). For each x:
+    // ?     1. c1 == 0 and x != el2  -> x becomes candidate 1
+    // ?     2. c2 == 0 and x != el1  -> x becomes candidate 2
+    // ?     3. x == el1              -> c1++
+    // ?     4. x == el2              -> c2++
+    // ?     5. otherwise             -> c1--, c2--   (x cancels one vote of EACH candidate:
+    // ?                                              three distinct values removed together)
+    // ?   The "x != el2" / "x != el1" checks in 1 and 2 stop the SAME value from
+    // ?   occupying both candidate slots.
+    // ?   A true answer (> n/3 occurrences) can't be eliminated by triple cancellations,
+    // ?   but the survivors may be false positives, so verify with a second pass.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "At most two elements can appear more than n/3 times, so I extend Moore's voting
-    //    to two candidates. When a counter is zero and the current element isn't the
-    //    other candidate, I adopt it. If it matches a candidate, I increment that
-    //    counter. If it matches neither, I decrement both. That's like discarding three
-    //    distinct elements at once, and an element with more than n/3 occurrences can't
-    //    be fully discarded that way. The candidates aren't guaranteed to be valid, so
-    //    in a second pass I count them and keep those above n/3. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "At most two elements can appear more than n/3 times, so I extend Moore's voting
+    // ?    to two candidates. When a counter is zero and the current element isn't the
+    // ?    other candidate, I adopt it. If it matches a candidate, I increment that
+    // ?    counter. If it matches neither, I decrement both. That's like discarding three
+    // ?    distinct elements at once, and an element with more than n/3 occurrences can't
+    // ?    be fully discarded that way. The candidates aren't guaranteed to be valid, so
+    // ?    in a second pass I count them and keep those above n/3. O(n) time, O(1) space."
     //
-    // DRY RUN ([2, 2, 1, 3, 1, 1, 2])
+    // * DRY RUN ([2, 2, 1, 3, 1, 1, 2])
     //   x | rule                 | el1 c1 | el2 c2
     //   2 | c1==0 -> take        |  2  1  |  -  0
     //   2 | ==el1                |  2  2  |  -  0
@@ -147,14 +147,14 @@ public class P117_MajorityElementII {
     //   2 | ==el1                |  2  2  |  1  2
     //   Verify: count(2) = 3 > 2 ✓, count(1) = 3 > 2 ✓  -> [2, 1]
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n) for the voting pass + O(n) for verification = O(n).
     //   Space: O(1).
     //
-    // EDGE CASES
-    //   - No element qualifies ([1,2,3]) -> verification empties the answer.
-    //   - All elements equal -> one candidate; el2 stays unused (count check prevents
-    //     adding a bogus el2).
+    // ! EDGE CASES
+    // !   - No element qualifies ([1,2,3]) -> verification empties the answer.
+    // !   - All elements equal -> one candidate; el2 stays unused (count check prevents
+    // !     adding a bogus el2).
     // =================================================================================
     static List<Integer> majorityMoore(int[] nums) {
         int el1 = Integer.MIN_VALUE, el2 = Integer.MIN_VALUE;

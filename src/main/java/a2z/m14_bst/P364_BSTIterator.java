@@ -36,11 +36,11 @@ public class P364_BSTIterator {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: flatten everything up front
+    // * APPROACH 1 — BRUTE: flatten everything up front
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I can store the full inorder traversal in a list and keep an index. next and
-    //    hasNext are O(1), but the memory is O(n) instead of the required O(h)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can store the full inorder traversal in a list and keep an index. next and
+    // ?    hasNext are O(1), but the memory is O(n) instead of the required O(h)."
     // =================================================================================
     static class ListIterator {
         private final List<Integer> vals = new ArrayList<>();
@@ -60,17 +60,17 @@ public class P364_BSTIterator {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: stack holding the left spine (controlled inorder)
+    // * APPROACH 2 — OPTIMAL: stack holding the left spine (controlled inorder)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a stack and initially push the root and all its left descendants. The top
-    //    is always the next smallest value. In next(), I pop it, and if it has a right child,
-    //    I push that child and all its left descendants, because the next values come from
-    //    that right subtree. hasNext() is just 'stack not empty'. The stack never holds more
-    //    than one path: O(h) memory. Every node is pushed and popped once, so next() is
-    //    amortised O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a stack and initially push the root and all its left descendants. The top
+    // ?    is always the next smallest value. In next(), I pop it, and if it has a right child,
+    // ?    I push that child and all its left descendants, because the next values come from
+    // ?    that right subtree. hasNext() is just 'stack not empty'. The stack never holds more
+    // ?    than one path: O(h) memory. Every node is pushed and popped once, so next() is
+    // ?    amortised O(1)."
     //
-    // DRY RUN ([7, 3, 15, null, null, 9, 20])
+    // * DRY RUN ([7, 3, 15, null, null, 9, 20])
     //   init: push 7, 3           stack [7, 3]
     //   next: pop 3 (no right)    -> 3   stack [7]
     //   next: pop 7, push 15, 9   -> 7   stack [15, 9]

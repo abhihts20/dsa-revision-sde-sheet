@@ -33,18 +33,18 @@ import java.util.Queue;
 public class P405_EventualSafeStates {
 
     // =================================================================================
-    // APPROACH 1 — DFS cycle detection (3 states)
+    // * APPROACH 1 — DFS cycle detection (3 states)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I reuse directed-cycle DFS. state 1 = on the current path, 2 = proven safe. If DFS
-    //    from u finds a back edge (or reaches a node that's unsafe), u is unsafe and I leave
-    //    it at state 1. That's deliberate: anything reaching it later sees state 1 and is
-    //    also unsafe. If all neighbours are safe, u becomes 2. The answer is the nodes with
-    //    state 2. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I reuse directed-cycle DFS. state 1 = on the current path, 2 = proven safe. If DFS
+    // ?    from u finds a back edge (or reaches a node that's unsafe), u is unsafe and I leave
+    // ?    it at state 1. That's deliberate: anything reaching it later sees state 1 and is
+    // ?    also unsafe. If all neighbours are safe, u becomes 2. The answer is the nodes with
+    // ?    state 2. O(V + E)."
     //
-    // DRY RUN: dfs0 -> dfs1 -> dfs2 -> dfs5 (terminal, safe) -> 2 safe ; 1 -> 3 -> 0 on path
+    // * DRY RUN: dfs0 -> dfs1 -> dfs2 -> dfs5 (terminal, safe) -> 2 safe ; 1 -> 3 -> 0 on path
     //   -> cycle -> 3, 1, 0 unsafe ; 4 -> 5 safe -> 4 safe ; 6 terminal safe => [2, 4, 5, 6]
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static List<Integer> safeDfs(List<List<Integer>> adj) {
         int V = adj.size();
@@ -66,15 +66,15 @@ public class P405_EventualSafeStates {
     }
 
     // =================================================================================
-    // APPROACH 2 — Reverse edges + Kahn's algorithm
+    // * APPROACH 2 — Reverse edges + Kahn's algorithm
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I reverse every edge. Now terminal nodes have in-degree 0 in the reversed graph
-    //    (in-degree here is the original out-degree). I BFS from them: popping a safe node
-    //    v, each predecessor u loses one 'unknown' out-edge; when u's count hits 0, all its
-    //    out-edges lead to safe nodes, so u is safe. Nodes on or leading into cycles never
-    //    reach 0. Sort the result. O(V + E + V log V)."
-    // COMPLEXITY: Time O(V + E), Space O(V + E).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I reverse every edge. Now terminal nodes have in-degree 0 in the reversed graph
+    // ?    (in-degree here is the original out-degree). I BFS from them: popping a safe node
+    // ?    v, each predecessor u loses one 'unknown' out-edge; when u's count hits 0, all its
+    // ?    out-edges lead to safe nodes, so u is safe. Nodes on or leading into cycles never
+    // ?    reach 0. Sort the result. O(V + E + V log V)."
+    // * COMPLEXITY: Time O(V + E), Space O(V + E).
     // =================================================================================
     static List<Integer> safeKahn(List<List<Integer>> adj) {
         int V = adj.size();

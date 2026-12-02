@@ -31,17 +31,17 @@ import java.util.PriorityQueue;
 public class P427_MSTWeight {
 
     // =================================================================================
-    // APPROACH 1 — Prim's algorithm (min-heap)
+    // * APPROACH 1 — Prim's algorithm (min-heap)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I push (0, start) into a min-heap. Pop the cheapest (w, u); if u is already in the
-    //    MST, skip it (a stale, more expensive entry). Otherwise add u, add w to the total,
-    //    and push (edgeWeight, v) for every neighbour v not in the MST. By the cut property,
-    //    the cheapest edge leaving the current tree is always safe. O(E log V)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push (0, start) into a min-heap. Pop the cheapest (w, u); if u is already in the
+    // ?    MST, skip it (a stale, more expensive entry). Otherwise add u, add w to the total,
+    // ?    and push (edgeWeight, v) for every neighbour v not in the MST. By the cut property,
+    // ?    the cheapest edge leaving the current tree is always safe. O(E log V)."
     //
-    // DRY RUN: pop (0,0) -> push (5,1), (1,2) ; pop (1,2) total 1 -> push (3,1) ;
+    // * DRY RUN: pop (0,0) -> push (5,1), (1,2) ; pop (1,2) total 1 -> push (3,1) ;
     //   pop (3,1) total 4 ; pop (5,1) stale -> 4
-    // COMPLEXITY: Time O(E log V), Space O(V + E).
+    // * COMPLEXITY: Time O(E log V), Space O(V + E).
     // =================================================================================
     static int primMST(int V, int[][] edges) {
         List<List<int[]>> adj = new ArrayList<>();
@@ -63,15 +63,15 @@ public class P427_MSTWeight {
     }
 
     // =================================================================================
-    // APPROACH 2 — Kruskal's algorithm (sort + DSU)
+    // * APPROACH 2 — Kruskal's algorithm (sort + DSU)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort edges by weight. For each edge, if its endpoints are in different DSU
-    //    components, take it (add the weight, union them); otherwise it would make a cycle,
-    //    so skip it. Stop after V - 1 edges. Sorting dominates: O(E log E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort edges by weight. For each edge, if its endpoints are in different DSU
+    // ?    components, take it (add the weight, union them); otherwise it would make a cycle,
+    // ?    so skip it. Stop after V - 1 edges. Sorting dominates: O(E log E)."
     //
-    // DRY RUN: sorted (0-2,1), (1-2,3), (0-1,5) -> take 1, take 3 -> 2 edges = V - 1 -> 4
-    // COMPLEXITY: Time O(E log E), Space O(V).
+    // * DRY RUN: sorted (0-2,1), (1-2,3), (0-1,5) -> take 1, take 3 -> 2 edges = V - 1 -> 4
+    // * COMPLEXITY: Time O(E log E), Space O(V).
     // =================================================================================
     static int kruskalMST(int V, int[][] edges) {
         int[][] es = edges.clone();

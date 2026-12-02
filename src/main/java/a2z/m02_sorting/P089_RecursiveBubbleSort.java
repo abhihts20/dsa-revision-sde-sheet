@@ -37,23 +37,23 @@ import java.util.Arrays;
 public class P089_RecursiveBubbleSort {
 
     // =================================================================================
-    // APPROACH 1 — Recursion replaces the OUTER loop (with early exit)
+    // * APPROACH 1 — Recursion replaces the OUTER loop (with early exit)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "My function sorts the first n elements. If n is 1 or less, it's sorted, so I
-    //    return. Otherwise I do one bubbling pass over indices 0..n-2, swapping out-of-
-    //    order neighbours, which moves the largest of those n elements to index n-1.
-    //    If that pass made no swaps, the prefix is already sorted and I can stop early.
-    //    Otherwise I call the function on n-1. Time is O(n^2) worst, O(n) best, and the
-    //    recursion uses O(n) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "My function sorts the first n elements. If n is 1 or less, it's sorted, so I
+    // ?    return. Otherwise I do one bubbling pass over indices 0..n-2, swapping out-of-
+    // ?    order neighbours, which moves the largest of those n elements to index n-1.
+    // ?    If that pass made no swaps, the prefix is already sorted and I can stop early.
+    // ?    Otherwise I call the function on n-1. Time is O(n^2) worst, O(n) best, and the
+    // ?    recursion uses O(n) stack."
     //
-    // DRY RUN  ([4, 3, 9, 0])
+    // * DRY RUN  ([4, 3, 9, 0])
     //   n=4: pass -> [3,4,9,0] -> [3,4,9,0] -> [3,4,0,9]   (9 fixed)
     //   n=3: pass -> [3,4,0,9] -> [3,0,4,9]                (4 fixed)
     //   n=2: pass -> [0,3,4,9]                             (3 fixed)
     //   n=1: base case
     //
-    // COMPLEXITY: Time O(n^2) worst / O(n) best, Space O(n) stack.
+    // * COMPLEXITY: Time O(n^2) worst / O(n) best, Space O(n) stack.
     // =================================================================================
     static void bubbleSort(int[] nums, int n) {
         if (n <= 1) return;                         // base case: nothing to sort
@@ -71,14 +71,14 @@ public class P089_RecursiveBubbleSort {
     }
 
     // =================================================================================
-    // APPROACH 2 — Fully recursive (inner loop is ALSO recursion)
+    // * APPROACH 2 — Fully recursive (inner loop is ALSO recursion)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If loops aren't allowed at all, the pass itself can be recursive: bubblePass(j)
-    //    compares j and j+1, swaps if needed, and calls bubblePass(j+1) until j reaches
-    //    n-1. The outer recursion then calls itself with n-1. Same O(n^2) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If loops aren't allowed at all, the pass itself can be recursive: bubblePass(j)
+    // ?    compares j and j+1, swaps if needed, and calls bubblePass(j+1) until j reaches
+    // ?    n-1. The outer recursion then calls itself with n-1. Same O(n^2) time."
     //
-    // COMPLEXITY: Time O(n^2), Space O(n) stack.
+    // * COMPLEXITY: Time O(n^2), Space O(n) stack.
     // =================================================================================
     static void bubbleSortPure(int[] nums, int n) {
         if (n <= 1) return;

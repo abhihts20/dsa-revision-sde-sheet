@@ -40,12 +40,12 @@ public class Q06_CloneGraph {
     }
 
     // =================================================================================
-    // APPROACH 1 — DFS
+    // * APPROACH 1 — DFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "clone(node): if it's already in the map, return its copy (this handles cycles).
-    //    Else create the copy, put it in the map BEFORE recursing (so cycles find it), then
-    //    copy.neighbors.add(clone(nb)) for each neighbour. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "clone(node): if it's already in the map, return its copy (this handles cycles).
+    // ?    Else create the copy, put it in the map BEFORE recursing (so cycles find it), then
+    // ?    copy.neighbors.add(clone(nb)) for each neighbour. O(V + E)."
     // =================================================================================
     static Node dfs(Node node, Map<Node, Node> map) {
         if (node == null) return null;
@@ -58,11 +58,11 @@ public class Q06_CloneGraph {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS
+    // * APPROACH 2 — BFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Copy the start node and enqueue it. For each dequeued
-    //   original, for each neighbour: if it has no copy yet, create one and enqueue it; then
-    //   link copy(u) -> copy(nb). No recursion-depth risk."
+    // ? INTERVIEW SCRIPT (say this): "Copy the start node and enqueue it. For each dequeued
+    // ?   original, for each neighbour: if it has no copy yet, create one and enqueue it; then
+    // ?   link copy(u) -> copy(nb). No recursion-depth risk."
     // =================================================================================
     static Node bfs(Node start) {
         if (start == null) return null;

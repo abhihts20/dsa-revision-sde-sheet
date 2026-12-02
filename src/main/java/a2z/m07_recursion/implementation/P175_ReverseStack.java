@@ -32,13 +32,13 @@ import java.util.Stack;
 public class P175_ReverseStack {
 
     // =================================================================================
-    // APPROACH 1 — (For comparison) auxiliary array
+    // * APPROACH 1 — (For comparison) auxiliary array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If extra structures were allowed, I'd pop everything into a list and push them
-    //    back in the same order, which reverses the stack in O(n). The problem forbids
-    //    that, so I'll use recursion's call stack to hold the elements instead."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If extra structures were allowed, I'd pop everything into a list and push them
+    // ?    back in the same order, which reverses the stack in O(n). The problem forbids
+    // ?    that, so I'll use recursion's call stack to hold the elements instead."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static void reverseWithArray(Stack<Integer> st) {
         java.util.List<Integer> tmp = new java.util.ArrayList<>();
@@ -47,29 +47,29 @@ public class P175_ReverseStack {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL under the constraints: recursion + insertAtBottom
+    // * APPROACH 2 — OPTIMAL under the constraints: recursion + insertAtBottom
     // =================================================================================
-    // INTUITION
-    //   reverse([1,2,3] with 3 on top):
-    //     pop 3 -> reverse([1,2]) -> [2,1] -> insertAtBottom(3) -> [3,2,1]
-    //   insertAtBottom works by popping everything above the bottom, pushing x, and
-    //   pushing the popped items back on the way out of the recursion.
+    // ? INTUITION
+    // ?   reverse([1,2,3] with 3 on top):
+    // ?     pop 3 -> reverse([1,2]) -> [2,1] -> insertAtBottom(3) -> [3,2,1]
+    // ?   insertAtBottom works by popping everything above the bottom, pushing x, and
+    // ?   pushing the popped items back on the way out of the recursion.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I write two recursive functions. reverse pops the top element, recursively
-    //    reverses the remaining stack, and then places the popped element at the bottom.
-    //    insertAtBottom does that: if the stack is empty, push the element; otherwise pop
-    //    the top, recursively insert at the bottom, and push the popped element back.
-    //    The call stack holds the elements temporarily. Each insertAtBottom is O(n) and
-    //    it's called n times, so O(n^2) time and O(n) recursion depth."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I write two recursive functions. reverse pops the top element, recursively
+    // ?    reverses the remaining stack, and then places the popped element at the bottom.
+    // ?    insertAtBottom does that: if the stack is empty, push the element; otherwise pop
+    // ?    the top, recursively insert at the bottom, and push the popped element back.
+    // ?    The call stack holds the elements temporarily. Each insertAtBottom is O(n) and
+    // ?    it's called n times, so O(n^2) time and O(n) recursion depth."
     //
-    // DRY RUN (bottom -> top: [1, 2, 3])
+    // * DRY RUN (bottom -> top: [1, 2, 3])
     //   reverse: pop 3 ; reverse: pop 2 ; reverse: pop 1 ; reverse(empty) returns
     //     insertAtBottom(1) on []          -> [1]
     //   insertAtBottom(2) on [1]: pop 1, push 2, push 1 -> [2, 1]
     //   insertAtBottom(3) on [2,1]: pop 1, pop 2, push 3, push 2, push 1 -> [3, 2, 1]
     //
-    // COMPLEXITY: Time O(n^2), Space O(n) call stack.
+    // * COMPLEXITY: Time O(n^2), Space O(n) call stack.
     // =================================================================================
     static void reverse(Stack<Integer> st) {
         if (st.isEmpty()) return;                    // base case

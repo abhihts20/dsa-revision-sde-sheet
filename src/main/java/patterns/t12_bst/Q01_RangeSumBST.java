@@ -30,7 +30,7 @@ import java.util.Deque;
 public class Q01_RangeSumBST {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(PatternGuide.Node n, int lo, int hi) {
         if (n == null) return 0;
@@ -38,15 +38,15 @@ public class Q01_RangeSumBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: prune by the BST property
+    // * APPROACH 2 — OPTIMAL: prune by the BST property
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If node < low, the node and its left subtree are out of range: recurse right only.
-    //    If node > high: recurse left only. Otherwise count it and recurse both ways. Only
-    //    nodes in range plus one boundary path per side are visited."
-    // DRY RUN: 10 in range (+10) ; 5 < 7 -> only its right child 7 (+7) ; 15 in range (+15),
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If node < low, the node and its left subtree are out of range: recurse right only.
+    // ?    If node > high: recurse left only. Otherwise count it and recurse both ways. Only
+    // ?    nodes in range plus one boundary path per side are visited."
+    // * DRY RUN: 10 in range (+10) ; 5 < 7 -> only its right child 7 (+7) ; 15 in range (+15),
     //   18 > 15 skipped, 3 skipped -> 32
-    // COMPLEXITY: Time O(h + k), Space O(h).
+    // * COMPLEXITY: Time O(h + k), Space O(h).
     // =================================================================================
     static int optimal(PatternGuide.Node n, int lo, int hi) {
         if (n == null) return 0;

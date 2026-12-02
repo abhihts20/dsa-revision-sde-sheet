@@ -39,14 +39,14 @@ import java.util.List;
 public class P108_PascalsTriangleIII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: compute every cell with nCr
+    // * APPROACH 1 — BRUTE: compute every cell with nCr
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each cell (r, c), 0-based, is C(r, c). I could compute each with the O(c)
-    //    multiplicative formula. That's O(n^3) overall because I ignore that cells in
-    //    the same row are related."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each cell (r, c), 0-based, is C(r, c). I could compute each with the O(c)
+    // ?    multiplicative formula. That's O(n^3) overall because I ignore that cells in
+    // ?    the same row are related."
     //
-    // COMPLEXITY: Time O(n^3), Space O(1) extra.
+    // * COMPLEXITY: Time O(n^3), Space O(1) extra.
     // =================================================================================
     static List<List<Long>> generateBrute(int n) {
         List<List<Long>> res = new ArrayList<>();
@@ -63,25 +63,25 @@ public class P108_PascalsTriangleIII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL #1: build each row from the previous row (DP)
+    // * APPROACH 2 — OPTIMAL #1: build each row from the previous row (DP)
     // =================================================================================
-    // INTUITION
-    //   Definition of the triangle: edges are 1, every inner cell is the sum of the
-    //   two cells diagonally above it: row[r][c] = row[r-1][c-1] + row[r-1][c].
+    // ? INTUITION
+    // ?   Definition of the triangle: edges are 1, every inner cell is the sum of the
+    // ?   two cells diagonally above it: row[r][c] = row[r-1][c-1] + row[r-1][c].
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Since I need to output all rows anyway, I'll build them in order. Row r has
-    //    r+1 cells. The first and last are 1, and every middle cell is the sum of the
-    //    two cells above it in the previous row, which I've already built. Each cell
-    //    is O(1), so the total is O(n^2), which matches the output size and is optimal."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since I need to output all rows anyway, I'll build them in order. Row r has
+    // ?    r+1 cells. The first and last are 1, and every middle cell is the sum of the
+    // ?    two cells above it in the previous row, which I've already built. Each cell
+    // ?    is O(1), so the total is O(n^2), which matches the output size and is optimal."
     //
-    // DRY RUN (n = 4)
+    // * DRY RUN (n = 4)
     //   r=0: [1]
     //   r=1: [1, 1]
     //   r=2: [1, 1+1=2, 1]
     //   r=3: [1, 1+2=3, 2+1=3, 1]
     //
-    // COMPLEXITY: Time O(n^2), Space O(1) extra (output is O(n^2)).
+    // * COMPLEXITY: Time O(n^2), Space O(1) extra (output is O(n^2)).
     // =================================================================================
     static List<List<Long>> generateDp(int n) {
         List<List<Long>> res = new ArrayList<>();
@@ -101,18 +101,18 @@ public class P108_PascalsTriangleIII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL #2 (Striver): each row with the ratio formula
+    // * APPROACH 3 — OPTIMAL #2 (Striver): each row with the ratio formula
     // =================================================================================
-    // INTUITION
-    //   Reuse Pascal II's O(r) row generator: C(r, k) = C(r, k-1) * (r-k+1) / k.
-    //   Rows are independent, so they could even be generated in parallel or on demand.
+    // ? INTUITION
+    // ?   Reuse Pascal II's O(r) row generator: C(r, k) = C(r, k-1) * (r-k+1) / k.
+    // ?   Rows are independent, so they could even be generated in parallel or on demand.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Alternatively, I can generate each row independently. Starting from 1, each
-    //    next element equals the previous one times (r-k+1)/k. Row r takes O(r), so the
-    //    total is O(n^2), the same as the DP but without depending on the previous row."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Alternatively, I can generate each row independently. Starting from 1, each
+    // ?    next element equals the previous one times (r-k+1)/k. Row r takes O(r), so the
+    // ?    total is O(n^2), the same as the DP but without depending on the previous row."
     //
-    // COMPLEXITY: Time O(n^2), Space O(1) extra.
+    // * COMPLEXITY: Time O(n^2), Space O(1) extra.
     // =================================================================================
     static List<List<Long>> generate(int n) {
         List<List<Long>> res = new ArrayList<>();

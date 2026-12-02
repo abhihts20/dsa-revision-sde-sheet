@@ -28,14 +28,14 @@ public class P293_StackUsingLinkedList {
     }
 
     // =================================================================================
-    // APPROACH — head of the list is the top of the stack
+    // * APPROACH — head of the list is the top of the stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a reference to the head node and a size. push creates a node whose next is
-    //    the current head and makes it the new head. pop returns the head's value and moves
-    //    head to head.next. top reads head.val. All O(1), with no capacity limit."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a reference to the head node and a size. push creates a node whose next is
+    // ?    the current head and makes it the new head. pop returns the head's value and moves
+    // ?    head to head.next. top reads head.val. All O(1), with no capacity limit."
     //
-    // DRY RUN: push 4 -> 4 ; push 6 -> 6 -> 4 ; pop -> 6, head = 4 ; top -> 4
+    // * DRY RUN: push 4 -> 4 ; push 6 -> 6 -> 4 ; pop -> 6, head = 4 ; top -> 4
     // =================================================================================
     static class LinkedStack {
         private Node head;

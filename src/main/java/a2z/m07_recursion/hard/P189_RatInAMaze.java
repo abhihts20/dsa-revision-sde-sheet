@@ -32,21 +32,21 @@ import java.util.List;
 public class P189_RatInAMaze {
 
     // =================================================================================
-    // APPROACH 1 — Backtracking with explicit direction checks
+    // * APPROACH 1 — Backtracking with explicit direction checks
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Starting at (0,0) if it's open, I keep a visited grid and the current path string.
-    //    In each call, if I'm at (n-1, n-1) I record the path. Otherwise I try moving Down,
-    //    Left, Right and Up, in that order for lexicographic output. For each move I check
-    //    bounds, that the cell is open and unvisited, then mark it, recurse with the letter
-    //    appended, and unmark it. Exponential in the worst case."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Starting at (0,0) if it's open, I keep a visited grid and the current path string.
+    // ?    In each call, if I'm at (n-1, n-1) I record the path. Otherwise I try moving Down,
+    // ?    Left, Right and Up, in that order for lexicographic output. For each move I check
+    // ?    bounds, that the cell is open and unvisited, then mark it, recurse with the letter
+    // ?    appended, and unmark it. Exponential in the worst case."
     //
-    // DRY RUN (grid [[1,1],[1,1]])
+    // * DRY RUN (grid [[1,1],[1,1]])
     //   (0,0): D -> (1,0): D out, L out, R -> (1,1) DEST "DR" ✓ ; U visited
     //          L out ; R -> (0,1): D -> (1,1) DEST "RD" ✓ ...
     //   result ["DR", "RD"]
     //
-    // COMPLEXITY: Time O(3^(n^2)) worst, Space O(n^2).
+    // * COMPLEXITY: Time O(3^(n^2)) worst, Space O(n^2).
     // =================================================================================
     static List<String> findPaths(int[][] grid) {
         int n = grid.length;
@@ -87,13 +87,13 @@ public class P189_RatInAMaze {
     }
 
     // =================================================================================
-    // APPROACH 2 — Same backtracking with direction arrays (cleaner)
+    // * APPROACH 2 — Same backtracking with direction arrays (cleaner)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid four copies of the same block, I store the moves in arrays ordered
-    //    D, L, R, U with their row/column deltas and loop over them. The logic and
-    //    complexity are identical."
-    // COMPLEXITY: Same as approach 1.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid four copies of the same block, I store the moves in arrays ordered
+    // ?    D, L, R, U with their row/column deltas and loop over them. The logic and
+    // ?    complexity are identical."
+    // * COMPLEXITY: Same as approach 1.
     // =================================================================================
     private static final int[] DR = {1, 0, 0, -1};
     private static final int[] DC = {0, -1, 1, 0};

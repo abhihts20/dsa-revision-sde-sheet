@@ -22,7 +22,7 @@ package a2z.m19_stringsadvanced;
 public class P506_LongestHappyPrefix {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static String brute(String s) {
         for (int len = s.length() - 1; len > 0; len--)
@@ -31,10 +31,10 @@ public class P506_LongestHappyPrefix {
     }
 
     // =================================================================================
-    // APPROACH 2 — Rolling hash (prefix hash grows left->right, suffix hash grows right->left)
+    // * APPROACH 2 — Rolling hash (prefix hash grows left->right, suffix hash grows right->left)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "prefixHash = prefixHash*B + s[i] ; suffixHash =
-    //   s[n-1-i]*B^i + suffixHash. When equal (and verified), record i+1. O(n)."
+    // ? INTERVIEW SCRIPT (say this): "prefixHash = prefixHash*B + s[i] ; suffixHash =
+    // ?   s[n-1-i]*B^i + suffixHash. When equal (and verified), record i+1. O(n)."
     // =================================================================================
     static String hashing(String s) {
         final long B = 131, M = 1_000_000_007L;
@@ -50,9 +50,9 @@ public class P506_LongestHappyPrefix {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: KMP LPS
+    // * APPROACH 3 — OPTIMAL: KMP LPS
     // =================================================================================
-    // DRY RUN ("level"): lps = [0,0,0,0,1] -> "l"
+    // * DRY RUN ("level"): lps = [0,0,0,0,1] -> "l"
     // =================================================================================
     static String optimal(String s) {
         int[] lps = P504_KMP.lps(s);

@@ -37,21 +37,21 @@ import java.util.List;
 public class P180_CombinationSum {
 
     // =================================================================================
-    // APPROACH 1 — Pick (stay at i) / Not pick (move to i+1)
+    // * APPROACH 1 — Pick (stay at i) / Not pick (move to i+1)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "At index i with remaining target t: if I pick nums[i] and it doesn't exceed t, I
-    //    add it and recurse with the SAME index, because I can use it again. If I don't
-    //    pick it, I move to i+1. When t hits 0 I record the combination; when I run past
-    //    the array I stop. Because I never go back to earlier indices, each combination
-    //    appears once. Time is exponential in target / smallest number."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "At index i with remaining target t: if I pick nums[i] and it doesn't exceed t, I
+    // ?    add it and recurse with the SAME index, because I can use it again. If I don't
+    // ?    pick it, I move to i+1. When t hits 0 I record the combination; when I run past
+    // ?    the array I stop. Because I never go back to earlier indices, each combination
+    // ?    appears once. Time is exponential in target / smallest number."
     //
-    // DRY RUN (nums = [2, 3, 6, 7], target = 7) — successful paths
+    // * DRY RUN (nums = [2, 3, 6, 7], target = 7) — successful paths
     //   pick 2 (5) -> pick 2 (3) -> skip 2 -> pick 3 (0) ✓ [2,2,3]
     //   skip 2 -> skip 3 -> skip 6 -> pick 7 (0) ✓ [7]
     //   (paths like pick 2,2,2 -> remaining 1 die out)
     //
-    // COMPLEXITY: Time O(2^t * k), Space O(t) recursion (t = target / min).
+    // * COMPLEXITY: Time O(2^t * k), Space O(t) recursion (t = target / min).
     // =================================================================================
     static List<List<Integer>> combinationSumPick(int[] nums, int target) {
         List<List<Integer>> res = new ArrayList<>();
@@ -74,21 +74,21 @@ public class P180_CombinationSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — For-loop backtracking with sorting + early break
+    // * APPROACH 2 — For-loop backtracking with sorting + early break
     // =================================================================================
-    // INTUITION
-    //   At each level choose the NEXT element from index start..n-1 (allowing start
-    //   itself again). After sorting, once nums[j] > rem every later one is bigger too,
-    //   so break instead of continuing.
+    // ? INTUITION
+    // ?   At each level choose the NEXT element from index start..n-1 (allowing start
+    // ?   itself again). After sorting, once nums[j] > rem every later one is bigger too,
+    // ?   so break instead of continuing.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Alternatively, each recursion level picks the next number to add, from 'start'
-    //    onward. Recursing with the same j allows reuse, and starting from j means I never
-    //    pick a smaller-indexed number after a larger one, so there are no permutation
-    //    duplicates. If I sort first, I can break out of the loop as soon as a number
-    //    exceeds the remaining target, which prunes a lot."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Alternatively, each recursion level picks the next number to add, from 'start'
+    // ?    onward. Recursing with the same j allows reuse, and starting from j means I never
+    // ?    pick a smaller-indexed number after a larger one, so there are no permutation
+    // ?    duplicates. If I sort first, I can break out of the loop as soon as a number
+    // ?    exceeds the remaining target, which prunes a lot."
     //
-    // COMPLEXITY: Same worst case, faster in practice due to pruning.
+    // * COMPLEXITY: Same worst case, faster in practice due to pruning.
     // =================================================================================
     static List<List<Integer>> combinationSumLoop(int[] nums, int target) {
         int[] a = nums.clone();

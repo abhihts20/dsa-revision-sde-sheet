@@ -30,7 +30,7 @@ import java.util.Map;
 public class Q03_MaxProductWordLengths {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(String[] w) {
         int best = 0;
@@ -44,7 +44,7 @@ public class Q03_MaxProductWordLengths {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: precomputed boolean sets
+    // * APPROACH 2 — BETTER: precomputed boolean sets
     // =================================================================================
     static int better(String[] w) {
         boolean[][] has = new boolean[w.length][26];
@@ -60,16 +60,16 @@ public class Q03_MaxProductWordLengths {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: 26-bit masks, keep the longest word per mask
+    // * APPROACH 3 — OPTIMAL: 26-bit masks, keep the longest word per mask
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "mask |= 1 << (c - 'a') for each letter. Two words share no letter iff
-    //    (m1 & m2) == 0, an O(1) check. Many words map to the same mask ("ab", "aabb"), so
-    //    I store only the max length per mask, then compare all mask pairs. O(total chars
-    //    + m^2), where m = number of distinct masks."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "mask |= 1 << (c - 'a') for each letter. Two words share no letter iff
+    // ?    (m1 & m2) == 0, an O(1) check. Many words map to the same mask ("ab", "aabb"), so
+    // ?    I store only the max length per mask, then compare all mask pairs. O(total chars
+    // ?    + m^2), where m = number of distinct masks."
     //
-    // DRY RUN: abcw -> {a,b,c,w} ; xtfn -> {x,t,f,n} ; AND = 0 -> 4 * 4 = 16
-    // COMPLEXITY: Time O(sum L + m^2), Space O(m).
+    // * DRY RUN: abcw -> {a,b,c,w} ; xtfn -> {x,t,f,n} ; AND = 0 -> 4 * 4 = 16
+    // * COMPLEXITY: Time O(sum L + m^2), Space O(m).
     // =================================================================================
     static int optimal(String[] w) {
         Map<Integer, Integer> longest = new HashMap<>();

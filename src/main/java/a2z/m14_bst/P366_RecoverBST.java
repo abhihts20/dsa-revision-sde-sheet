@@ -36,13 +36,13 @@ public class P366_RecoverBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort the inorder values and rewrite
+    // * APPROACH 1 — BRUTE: sort the inorder values and rewrite
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I collect values in inorder, sort them, and walk inorder again assigning the sorted
-    //    values back. Structure stays the same and values become correct. O(n log n) time,
-    //    O(n) space."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I collect values in inorder, sort them, and walk inorder again assigning the sorted
+    // ?    values back. Structure stays the same and values become correct. O(n log n) time,
+    // ?    O(n) space."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static void recoverBrute(TreeNode root) {
         List<Integer> vals = new ArrayList<>();
@@ -67,22 +67,22 @@ public class P366_RecoverBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: find the violations during one inorder pass
+    // * APPROACH 2 — OPTIMAL: find the violations during one inorder pass
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In a correct BST, inorder is increasing. When two values are swapped, I see places
-    //    where the previous value is bigger than the current one. On the first violation I
-    //    record first = prev and middle = cur. If there's a second violation, I record
-    //    last = cur. After the traversal, if last exists I swap first and last (nodes that
-    //    weren't adjacent); otherwise I swap first and middle (adjacent nodes). One inorder
-    //    traversal: O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In a correct BST, inorder is increasing. When two values are swapped, I see places
+    // ?    where the previous value is bigger than the current one. On the first violation I
+    // ?    record first = prev and middle = cur. If there's a second violation, I record
+    // ?    last = cur. After the traversal, if last exists I swap first and last (nodes that
+    // ?    weren't adjacent); otherwise I swap first and middle (adjacent nodes). One inorder
+    // ?    traversal: O(n) time, O(h) space."
     //
-    // DRY RUN ([3, 1, 4, null, null, 2])  inorder: 1, 3, 2, 4
+    // * DRY RUN ([3, 1, 4, null, null, 2])  inorder: 1, 3, 2, 4
     //   prev 1, cur 3 ok ; prev 3, cur 2 -> violation 1: first = 3, middle = 2
     //   prev 2, cur 4 ok ; no second violation -> swap first(3) & middle(2)
     //   inorder becomes 1, 2, 3, 4 -> tree [2, 1, 4, null, null, 3]
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     private static TreeNode first, middle, last, prev;
 

@@ -30,7 +30,7 @@ public class Q02_NcrModPrime {
 
     static final long P = 1_000_000_007L;
 
-    // APPROACH 1 — Pascal (C(n,r) = C(n-1,r-1) + C(n-1,r)), only for small N
+    // * APPROACH 1 — Pascal (C(n,r) = C(n-1,r-1) + C(n-1,r)), only for small N
     static long[][] pascal(int N) {
         long[][] c = new long[N + 1][N + 1];
         for (int n = 0; n <= N; n++) {
@@ -40,7 +40,7 @@ public class Q02_NcrModPrime {
         return c;
     }
 
-    // APPROACH 2 — multiplicative with an inverse of r!
+    // * APPROACH 2 — multiplicative with an inverse of r!
     static long multiplicative(int n, int r) {
         if (r < 0 || r > n) return 0;
         r = Math.min(r, n - r);
@@ -53,14 +53,14 @@ public class Q02_NcrModPrime {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: precomputed factorials
+    // * APPROACH 3 — OPTIMAL: precomputed factorials
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "fact[i] = i! mod p. invFact[N] = fact[N]^(p-2) by Fermat, then
-    //    invFact[i-1] = invFact[i] * i (since 1/(i-1)! = i/i!). A query is
-    //    fact[n] * invFact[r] * invFact[n-r], three multiplications. Only valid because p
-    //    is prime and n < p."
-    // COMPLEXITY: O(N + log p) prep, O(1) per query, O(N) space.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "fact[i] = i! mod p. invFact[N] = fact[N]^(p-2) by Fermat, then
+    // ?    invFact[i-1] = invFact[i] * i (since 1/(i-1)! = i/i!). A query is
+    // ?    fact[n] * invFact[r] * invFact[n-r], three multiplications. Only valid because p
+    // ?    is prime and n < p."
+    // * COMPLEXITY: O(N + log p) prep, O(1) per query, O(N) space.
     // =================================================================================
     static final class Binomial {
         final long[] fact, invFact;

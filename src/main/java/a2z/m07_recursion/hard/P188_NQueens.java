@@ -39,22 +39,22 @@ import java.util.List;
 public class P188_NQueens {
 
     // =================================================================================
-    // APPROACH 1 — Backtracking with an O(n) safety scan
+    // * APPROACH 1 — Backtracking with an O(n) safety scan
     // =================================================================================
-    // INTUITION
-    //   Filling columns left to right, only queens to the LEFT exist. So a cell (r, c) is
-    //   safe iff no queen is on: the same row to the left, the upper-left diagonal, or the
-    //   lower-left diagonal.
+    // ? INTUITION
+    // ?   Filling columns left to right, only queens to the LEFT exist. So a cell (r, c) is
+    // ?   safe iff no queen is on: the same row to the left, the upper-left diagonal, or the
+    // ?   lower-left diagonal.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I place one queen per column, going left to right. For column c, I try each row r
-    //    and check whether it's safe. Since all placed queens are to the left, I only scan
-    //    leftward: along the row, the upper-left diagonal, and the lower-left diagonal. If
-    //    it's safe, I place the queen, recurse to column c + 1, and remove it afterwards.
-    //    When c equals n, all queens are placed and I record the board. The safety check
-    //    costs O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I place one queen per column, going left to right. For column c, I try each row r
+    // ?    and check whether it's safe. Since all placed queens are to the left, I only scan
+    // ?    leftward: along the row, the upper-left diagonal, and the lower-left diagonal. If
+    // ?    it's safe, I place the queen, recurse to column c + 1, and remove it afterwards.
+    // ?    When c equals n, all queens are placed and I record the board. The safety check
+    // ?    costs O(n)."
     //
-    // DRY RUN (n = 4)  — (row of the queen placed in each column)
+    // * DRY RUN (n = 4)  — (row of the queen placed in each column)
     //   col0=0 -> col1: row0 same row, row1 diagonal, row2 ✓
     //               -> col2: every row attacked -> backtrack
     //             col1: row3 ✓ -> col2: row1 ✓ -> col3: every row attacked -> backtrack
@@ -64,7 +64,7 @@ public class P188_NQueens {
     //                         row2 "...Q" (col3), row3 ".Q.." (col1)
     //   col0=2 -> col1=0 -> col2=3 -> col3=1  ✓ SECOND SOLUTION (mirror image)
     //
-    // COMPLEXITY: Time O(n! * n), Space O(n^2) board + O(n) recursion.
+    // * COMPLEXITY: Time O(n! * n), Space O(n^2) board + O(n) recursion.
     // =================================================================================
     static List<List<String>> solveNQueensBasic(int n) {
         char[][] board = new char[n][n];
@@ -97,22 +97,22 @@ public class P188_NQueens {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: O(1) safety via row / diagonal hash arrays
+    // * APPROACH 2 — OPTIMAL: O(1) safety via row / diagonal hash arrays
     // =================================================================================
-    // INTUITION
-    //   All cells on a "/" diagonal share r + c (0 .. 2n-2).
-    //   All cells on a "\" diagonal share c - r (-(n-1) .. n-1) -> index n-1 + c - r.
-    //   Keep boolean arrays for occupied rows and both diagonal families.
+    // ? INTUITION
+    // ?   All cells on a "/" diagonal share r + c (0 .. 2n-2).
+    // ?   All cells on a "\" diagonal share c - r (-(n-1) .. n-1) -> index n-1 + c - r.
+    // ?   Keep boolean arrays for occupied rows and both diagonal families.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To make the safety check O(1), I note that every cell on an anti-diagonal has the
-    //    same r + c, and every cell on a main diagonal has the same c - r. So I keep three
-    //    boolean arrays: occupied rows of size n, occupied r + c diagonals of size 2n - 1,
-    //    and occupied c - r diagonals, shifted by n - 1 to be non-negative. A cell is safe
-    //    if none of its three flags is set. When I place a queen I set the three flags, and
-    //    I clear them when I backtrack. The search is still O(n!), but each step is O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To make the safety check O(1), I note that every cell on an anti-diagonal has the
+    // ?    same r + c, and every cell on a main diagonal has the same c - r. So I keep three
+    // ?    boolean arrays: occupied rows of size n, occupied r + c diagonals of size 2n - 1,
+    // ?    and occupied c - r diagonals, shifted by n - 1 to be non-negative. A cell is safe
+    // ?    if none of its three flags is set. When I place a queen I set the three flags, and
+    // ?    I clear them when I backtrack. The search is still O(n!), but each step is O(1)."
     //
-    // COMPLEXITY: Time O(n!) (+ O(n^2) per recorded board), Space O(n) arrays + O(n^2) board.
+    // * COMPLEXITY: Time O(n!) (+ O(n^2) per recorded board), Space O(n) arrays + O(n^2) board.
     // =================================================================================
     static List<List<String>> solveNQueens(int n) {
         char[][] board = new char[n][n];

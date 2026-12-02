@@ -33,14 +33,14 @@ public class P174_CountGoodNumbers {
     static final long MOD = 1_000_000_007L;
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: multiply the number of choices position by position
+    // * APPROACH 1 — BRUTE: multiply the number of choices position by position
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every even index contributes a factor of 5 and every odd index a factor of 4. I
-    //    loop over the n positions and multiply modulo 1e9+7. O(n), too slow if n is up to
-    //    1e15."
-    // DRY RUN (n=3): i=0 *5 -> 5 ; i=1 *4 -> 20 ; i=2 *5 -> 100
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every even index contributes a factor of 5 and every odd index a factor of 4. I
+    // ?    loop over the n positions and multiply modulo 1e9+7. O(n), too slow if n is up to
+    // ?    1e15."
+    // * DRY RUN (n=3): i=0 *5 -> 5 ; i=1 *4 -> 20 ; i=2 *5 -> 100
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long countGoodLinear(long n) {
         long ans = 1;
@@ -51,17 +51,17 @@ public class P174_CountGoodNumbers {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (recursive): modular fast power
+    // * APPROACH 2 — OPTIMAL (recursive): modular fast power
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "There are (n+1)/2 even positions and n/2 odd ones, so the answer is
-    //    5^((n+1)/2) * 4^(n/2) mod 1e9+7. I compute each power with recursive fast
-    //    exponentiation: square the half power and multiply by the base once more if the
-    //    exponent is odd, taking the modulo at every multiplication so values stay below
-    //    1e18 and fit in a long. O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There are (n+1)/2 even positions and n/2 odd ones, so the answer is
+    // ?    5^((n+1)/2) * 4^(n/2) mod 1e9+7. I compute each power with recursive fast
+    // ?    exponentiation: square the half power and multiply by the base once more if the
+    // ?    exponent is odd, taking the modulo at every multiplication so values stay below
+    // ?    1e18 and fit in a long. O(log n)."
     //
-    // DRY RUN (n = 3): evens = 2, odds = 1 -> 5^2 * 4^1 = 25 * 4 = 100
-    // COMPLEXITY: Time O(log n), Space O(log n) recursion.
+    // * DRY RUN (n = 3): evens = 2, odds = 1 -> 5^2 * 4^1 = 25 * 4 = 100
+    // * COMPLEXITY: Time O(log n), Space O(log n) recursion.
     // =================================================================================
     static long countGood(long n) {
         long evens = (n + 1) / 2, odds = n / 2;
@@ -77,13 +77,13 @@ public class P174_CountGoodNumbers {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (iterative): binary exponentiation with modulo
+    // * APPROACH 3 — OPTIMAL (iterative): binary exponentiation with modulo
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same formula with iterative binary exponentiation: multiply the result by the
-    //    base whenever the low bit of the exponent is set, square the base, and shift.
-    //    O(log n) time, O(1) space."
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same formula with iterative binary exponentiation: multiply the result by the
+    // ?    base whenever the low bit of the exponent is set, square the base, and shift.
+    // ?    O(log n) time, O(1) space."
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static long countGoodIterative(long n) {
         return powModIter(5, (n + 1) / 2) * powModIter(4, n / 2) % MOD;

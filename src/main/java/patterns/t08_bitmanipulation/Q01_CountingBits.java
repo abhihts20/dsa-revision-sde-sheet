@@ -31,7 +31,7 @@ import java.util.Arrays;
 public class Q01_CountingBits {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: Kernighan per number
+    // * APPROACH 1 — BRUTE: Kernighan per number
     // =================================================================================
     static int[] brute(int n) {
         int[] ans = new int[n + 1];
@@ -40,12 +40,12 @@ public class Q01_CountingBits {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: shift DP
+    // * APPROACH 2 — OPTIMAL: shift DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "i >> 1 is i without its last bit, and it's smaller, so its answer is known. Add
-    //    back the last bit (i & 1). One addition per number: O(n)."
-    // DRY RUN: 5 = 101 -> ans[2] (10 -> 1) + 1 = 2
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "i >> 1 is i without its last bit, and it's smaller, so its answer is known. Add
+    // ?    back the last bit (i & 1). One addition per number: O(n)."
+    // * DRY RUN: 5 = 101 -> ans[2] (10 -> 1) + 1 = 2
     // =================================================================================
     static int[] shiftDp(int n) {
         int[] ans = new int[n + 1];
@@ -54,12 +54,12 @@ public class Q01_CountingBits {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: lowest-set-bit DP
+    // * APPROACH 3 — OPTIMAL: lowest-set-bit DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "i & (i-1) removes exactly one set bit, so
-    //   ans[i] = ans[i & (i-1)] + 1."
-    // DRY RUN: 6 = 110 -> 6 & 5 = 100 = 4 -> ans[4] + 1 = 2
-    // COMPLEXITY: Time O(n), Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this): "i & (i-1) removes exactly one set bit, so
+    // ?   ans[i] = ans[i & (i-1)] + 1."
+    // * DRY RUN: 6 = 110 -> 6 & 5 = 100 = 4 -> ans[4] + 1 = 2
+    // * COMPLEXITY: Time O(n), Space O(1) extra.
     // =================================================================================
     static int[] lowbitDp(int n) {
         int[] ans = new int[n + 1];

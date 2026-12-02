@@ -30,7 +30,7 @@ import java.util.List;
 public class Q02_Combinations {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: bitmask subsets filtered by size
+    // * APPROACH 1 — BRUTE: bitmask subsets filtered by size
     // =================================================================================
     static List<List<Integer>> brute(int n, int k) {
         List<List<Integer>> out = new ArrayList<>();
@@ -45,7 +45,7 @@ public class Q02_Combinations {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: start index without pruning
+    // * APPROACH 2 — BETTER: start index without pruning
     // =================================================================================
     static List<List<Integer>> better(int n, int k) {
         List<List<Integer>> out = new ArrayList<>();
@@ -56,17 +56,17 @@ public class Q02_Combinations {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: prune branches that can't reach size k
+    // * APPROACH 3 — OPTIMAL: prune branches that can't reach size k
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "bt(start, path): if path has k numbers, record a copy. Otherwise try i from start,
-    //    but only up to n - need + 1, where need = k - path.size(). Choosing anything larger
-    //    leaves too few numbers. That removes every dead branch, so the work is
-    //    proportional to the output: O(C(n,k) * k)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "bt(start, path): if path has k numbers, record a copy. Otherwise try i from start,
+    // ?    but only up to n - need + 1, where need = k - path.size(). Choosing anything larger
+    // ?    leaves too few numbers. That removes every dead branch, so the work is
+    // ?    proportional to the output: O(C(n,k) * k)."
     //
-    // DRY RUN (n=4, k=2): start 1: i in 1..3 (need 2) -> [1,2],[1,3],[1,4] ; i=2 -> [2,3],[2,4] ;
+    // * DRY RUN (n=4, k=2): start 1: i in 1..3 (need 2) -> [1,2],[1,3],[1,4] ; i=2 -> [2,3],[2,4] ;
     //   i=3 -> [3,4] ; i=4 is never tried (pruned)
-    // COMPLEXITY: Time O(k * C(n,k)), Space O(k) recursion.
+    // * COMPLEXITY: Time O(k * C(n,k)), Space O(k) recursion.
     // =================================================================================
     static List<List<Integer>> optimal(int n, int k) {
         List<List<Integer>> out = new ArrayList<>();

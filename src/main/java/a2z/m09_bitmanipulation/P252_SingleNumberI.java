@@ -31,10 +31,10 @@ import java.util.Map;
 public class P252_SingleNumberI {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: count each element
+    // * APPROACH 1 — BRUTE: count each element
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each element I count occurrences; the one with count 1 is the answer. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "For each element I count occurrences; the one with count 1 is the answer. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int singleBrute(int[] nums) {
         for (int x : nums) {
@@ -46,10 +46,10 @@ public class P252_SingleNumberI {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: HashMap frequency
+    // * APPROACH 2 — BETTER: HashMap frequency
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Count frequencies in one pass, then find the key with count 1. O(n) time, O(n) space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this): "Count frequencies in one pass, then find the key with count 1. O(n) time, O(n) space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int singleHash(int[] nums) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -59,17 +59,17 @@ public class P252_SingleNumberI {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: XOR of all elements
+    // * APPROACH 3 — OPTIMAL: XOR of all elements
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If I XOR all numbers together, each value that appears twice cancels itself,
-    //    because x ^ x is 0, and the order doesn't matter since XOR is commutative and
-    //    associative. What's left is the number that appears once. One pass, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I XOR all numbers together, each value that appears twice cancels itself,
+    // ?    because x ^ x is 0, and the order doesn't matter since XOR is commutative and
+    // ?    associative. What's left is the number that appears once. One pass, O(1) space."
     //
-    // DRY RUN ([4, 1, 2, 1, 2])
+    // * DRY RUN ([4, 1, 2, 1, 2])
     //   0^4 = 4 ; 4^1 = 5 ; 5^2 = 7 ; 7^1 = 6 ; 6^2 = 4  -> 4
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int single(int[] nums) {
         int x = 0;

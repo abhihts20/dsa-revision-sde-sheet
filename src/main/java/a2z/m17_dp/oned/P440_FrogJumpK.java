@@ -28,9 +28,9 @@ import java.util.Deque;
 public class P440_FrogJumpK {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Try all k previous positions; O(k^n)."
+    // ? INTERVIEW SCRIPT (say this): "Try all k previous positions; O(k^n)."
     // =================================================================================
     static int recursion(int[] h, int k) {
         return rec(h.length - 1, h, k);
@@ -44,9 +44,9 @@ public class P440_FrogJumpK {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "n states, each loops k: O(n*k) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this): "n states, each loops k: O(n*k) time, O(n) space."
     // =================================================================================
     static int memo(int[] h, int k) {
         int[] dp = new int[h.length];
@@ -63,12 +63,12 @@ public class P440_FrogJumpK {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation
+    // * APPROACH 3 — Tabulation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dp[0] = 0; for i, dp[i] = min over the last k. O(n*k)."
-    // DRY RUN: dp0=0, dp1=20, dp2=min(20+10, 0+30)=30, dp3=min(30+10,20+20,0+40)=40,
+    // ? INTERVIEW SCRIPT (say this): "dp[0] = 0; for i, dp[i] = min over the last k. O(n*k)."
+    // * DRY RUN: dp0=0, dp1=20, dp2=min(20+10, 0+30)=30, dp3=min(30+10,20+20,0+40)=40,
     //          dp4=min(40+30, 30+20, 20+10)=30 -> 30
-    // COMPLEXITY: Time O(n*k), Space O(n).
+    // * COMPLEXITY: Time O(n*k), Space O(n).
     // =================================================================================
     static int tabulation(int[] h, int k) {
         int n = h.length;
@@ -81,10 +81,10 @@ public class P440_FrogJumpK {
     }
 
     // =================================================================================
-    // APPROACH 4 — O(k) space with a window of the last k dp values
+    // * APPROACH 4 — O(k) space with a window of the last k dp values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dp[i] uses only dp[i-k..i-1], so I keep a deque of
-    //   (index, value) for the last k states. O(n*k) time, O(k) space."
+    // ? INTERVIEW SCRIPT (say this): "dp[i] uses only dp[i-k..i-1], so I keep a deque of
+    // ?   (index, value) for the last k states. O(n*k) time, O(k) space."
     // =================================================================================
     static int spaceOptimised(int[] h, int k) {
         Deque<int[]> window = new ArrayDeque<>();    // (index, dp) of the last k states

@@ -35,14 +35,14 @@ import java.util.Deque;
 public class P307_RemoveKDigits {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: k times, delete the first digit greater than its successor
+    // * APPROACH 1 — BRUTE: k times, delete the first digit greater than its successor
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In each of the k rounds I scan for the first index i where s[i] > s[i+1] and delete
-    //    it; if the string is non-decreasing, I delete the last digit. Each round is O(n):
-    //    O(n*k) total."
-    // DRY RUN ("1432219", k=3): remove 4 -> "132219" ; remove 3 -> "12219" ; remove 2 -> "1219"
-    // COMPLEXITY: Time O(n * k), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In each of the k rounds I scan for the first index i where s[i] > s[i+1] and delete
+    // ?    it; if the string is non-decreasing, I delete the last digit. Each round is O(n):
+    // ?    O(n*k) total."
+    // * DRY RUN ("1432219", k=3): remove 4 -> "132219" ; remove 3 -> "12219" ; remove 2 -> "1219"
+    // * COMPLEXITY: Time O(n * k), Space O(n).
     // =================================================================================
     static String removeKdigitsBrute(String num, int k) {
         StringBuilder sb = new StringBuilder(num);
@@ -55,17 +55,17 @@ public class P307_RemoveKDigits {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: monotonic increasing stack
+    // * APPROACH 2 — OPTIMAL: monotonic increasing stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I build the answer on a stack. For each digit, while I still have removals left
-    //    and the top of the stack is bigger than this digit, I pop it. A bigger digit to the
-    //    left of a smaller one should be removed to make the number smaller. Then I push the
-    //    digit. If removals remain at the end, the stack is non-decreasing, so I remove from
-    //    the top, which are the largest trailing digits. Finally I strip leading zeros and
-    //    return '0' if empty. Each digit is pushed and popped once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I build the answer on a stack. For each digit, while I still have removals left
+    // ?    and the top of the stack is bigger than this digit, I pop it. A bigger digit to the
+    // ?    left of a smaller one should be removed to make the number smaller. Then I push the
+    // ?    digit. If removals remain at the end, the stack is non-decreasing, so I remove from
+    // ?    the top, which are the largest trailing digits. Finally I strip leading zeros and
+    // ?    return '0' if empty. Each digit is pushed and popped once: O(n)."
     //
-    // DRY RUN ("1432219", k = 3)
+    // * DRY RUN ("1432219", k = 3)
     //   d | pops (top > d, k>0) | stack   | k
     //   1 |                     | 1       | 3
     //   4 |                     | 14      | 3
@@ -76,7 +76,7 @@ public class P307_RemoveKDigits {
     //   9 |                     | 1219    | 0
     //   -> "1219"
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static String removeKdigits(String num, int k) {
         Deque<Character> st = new ArrayDeque<>();

@@ -24,9 +24,9 @@ package a2z.m17_dp.stocks;
 public class P450_BuySellStockI {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every buy/sell pair
+    // * APPROACH 1 — BRUTE: every buy/sell pair
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Two loops, track the max of a[j] - a[i]. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "Two loops, track the max of a[j] - a[i]. O(n^2)."
     // =================================================================================
     static int brute(int[] a) {
         int best = 0;
@@ -36,13 +36,13 @@ public class P450_BuySellStockI {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: running minimum
+    // * APPROACH 2 — OPTIMAL: running minimum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan once, keeping the cheapest price seen so far. For each day, the profit if
-    //    I sell today is price - minSoFar; I keep the max. Then I update minSoFar. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan once, keeping the cheapest price seen so far. For each day, the profit if
+    // ?    I sell today is price - minSoFar; I keep the max. Then I update minSoFar. O(n), O(1)."
     //
-    // DRY RUN: 7 (min 7) ; 1 (min 1) ; 5 -> 4 ; 3 -> 2 ; 6 -> 5 ; 4 -> 3 => 5
+    // * DRY RUN: 7 (min 7) ; 1 (min 1) ; 5 -> 4 ; 3 -> 2 ; 6 -> 5 ; 4 -> 3 => 5
     // =================================================================================
     static int maxProfit(int[] a) {
         int minSoFar = Integer.MAX_VALUE, best = 0;

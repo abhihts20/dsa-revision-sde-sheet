@@ -30,13 +30,13 @@ package a2z.m01_beginner.basicmaths;
 public class P052_CheckPrime {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: count every divisor from 1 to n
+    // * APPROACH 1 — BRUTE: count every divisor from 1 to n
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "By definition, a prime has exactly two divisors. I count how many i in 1..n
-    //    divide n and check whether the count is 2. O(n) time, O(1) space."
-    // DRY RUN (29): only 1 and 29 divide -> count 2 -> prime
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "By definition, a prime has exactly two divisors. I count how many i in 1..n
+    // ?    divide n and check whether the count is 2. O(n) time, O(1) space."
+    // * DRY RUN (29): only 1 and 29 divide -> count 2 -> prime
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean isPrimeBrute(int n) {
         int count = 0;
@@ -47,19 +47,19 @@ public class P052_CheckPrime {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: trial division up to sqrt(n)
+    // * APPROACH 2 — OPTIMAL: trial division up to sqrt(n)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Any factorisation n = a * b has one factor at most sqrt(n). So I only test
-    //    divisors from 2 while i*i <= n. The moment one divides n, it's composite and I
-    //    return false. I use long for i*i to avoid overflow near Integer.MAX_VALUE.
-    //    O(sqrt n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Any factorisation n = a * b has one factor at most sqrt(n). So I only test
+    // ?    divisors from 2 while i*i <= n. The moment one divides n, it's composite and I
+    // ?    return false. I use long for i*i to avoid overflow near Integer.MAX_VALUE.
+    // ?    O(sqrt n) time, O(1) space."
     //
-    // DRY RUN
+    // * DRY RUN
     //   n = 29: i=2,3,4,5 (25 <= 29), i=6 -> 36 > 29 stop. No divisor -> prime
     //   n = 49: i=2..6 no ; i=7 -> 49 % 7 == 0 -> composite
     //
-    // COMPLEXITY: Time O(√n), Space O(1).
+    // * COMPLEXITY: Time O(√n), Space O(1).
     // =================================================================================
     static boolean isPrimeSqrt(int n) {
         if (n < 2) return false;                    // 0, 1 (and negatives) aren't prime
@@ -70,20 +70,20 @@ public class P052_CheckPrime {
     }
 
     // =================================================================================
-    // APPROACH 3 — 6k ± 1 optimisation
+    // * APPROACH 3 — 6k ± 1 optimisation
     // =================================================================================
-    // INTUITION
-    //   Every integer is 6k, 6k+1, ..., 6k+5. 6k, 6k+2, 6k+4 are divisible by 2, and
-    //   6k+3 by 3. So after checking 2 and 3, any prime factor must be 6k-1 or 6k+1.
-    //   Test i and i+2 for i = 5, 11, 17, ...
+    // ? INTUITION
+    // ?   Every integer is 6k, 6k+1, ..., 6k+5. 6k, 6k+2, 6k+4 are divisible by 2, and
+    // ?   6k+3 by 3. So after checking 2 and 3, any prime factor must be 6k-1 or 6k+1.
+    // ?   Test i and i+2 for i = 5, 11, 17, ...
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To speed up the constant factor: after ruling out divisibility by 2 and 3, every
-    //    remaining candidate factor has the form 6k-1 or 6k+1. So I step i by 6 starting
-    //    at 5 and test i and i+2. Still O(sqrt n), but about a third of the checks."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To speed up the constant factor: after ruling out divisibility by 2 and 3, every
+    // ?    remaining candidate factor has the form 6k-1 or 6k+1. So I step i by 6 starting
+    // ?    at 5 and test i and i+2. Still O(sqrt n), but about a third of the checks."
     //
-    // DRY RUN (n = 97): not divisible by 2/3 ; i=5: 97%5, 97%7 no ; i=11: 121 > 97 stop -> prime
-    // COMPLEXITY: Time O(√n) with ~1/3 checks, Space O(1).
+    // * DRY RUN (n = 97): not divisible by 2/3 ; i=5: 97%5, 97%7 no ; i=11: 121 > 97 stop -> prime
+    // * COMPLEXITY: Time O(√n) with ~1/3 checks, Space O(1).
     // =================================================================================
     static boolean isPrime6k(int n) {
         if (n < 2) return false;

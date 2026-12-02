@@ -32,12 +32,12 @@ import java.util.PriorityQueue;
 public class P387_MedianFromDataStream {
 
     // =================================================================================
-    // APPROACH 1 — Sorted list with binary-search insertion
+    // * APPROACH 1 — Sorted list with binary-search insertion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep all numbers sorted. Each add binary-searches its position and inserts, which
-    //    is O(n) because of shifting. The median is just the middle element or the average
-    //    of the two middle elements, O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep all numbers sorted. Each add binary-searches its position and inserts, which
+    // ?    is O(n) because of shifting. The median is just the middle element or the average
+    // ?    of the two middle elements, O(1)."
     // =================================================================================
     static class SortedMedian {
         private final List<Integer> list = new ArrayList<>();
@@ -55,18 +55,18 @@ public class P387_MedianFromDataStream {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: max-heap for the lower half, min-heap for the upper half
+    // * APPROACH 2 — OPTIMAL: max-heap for the lower half, min-heap for the upper half
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I split the numbers into two halves: a max-heap holding the smaller half and a
-    //    min-heap holding the larger half. The median depends only on the top of each heap.
-    //    To add a number, I push it into the max-heap, then move the max-heap's largest
-    //    element into the min-heap, which keeps every lower-half value <= every upper-half
-    //    value. If the min-heap now has more elements, I move its smallest back. So the
-    //    lower half has the same size or one more. The median is the max-heap's top for an
-    //    odd count, or the average of both tops. O(log n) per add, O(1) per query."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I split the numbers into two halves: a max-heap holding the smaller half and a
+    // ?    min-heap holding the larger half. The median depends only on the top of each heap.
+    // ?    To add a number, I push it into the max-heap, then move the max-heap's largest
+    // ?    element into the min-heap, which keeps every lower-half value <= every upper-half
+    // ?    value. If the min-heap now has more elements, I move its smallest back. So the
+    // ?    lower half has the same size or one more. The median is the max-heap's top for an
+    // ?    odd count, or the average of both tops. O(log n) per add, O(1) per query."
     //
-    // DRY RUN
+    // * DRY RUN
     //   add 2: small {2} -> move 2 to large -> large bigger -> back: small {2}, large {}
     //   add 5: small {5,2} -> move 5 to large: small {2}, large {5} -> sizes equal
     //   median = (2 + 5) / 2 = 3.5

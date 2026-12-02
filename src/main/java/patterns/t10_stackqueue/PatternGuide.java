@@ -42,7 +42,7 @@ import java.util.Deque;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — NEXT GREATER ELEMENT (indices), right-to-left or left-to-right
+    // * PATTERN 1 — NEXT GREATER ELEMENT (indices), right-to-left or left-to-right
     // =================================================================================
     // Left-to-right version: the stack keeps indices still waiting for a greater value.
     // =================================================================================
@@ -58,7 +58,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 4 — SLIDING WINDOW MAXIMUM with a monotonic deque
+    // * PATTERN 4 — SLIDING WINDOW MAXIMUM with a monotonic deque
     // =================================================================================
     // The deque holds indices with DECREASING values ; the front is the window max.
     // Pop the back while it's <= the new value (it can never be a max again) ; pop the
@@ -77,7 +77,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 2 — CONTRIBUTION: sum of subarray minimums
+    // * PATTERN 2 — CONTRIBUTION: sum of subarray minimums
     // =================================================================================
     // Instead of enumerating subarrays, ask "in how many subarrays is a[i] the minimum?"
     // and add a[i] * (that count). Let

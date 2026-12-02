@@ -28,21 +28,21 @@ package a2z.m01_beginner.patterns;
 public class P019_Pattern7 {
 
     // =================================================================================
-    // APPROACH 1 — One inner loop per segment (spaces, then stars)
+    // * APPROACH 1 — One inner loop per segment (spaces, then stars)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each row has two parts: leading spaces and then stars. Making a table for n=3,
-    //    spaces go 2, 1, 0, which is n - i, and stars go 1, 3, 5, which is 2i - 1. So for
-    //    each row I run one loop for the spaces and another for the stars, then print a
-    //    newline. The last row has 2n-1 characters, so the total is O(n^2) time and
-    //    O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each row has two parts: leading spaces and then stars. Making a table for n=3,
+    // ?    spaces go 2, 1, 0, which is n - i, and stars go 1, 3, 5, which is 2i - 1. So for
+    // ?    each row I run one loop for the spaces and another for the stars, then print a
+    // ?    newline. The last row has 2n-1 characters, so the total is O(n^2) time and
+    // ?    O(1) space."
     //
-    // DRY RUN (n = 3)
+    // * DRY RUN (n = 3)
     //   i=1: spaces 2 -> "  ", stars 1 -> "*"     => "  *"
     //   i=2: spaces 1 -> " ",  stars 3 -> "***"   => " ***"
     //   i=3: spaces 0,         stars 5 -> "*****" => "*****"
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int i = 1; i <= n; i++) {
@@ -53,11 +53,11 @@ public class P019_Pattern7 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Same formulas with String.repeat
+    // * APPROACH 2 — Same formulas with String.repeat
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same formulas, but I let repeat build each segment and print every row at once."
-    // COMPLEXITY: Time O(n^2), Space O(n) per row.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same formulas, but I let repeat build each segment and print every row at once."
+    // * COMPLEXITY: Time O(n^2), Space O(n) per row.
     // =================================================================================
     static void printRepeat(int n) {
         StringBuilder out = new StringBuilder();

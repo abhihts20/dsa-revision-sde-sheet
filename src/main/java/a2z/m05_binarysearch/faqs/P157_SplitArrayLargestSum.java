@@ -28,13 +28,13 @@ package a2z.m05_binarysearch.faqs;
 public class P157_SplitArrayLargestSum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every limit from max to sum
+    // * APPROACH 1 — BRUTE: try every limit from max to sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every candidate answer is between the largest element and the total sum. I try
-    //    them in increasing order and greedily count how many parts are needed so no part
-    //    exceeds the limit. The first limit needing at most k parts is the answer."
-    // COMPLEXITY: Time O((sum - max) * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every candidate answer is between the largest element and the total sum. I try
+    // ?    them in increasing order and greedily count how many parts are needed so no part
+    // ?    exceeds the limit. The first limit needing at most k parts is the answer."
+    // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static int splitLinear(int[] a, int k) {
         int max = 0, sum = 0;
@@ -46,16 +46,16 @@ public class P157_SplitArrayLargestSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the largest part sum
+    // * APPROACH 2 — OPTIMAL: binary search on the largest part sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Feasibility is monotonic: if I can split with largest sum <= L, I can also do it
-    //    for any bigger L. I binary search L in [max, sum]. For mid, I greedily extend the
-    //    current part while its sum stays within mid, starting a new part otherwise. If
-    //    the number of parts is at most k, mid works and I go left. With fewer parts I can
-    //    always split further to get exactly k, as long as k <= n. O(n log(sum))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Feasibility is monotonic: if I can split with largest sum <= L, I can also do it
+    // ?    for any bigger L. I binary search L in [max, sum]. For mid, I greedily extend the
+    // ?    current part while its sum stays within mid, starting a new part otherwise. If
+    // ?    the number of parts is at most k, mid works and I go left. With fewer parts I can
+    // ?    always split further to get exactly k, as long as k <= n. O(n log(sum))."
     //
-    // DRY RUN (a = [7, 2, 5, 10, 8], k = 2)    range [10, 32]
+    // * DRY RUN (a = [7, 2, 5, 10, 8], k = 2)    range [10, 32]
     //   low high mid | greedy parts                | parts | <=2? | action
     //   10   32  21  | [7,2,5] [10,8]              |   2   | yes  | ans=21, high=20
     //   10   20  15  | [7,2,5] [10] [8]            |   3   | no   | low=16
@@ -64,7 +64,7 @@ public class P157_SplitArrayLargestSum {
     //   17   17  17  | [7,2,5] [10] [8]            |   3   | no   | low=18
     //   return 18
     //
-    // COMPLEXITY: Time O(n log(sum - max)), Space O(1).
+    // * COMPLEXITY: Time O(n log(sum - max)), Space O(1).
     // =================================================================================
     static int split(int[] a, int k) {
         int low = 0, high = 0;

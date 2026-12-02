@@ -31,10 +31,10 @@ import java.util.Set;
 public class Q04_FirstMissingPositive {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Try k = 1, 2, ... and linearly search for each one; the
-    //   answer is at most n+1, so O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "Try k = 1, 2, ... and linearly search for each one; the
+    // ?   answer is at most n+1, so O(n^2)."
     // =================================================================================
     static int brute(int[] a) {
         for (int k = 1; ; k++) {
@@ -45,10 +45,10 @@ public class Q04_FirstMissingPositive {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: HashSet
+    // * APPROACH 2 — BETTER: HashSet
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Put everything in a set, then probe 1..n+1. O(n) time
-    //   but O(n) space, which breaks the O(1)-space constraint."
+    // ? INTERVIEW SCRIPT (say this): "Put everything in a set, then probe 1..n+1. O(n) time
+    // ?   but O(n) space, which breaks the O(1)-space constraint."
     // =================================================================================
     static int better(int[] a) {
         Set<Integer> s = new HashSet<>();
@@ -57,24 +57,24 @@ public class Q04_FirstMissingPositive {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: cyclic sort in place
+    // * APPROACH 3 — OPTIMAL: cyclic sort in place
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I use the array itself as the hash table: value v should sit at index v-1. For
-    //    each i, while a[i] is in [1..n] and its home doesn't already hold it, I swap it
-    //    home. Negative, zero, too-large and duplicate values just stay put. Then the first
-    //    index i with a[i] != i+1 means i+1 is missing; if none, the answer is n+1. Each
-    //    swap places one value for good, so at most n swaps: O(n), O(1) extra."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I use the array itself as the hash table: value v should sit at index v-1. For
+    // ?    each i, while a[i] is in [1..n] and its home doesn't already hold it, I swap it
+    // ?    home. Negative, zero, too-large and duplicate values just stay put. Then the first
+    // ?    index i with a[i] != i+1 means i+1 is missing; if none, the answer is n+1. Each
+    // ?    swap places one value for good, so at most n swaps: O(n), O(1) extra."
     //
-    // DRY RUN [3, 4, -1, 1]
+    // * DRY RUN [3, 4, -1, 1]
     //   i=0: 3 -> swap with idx2 -> [-1,4,3,1] ; -1 can't place -> i=1
     //   i=1: 4 -> swap with idx3 -> [-1,1,3,4] ; 1 -> swap with idx0 -> [1,-1,3,4] ; -1 stop
     //   i=2: 3 home ; i=3: 4 home
     //   scan: idx1 holds -1 != 2 -> answer 2
     //
-    // EDGE CASES: duplicates (the a[home] != a[i] guard prevents infinite swaps) ; all
-    //   values out of range -> 1.
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: duplicates (the a[home] != a[i] guard prevents infinite swaps) ; all
+    // !   values out of range -> 1.
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] input) {
         int[] a = input.clone();                      // keep the caller's array intact

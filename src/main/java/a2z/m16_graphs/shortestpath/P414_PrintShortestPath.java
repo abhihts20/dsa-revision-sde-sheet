@@ -28,18 +28,18 @@ import java.util.PriorityQueue;
 public class P414_PrintShortestPath {
 
     // =================================================================================
-    // APPROACH — Dijkstra + parent array
+    // * APPROACH — Dijkstra + parent array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Standard heap Dijkstra from 1. parent[i] starts as i. Every successful relaxation
-    //    sets parent[v] = u, so parent always points to the predecessor on the current best
-    //    path. If dist[n] is infinity, return [-1]. Otherwise backtrack from n until
-    //    parent[x] == x (that's the source), reverse, and prepend the weight."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Standard heap Dijkstra from 1. parent[i] starts as i. Every successful relaxation
+    // ?    sets parent[v] = u, so parent always points to the predecessor on the current best
+    // ?    path. If dist[n] is infinity, return [-1]. Otherwise backtrack from n until
+    // ?    parent[x] == x (that's the source), reverse, and prepend the weight."
     //
-    // DRY RUN: from 1: dist2=2 (p=1), dist3=1 (p=1) ; pop 3: dist4=7 (p=3) ; pop 2: dist4=5 (p=2)
+    // * DRY RUN: from 1: dist2=2 (p=1), dist3=1 (p=1) ; pop 3: dist4=7 (p=3) ; pop 2: dist4=5 (p=2)
     //   backtrack 4 -> 2 -> 1 -> reverse [1, 2, 4] -> [5, 1, 2, 4]
     //
-    // COMPLEXITY: Time O((V + E) log V), Space O(V + E).
+    // * COMPLEXITY: Time O((V + E) log V), Space O(V + E).
     // =================================================================================
     static List<Integer> shortestPath(int n, int[][] edges) {
         List<List<int[]>> adj = new ArrayList<>();

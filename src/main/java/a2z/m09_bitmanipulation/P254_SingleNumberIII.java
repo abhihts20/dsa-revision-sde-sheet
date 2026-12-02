@@ -39,10 +39,10 @@ import java.util.Map;
 public class P254_SingleNumberIII {
 
     // =================================================================================
-    // APPROACH 1 — HashMap frequency
+    // * APPROACH 1 — HashMap frequency
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Count every value; collect those with count 1; sort the two. O(n) time and space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this): "Count every value; collect those with count 1; sort the two. O(n) time and space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] singleHash(int[] nums) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -54,23 +54,23 @@ public class P254_SingleNumberIII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: XOR, split by the rightmost differing bit
+    // * APPROACH 2 — OPTIMAL: XOR, split by the rightmost differing bit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "XOR of all numbers leaves a ^ b, since every pair cancels. I take its rightmost
-    //    set bit with xr & -xr; a and b differ at that bit. Then I XOR all numbers that
-    //    have this bit set into one bucket and all others into another. Pairs land in the
-    //    same bucket and cancel, so one bucket ends up as a and the other as b. O(n) time,
-    //    O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "XOR of all numbers leaves a ^ b, since every pair cancels. I take its rightmost
+    // ?    set bit with xr & -xr; a and b differ at that bit. Then I XOR all numbers that
+    // ?    have this bit set into one bucket and all others into another. Pairs land in the
+    // ?    same bucket and cancel, so one bucket ends up as a and the other as b. O(n) time,
+    // ?    O(1) space."
     //
-    // DRY RUN ([4, 7, 4, 2, 9, 2])
+    // * DRY RUN ([4, 7, 4, 2, 9, 2])
     //   xr = 7 ^ 9 = 0111 ^ 1001 = 1110 (14)
     //   rightmost set bit = 0010 (2)
     //   bit set   : 7 (0111), 2, 2   -> 7 ^ 2 ^ 2 = 7
     //   bit clear : 4, 4, 9 (1001)   -> 4 ^ 4 ^ 9 = 9
     //   -> [7, 9]
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int[] single(int[] nums) {
         int xr = 0;

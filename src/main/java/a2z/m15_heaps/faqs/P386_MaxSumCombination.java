@@ -31,10 +31,10 @@ import java.util.Set;
 public class P386_MaxSumCombination {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: all pair sums
+    // * APPROACH 1 — BRUTE: all pair sums
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Compute all n*m sums, sort descending, return the first k. O(nm log(nm))."
-    // COMPLEXITY: Time O(n^2 log n), Space O(n^2).
+    // ? INTERVIEW SCRIPT (say this): "Compute all n*m sums, sort descending, return the first k. O(nm log(nm))."
+    // * COMPLEXITY: Time O(n^2 log n), Space O(n^2).
     // =================================================================================
     static List<Integer> maxSumBrute(int[] a, int[] b, int k) {
         List<Integer> sums = new ArrayList<>();
@@ -44,23 +44,23 @@ public class P386_MaxSumCombination {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sorted arrays + max-heap of index pairs
+    // * APPROACH 2 — OPTIMAL: sorted arrays + max-heap of index pairs
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "After sorting both arrays in descending order, the best sum is a[0] + b[0]. If I've
-    //    used pair (i, j), the next best candidates involving it are (i+1, j) and (i, j+1),
-    //    because every other pair is dominated by one of those. So I run a max-heap over
-    //    pairs, starting with (0, 0); each time I pop the largest sum, record it, and push
-    //    its two neighbours if I haven't seen them, tracked with a visited set. After k pops
-    //    I have the answer. O(n log n) to sort plus O(k log k) for the heap."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After sorting both arrays in descending order, the best sum is a[0] + b[0]. If I've
+    // ?    used pair (i, j), the next best candidates involving it are (i+1, j) and (i, j+1),
+    // ?    because every other pair is dominated by one of those. So I run a max-heap over
+    // ?    pairs, starting with (0, 0); each time I pop the largest sum, record it, and push
+    // ?    its two neighbours if I haven't seen them, tracked with a visited set. After k pops
+    // ?    I have the answer. O(n log n) to sort plus O(k log k) for the heap."
     //
-    // DRY RUN (a = [4, 2], b = [5, 3] sorted desc, k = 3)
+    // * DRY RUN (a = [4, 2], b = [5, 3] sorted desc, k = 3)
     //   heap {(0,0)=9}        -> pop 9  ; push (1,0)=7, (0,1)=7
     //   heap {7, 7}           -> pop 7  ; push (1,1)=5
     //   heap {7, 5}           -> pop 7
     //   -> [9, 7, 7]
     //
-    // COMPLEXITY: Time O(n log n + k log k), Space O(k).
+    // * COMPLEXITY: Time O(n log n + k log k), Space O(k).
     // =================================================================================
     static List<Integer> maxSum(int[] a, int[] b, int k) {
         Integer[] x = Arrays.stream(a).boxed().toArray(Integer[]::new);

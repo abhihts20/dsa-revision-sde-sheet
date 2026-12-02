@@ -36,10 +36,10 @@ package a2z.m05_binarysearch.logicbuilding;
 public class P137_SearchRotatedSortedArrayI {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear search
+    // * APPROACH 1 — BRUTE: linear search
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "A plain scan works in O(n) but ignores the structure."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "A plain scan works in O(n) but ignores the structure."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int searchLinear(int[] nums, int k) {
         for (int i = 0; i < nums.length; i++) if (nums[i] == k) return i;
@@ -47,22 +47,22 @@ public class P137_SearchRotatedSortedArrayI {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: find the rotation point, then search the correct part
+    // * APPROACH 2 — BETTER: find the rotation point, then search the correct part
     // =================================================================================
-    // INTUITION
-    //   The array = two sorted runs [pivot..n-1] and [0..pivot-1], where pivot is the
-    //   index of the minimum. Find pivot with binary search (see #139), then binary
-    //   search in whichever run can contain k.
+    // ? INTUITION
+    // ?   The array = two sorted runs [pivot..n-1] and [0..pivot-1], where pivot is the
+    // ?   index of the minimum. Find pivot with binary search (see #139), then binary
+    // ?   search in whichever run can contain k.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "A rotated array is two sorted pieces. I first find the index of the minimum by
-    //    binary search: if nums[mid] > nums[high], the minimum is to the right, else it's
-    //    at mid or to the left. Then k is in the right piece if it's between nums[pivot]
-    //    and nums[n-1], otherwise in the left piece, and I do a normal binary search
-    //    there. O(log n), but two passes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A rotated array is two sorted pieces. I first find the index of the minimum by
+    // ?    binary search: if nums[mid] > nums[high], the minimum is to the right, else it's
+    // ?    at mid or to the left. Then k is in the right piece if it's between nums[pivot]
+    // ?    and nums[n-1], otherwise in the left piece, and I do a normal binary search
+    // ?    there. O(log n), but two passes."
     //
-    // DRY RUN ([6,7,1,2,3,4], k=3): pivot = 2 ; 1 <= 3 <= 4 -> search [2..5] -> index 4
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * DRY RUN ([6,7,1,2,3,4], k=3): pivot = 2 ; 1 <= 3 <= 4 -> search [2..5] -> index 4
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int searchViaPivot(int[] nums, int k) {
         int n = nums.length;
@@ -87,33 +87,33 @@ public class P137_SearchRotatedSortedArrayI {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: one binary search using the "sorted half" rule
+    // * APPROACH 3 — OPTIMAL: one binary search using the "sorted half" rule
     // =================================================================================
-    // INTUITION
-    //   At each step:
-    //     if nums[mid] == k -> done.
-    //     if nums[low] <= nums[mid] -> LEFT half [low..mid] is sorted.
-    //          k in [nums[low], nums[mid]) ? go left : go right.
-    //     else -> RIGHT half [mid..high] is sorted.
-    //          k in (nums[mid], nums[high]] ? go right : go left.
+    // ? INTUITION
+    // ?   At each step:
+    // ?     if nums[mid] == k -> done.
+    // ?     if nums[low] <= nums[mid] -> LEFT half [low..mid] is sorted.
+    // ?          k in [nums[low], nums[mid]) ? go left : go right.
+    // ?     else -> RIGHT half [mid..high] is sorted.
+    // ?          k in (nums[mid], nums[high]] ? go right : go left.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "In one binary search: at each mid, one of the two halves must be sorted. If
-    //    nums[low] <= nums[mid], the left half is sorted, so I check whether k lies
-    //    between nums[low] and nums[mid]. If it does I search left, otherwise right. If
-    //    the left half isn't sorted, the right half is, and I check whether k lies between
-    //    nums[mid] and nums[high]. I always discard half, so it's O(log n) time and O(1)
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In one binary search: at each mid, one of the two halves must be sorted. If
+    // ?    nums[low] <= nums[mid], the left half is sorted, so I check whether k lies
+    // ?    between nums[low] and nums[mid]. If it does I search left, otherwise right. If
+    // ?    the left half isn't sorted, the right half is, and I check whether k lies between
+    // ?    nums[mid] and nums[high]. I always discard half, so it's O(log n) time and O(1)
+    // ?    space."
     //
-    // DRY RUN (nums = [6, 7, 1, 2, 3, 4], k = 3)
+    // * DRY RUN (nums = [6, 7, 1, 2, 3, 4], k = 3)
     //   low high mid | nums[low],nums[mid],nums[high] | sorted half | k in it? | move
     //    0    5   2  |  6, 1, 4                       | right (1..4)| yes      | low = 3
     //    3    5   4  |  2, 3, 4                       | nums[mid]==3 -> return 4
     //
-    // DRY RUN (k = 7): (0,5,2) right sorted [1..4], 7 not in -> high = 1 ;
+    // * DRY RUN (k = 7): (0,5,2) right sorted [1..4], 7 not in -> high = 1 ;
     //   (0,1,0) nums[0]=6 != 7, left sorted [6..6]? 6<=7<6 no -> low=1 ; (1,1,1) found 1
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int search(int[] nums, int k) {
         int low = 0, high = nums.length - 1;

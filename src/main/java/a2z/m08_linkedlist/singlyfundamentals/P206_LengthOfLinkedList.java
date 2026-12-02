@@ -26,13 +26,13 @@ public class P206_LengthOfLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — Iterative count
+    // * APPROACH 1 — Iterative count
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk a pointer from head to null, incrementing a counter at each node. O(n)
-    //    time, O(1) space."
-    // DRY RUN (9 -> 8 -> 7): count 1, 2, 3 -> 3
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk a pointer from head to null, incrementing a counter at each node. O(n)
+    // ?    time, O(1) space."
+    // * DRY RUN (9 -> 8 -> 7): count 1, 2, 3 -> 3
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int length(Node head) {
         int cnt = 0;
@@ -41,10 +41,10 @@ public class P206_LengthOfLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — Recursive count
+    // * APPROACH 2 — Recursive count
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "length(null) = 0; length(node) = 1 + length(node.next)."
-    // COMPLEXITY: Time O(n), Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this): "length(null) = 0; length(node) = 1 + length(node.next)."
+    // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static int lengthRecursive(Node node) {
         if (node == null) return 0;

@@ -35,20 +35,20 @@ package a2z.m06_strings;
 public class P167_StringToIntegerAtoi {
 
     // =================================================================================
-    // APPROACH 1 — Iterative with a long accumulator
+    // * APPROACH 1 — Iterative with a long accumulator
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk an index i. First I skip spaces. Then if I see '+' or '-', I record the
-    //    sign. Then while the character is a digit, I do result = result * 10 + digit in a
-    //    long. As soon as sign * result goes beyond the int range, I return the clamped
-    //    bound immediately, which also prevents the long itself from overflowing on very
-    //    long inputs. At the first non-digit I stop. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk an index i. First I skip spaces. Then if I see '+' or '-', I record the
+    // ?    sign. Then while the character is a digit, I do result = result * 10 + digit in a
+    // ?    long. As soon as sign * result goes beyond the int range, I return the clamped
+    // ?    bound immediately, which also prevents the long itself from overflowing on very
+    // ?    long inputs. At the first non-digit I stop. O(n) time, O(1) space."
     //
-    // DRY RUN ("   -42abc")
+    // * DRY RUN ("   -42abc")
     //   skip 3 spaces -> i=3 ; '-' -> sign=-1, i=4
     //   '4' -> res=4 ; '2' -> res=42 ; 'a' not digit -> stop -> -42
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int myAtoiLong(String s) {
         int i = 0, n = s.length(), sign = 1;
@@ -68,24 +68,24 @@ public class P167_StringToIntegerAtoi {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative, int only, overflow checked BEFORE it happens
+    // * APPROACH 2 — Iterative, int only, overflow checked BEFORE it happens
     // =================================================================================
-    // INTUITION
-    //   res * 10 + digit overflows int iff res > MAX/10, or res == MAX/10 and digit > 7
-    //   (MAX = 2147483647 ends in 7). For negatives the limit is 8, but clamping both
-    //   signs at "digit > 7" is still correct: -214748364*10 - 8 = MIN exactly, and we
-    //   return MIN anyway when clamping a negative.
+    // ? INTUITION
+    // ?   res * 10 + digit overflows int iff res > MAX/10, or res == MAX/10 and digit > 7
+    // ?   (MAX = 2147483647 ends in 7). For negatives the limit is 8, but clamping both
+    // ?   signs at "digit > 7" is still correct: -214748364*10 - 8 = MIN exactly, and we
+    // ?   return MIN anyway when clamping a negative.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If I'm not allowed a 64-bit type, I check before multiplying: if result is
-    //    already greater than MAX/10, or equal to MAX/10 with the next digit above 7,
-    //    the next step would overflow, so I return MAX or MIN based on the sign. Same
-    //    O(n), and it never overflows."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I'm not allowed a 64-bit type, I check before multiplying: if result is
+    // ?    already greater than MAX/10, or equal to MAX/10 with the next digit above 7,
+    // ?    the next step would overflow, so I return MAX or MIN based on the sign. Same
+    // ?    O(n), and it never overflows."
     //
-    // DRY RUN ("-91283472332")
+    // * DRY RUN ("-91283472332")
     //   ... res = 912834723, next digit 3 : res > 214748364 -> overflow -> return MIN
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int myAtoi(String s) {
         int i = 0, n = s.length(), sign = 1, res = 0;
@@ -106,13 +106,13 @@ public class P167_StringToIntegerAtoi {
     }
 
     // =================================================================================
-    // APPROACH 3 — Recursive digit accumulation (Striver lists atoi under recursion)
+    // * APPROACH 3 — Recursive digit accumulation (Striver lists atoi under recursion)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "After handling spaces and sign iteratively, the digit loop can be written
-    //    recursively: helper(i, acc) returns acc if s[i] isn't a digit, otherwise recurses
-    //    with acc*10 + digit, clamping on overflow. Same logic, O(n) stack."
-    // COMPLEXITY: Time O(n), Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After handling spaces and sign iteratively, the digit loop can be written
+    // ?    recursively: helper(i, acc) returns acc if s[i] isn't a digit, otherwise recurses
+    // ?    with acc*10 + digit, clamping on overflow. Same logic, O(n) stack."
+    // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static int myAtoiRecursive(String s) {
         int i = 0, n = s.length(), sign = 1;

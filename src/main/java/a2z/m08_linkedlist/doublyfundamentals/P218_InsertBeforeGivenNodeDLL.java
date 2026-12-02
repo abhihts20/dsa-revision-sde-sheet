@@ -26,17 +26,17 @@ public class P218_InsertBeforeGivenNodeDLL {
     }
 
     // =================================================================================
-    // APPROACH — O(1) splice using node.prev
+    // * APPROACH — O(1) splice using node.prev
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Because the list is doubly linked, the given node already knows its predecessor.
-    //    I create the new node with prev = node.prev and next = node, then set
-    //    node.prev.next = new node and node.prev = new node. No traversal: O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Because the list is doubly linked, the given node already knows its predecessor.
+    // ?    I create the new node with prev = node.prev and next = node, then set
+    // ?    node.prev.next = new node and node.prev = new node. No traversal: O(1)."
     //
-    // DRY RUN (1 <-> 3 <-> 9, node = 9, X = 5)
+    // * DRY RUN (1 <-> 3 <-> 9, node = 9, X = 5)
     //   back = 3 ; new(5).prev = 3, new.next = 9 ; 3.next = 5 ; 9.prev = 5
     //
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static void insertBefore(Node node, int x) {
         Node back = node.prev;

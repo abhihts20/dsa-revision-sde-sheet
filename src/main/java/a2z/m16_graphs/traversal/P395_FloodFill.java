@@ -29,17 +29,17 @@ public class P395_FloodFill {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — DFS
+    // * APPROACH 1 — DFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I remember the original colour, return early if it equals the new colour, and DFS:
-    //    paint the cell, then recurse into the 4 neighbours that are in bounds and still have
-    //    the original colour. I work on a copy to keep the input untouched. O(n*m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I remember the original colour, return early if it equals the new colour, and DFS:
+    // ?    paint the cell, then recurse into the 4 neighbours that are in bounds and still have
+    // ?    the original colour. I work on a copy to keep the input untouched. O(n*m)."
     //
-    // DRY RUN: start (0,0) colour 1 -> paint 3 ; (0,1) is 1 -> paint ; (1,0) is 1 -> paint ;
+    // * DRY RUN: start (0,0) colour 1 -> paint 3 ; (0,1) is 1 -> paint ; (1,0) is 1 -> paint ;
     //          (1,1) is 0 -> stop ; result [[3,3,0],[3,0,1]]
     //
-    // COMPLEXITY: Time O(n * m), Space O(n * m) recursion worst case.
+    // * COMPLEXITY: Time O(n * m), Space O(n * m) recursion worst case.
     // =================================================================================
     static int[][] floodFillDfs(int[][] image, int sr, int sc, int newColor) {
         int[][] img = copy(image);
@@ -56,10 +56,10 @@ public class P395_FloodFill {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS
+    // * APPROACH 2 — BFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Same idea iteratively with a queue: paint a cell when enqueuing it. O(n*m)."
-    // COMPLEXITY: Time O(n * m), Space O(n * m).
+    // ? INTERVIEW SCRIPT (say this): "Same idea iteratively with a queue: paint a cell when enqueuing it. O(n*m)."
+    // * COMPLEXITY: Time O(n * m), Space O(n * m).
     // =================================================================================
     static int[][] floodFillBfs(int[][] image, int sr, int sc, int newColor) {
         int[][] img = copy(image);

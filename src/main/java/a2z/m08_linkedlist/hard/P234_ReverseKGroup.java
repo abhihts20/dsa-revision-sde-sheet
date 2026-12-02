@@ -40,17 +40,17 @@ public class P234_ReverseKGroup {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive: reverse the first k, recurse on the rest
+    // * APPROACH 1 — Recursive: reverse the first k, recurse on the rest
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First I check that at least k nodes remain; if not, I return the head unchanged.
-    //    Otherwise I reverse the first k nodes with the usual three-pointer loop. After
-    //    that, the original head is the tail of this group, so I set head.next to the
-    //    result of recursively processing the rest. The new head of the group, prev, is
-    //    returned. O(n) time, O(n/k) recursion depth."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First I check that at least k nodes remain; if not, I return the head unchanged.
+    // ?    Otherwise I reverse the first k nodes with the usual three-pointer loop. After
+    // ?    that, the original head is the tail of this group, so I set head.next to the
+    // ?    result of recursively processing the rest. The new head of the group, prev, is
+    // ?    returned. O(n) time, O(n/k) recursion depth."
     //
-    // DRY RUN (1..5, k = 3): reverse [1,2,3] -> 3,2,1 ; 1.next = solve([4,5]) = 4,5 (fewer than k)
-    // COMPLEXITY: Time O(n), Space O(n/k) stack.
+    // * DRY RUN (1..5, k = 3): reverse [1,2,3] -> 3,2,1 ; 1.next = solve([4,5]) = 4,5 (fewer than k)
+    // * COMPLEXITY: Time O(n), Space O(n/k) stack.
     // =================================================================================
     static Node reverseKGroupRecursive(Node head, int k) {
         Node check = head;
@@ -70,23 +70,23 @@ public class P234_ReverseKGroup {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: iterative with group cut, reverse and reconnect
+    // * APPROACH 2 — OPTIMAL: iterative with group cut, reverse and reconnect
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively I keep temp at the start of the current group and prevLast at the tail
-    //    of the previous, already reversed, group. I find the k-th node from temp. If it
-    //    doesn't exist, I attach the remaining nodes as they are and stop. Otherwise I
-    //    save nextNode = kth.next, cut the group by setting kth.next = null, and reverse
-    //    it. kth becomes the group's head and temp its tail. For the first group, head
-    //    becomes kth; otherwise prevLast.next = kth. Then prevLast = temp and temp moves to
-    //    nextNode. Each node is reversed once: O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively I keep temp at the start of the current group and prevLast at the tail
+    // ?    of the previous, already reversed, group. I find the k-th node from temp. If it
+    // ?    doesn't exist, I attach the remaining nodes as they are and stop. Otherwise I
+    // ?    save nextNode = kth.next, cut the group by setting kth.next = null, and reverse
+    // ?    it. kth becomes the group's head and temp its tail. For the first group, head
+    // ?    becomes kth; otherwise prevLast.next = kth. Then prevLast = temp and temp moves to
+    // ?    nextNode. Each node is reversed once: O(n) time, O(1) space."
     //
-    // DRY RUN (1 -> 2 -> 3 -> 4 -> 5, k = 3)
+    // * DRY RUN (1 -> 2 -> 3 -> 4 -> 5, k = 3)
     //   group 1: temp=1, kth=3, nextNode=4 ; cut ; reverse -> 3->2->1 ; head=3 ; prevLast=1 ; temp=4
     //   group 2: temp=4, kth = null (only 2 left) -> prevLast(1).next = 4 ; stop
     //   -> 3 -> 2 -> 1 -> 4 -> 5
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node reverseKGroup(Node head, int k) {
         Node temp = head, prevLast = null;

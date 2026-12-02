@@ -30,17 +30,17 @@ public class P332_ChildrenSumProperty {
     }
 
     // =================================================================================
-    // APPROACH 1 — Verify recursively
+    // * APPROACH 1 — Verify recursively
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A null node or a leaf satisfies the property. For any other node, I compute the sum
-    //    of its children, treating a missing child as 0, and compare it with its value; then
-    //    both subtrees must satisfy the property too. O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A null node or a leaf satisfies the property. For any other node, I compute the sum
+    // ?    of its children, treating a missing child as 0, and compare it with its value; then
+    // ?    both subtrees must satisfy the property too. O(n) time, O(h) space."
     //
-    // DRY RUN ([10, 4, 6, 1, 3, 2, 4])
+    // * DRY RUN ([10, 4, 6, 1, 3, 2, 4])
     //   10 vs 4+6 = 10 ✓ ; 4 vs 1+3 ✓ ; 6 vs 2+4 ✓ ; leaves ✓ -> true
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static boolean isSumProperty(TreeNode root) {
         if (root == null || (root.left == null && root.right == null)) return true;
@@ -51,18 +51,18 @@ public class P332_ChildrenSumProperty {
     // =================================================================================
     // FOLLOW-UP — Make the tree satisfy the property by only increasing values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Going down, if the children's sum is smaller than the node, I raise both children
-    //    to the node's value, which guarantees the subtree can absorb it. Then I recurse.
-    //    Coming back up, I set the node's value to the sum of its children, which is now at
-    //    least the original value, so values only increase. One traversal: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Going down, if the children's sum is smaller than the node, I raise both children
+    // ?    to the node's value, which guarantees the subtree can absorb it. Then I recurse.
+    // ?    Coming back up, I set the node's value to the sum of its children, which is now at
+    // ?    least the original value, so values only increase. One traversal: O(n)."
     //
-    // DRY RUN ([2, 35, 10, 2, 3, 5, 2])
+    // * DRY RUN ([2, 35, 10, 2, 3, 5, 2])
     //   down: 2 < 35 + 10 -> keep children ; 35 > 2 + 3 -> set children 35, 35 ;
     //         10 > 5 + 2 -> set children 10, 10
     //   up  : 35 = 35 + 35 = 70 ; 10 = 10 + 10 = 20 ; root = 70 + 20 = 90
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static void makeChildrenSum(TreeNode root) {
         if (root == null) return;

@@ -32,15 +32,15 @@ package a2z.m09_bitmanipulation;
 public class P255_DivideWithoutOperators {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: repeated subtraction
+    // * APPROACH 1 — BRUTE: repeated subtraction
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Division asks how many times the divisor fits into the dividend. Working with
-    //    absolute values, I subtract the divisor until what's left is smaller, counting
-    //    the subtractions, then apply the sign. That's O(quotient), which can be about two
-    //    billion steps."
-    // DRY RUN (7, -3): |7| - 3 = 4 (1), 4 - 3 = 1 (2), 1 < 3 stop -> 2 -> sign negative -> -2
-    // COMPLEXITY: Time O(quotient), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Division asks how many times the divisor fits into the dividend. Working with
+    // ?    absolute values, I subtract the divisor until what's left is smaller, counting
+    // ?    the subtractions, then apply the sign. That's O(quotient), which can be about two
+    // ?    billion steps."
+    // * DRY RUN (7, -3): |7| - 3 = 4 (1), 4 - 3 = 1 (2), 1 < 3 stop -> 2 -> sign negative -> -2
+    // * COMPLEXITY: Time O(quotient), Space O(1).
     // =================================================================================
     static int divideBrute(int dividend, int divisor) {
         if (dividend == Integer.MIN_VALUE && divisor == -1) return Integer.MAX_VALUE;
@@ -55,29 +55,29 @@ public class P255_DivideWithoutOperators {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: subtract the largest power-of-two multiple each time
+    // * APPROACH 2 — OPTIMAL: subtract the largest power-of-two multiple each time
     // =================================================================================
-    // INTUITION
-    //   Any quotient is a sum of powers of two. While n >= d, find the largest k with
-    //   (d << k) <= n, subtract d << k, and add (1 << k) to the quotient. Each round at
-    //   least halves the remaining value relative to d, so there are at most ~32 rounds
-    //   of up to ~32 doublings.
+    // ? INTUITION
+    // ?   Any quotient is a sum of powers of two. While n >= d, find the largest k with
+    // ?   (d << k) <= n, subtract d << k, and add (1 << k) to the quotient. Each round at
+    // ?   least halves the remaining value relative to d, so there are at most ~32 rounds
+    // ?   of up to ~32 doublings.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Instead of subtracting the divisor once at a time, I subtract the biggest multiple
-    //    of the form divisor times 2^k that still fits, using left shifts to double. Each
-    //    time I add 2^k to the answer. Repeating until the remainder is less than the
-    //    divisor builds the quotient bit by bit, like binary long division. I compute the
-    //    sign separately with XOR of the signs, work with long absolute values, and
-    //    special-case MIN_VALUE divided by -1, which overflows."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Instead of subtracting the divisor once at a time, I subtract the biggest multiple
+    // ?    of the form divisor times 2^k that still fits, using left shifts to double. Each
+    // ?    time I add 2^k to the answer. Repeating until the remainder is less than the
+    // ?    divisor builds the quotient bit by bit, like binary long division. I compute the
+    // ?    sign separately with XOR of the signs, work with long absolute values, and
+    // ?    special-case MIN_VALUE divided by -1, which overflows."
     //
-    // DRY RUN (dividend = 22, divisor = 3)
+    // * DRY RUN (dividend = 22, divisor = 3)
     //   n=22: 3<<2 = 12 <= 22, 3<<3 = 24 > 22 -> k=2 ; n = 22-12 = 10 ; q = 4
     //   n=10: 3<<1 = 6 <= 10, 3<<2 = 12 > 10 -> k=1 ; n = 4 ; q = 6
     //   n=4 : 3<<0 = 3 <= 4                -> k=0 ; n = 1 ; q = 7
     //   n=1 < 3 stop -> 7
     //
-    // COMPLEXITY: Time O((log n)^2), Space O(1).
+    // * COMPLEXITY: Time O((log n)^2), Space O(1).
     // =================================================================================
     static int divide(int dividend, int divisor) {
         if (dividend == Integer.MIN_VALUE && divisor == -1) return Integer.MAX_VALUE;  // overflow

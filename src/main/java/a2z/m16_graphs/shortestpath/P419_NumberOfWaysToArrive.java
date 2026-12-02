@@ -33,18 +33,18 @@ public class P419_NumberOfWaysToArrive {
     static final int MOD = 1_000_000_007;
 
     // =================================================================================
-    // APPROACH — Dijkstra with path counting
+    // * APPROACH — Dijkstra with path counting
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dist = INF, ways = 0; dist[0] = 0, ways[0] = 1. Heap Dijkstra; skip stale entries.
-    //    On a strictly better distance I overwrite ways[v] with ways[u] and push; on an equal
-    //    distance I add ways[u] to ways[v] mod 1e9+7 (no push needed, dist didn't change).
-    //    The answer is ways[n - 1]. O((V + E) log V)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dist = INF, ways = 0; dist[0] = 0, ways[0] = 1. Heap Dijkstra; skip stale entries.
+    // ?    On a strictly better distance I overwrite ways[v] with ways[u] and push; on an equal
+    // ?    distance I add ways[u] to ways[v] mod 1e9+7 (no push needed, dist didn't change).
+    // ?    The answer is ways[n - 1]. O((V + E) log V)."
     //
-    // DRY RUN: pop 0: dist1=1 ways1=1 ; dist2=1 ways2=1 ; pop 1: dist3=2 ways3=1 ;
+    // * DRY RUN: pop 0: dist1=1 ways1=1 ; dist2=1 ways2=1 ; pop 1: dist3=2 ways3=1 ;
     //   pop 2: 1 + 1 == dist3 -> ways3 = 2 ; answer 2
     //
-    // COMPLEXITY: Time O((V + E) log V), Space O(V + E).
+    // * COMPLEXITY: Time O((V + E) log V), Space O(V + E).
     // =================================================================================
     static int countPaths(int n, int[][] roads) {
         List<List<int[]>> adj = new ArrayList<>();

@@ -28,12 +28,12 @@ package a2z.m05_binarysearch.onanswers;
 public class P144_NthRoot {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every X from 1 while X^N <= M
+    // * APPROACH 1 — BRUTE: try every X from 1 while X^N <= M
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Try X = 1, 2, 3, ... and compute X^N with an early-exit power function. If it
-    //    equals M, return X; once it exceeds M, return -1. Up to M^(1/N) tries, each O(N)."
-    // COMPLEXITY: Time O(M^(1/N) * N), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Try X = 1, 2, 3, ... and compute X^N with an early-exit power function. If it
+    // ?    equals M, return X; once it exceeds M, return -1. Up to M^(1/N) tries, each O(N)."
+    // * COMPLEXITY: Time O(M^(1/N) * N), Space O(1).
     // =================================================================================
     static int nthRootLinear(int n, int m) {
         for (int x = 1; ; x++) {
@@ -44,24 +44,24 @@ public class P144_NthRoot {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on X with an overflow-safe comparison
+    // * APPROACH 2 — OPTIMAL: binary search on X with an overflow-safe comparison
     // =================================================================================
-    // INTUITION
-    //   compare(mid, n, m) returns:
-    //     0  if mid^n == m  -> found
-    //    -1  if mid^n <  m  -> need a bigger mid  (low = mid + 1)
-    //    +1  if mid^n >  m  -> need a smaller mid (high = mid - 1)
-    //   The power loop multiplies n times but returns +1 as soon as the product exceeds
-    //   m, so it never overflows.
+    // ? INTUITION
+    // ?   compare(mid, n, m) returns:
+    // ?     0  if mid^n == m  -> found
+    // ?    -1  if mid^n <  m  -> need a bigger mid  (low = mid + 1)
+    // ?    +1  if mid^n >  m  -> need a smaller mid (high = mid - 1)
+    // ?   The power loop multiplies n times but returns +1 as soon as the product exceeds
+    // ?   m, so it never overflows.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I binary search X in [1, M]. For each mid I compute mid^N, but carefully: I
-    //    multiply one factor at a time and stop as soon as the product exceeds M, which
-    //    prevents overflow. If mid^N equals M I return mid; if it's smaller I go right;
-    //    if it's larger I go left. If the search ends, there's no integer root, so I
-    //    return -1. Each check is O(N) and there are O(log M) checks: O(N log M)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I binary search X in [1, M]. For each mid I compute mid^N, but carefully: I
+    // ?    multiply one factor at a time and stop as soon as the product exceeds M, which
+    // ?    prevents overflow. If mid^N equals M I return mid; if it's smaller I go right;
+    // ?    if it's larger I go left. If the search ends, there's no integer root, so I
+    // ?    return -1. Each check is O(N) and there are O(log M) checks: O(N log M)."
     //
-    // DRY RUN (N = 4, M = 81)
+    // * DRY RUN (N = 4, M = 81)
     //   low high mid | mid^4      | vs 81 | action
     //    1   81  41  | >81 (early)|  >    | high = 40
     //    1   40  20  | >81        |  >    | high = 19
@@ -70,7 +70,7 @@ public class P144_NthRoot {
     //    1    4   2  | 16         |  <    | low = 3
     //    3    4   3  | 81         |  ==   | return 3
     //
-    // COMPLEXITY: Time O(N log M), Space O(1).
+    // * COMPLEXITY: Time O(N log M), Space O(1).
     // =================================================================================
     static int nthRoot(int n, int m) {
         int low = 1, high = m;

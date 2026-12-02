@@ -29,7 +29,7 @@ import java.util.Deque;
 public class Q01_DailyTemperatures {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int[] brute(int[] t) {
         int[] ans = new int[t.length];
@@ -39,11 +39,11 @@ public class Q01_DailyTemperatures {
     }
 
     // =================================================================================
-    // APPROACH 2 — Right-to-left with jumps (no stack)
+    // * APPROACH 2 — Right-to-left with jumps (no stack)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "From the right, for day i try j = i+1 ; if t[j] <= t[i],
-    //   jump to j + ans[j] (the next day warmer than t[j]); skipped days can't be the answer.
-    //   Amortised O(n) with O(1) extra."
+    // ? INTERVIEW SCRIPT (say this): "From the right, for day i try j = i+1 ; if t[j] <= t[i],
+    // ?   jump to j + ans[j] (the next day warmer than t[j]); skipped days can't be the answer.
+    // ?   Amortised O(n) with O(1) extra."
     // =================================================================================
     static int[] jumps(int[] t) {
         int n = t.length;
@@ -57,16 +57,16 @@ public class Q01_DailyTemperatures {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: monotonic decreasing stack of indices
+    // * APPROACH 3 — OPTIMAL: monotonic decreasing stack of indices
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The stack holds days still waiting for a warmer day, with decreasing
-    //    temperatures. For each new day i, pop every waiting day colder than t[i]; their
-    //    answer is i - j. Then push i. Each day is pushed and popped at most once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The stack holds days still waiting for a warmer day, with decreasing
+    // ?    temperatures. For each new day i, pop every waiting day colder than t[i]; their
+    // ?    answer is i - j. Then push i. Each day is pushed and popped at most once: O(n)."
     //
-    // DRY RUN: 73 push ; 74 pops 73 (1) ; 75 pops 74 (1) ; 71, 69 push ; 72 pops 69 (1), 71 (2) ;
+    // * DRY RUN: 73 push ; 74 pops 73 (1) ; 75 pops 74 (1) ; 71, 69 push ; 72 pops 69 (1), 71 (2) ;
     //   76 pops 72 (1), 75 (4) ; 73 push ; leftovers -> 0
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] optimal(int[] t) {
         int[] ans = new int[t.length];

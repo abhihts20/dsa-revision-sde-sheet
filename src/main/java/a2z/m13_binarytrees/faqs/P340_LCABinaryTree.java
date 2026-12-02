@@ -38,15 +38,15 @@ public class P340_LCABinaryTree {
     }
 
     // =================================================================================
-    // APPROACH 1 — Root-to-node paths, last common node
+    // * APPROACH 1 — Root-to-node paths, last common node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I find the path from the root to p and from the root to q using backtracking DFS.
-    //    Both paths start at the root; I walk them together and the last position where
-    //    they agree is the LCA. O(n) time, O(n) space for the paths."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I find the path from the root to p and from the root to q using backtracking DFS.
+    // ?    Both paths start at the root; I walk them together and the last position where
+    // ?    they agree is the LCA. O(n) time, O(n) space for the paths."
     //
-    // DRY RUN: path(6) = [3, 5, 6], path(2) = [3, 5, 2] -> common prefix [3, 5] -> 5
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN: path(6) = [3, 5, 6], path(2) = [3, 5, 2] -> common prefix [3, 5] -> 5
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static TreeNode lcaPaths(TreeNode root, int p, int q) {
         List<TreeNode> a = new ArrayList<>(), b = new ArrayList<>();
@@ -65,22 +65,22 @@ public class P340_LCABinaryTree {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: single recursive pass
+    // * APPROACH 2 — OPTIMAL: single recursive pass
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "My function returns what it found in a subtree. If the node is null or is p or q, I
-    //    return the node itself. Otherwise I recurse left and right. If both sides return
-    //    something, p is on one side and q on the other, so this node is their lowest
-    //    common ancestor. If only one side found something, I pass that up; it's either one
-    //    of the nodes or an LCA found deeper. One pass: O(n) time, O(h) space. It also
-    //    handles p being an ancestor of q, because I return p as soon as I see it."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "My function returns what it found in a subtree. If the node is null or is p or q, I
+    // ?    return the node itself. Otherwise I recurse left and right. If both sides return
+    // ?    something, p is on one side and q on the other, so this node is their lowest
+    // ?    common ancestor. If only one side found something, I pass that up; it's either one
+    // ?    of the nodes or an LCA found deeper. One pass: O(n) time, O(h) space. It also
+    // ?    handles p being an ancestor of q, because I return p as soon as I see it."
     //
-    // DRY RUN ([3, 5, 1, 6, 2, 0, 8], p = 6, q = 2)
+    // * DRY RUN ([3, 5, 1, 6, 2, 0, 8], p = 6, q = 2)
     //   f(6) = 6, f(2) = 2  -> f(5): both non-null -> returns 5
     //   f(1): 0 and 8 return null -> null
     //   f(3): left = 5, right = null -> returns 5
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static TreeNode lca(TreeNode root, int p, int q) {
         if (root == null || root.val == p || root.val == q) return root;

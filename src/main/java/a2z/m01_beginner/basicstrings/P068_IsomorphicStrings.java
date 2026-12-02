@@ -37,15 +37,15 @@ import java.util.Map;
 public class P068_IsomorphicStrings {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: equal-pattern check on every pair of positions
+    // * APPROACH 1 — BRUTE: equal-pattern check on every pair of positions
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Isomorphic means both strings have the same 'equality pattern': positions i and
-    //    j hold the same character in s exactly when they do in t. I check that for every
-    //    pair (i, j). It's O(n^2), but it captures the definition precisely."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Isomorphic means both strings have the same 'equality pattern': positions i and
+    // ?    j hold the same character in s exactly when they do in t. I check that for every
+    // ?    pair (i, j). It's O(n^2), but it captures the definition precisely."
     //
-    // DRY RUN ("foo","bar"): i=1,j=2: s: 'o'=='o' true, t: 'a'=='r' false -> mismatch -> false
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN ("foo","bar"): i=1,j=2: s: 'o'=='o' true, t: 'a'=='r' false -> mismatch -> false
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static boolean isIsomorphicBrute(String s, String t) {
         if (s.length() != t.length()) return false;
@@ -60,19 +60,19 @@ public class P068_IsomorphicStrings {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: two hash maps (s->t and t->s)
+    // * APPROACH 2 — BETTER: two hash maps (s->t and t->s)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep two maps: what each s-character maps to, and which s-character each
-    //    t-character came from. At every position, if a is already mapped to something
-    //    other than b, or b is already claimed by something other than a, it fails.
-    //    Otherwise I record both directions. Checking both directions is what enforces
-    //    one-to-one. O(n) time, O(k) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep two maps: what each s-character maps to, and which s-character each
+    // ?    t-character came from. At every position, if a is already mapped to something
+    // ?    other than b, or b is already claimed by something other than a, it fails.
+    // ?    Otherwise I record both directions. Checking both directions is what enforces
+    // ?    one-to-one. O(n) time, O(k) space."
     //
-    // DRY RUN ("badc","baba")
+    // * DRY RUN ("badc","baba")
     //   b->b ✓ ; a->a ✓ ; d->b ? b is already claimed by 'b' (ts[b]=b != d) -> false
     //
-    // COMPLEXITY: Time O(n), Space O(k) distinct characters.
+    // * COMPLEXITY: Time O(n), Space O(k) distinct characters.
     // =================================================================================
     static boolean isIsomorphicMaps(String s, String t) {
         if (s.length() != t.length()) return false;
@@ -88,22 +88,22 @@ public class P068_IsomorphicStrings {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (Striver): last-seen index arrays
+    // * APPROACH 3 — OPTIMAL (Striver): last-seen index arrays
     // =================================================================================
-    // INTUITION
-    //   lastS[c] = (last index where c appeared in s) + 1, with 0 meaning "never seen".
-    //   Same for lastT. If s and t are isomorphic, s[i] and t[i] must share the exact
-    //   same history: both new, or both last seen at the same index. A mismatch in
-    //   history means the mapping is inconsistent in one direction or the other.
+    // ? INTUITION
+    // ?   lastS[c] = (last index where c appeared in s) + 1, with 0 meaning "never seen".
+    // ?   Same for lastT. If s and t are isomorphic, s[i] and t[i] must share the exact
+    // ?   same history: both new, or both last seen at the same index. A mismatch in
+    // ?   history means the mapping is inconsistent in one direction or the other.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "An elegant way: for each position I compare when s[i] was last seen in s with
-    //    when t[i] was last seen in t. If the strings are isomorphic those must always be
-    //    equal, both new or both last seen at the same index. I store index+1 so that 0
-    //    means unseen. Then I update both to the current index. A fixed 256-int array per
-    //    string gives O(n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "An elegant way: for each position I compare when s[i] was last seen in s with
+    // ?    when t[i] was last seen in t. If the strings are isomorphic those must always be
+    // ?    equal, both new or both last seen at the same index. I store index+1 so that 0
+    // ?    means unseen. Then I update both to the current index. A fixed 256-int array per
+    // ?    string gives O(n) time and O(1) space."
     //
-    // DRY RUN ("paper","title")   values are lastSeen (index+1)
+    // * DRY RUN ("paper","title")   values are lastSeen (index+1)
     //   i | s[i] t[i] | lastS[s[i]] lastT[t[i]] | equal? | then set both to i+1
     //   0 |  p    t   |      0          0       |  ✓     | 1
     //   1 |  a    i   |      0          0       |  ✓     | 2
@@ -111,7 +111,7 @@ public class P068_IsomorphicStrings {
     //   3 |  e    l   |      0          0       |  ✓     | 4
     //   4 |  r    e   |      0          0       |  ✓     | 5    -> true
     //
-    // COMPLEXITY: Time O(n), Space O(256) = O(1).
+    // * COMPLEXITY: Time O(n), Space O(256) = O(1).
     // =================================================================================
     static boolean isIsomorphic(String s, String t) {
         if (s.length() != t.length()) return false;

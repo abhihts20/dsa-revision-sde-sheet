@@ -26,15 +26,15 @@ public class P215_InsertBeforeHeadDLL {
     }
 
     // =================================================================================
-    // APPROACH — link both directions with the old head (O(1))
+    // * APPROACH — link both directions with the old head (O(1))
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I create the node, point its next at the current head, and if the head exists I
-    //    set head.prev to the new node, which is the backward link. The new node is the
-    //    new head. Constant time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I create the node, point its next at the current head, and if the head exists I
+    // ?    set head.prev to the new node, which is the backward link. The new node is the
+    // ?    new head. Constant time."
     //
-    // DRY RUN (2 <-> 4, X = 9): 9.next = 2 ; 2.prev = 9 -> 9 <-> 2 <-> 4
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN (2 <-> 4, X = 9): 9.next = 2 ; 2.prev = 9 -> 9 <-> 2 <-> 4
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static Node insertBeforeHead(Node head, int x) {
         Node node = new Node(x);

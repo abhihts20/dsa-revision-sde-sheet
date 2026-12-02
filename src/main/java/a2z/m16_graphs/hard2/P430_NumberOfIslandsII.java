@@ -31,9 +31,9 @@ public class P430_NumberOfIslandsII {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: recount after every operation
+    // * APPROACH 1 — BRUTE: recount after every operation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Mark the cell, then flood-fill count all islands. O(k*n*m)."
+    // ? INTERVIEW SCRIPT (say this): "Mark the cell, then flood-fill count all islands. O(k*n*m)."
     // =================================================================================
     static List<Integer> islandsBrute(int n, int m, int[][] ops) {
         boolean[][] land = new boolean[n][m];
@@ -57,21 +57,21 @@ public class P430_NumberOfIslandsII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: DSU on cell ids
+    // * APPROACH 2 — OPTIMAL: DSU on cell ids
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each cell is a DSU node r*m + c. Adding a new land cell creates a new island
-    //    (count++). Then for each of its 4 neighbours that is already land, if their roots
-    //    differ I union them and do count--, because two islands merged. I append count
-    //    after each operation. Near O(1) per operation."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each cell is a DSU node r*m + c. Adding a new land cell creates a new island
+    // ?    (count++). Then for each of its 4 neighbours that is already land, if their roots
+    // ?    differ I union them and do count--, because two islands merged. I append count
+    // ?    after each operation. Near O(1) per operation."
     //
-    // DRY RUN
+    // * DRY RUN
     //   (0,0): count 1 -> [1]
     //   (0,1): count 2, neighbour (0,0) different root -> union -> 1 -> [1,1]
     //   (2,2): count 2 -> [1,1,2]
     //   (1,1): count 3, neighbour (0,1) -> union -> 2 ; (2,1),(1,0),(1,2) water -> [1,1,2,2]
     //
-    // COMPLEXITY: Time O(n*m + k α(nm)), Space O(n*m).
+    // * COMPLEXITY: Time O(n*m + k α(nm)), Space O(n*m).
     // =================================================================================
     static List<Integer> islands(int n, int m, int[][] ops) {
         int[] p = new int[n * m];

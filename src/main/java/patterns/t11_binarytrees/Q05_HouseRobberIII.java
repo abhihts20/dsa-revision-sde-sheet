@@ -33,10 +33,10 @@ import java.util.Map;
 public class Q05_HouseRobberIII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "best(n) = max(n.val + best of the 4 grandchildren,
-    //   best(left) + best(right)). Grandchildren are recomputed many times: exponential."
+    // ? INTERVIEW SCRIPT (say this): "best(n) = max(n.val + best of the 4 grandchildren,
+    // ?   best(left) + best(right)). Grandchildren are recomputed many times: exponential."
     // =================================================================================
     static int brute(TreeNode n) {
         if (n == null) return 0;
@@ -47,7 +47,7 @@ public class Q05_HouseRobberIII {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: memoise best(n) by node
+    // * APPROACH 2 — BETTER: memoise best(n) by node
     // =================================================================================
     static int memo(TreeNode n, Map<TreeNode, Integer> dp) {
         if (n == null) return 0;
@@ -62,18 +62,18 @@ public class Q05_HouseRobberIII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: post-order returning {rob, skip}
+    // * APPROACH 3 — OPTIMAL: post-order returning {rob, skip}
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each call returns two numbers: the best for this subtree if I rob this node, and
-    //    if I don't. Robbing forces both children to be skipped; skipping lets each child
-    //    choose its own best. The answer is max of the root's pair. One post-order pass:
-    //    O(n), no map."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each call returns two numbers: the best for this subtree if I rob this node, and
+    // ?    if I don't. Robbing forces both children to be skipped; skipping lets each child
+    // ?    choose its own best. The answer is max of the root's pair. One post-order pass:
+    // ?    O(n), no map."
     //
-    // DRY RUN ([3,2,3,null,3,null,1]): leaves 3 -> (3,0), 1 -> (1,0)
+    // * DRY RUN ([3,2,3,null,3,null,1]): leaves 3 -> (3,0), 1 -> (1,0)
     //   node 2: rob 2+0 = 2, skip 3 -> (2,3) ; node 3: rob 3+0 = 3, skip 1 -> (3,1)
     //   root 3: rob 3 + 3 + 1 = 7, skip max(2,3) + max(3,1) = 6 -> 7
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int optimal(TreeNode root) {
         int[] r = solve(root);

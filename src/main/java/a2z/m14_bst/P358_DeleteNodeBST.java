@@ -34,20 +34,20 @@ public class P358_DeleteNodeBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive, two-children case via inorder successor
+    // * APPROACH 1 — Recursive, two-children case via inorder successor
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I recurse to find the key. Once found: with no left child I return the right child;
-    //    with no right child I return the left child, which covers leaves and single-child
-    //    nodes. With two children, I copy the smallest value of the right subtree, its
-    //    inorder successor, into this node and recursively delete that value from the right
-    //    subtree. The successor has no left child, so that second delete is easy. O(h)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I recurse to find the key. Once found: with no left child I return the right child;
+    // ?    with no right child I return the left child, which covers leaves and single-child
+    // ?    nodes. With two children, I copy the smallest value of the right subtree, its
+    // ?    inorder successor, into this node and recursively delete that value from the right
+    // ?    subtree. The successor has no left child, so that second delete is easy. O(h)."
     //
-    // DRY RUN ([8, 3, 10, 1, 6], key 3)
+    // * DRY RUN ([8, 3, 10, 1, 6], key 3)
     //   3 has two children -> successor = min(right subtree [6]) = 6 -> node becomes 6,
     //   delete 6 from its right subtree -> [8, 6, 10, 1]
     //
-    // COMPLEXITY: Time O(h), Space O(h).
+    // * COMPLEXITY: Time O(h), Space O(h).
     // =================================================================================
     static TreeNode deleteSuccessor(TreeNode root, int key) {
         if (root == null) return null;
@@ -65,22 +65,22 @@ public class P358_DeleteNodeBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative with Striver's relinking helper
+    // * APPROACH 2 — Iterative with Striver's relinking helper
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively, I walk down keeping track of the parent until the target is a child
-    //    of the current node, then replace that child with helper(child). The helper: if one
-    //    side is missing, return the other. If both exist, find the rightmost node of the
-    //    left subtree, which holds the largest value smaller than everything on the right,
-    //    hang the right subtree off it, and return the left subtree. If the root itself is
-    //    the key, I return helper(root). O(h) time, O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively, I walk down keeping track of the parent until the target is a child
+    // ?    of the current node, then replace that child with helper(child). The helper: if one
+    // ?    side is missing, return the other. If both exist, find the rightmost node of the
+    // ?    left subtree, which holds the largest value smaller than everything on the right,
+    // ?    hang the right subtree off it, and return the left subtree. If the root itself is
+    // ?    the key, I return helper(root). O(h) time, O(1) extra space."
     //
-    // DRY RUN ([8, 3, 10, 1, 6], key 3)
+    // * DRY RUN ([8, 3, 10, 1, 6], key 3)
     //   8.left is 3 -> helper(3): both children ; rightmost of left subtree [1] is 1 ;
     //   1.right = [6] ; return [1, null, 6] -> 8.left = 1
     //   -> [8, 1, 10, null, 6]   (also valid)
     //
-    // COMPLEXITY: Time O(h), Space O(1).
+    // * COMPLEXITY: Time O(h), Space O(1).
     // =================================================================================
     static TreeNode deleteNode(TreeNode root, int key) {
         if (root == null) return null;

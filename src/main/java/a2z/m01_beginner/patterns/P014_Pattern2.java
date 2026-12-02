@@ -26,19 +26,19 @@ package a2z.m01_beginner.patterns;
 public class P014_Pattern2 {
 
     // =================================================================================
-    // APPROACH 1 — Nested loops, inner bound = row number
+    // * APPROACH 1 — Nested loops, inner bound = row number
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "There are n rows. Looking at the rows, row 1 has 1 star, row 2 has 2, so row i
-    //    has i stars. The outer loop runs i from 1 to n, and the inner loop runs from 1
-    //    to i. Total stars are n(n+1)/2, so O(n^2) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There are n rows. Looking at the rows, row 1 has 1 star, row 2 has 2, so row i
+    // ?    has i stars. The outer loop runs i from 1 to n, and the inner loop runs from 1
+    // ?    to i. Total stars are n(n+1)/2, so O(n^2) time and O(1) space."
     //
-    // DRY RUN (n = 3)
+    // * DRY RUN (n = 3)
     //   i=1: j=1          -> "*"
     //   i=2: j=1,2        -> "**"
     //   i=3: j=1,2,3      -> "***"
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int i = 1; i <= n; i++) {              // row i
@@ -50,18 +50,18 @@ public class P014_Pattern2 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Incremental row building
+    // * APPROACH 2 — Incremental row building
     // =================================================================================
-    // INTUITION
-    //   Row i = row (i-1) + one more star. Keep a StringBuilder and append one '*' per
-    //   row instead of rebuilding from scratch.
+    // ? INTUITION
+    // ?   Row i = row (i-1) + one more star. Keep a StringBuilder and append one '*' per
+    // ?   row instead of rebuilding from scratch.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Each row is just the previous row with one extra star, so I keep a growing
-    //    StringBuilder: append a star, emit the row. Building costs O(n) total; printing
-    //    is still O(n^2) because that's the output size."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each row is just the previous row with one extra star, so I keep a growing
+    // ?    StringBuilder: append a star, emit the row. Building costs O(n) total; printing
+    // ?    is still O(n^2) because that's the output size."
     //
-    // COMPLEXITY: Time O(n^2) (output), Space O(n) row + buffered output.
+    // * COMPLEXITY: Time O(n^2) (output), Space O(n) row + buffered output.
     // =================================================================================
     static void printIncremental(int n) {
         StringBuilder row = new StringBuilder();

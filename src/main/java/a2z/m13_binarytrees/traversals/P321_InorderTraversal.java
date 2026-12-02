@@ -46,21 +46,21 @@ public class P321_InorderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive
+    // * APPROACH 1 — Recursive
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Inorder means: traverse the left subtree, visit the node, traverse the right
-    //    subtree. The base case is a null node. Each node is visited once: O(n) time, and
-    //    the recursion depth is the tree height h."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Inorder means: traverse the left subtree, visit the node, traverse the right
+    // ?    subtree. The base case is a null node. Each node is visited once: O(n) time, and
+    // ?    the recursion depth is the tree height h."
     //
-    // DRY RUN (tree above)
+    // * DRY RUN (tree above)
     //   in(1) -> in(2) -> in(4): left null, visit 4, right null
     //                     visit 2
     //                     in(5): visit 5
     //            visit 1
     //            in(3): visit 3                    -> [4, 2, 5, 1, 3]
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> inorderRecursive(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -76,21 +76,21 @@ public class P321_InorderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative with an explicit stack
+    // * APPROACH 2 — Iterative with an explicit stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively, I keep going left and push every node on the way, since those nodes
-    //    must wait until their left subtree is done. When I can't go left any more, I pop a
-    //    node, visit it, and move to its right child, then repeat the 'go left' step from
-    //    there. I stop when the current pointer is null and the stack is empty. O(n) time,
-    //    O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively, I keep going left and push every node on the way, since those nodes
+    // ?    must wait until their left subtree is done. When I can't go left any more, I pop a
+    // ?    node, visit it, and move to its right child, then repeat the 'go left' step from
+    // ?    there. I stop when the current pointer is null and the stack is empty. O(n) time,
+    // ?    O(h) space."
     //
-    // DRY RUN
+    // * DRY RUN
     //   push 1, 2, 4 -> pop 4 (visit), right null
     //   pop 2 (visit) -> go to 5: push 5 -> pop 5 (visit)
     //   pop 1 (visit) -> go to 3: push 3 -> pop 3 (visit)      -> [4, 2, 5, 1, 3]
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> inorderIterative(TreeNode root) {
         List<Integer> res = new ArrayList<>();

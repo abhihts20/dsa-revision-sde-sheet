@@ -33,13 +33,13 @@ public class P322_PreorderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive
+    // * APPROACH 1 — Recursive
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Visit the node first, then recurse on the left subtree, then the right. O(n) time,
-    //    O(h) recursion space."
-    // DRY RUN: visit 1 -> visit 2 -> visit 4 -> visit 5 -> visit 3   -> [1, 2, 4, 5, 3]
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Visit the node first, then recurse on the left subtree, then the right. O(n) time,
+    // ?    O(h) recursion space."
+    // * DRY RUN: visit 1 -> visit 2 -> visit 4 -> visit 5 -> visit 3   -> [1, 2, 4, 5, 3]
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> preorderRecursive(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -55,20 +55,20 @@ public class P322_PreorderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative with a stack (push right before left)
+    // * APPROACH 2 — Iterative with a stack (push right before left)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I push the root. While the stack isn't empty, I pop a node and visit it, then push
-    //    its right child and then its left child. Because the stack is last-in first-out,
-    //    the left child is processed before the right one, matching root-left-right. O(n)
-    //    time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push the root. While the stack isn't empty, I pop a node and visit it, then push
+    // ?    its right child and then its left child. Because the stack is last-in first-out,
+    // ?    the left child is processed before the right one, matching root-left-right. O(n)
+    // ?    time, O(h) space."
     //
-    // DRY RUN
+    // * DRY RUN
     //   stack [1] -> pop 1 visit, push 3, 2 -> [3, 2]
     //   pop 2 visit, push 5, 4 -> [3, 5, 4]
     //   pop 4, pop 5, pop 3                    -> [1, 2, 4, 5, 3]
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> preorderIterative(TreeNode root) {
         List<Integer> res = new ArrayList<>();

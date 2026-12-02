@@ -26,7 +26,7 @@ import java.util.Set;
 public class P482_WordBreak {
 
     // =================================================================================
-    // APPROACH 1 — Plain recursion
+    // * APPROACH 1 — Plain recursion
     // =================================================================================
     static boolean recursion(String s, List<String> dict) {
         return rec(0, s, new HashSet<>(dict));
@@ -40,14 +40,14 @@ public class P482_WordBreak {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: bottom-up dp with max word length pruning
+    // * APPROACH 2 — OPTIMAL: bottom-up dp with max word length pruning
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[i] is true if the first i characters can be split. For each i, I look back at
-    //    most maxLen characters: if dp[j] is true and s[j..i) is a word, dp[i] = true.
-    //    O(n * maxLen * maxLen) with substring cost."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[i] is true if the first i characters can be split. For each i, I look back at
+    // ?    most maxLen characters: if dp[j] is true and s[j..i) is a word, dp[i] = true.
+    // ?    O(n * maxLen * maxLen) with substring cost."
     //
-    // DRY RUN: dp[0]=T ; dp[5] ("apple") T ; dp[8] ("pen") T ; dp[13] ("apple") T -> true
+    // * DRY RUN: dp[0]=T ; dp[5] ("apple") T ; dp[8] ("pen") T ; dp[13] ("apple") T -> true
     // =================================================================================
     static boolean optimal(String s, List<String> dict) {
         Set<String> set = new HashSet<>(dict);

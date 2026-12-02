@@ -37,22 +37,22 @@ public class P334_BoundaryTraversal {
     }
 
     // =================================================================================
-    // APPROACH — three passes: left boundary, leaves, reversed right boundary
+    // * APPROACH — three passes: left boundary, leaves, reversed right boundary
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I add the root if it's not a leaf. Then I walk the left boundary starting from the
-    //    root's left child, preferring left children and falling back to right ones, and
-    //    add each node that isn't a leaf. Then I add all leaves left to right with a DFS.
-    //    Finally I walk the right boundary from the root's right child, preferring right
-    //    children, collect non-leaves, and add them in reverse to go bottom-up. O(n) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I add the root if it's not a leaf. Then I walk the left boundary starting from the
+    // ?    root's left child, preferring left children and falling back to right ones, and
+    // ?    add each node that isn't a leaf. Then I add all leaves left to right with a DFS.
+    // ?    Finally I walk the right boundary from the root's right child, preferring right
+    // ?    children, collect non-leaves, and add them in reverse to go bottom-up. O(n) time."
     //
-    // DRY RUN ([1, 2, 3, 4, 5, 6, 7])
+    // * DRY RUN ([1, 2, 3, 4, 5, 6, 7])
     //   root: [1]
     //   left boundary: 2 (non-leaf), 4 is a leaf -> stop     -> [1, 2]
     //   leaves: 4, 5, 6, 7                                   -> [1, 2, 4, 5, 6, 7]
     //   right boundary: 3 (non-leaf), 7 leaf -> [3] reversed -> [1, 2, 4, 5, 6, 7, 3]
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> boundary(TreeNode root) {
         List<Integer> res = new ArrayList<>();

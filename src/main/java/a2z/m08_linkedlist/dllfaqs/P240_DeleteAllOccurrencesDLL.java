@@ -32,12 +32,12 @@ public class P240_DeleteAllOccurrencesDLL {
     }
 
     // =================================================================================
-    // APPROACH 1 — Build a fresh list of non-matching values
+    // * APPROACH 1 — Build a fresh list of non-matching values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The simplest approach creates a new DLL containing only nodes whose value isn't
-    //    the target. O(n) time but O(n) extra space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The simplest approach creates a new DLL containing only nodes whose value isn't
+    // ?    the target. O(n) time but O(n) extra space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static Node deleteAllCopy(Node head, int target) {
         Node newHead = null, tail = null;
@@ -52,20 +52,20 @@ public class P240_DeleteAllOccurrencesDLL {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: unlink matches in place
+    // * APPROACH 2 — OPTIMAL: unlink matches in place
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk with temp. When temp matches, I first save nextNode = temp.next. If temp
-    //    is the head, the head moves to nextNode. Then I link temp.prev and nextNode to
-    //    each other, guarding against nulls at either end, and clear temp's own pointers.
-    //    I continue from nextNode. Each deletion is O(1) because the node knows both
-    //    neighbours, so the whole pass is O(n) with O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk with temp. When temp matches, I first save nextNode = temp.next. If temp
+    // ?    is the head, the head moves to nextNode. Then I link temp.prev and nextNode to
+    // ?    each other, guarding against nulls at either end, and clear temp's own pointers.
+    // ?    I continue from nextNode. Each deletion is O(1) because the node knows both
+    // ?    neighbours, so the whole pass is O(n) with O(1) extra space."
     //
-    // DRY RUN (2 <-> 2 <-> 10 <-> 8 <-> 2, target 2)
+    // * DRY RUN (2 <-> 2 <-> 10 <-> 8 <-> 2, target 2)
     //   2 (head) -> head = 2' ; 2' (head) -> head = 10 ; 10 keep ; 8 keep ;
     //   2 (tail) -> 8.next = null      -> 10 <-> 8
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node deleteAll(Node head, int target) {
         Node temp = head;

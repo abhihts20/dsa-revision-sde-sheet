@@ -38,12 +38,12 @@ import java.util.Deque;
 public class P311_TrappingRainwater {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: for each bar, find the tallest walls on both sides
+    // * APPROACH 1 — BRUTE: for each bar, find the tallest walls on both sides
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each index, I scan left for the maximum height and right for the maximum
-    //    height, and add min(leftMax, rightMax) - height[i]. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each index, I scan left for the maximum height and right for the maximum
+    // ?    height, and add min(leftMax, rightMax) - height[i]. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int trapBrute(int[] h) {
         int water = 0;
@@ -57,19 +57,19 @@ public class P311_TrappingRainwater {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: precompute prefix-max and suffix-max arrays
+    // * APPROACH 2 — BETTER: precompute prefix-max and suffix-max arrays
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The repeated scans compute the same maxima. I precompute leftMax[i] for every
-    //    index going left to right and rightMax[i] going right to left. Then each bar's
-    //    water is min(leftMax[i], rightMax[i]) - h[i]. Three linear passes, O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The repeated scans compute the same maxima. I precompute leftMax[i] for every
+    // ?    index going left to right and rightMax[i] going right to left. Then each bar's
+    // ?    water is min(leftMax[i], rightMax[i]) - h[i]. Three linear passes, O(n) space."
     //
-    // DRY RUN ([4, 2, 0, 3, 2, 5])
+    // * DRY RUN ([4, 2, 0, 3, 2, 5])
     //   leftMax  = [4, 4, 4, 4, 4, 5]
     //   rightMax = [5, 5, 5, 5, 5, 5]
     //   water    = [0, 2, 4, 1, 2, 0] -> 9
     //
-    // COMPLEXITY: Time O(3n), Space O(2n).
+    // * COMPLEXITY: Time O(3n), Space O(2n).
     // =================================================================================
     static int trapPrefix(int[] h) {
         int n = h.length;
@@ -85,14 +85,14 @@ public class P311_TrappingRainwater {
     }
 
     // =================================================================================
-    // APPROACH 3 — Monotonic stack (fill water layer by layer)
+    // * APPROACH 3 — Monotonic stack (fill water layer by layer)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a stack of indices with decreasing heights. When a taller bar arrives, it
-    //    forms a basin with the bar under the popped one: the popped bar is the floor, the
-    //    new stack top is the left wall, and the current bar is the right wall. Water
-    //    added = (min(left, right) - floor) * width. This fills horizontal layers. O(n)."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a stack of indices with decreasing heights. When a taller bar arrives, it
+    // ?    forms a basin with the bar under the popped one: the popped bar is the floor, the
+    // ?    new stack top is the left wall, and the current bar is the right wall. Water
+    // ?    added = (min(left, right) - floor) * width. This fills horizontal layers. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int trapStack(int[] h) {
         Deque<Integer> st = new ArrayDeque<>();
@@ -112,16 +112,16 @@ public class P311_TrappingRainwater {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: two pointers
+    // * APPROACH 4 — OPTIMAL: two pointers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep pointers at both ends with running leftMax and rightMax. If leftMax is
-    //    smaller than rightMax, the water at the left pointer is decided by leftMax: some
-    //    wall on the right is at least as tall, so the right side won't be the limit. So I
-    //    add leftMax - h[l] and move l right. Otherwise I do the mirror on the right side.
-    //    Each step settles one bar: O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep pointers at both ends with running leftMax and rightMax. If leftMax is
+    // ?    smaller than rightMax, the water at the left pointer is decided by leftMax: some
+    // ?    wall on the right is at least as tall, so the right side won't be the limit. So I
+    // ?    add leftMax - h[l] and move l right. Otherwise I do the mirror on the right side.
+    // ?    Each step settles one bar: O(n) time, O(1) space."
     //
-    // DRY RUN ([4, 2, 0, 3, 2, 5])
+    // * DRY RUN ([4, 2, 0, 3, 2, 5])
     //   l r | lMax rMax | move  | water added
     //   0 5 |  4    5   | left  | 4-4 = 0
     //   1 5 |  4    5   | left  | 4-2 = 2
@@ -130,7 +130,7 @@ public class P311_TrappingRainwater {
     //   4 5 |  4    5   | left  | 4-2 = 2
     //   l == r stop -> total 9
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int trap(int[] h) {
         int l = 0, r = h.length - 1, lMax = 0, rMax = 0, water = 0;

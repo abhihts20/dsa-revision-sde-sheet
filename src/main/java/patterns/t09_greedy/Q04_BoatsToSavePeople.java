@@ -29,7 +29,7 @@ import java.util.Arrays;
 public class Q04_BoatsToSavePeople {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: heaviest first, find the heaviest partner that fits
+    // * APPROACH 1 — BRUTE: heaviest first, find the heaviest partner that fits
     // =================================================================================
     static int brute(int[] people, int limit) {
         int[] p = people.clone();
@@ -47,18 +47,18 @@ public class Q04_BoatsToSavePeople {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two pointers
+    // * APPROACH 2 — OPTIMAL: two pointers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort. r = heaviest, l = lightest. Every iteration uses one boat for r; if p[l] +
-    //    p[r] <= limit, l rides along (l++). Then r--. Pairing the heaviest with the
-    //    lightest is safe: if anyone fits with the heaviest, the lightest does, and using
-    //    the lightest keeps heavier people for... nothing better, since only 2 fit per boat.
-    //    O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort. r = heaviest, l = lightest. Every iteration uses one boat for r; if p[l] +
+    // ?    p[r] <= limit, l rides along (l++). Then r--. Pairing the heaviest with the
+    // ?    lightest is safe: if anyone fits with the heaviest, the lightest does, and using
+    // ?    the lightest keeps heavier people for... nothing better, since only 2 fit per boat.
+    // ?    O(n log n)."
     //
-    // DRY RUN (sorted [1,2,2,3], limit 3): r=3: 1+3 > 3 -> alone (1) ; r=2: 1+2 <= 3 -> pair (2) ;
+    // * DRY RUN (sorted [1,2,2,3], limit 3): r=3: 1+3 > 3 -> alone (1) ; r=2: 1+2 <= 3 -> pair (2) ;
     //   r=2 (idx1) alone (3) -> 3
-    // COMPLEXITY: Time O(n log n), Space O(1).
+    // * COMPLEXITY: Time O(n log n), Space O(1).
     // =================================================================================
     static int optimal(int[] people, int limit) {
         int[] p = people.clone();
@@ -73,7 +73,7 @@ public class Q04_BoatsToSavePeople {
     }
 
     // =================================================================================
-    // APPROACH 3 — Counting sort (weights bounded by limit)
+    // * APPROACH 3 — Counting sort (weights bounded by limit)
     // =================================================================================
     static int counting(int[] people, int limit) {
         int[] cnt = new int[limit + 1];

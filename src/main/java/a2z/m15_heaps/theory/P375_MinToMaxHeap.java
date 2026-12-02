@@ -24,12 +24,12 @@ import java.util.Arrays;
 public class P375_MinToMaxHeap {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort descending
+    // * APPROACH 1 — BRUTE: sort descending
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A descending array satisfies 'parent >= children' because parents come earlier, so
-    //    sorting descending is a valid answer in O(n log n)."
-    // COMPLEXITY: Time O(n log n), Space O(1) (in place sort + reverse).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A descending array satisfies 'parent >= children' because parents come earlier, so
+    // ?    sorting descending is a valid answer in O(n log n)."
+    // * COMPLEXITY: Time O(n log n), Space O(1) (in place sort + reverse).
     // =================================================================================
     static void convertBySort(int[] a) {
         Arrays.sort(a);
@@ -37,18 +37,18 @@ public class P375_MinToMaxHeap {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: bottom-up max-heapify
+    // * APPROACH 2 — OPTIMAL: bottom-up max-heapify
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I ignore the min-heap order and run Floyd's build-heap with max comparisons: for
-    //    each internal node from n/2 - 1 down to 0, sift it down toward the larger child.
-    //    O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I ignore the min-heap order and run Floyd's build-heap with max comparisons: for
+    // ?    each internal node from n/2 - 1 down to 0, sift it down toward the larger child.
+    // ?    O(n) time, O(1) space."
     //
-    // DRY RUN ([1, 3, 2, 7])
+    // * DRY RUN ([1, 3, 2, 7])
     //   i=1 (3): child 7 larger -> swap -> [1, 7, 2, 3]
     //   i=0 (1): children 7, 2 -> swap with 7 -> [7, 1, 2, 3] ; index 1: child 3 > 1 -> [7, 3, 2, 1]
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void convert(int[] a) {
         int n = a.length;

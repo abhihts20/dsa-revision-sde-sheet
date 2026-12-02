@@ -26,7 +26,7 @@ import java.util.Deque;
 public class P499_MinBracketReversals {
 
     // =================================================================================
-    // APPROACH 1 — Stack to cancel pairs
+    // * APPROACH 1 — Stack to cancel pairs
     // =================================================================================
     static int stack(String s) {
         if (s.length() % 2 == 1) return -1;
@@ -41,13 +41,13 @@ public class P499_MinBracketReversals {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: counters
+    // * APPROACH 2 — OPTIMAL: counters
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "open = unmatched '(' so far; close = unmatched ')'. On '(' open++. On ')', if
-    //    open > 0, match it (open--), else close++. Answer ceil(open/2) + ceil(close/2). O(1)
-    //    space."
-    // DRY RUN ("))(("): close 2, open 2 -> 1 + 1 = 2
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "open = unmatched '(' so far; close = unmatched ')'. On '(' open++. On ')', if
+    // ?    open > 0, match it (open--), else close++. Answer ceil(open/2) + ceil(close/2). O(1)
+    // ?    space."
+    // * DRY RUN ("))(("): close 2, open 2 -> 1 + 1 = 2
     // =================================================================================
     static int optimal(String s) {
         if (s.length() % 2 == 1) return -1;

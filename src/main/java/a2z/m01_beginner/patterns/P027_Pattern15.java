@@ -18,15 +18,15 @@ package a2z.m01_beginner.patterns;
 public class P027_Pattern15 {
 
     // =================================================================================
-    // APPROACH 1 — Nested loops
+    // * APPROACH 1 — Nested loops
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "This combines Pattern 5's shrinking shape with letters. Row i (0-based) prints
-    //    n - i letters starting from 'A', so the char loop goes from 'A' while it's less
-    //    than 'A' + (n - i). O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "This combines Pattern 5's shrinking shape with letters. Row i (0-based) prints
+    // ?    n - i letters starting from 'A', so the char loop goes from 'A' while it's less
+    // ?    than 'A' + (n - i). O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 3): i=0 -> ABC ; i=1 -> AB ; i=2 -> A
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 3): i=0 -> ABC ; i=1 -> AB ; i=2 -> A
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int i = 0; i < n; i++) {
@@ -38,12 +38,12 @@ public class P027_Pattern15 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Build the full row once, print shrinking prefixes
+    // * APPROACH 2 — Build the full row once, print shrinking prefixes
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every row is a prefix of the first row, so I build 'AB...' once and print its
-    //    prefixes of length n, n-1, down to 1."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every row is a prefix of the first row, so I build 'AB...' once and print its
+    // ?    prefixes of length n, n-1, down to 1."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printPrefixes(int n) {
         StringBuilder full = new StringBuilder();

@@ -30,7 +30,7 @@ import java.util.Set;
  */
 public class Q02_ReplaceWords {
 
-    // APPROACH 1 — brute
+    // * APPROACH 1 — brute
     static String brute(List<String> roots, String sentence) {
         StringBuilder sb = new StringBuilder();
         for (String w : sentence.split(" ")) {
@@ -42,7 +42,7 @@ public class Q02_ReplaceWords {
         return sb.toString();
     }
 
-    // APPROACH 2 — HashSet, shortest prefix first
+    // * APPROACH 2 — HashSet, shortest prefix first
     static String hashSet(List<String> roots, String sentence) {
         Set<String> set = new HashSet<>(roots);
         StringBuilder sb = new StringBuilder();
@@ -56,15 +56,15 @@ public class Q02_ReplaceWords {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: trie
+    // * APPROACH 3 — OPTIMAL: trie
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Insert all roots. For each word, walk the trie character by character: the
-    //    first node with end = true gives the shortest root, so append that prefix. If the
-    //    path breaks first, keep the word. Each character is processed once:
-    //    O(total characters)."
-    // DRY RUN ("cattle"): c -> a -> t (end) -> "cat"
-    // COMPLEXITY: Time O(sum of lengths), Space O(roots chars * 26).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Insert all roots. For each word, walk the trie character by character: the
+    // ?    first node with end = true gives the shortest root, so append that prefix. If the
+    // ?    path breaks first, keep the word. Each character is processed once:
+    // ?    O(total characters)."
+    // * DRY RUN ("cattle"): c -> a -> t (end) -> "cat"
+    // * COMPLEXITY: Time O(sum of lengths), Space O(roots chars * 26).
     // =================================================================================
     static String optimal(List<String> roots, String sentence) {
         PatternGuide.Node root = new PatternGuide.Node();

@@ -29,7 +29,7 @@ import java.util.Arrays;
 public class Q03_RemoveDuplicatesII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: delete extra copies by shifting
+    // * APPROACH 1 — BRUTE: delete extra copies by shifting
     // =================================================================================
     static int brute(int[] a) {
         int n = a.length, i = 2;
@@ -43,7 +43,7 @@ public class Q03_RemoveDuplicatesII {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: copy at most two per run into a buffer
+    // * APPROACH 2 — BETTER: copy at most two per run into a buffer
     // =================================================================================
     static int better(int[] a) {
         int[] buf = new int[a.length];
@@ -59,21 +59,21 @@ public class Q03_RemoveDuplicatesII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: compare with the element two places back in the OUTPUT
+    // * APPROACH 3 — OPTIMAL: compare with the element two places back in the OUTPUT
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "write marks the end of the kept prefix. For each element, if fewer than 2 are
-    //    kept, or it differs from a[write-2], keeping it can't create a third copy, because
-    //    the array is sorted, so all copies are adjacent in the output. Copy it to a[write++].
-    //    O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "write marks the end of the kept prefix. For each element, if fewer than 2 are
+    // ?    kept, or it differs from a[write-2], keeping it can't create a third copy, because
+    // ?    the array is sorted, so all copies are adjacent in the output. Copy it to a[write++].
+    // ?    O(n), O(1)."
     //
-    // DRY RUN [1,1,1,2,2,3]
+    // * DRY RUN [1,1,1,2,2,3]
     //   1 (w<2) keep -> w1 ; 1 (w<2) keep -> w2 ; 1 == a[0] skip ; 2 != a[0] keep -> w3 ;
     //   2 != a[1]=1 keep -> w4 ; 3 != a[2]=2 keep -> w5   => [1,1,2,2,3], k = 5
     //
     // WHY COMPARE WITH a[write-2] AND NOT a[read-2]? The input positions may already be
     //   overwritten; the output prefix is what matters.
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] a) {
         int write = 0;

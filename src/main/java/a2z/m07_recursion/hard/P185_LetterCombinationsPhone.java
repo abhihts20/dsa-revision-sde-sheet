@@ -34,20 +34,20 @@ public class P185_LetterCombinationsPhone {
     private static final String[] KEYS = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
 
     // =================================================================================
-    // APPROACH 1 — Backtracking, one recursion level per digit
+    // * APPROACH 1 — Backtracking, one recursion level per digit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Level i of the recursion handles digit i. I loop over that digit's letters,
-    //    append one, recurse to the next digit, then remove it. When I've placed a letter
-    //    for every digit, I record the string. The recursion tree has one leaf per answer,
-    //    so the time is O(4^n * n) including building each string."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Level i of the recursion handles digit i. I loop over that digit's letters,
+    // ?    append one, recurse to the next digit, then remove it. When I've placed a letter
+    // ?    for every digit, I record the string. The recursion tree has one leaf per answer,
+    // ?    so the time is O(4^n * n) including building each string."
     //
-    // DRY RUN ("27")
+    // * DRY RUN ("27")
     //   level 0 ('2' -> abc): 'a' -> level 1 ('7' -> pqrs): ap aq ar as
     //                         'b' -> bp bq br bs
     //                         'c' -> cp cq cr cs
     //
-    // COMPLEXITY: Time O(4^n * n), Space O(n) recursion (+ output).
+    // * COMPLEXITY: Time O(4^n * n), Space O(n) recursion (+ output).
     // =================================================================================
     static List<String> letterCombinations(String digits) {
         List<String> res = new ArrayList<>();
@@ -69,15 +69,15 @@ public class P185_LetterCombinationsPhone {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative build-up
+    // * APPROACH 2 — Iterative build-up
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively, I start with a list containing the empty string. For each digit, I
-    //    replace the list with every existing string extended by each of that digit's
-    //    letters. After all digits, the list holds all combinations."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively, I start with a list containing the empty string. For each digit, I
+    // ?    replace the list with every existing string extended by each of that digit's
+    // ?    letters. After all digits, the list holds all combinations."
     //
-    // DRY RUN ("27"): [""] -> [a,b,c] -> [ap,aq,ar,as,bp,...,cs]
-    // COMPLEXITY: Time O(4^n * n), Space O(4^n).
+    // * DRY RUN ("27"): [""] -> [a,b,c] -> [ap,aq,ar,as,bp,...,cs]
+    // * COMPLEXITY: Time O(4^n * n), Space O(4^n).
     // =================================================================================
     static List<String> letterCombinationsIterative(String digits) {
         List<String> res = new ArrayList<>();

@@ -29,14 +29,14 @@ public class P294_QueueUsingLinkedList {
     }
 
     // =================================================================================
-    // APPROACH — head = front, tail = rear
+    // * APPROACH — head = front, tail = rear
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "push creates a node and links it after the tail, or makes it both head and tail if
-    //    the queue is empty. pop takes the head's value and advances head; if head becomes
-    //    null, I also reset tail to null. peek reads head.val. All O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "push creates a node and links it after the tail, or makes it both head and tail if
+    // ?    the queue is empty. pop takes the head's value and advances head; if head becomes
+    // ?    null, I also reset tail to null. peek reads head.val. All O(1)."
     //
-    // DRY RUN: push 4 -> head=tail=4 ; push 6 -> 4 -> 6, tail=6 ; peek 4 ; pop 4 -> head=6
+    // * DRY RUN: push 4 -> head=tail=4 ; push 6 -> 4 -> 6, tail=6 ; peek 4 ; pop 4 -> head=6
     // =================================================================================
     static class LinkedQueue {
         private Node head, tail;

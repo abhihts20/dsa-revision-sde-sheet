@@ -27,16 +27,16 @@ package a2z.m13_binarytrees.construction;
 public class P346_UniqueBTRequirements {
 
     // =================================================================================
-    // APPROACH — one of them must be inorder, and they must differ
+    // * APPROACH — one of them must be inorder, and they must differ
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Pre or postorder gives the root, and inorder separates left from right. So the
-    //    pair works exactly when one traversal is inorder (code 2) and the other is a
-    //    different traversal. Preorder with postorder fails, because a node with a single
-    //    child produces the same traversals whether that child is on the left or right."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Pre or postorder gives the root, and inorder separates left from right. So the
+    // ?    pair works exactly when one traversal is inorder (code 2) and the other is a
+    // ?    different traversal. Preorder with postorder fails, because a node with a single
+    // ?    child produces the same traversals whether that child is on the left or right."
     //
-    // DRY RUN: (1,3) -> no inorder -> false ; (1,2) -> true ; (2,2) -> same type -> false
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN: (1,3) -> no inorder -> false ; (1,2) -> true ; (2,2) -> same type -> false
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static boolean isUnique(int a, int b) {
         return a != b && (a == 2 || b == 2);

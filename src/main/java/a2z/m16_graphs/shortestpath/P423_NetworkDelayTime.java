@@ -27,9 +27,9 @@ import java.util.PriorityQueue;
 public class P423_NetworkDelayTime {
 
     // =================================================================================
-    // APPROACH 1 — Bellman-Ford
+    // * APPROACH 1 — Bellman-Ford
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Relax every edge n - 1 times, then take the max. O(n * E)."
+    // ? INTERVIEW SCRIPT (say this): "Relax every edge n - 1 times, then take the max. O(n * E)."
     // =================================================================================
     static int delayBellman(int[][] times, int n, int k) {
         long[] dist = new long[n + 1];
@@ -47,14 +47,14 @@ public class P423_NetworkDelayTime {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Dijkstra
+    // * APPROACH 2 — OPTIMAL: Dijkstra
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Heap Dijkstra from k. When it's done, any INF means unreachable, so return -1;
-    //    otherwise the max distance is when the last node hears the signal."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Heap Dijkstra from k. When it's done, any INF means unreachable, so return -1;
+    // ?    otherwise the max distance is when the last node hears the signal."
     //
-    // DRY RUN: from 2: dist1=1, dist3=1 ; pop 1 ; pop 3: dist4=2 ; max(0,1,1,2) = 2
-    // COMPLEXITY: Time O((V + E) log V), Space O(V + E).
+    // * DRY RUN: from 2: dist1=1, dist3=1 ; pop 1 ; pop 3: dist4=2 ; max(0,1,1,2) = 2
+    // * COMPLEXITY: Time O((V + E) log V), Space O(V + E).
     // =================================================================================
     static int delayDijkstra(int[][] times, int n, int k) {
         List<List<int[]>> adj = new ArrayList<>();

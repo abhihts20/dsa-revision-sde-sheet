@@ -31,7 +31,7 @@ package patterns.t07_linkedlist;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — DUMMY HEAD
+    // * PATTERN 1 — DUMMY HEAD
     // =================================================================================
     // A dummy node before the head means "delete the head" is no longer a special case:
     // every real node has a predecessor. Return dummy.next at the end.
@@ -48,7 +48,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 2 — FAST & SLOW
+    // * PATTERN 2 — FAST & SLOW
     // =================================================================================
     // slow moves 1, fast moves 2. When fast reaches the end, slow is at the middle.
     // Variant: start fast k steps ahead, so when fast ends, slow is k from the end.
@@ -63,7 +63,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 3 — IN-PLACE REVERSAL (three pointers)
+    // * PATTERN 3 — IN-PLACE REVERSAL (three pointers)
     // =================================================================================
     // prev = null, cur = head ; loop: next = cur.next ; cur.next = prev ; prev = cur ;
     // cur = next. O(n), O(1).
@@ -80,7 +80,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 5 — MERGE TWO SORTED LISTS (dummy + tail pointer)
+    // * PATTERN 5 — MERGE TWO SORTED LISTS (dummy + tail pointer)
     // =================================================================================
     static ListNode merge(ListNode a, ListNode b) {
         ListNode dummy = new ListNode(0), tail = dummy;

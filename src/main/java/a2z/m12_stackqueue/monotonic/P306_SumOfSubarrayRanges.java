@@ -32,13 +32,13 @@ import java.util.Deque;
 public class P306_SumOfSubarrayRanges {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: running max and min per start
+    // * APPROACH 1 — BRUTE: running max and min per start
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start, I extend right tracking the running max and min and add max - min
-    //    for each subarray. O(n^2), which is fine for n <= 1000 and is the expected
-    //    baseline."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start, I extend right tracking the running max and min and add max - min
+    // ?    for each subarray. O(n^2), which is fine for n <= 1000 and is the expected
+    // ?    baseline."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static long rangesBrute(int[] nums) {
         long total = 0;
@@ -54,23 +54,23 @@ public class P306_SumOfSubarrayRanges {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: contribution technique for maxima and minima
+    // * APPROACH 2 — OPTIMAL: contribution technique for maxima and minima
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The sum of ranges equals the sum of all subarray maxima minus the sum of all
-    //    subarray minima. For the minima, each element contributes value times the number
-    //    of subarrays where it's the minimum, from the previous-smaller and
-    //    next-smaller-or-equal boundaries. For the maxima, the same with
-    //    previous-greater and next-greater-or-equal. Four monotonic-stack passes, each
-    //    O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The sum of ranges equals the sum of all subarray maxima minus the sum of all
+    // ?    subarray minima. For the minima, each element contributes value times the number
+    // ?    of subarrays where it's the minimum, from the previous-smaller and
+    // ?    next-smaller-or-equal boundaries. For the maxima, the same with
+    // ?    previous-greater and next-greater-or-equal. Four monotonic-stack passes, each
+    // ?    O(n)."
     //
-    // DRY RUN ([1, 3, 3])
+    // * DRY RUN ([1, 3, 3])
     //   subarrays: [1] [3] [3] [1,3] [3,3] [1,3,3]
     //   maxima   :  1   3   3   3     3     3     -> sum 16
     //   minima   :  1   3   3   1     3     1     -> sum 12
     //   16 - 12 = 4
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static long subArrayRanges(int[] nums) {
         return sumOf(nums, true) - sumOf(nums, false);

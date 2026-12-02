@@ -29,7 +29,7 @@ import java.util.Map;
 public class P493_TrieAdvanced {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: HashMap<word, count>
+    // * APPROACH 1 — BRUTE: HashMap<word, count>
     // =================================================================================
     static class MapTrie {
         private final Map<String, Integer> cnt = new HashMap<>();
@@ -48,15 +48,15 @@ public class P493_TrieAdvanced {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Trie with prefix/end counters
+    // * APPROACH 2 — OPTIMAL: Trie with prefix/end counters
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each node stores cntPrefix and cntEnd. insert: walk/create, cntPrefix++ on every
-    //    node visited, cntEnd++ at the end. countEq: walk, return cntEnd (or 0 if the path
-    //    breaks). countPrefix: walk, return cntPrefix. erase: walk and decrement cntPrefix
-    //    on each node and cntEnd at the end. O(L) each."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each node stores cntPrefix and cntEnd. insert: walk/create, cntPrefix++ on every
+    // ?    node visited, cntEnd++ at the end. countEq: walk, return cntEnd (or 0 if the path
+    // ?    breaks). countPrefix: walk, return cntPrefix. erase: walk and decrement cntPrefix
+    // ?    on each node and cntEnd at the end. O(L) each."
     //
-    // DRY RUN: insert ab x2, abc -> node 'a' prefix 3 ; node 'b' prefix 3, end 2 ; node 'c'
+    // * DRY RUN: insert ab x2, abc -> node 'a' prefix 3 ; node 'b' prefix 3, end 2 ; node 'c'
     //   prefix 1, end 1 ; countEq(ab) = 2 ; countPrefix(ab) = 3 ; erase(ab) -> b.end = 1
     // =================================================================================
     static class Trie {

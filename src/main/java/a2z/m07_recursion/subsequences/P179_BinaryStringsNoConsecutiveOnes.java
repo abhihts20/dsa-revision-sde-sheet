@@ -32,15 +32,15 @@ import java.util.List;
 public class P179_BinaryStringsNoConsecutiveOnes {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every bitmask, keep those without "11"
+    // * APPROACH 1 — BRUTE: every bitmask, keep those without "11"
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "There are 2^n binary strings. For each mask from 0 to 2^n - 1, written as an
-    //    n-bit string, a number has adjacent ones iff (mask & (mask >> 1)) != 0. Counting
-    //    up gives lexicographic order. O(2^n * n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There are 2^n binary strings. For each mask from 0 to 2^n - 1, written as an
+    // ?    n-bit string, a number has adjacent ones iff (mask & (mask >> 1)) != 0. Counting
+    // ?    up gives lexicographic order. O(2^n * n)."
     //
-    // DRY RUN (n=2): 00 ✓, 01 ✓, 10 ✓, 11 ✗ (11 & 01 != 0)
-    // COMPLEXITY: Time O(2^n * n), Space O(n).
+    // * DRY RUN (n=2): 00 ✓, 01 ✓, 10 ✓, 11 ✗ (11 & 01 != 0)
+    // * COMPLEXITY: Time O(2^n * n), Space O(n).
     // =================================================================================
     static List<String> generateBrute(int n) {
         List<String> res = new ArrayList<>();
@@ -54,15 +54,15 @@ public class P179_BinaryStringsNoConsecutiveOnes {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: backtracking that never creates "11"
+    // * APPROACH 2 — OPTIMAL: backtracking that never creates "11"
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I build the string left to right. At each position I can always place '0'. I can
-    //    place '1' only if the previous character isn't '1'. Trying '0' first gives
-    //    lexicographic order. Since invalid prefixes are never created, the work is
-    //    proportional to the number of answers, which grows like Fibonacci."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I build the string left to right. At each position I can always place '0'. I can
+    // ?    place '1' only if the previous character isn't '1'. Trying '0' first gives
+    // ?    lexicographic order. Since invalid prefixes are never created, the work is
+    // ?    proportional to the number of answers, which grows like Fibonacci."
     //
-    // DRY RUN (n = 3)
+    // * DRY RUN (n = 3)
     //   ""
     //   ├─ "0" ─┬─ "00" ─┬─ "000" ✓
     //   │       │        └─ "001" ✓
@@ -70,7 +70,7 @@ public class P179_BinaryStringsNoConsecutiveOnes {
     //   └─ "1" ─── "10" ─┬─ "100" ✓        ("11" blocked)
     //                     └─ "101" ✓
     //
-    // COMPLEXITY: Time O(Fib(n+2) * n), Space O(n) recursion.
+    // * COMPLEXITY: Time O(Fib(n+2) * n), Space O(n) recursion.
     // =================================================================================
     static List<String> generate(int n) {
         List<String> res = new ArrayList<>();

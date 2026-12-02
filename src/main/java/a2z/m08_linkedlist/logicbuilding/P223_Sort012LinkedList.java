@@ -35,13 +35,13 @@ public class P223_Sort012LinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — Count and overwrite data
+    // * APPROACH 1 — Count and overwrite data
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count the zeros, ones and twos in one pass, then overwrite the node values in a
-    //    second pass. O(n) time and O(1) space, but it modifies data rather than links,
-    //    which the problem asks to avoid."
-    // COMPLEXITY: Time O(2n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count the zeros, ones and twos in one pass, then overwrite the node values in a
+    // ?    second pass. O(n) time and O(1) space, but it modifies data rather than links,
+    // ?    which the problem asks to avoid."
+    // * COMPLEXITY: Time O(2n), Space O(1).
     // =================================================================================
     static Node sortByCounting(Node head) {
         int[] cnt = new int[3];
@@ -54,22 +54,22 @@ public class P223_Sort012LinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: three dummy-headed chains
+    // * APPROACH 2 — OPTIMAL: three dummy-headed chains
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I create three dummy heads for zeros, ones and twos, with a tail pointer for each.
-    //    Walking the list once, I append each node to the tail of its chain. Then I connect
-    //    the chains: the zeros' tail points to the first one, or to the first two if there
-    //    are no ones; the ones' tail points to the first two; and the twos' tail points to
-    //    null. The answer starts at zeroDummy.next. One pass, O(1) extra space, and only
-    //    links change."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I create three dummy heads for zeros, ones and twos, with a tail pointer for each.
+    // ?    Walking the list once, I append each node to the tail of its chain. Then I connect
+    // ?    the chains: the zeros' tail points to the first one, or to the first two if there
+    // ?    are no ones; the ones' tail points to the first two; and the twos' tail points to
+    // ?    null. The answer starts at zeroDummy.next. One pass, O(1) extra space, and only
+    // ?    links change."
     //
-    // DRY RUN (2 -> 1 -> 0 -> 2 -> 0)
+    // * DRY RUN (2 -> 1 -> 0 -> 2 -> 0)
     //   2 -> twos: [2]      ; 1 -> ones: [1]   ; 0 -> zeros: [0]
     //   2 -> twos: [2,2]    ; 0 -> zeros: [0,0]
     //   join: zeros [0,0] -> ones [1] -> twos [2,2] -> null
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node sortRelink(Node head) {
         Node zeroD = new Node(-1), oneD = new Node(-1), twoD = new Node(-1);

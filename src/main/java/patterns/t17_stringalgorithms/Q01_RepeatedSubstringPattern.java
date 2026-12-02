@@ -27,7 +27,7 @@ package patterns.t17_stringalgorithms;
  */
 public class Q01_RepeatedSubstringPattern {
 
-    // APPROACH 1 — brute over divisors
+    // * APPROACH 1 — brute over divisors
     static boolean brute(String s) {
         int n = s.length();
         for (int len = 1; len <= n / 2; len++) {
@@ -40,11 +40,11 @@ public class Q01_RepeatedSubstringPattern {
     }
 
     // =================================================================================
-    // APPROACH 2 — Doubling trick
+    // * APPROACH 2 — Doubling trick
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "If s = t^k, then s + s contains s at offsets len(t),
-    //   2len(t), ..., so s appears in (s+s) without its first and last characters. If s
-    //   isn't periodic, the only occurrences are at 0 and n, which the trimming removes."
+    // ? INTERVIEW SCRIPT (say this): "If s = t^k, then s + s contains s at offsets len(t),
+    // ?   2len(t), ..., so s appears in (s+s) without its first and last characters. If s
+    // ?   isn't periodic, the only occurrences are at 0 and n, which the trimming removes."
     // =================================================================================
     static boolean doubling(String s) {
         String t = s + s;
@@ -52,14 +52,14 @@ public class Q01_RepeatedSubstringPattern {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: KMP
+    // * APPROACH 3 — OPTIMAL: KMP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Compute LPS. L = lps[n-1], the longest proper prefix that is also a suffix. The
-    //    string then has period p = n - L. If L > 0 and p divides n, the prefix of length p
-    //    tiles the string. O(n)."
-    // DRY RUN ("abcabcabcabc"): L = 9 -> p = 3, 12 % 3 == 0 -> true ; ("aba"): L = 1, p = 2, 3 % 2 != 0 -> false
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Compute LPS. L = lps[n-1], the longest proper prefix that is also a suffix. The
+    // ?    string then has period p = n - L. If L > 0 and p divides n, the prefix of length p
+    // ?    tiles the string. O(n)."
+    // * DRY RUN ("abcabcabcabc"): L = 9 -> p = 3, 12 % 3 == 0 -> true ; ("aba"): L = 1, p = 2, 3 % 2 != 0 -> false
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean optimal(String s) {
         int n = s.length(), L = PatternGuide.lps(s)[n - 1];

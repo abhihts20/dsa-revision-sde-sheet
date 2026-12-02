@@ -27,12 +27,12 @@ import java.util.PriorityQueue;
 public class P385_MinCostConnectSticks {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort the list every round
+    // * APPROACH 1 — BRUTE: sort the list every round
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each round I sort the current sticks, merge the two shortest, add their sum to the
-    //    cost, and put the merged stick back. n rounds of sorting: O(n^2 log n)."
-    // COMPLEXITY: Time O(n^2 log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each round I sort the current sticks, merge the two shortest, add their sum to the
+    // ?    cost, and put the merged stick back. n rounds of sorting: O(n^2 log n)."
+    // * COMPLEXITY: Time O(n^2 log n), Space O(n).
     // =================================================================================
     static int connectBrute(int[] sticks) {
         List<Integer> list = new ArrayList<>();
@@ -48,21 +48,21 @@ public class P385_MinCostConnectSticks {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: min-heap, always merge the two smallest
+    // * APPROACH 2 — OPTIMAL: min-heap, always merge the two smallest
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put all sticks in a min-heap. While more than one stick remains, I pop the two
-    //    smallest, add their sum to the cost, and push the merged stick back. This is the
-    //    Huffman-coding greedy: every stick's length is counted as many times as it gets
-    //    merged, so the shortest sticks should be merged first and most often. n - 1 merges,
-    //    each O(log n): O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put all sticks in a min-heap. While more than one stick remains, I pop the two
+    // ?    smallest, add their sum to the cost, and push the merged stick back. This is the
+    // ?    Huffman-coding greedy: every stick's length is counted as many times as it gets
+    // ?    merged, so the shortest sticks should be merged first and most often. n - 1 merges,
+    // ?    each O(log n): O(n log n)."
     //
-    // DRY RUN ([1, 8, 3, 5])
+    // * DRY RUN ([1, 8, 3, 5])
     //   pop 1, 3 -> 4  cost 4   heap {4, 5, 8}
     //   pop 4, 5 -> 9  cost 13  heap {8, 9}
     //   pop 8, 9 -> 17 cost 30  heap {17}
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int connectSticks(int[] sticks) {
         PriorityQueue<Integer> pq = new PriorityQueue<>();

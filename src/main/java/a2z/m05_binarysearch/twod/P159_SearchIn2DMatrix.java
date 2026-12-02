@@ -30,10 +30,10 @@ package a2z.m05_binarysearch.twod;
 public class P159_SearchIn2DMatrix {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: scan every cell
+    // * APPROACH 1 — BRUTE: scan every cell
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Check every cell: O(n*m). It ignores all the ordering."
-    // COMPLEXITY: Time O(n*m), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Check every cell: O(n*m). It ignores all the ordering."
+    // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static boolean searchBrute(int[][] mat, int target) {
         for (int[] row : mat) for (int v : row) if (v == target) return true;
@@ -41,15 +41,15 @@ public class P159_SearchIn2DMatrix {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: find the only possible row, binary search inside it
+    // * APPROACH 2 — BETTER: find the only possible row, binary search inside it
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Since rows don't overlap, the target can only be in the row where first <=
-    //    target <= last. I find that row by scanning the rows, O(n), then binary search
-    //    it, O(log m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since rows don't overlap, the target can only be in the row where first <=
+    // ?    target <= last. I find that row by scanning the rows, O(n), then binary search
+    // ?    it, O(log m)."
     //
-    // DRY RUN (target 9): row0 [1..5] no ; row1 [7..11] yes -> binary search -> found
-    // COMPLEXITY: Time O(n + log m), Space O(1).
+    // * DRY RUN (target 9): row0 [1..5] no ; row1 [7..11] yes -> binary search -> found
+    // * COMPLEXITY: Time O(n + log m), Space O(1).
     // =================================================================================
     static boolean searchRowThenBinary(int[][] mat, int target) {
         for (int[] row : mat) {
@@ -67,20 +67,20 @@ public class P159_SearchIn2DMatrix {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search over the virtual flattened array
+    // * APPROACH 3 — OPTIMAL: binary search over the virtual flattened array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Because each row continues where the previous one ended, the matrix read row by
-    //    row is a sorted array of n*m elements. I binary search indices 0 to n*m - 1 and
-    //    convert each mid to a cell: row = mid / m, column = mid % m. O(log(n*m)) time,
-    //    O(1) space, with no actual flattening."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Because each row continues where the previous one ended, the matrix read row by
+    // ?    row is a sorted array of n*m elements. I binary search indices 0 to n*m - 1 and
+    // ?    convert each mid to a cell: row = mid / m, column = mid % m. O(log(n*m)) time,
+    // ?    O(1) space, with no actual flattening."
     //
-    // DRY RUN (mat = [[1,3,5],[7,9,11]], m = 3, target = 9)
+    // * DRY RUN (mat = [[1,3,5],[7,9,11]], m = 3, target = 9)
     //   low high mid | cell (mid/3, mid%3) | value | action
     //    0    5   2  |   (0, 2)            |   5   | low = 3
     //    3    5   4  |   (1, 1)            |   9   | found -> true
     //
-    // COMPLEXITY: Time O(log(n*m)), Space O(1).
+    // * COMPLEXITY: Time O(log(n*m)), Space O(1).
     // =================================================================================
     static boolean search(int[][] mat, int target) {
         int n = mat.length;

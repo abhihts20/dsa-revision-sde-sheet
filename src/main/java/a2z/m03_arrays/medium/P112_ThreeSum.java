@@ -51,25 +51,25 @@ import java.util.Set;
 public class P112_ThreeSum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: all triples, dedupe with a Set of sorted triplets
+    // * APPROACH 1 — BRUTE FORCE: all triples, dedupe with a Set of sorted triplets
     // =================================================================================
-    // INTUITION
-    //   Try every (i, j, k) with i < j < k. If the sum is 0, sort the three values so
-    //   that [-1, 0, 1] and [0, -1, 1] look identical, then add them to a Set.
+    // ? INTUITION
+    // ?   Try every (i, j, k) with i < j < k. If the sum is 0, sort the three values so
+    // ?   that [-1, 0, 1] and [0, -1, 1] look identical, then add them to a Set.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Brute force: three nested loops over i < j < k. Whenever the three values sum
-    //    to zero, I sort the triplet into a canonical order and insert it into a
-    //    HashSet so duplicates collapse. That's O(n^3) time. The innermost loop is just
-    //    searching for one specific value, -(nums[i] + nums[j]), so hashing can remove it."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Brute force: three nested loops over i < j < k. Whenever the three values sum
+    // ?    to zero, I sort the triplet into a canonical order and insert it into a
+    // ?    HashSet so duplicates collapse. That's O(n^3) time. The innermost loop is just
+    // ?    searching for one specific value, -(nums[i] + nums[j]), so hashing can remove it."
     //
-    // DRY RUN  ([-1, 0, 1, 2, -1, -4]) — triples that sum to 0:
+    // * DRY RUN  ([-1, 0, 1, 2, -1, -4]) — triples that sum to 0:
     //   (0,1,2) -> -1,0,1   -> sorted [-1,0,1]
     //   (0,3,4) -> -1,2,-1  -> sorted [-1,-1,2]
     //   (1,2,4) -> 0,1,-1   -> sorted [-1,0,1]  (duplicate, set ignores)
     //   -> {[-1,0,1], [-1,-1,2]}
     //
-    // COMPLEXITY: Time O(n^3) (plus a log for set ops), Space O(#unique triplets).
+    // * COMPLEXITY: Time O(n^3) (plus a log for set ops), Space O(#unique triplets).
     // =================================================================================
     static List<List<Integer>> threeSumBrute(int[] nums) {
         Set<List<Integer>> set = new HashSet<>();
@@ -89,29 +89,29 @@ public class P112_ThreeSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: fix i and j, find the third value with a HashSet
+    // * APPROACH 2 — BETTER: fix i and j, find the third value with a HashSet
     // =================================================================================
-    // INTUITION
-    //   For fixed i and j the third value must be third = -(nums[i] + nums[j]).
-    //   Keep a HashSet of the elements strictly between i and j. Then "is there a valid
-    //   k?" becomes an O(1) lookup, and k is guaranteed to be a different index.
+    // ? INTUITION
+    // ?   For fixed i and j the third value must be third = -(nums[i] + nums[j]).
+    // ?   Keep a HashSet of the elements strictly between i and j. Then "is there a valid
+    // ?   k?" becomes an O(1) lookup, and k is guaranteed to be a different index.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll fix i, then move j forward. For each j the needed third value is
-    //    -(nums[i] + nums[j]). I keep a hash set of the numbers between i and j, so
-    //    checking whether that third value exists is O(1), and it's at a different
-    //    index. After checking, I add nums[j] to the set. That's O(n^2) time, but it
-    //    still needs a set of sorted triplets for uniqueness and O(n) extra space. To
-    //    get rid of both, I'll sort."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll fix i, then move j forward. For each j the needed third value is
+    // ?    -(nums[i] + nums[j]). I keep a hash set of the numbers between i and j, so
+    // ?    checking whether that third value exists is O(1), and it's at a different
+    // ?    index. After checking, I add nums[j] to the set. That's O(n^2) time, but it
+    // ?    still needs a set of sorted triplets for uniqueness and O(n) extra space. To
+    // ?    get rid of both, I'll sort."
     //
-    // DRY RUN  (i=0, nums[i]=-1)
+    // * DRY RUN  (i=0, nums[i]=-1)
     //   j=1 (0):  third=1  set{}         no  -> set{0}
     //   j=2 (1):  third=0  set{0}        YES -> [-1,0,1]  -> set{0,1}
     //   j=3 (2):  third=-1 set{0,1}      no  -> set{0,1,2}
     //   j=4 (-1): third=2  set{0,1,2}    YES -> [-1,-1,2] -> set{0,1,2,-1}
     //   ...
     //
-    // COMPLEXITY: Time O(n^2) (times a log factor for the set), Space O(n) + O(#triplets).
+    // * COMPLEXITY: Time O(n^2) (times a log factor for the set), Space O(n) + O(#triplets).
     // =================================================================================
     static List<List<Integer>> threeSumHash(int[] nums) {
         Set<List<Integer>> set = new HashSet<>();
@@ -132,29 +132,29 @@ public class P112_ThreeSum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: sort + fix i + two pointers, skipping duplicates
+    // * APPROACH 3 — OPTIMAL: sort + fix i + two pointers, skipping duplicates
     // =================================================================================
-    // INTUITION
-    //   After sorting, fix a[i] as the smallest element of the triplet. Now find pairs
-    //   (j, k) in the range (i, n-1] with a[j] + a[k] = -a[i]. That's sorted Two Sum:
-    //   j starts at i+1, k at n-1, and the sum tells which pointer to move.
-    //   Duplicate handling, which makes the Set unnecessary:
-    //     - if a[i] == a[i-1], skip i. Same first value -> exactly the same triplets.
-    //     - after recording a triplet, move j past equal values and k past equal
-    //       values, so the same (a[j], a[k]) pair isn't reported again.
-    //   Early exit: once a[i] > 0, all three are positive, so the sum can't be 0.
+    // ? INTUITION
+    // ?   After sorting, fix a[i] as the smallest element of the triplet. Now find pairs
+    // ?   (j, k) in the range (i, n-1] with a[j] + a[k] = -a[i]. That's sorted Two Sum:
+    // ?   j starts at i+1, k at n-1, and the sum tells which pointer to move.
+    // ?   Duplicate handling, which makes the Set unnecessary:
+    // ?     - if a[i] == a[i-1], skip i. Same first value -> exactly the same triplets.
+    // ?     - after recording a triplet, move j past equal values and k past equal
+    // ?       values, so the same (a[j], a[k]) pair isn't reported again.
+    // ?   Early exit: once a[i] > 0, all three are positive, so the sum can't be 0.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll sort the array first. Then for each index i, I treat a[i] as the first
-    //    element and look for two elements to its right summing to -a[i], using two
-    //    pointers j = i+1 and k = n-1. If the total is below zero I move j right; above
-    //    zero I move k left; equal means I record the triplet and move both pointers.
-    //    For uniqueness: I skip an i whose value equals the previous i, and after a hit
-    //    I advance j and k past duplicates. That way every unique triplet is produced
-    //    exactly once without a set. Sorting is O(n log n) and the two-pointer scans are
-    //    O(n) for each i, so O(n^2) total with O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll sort the array first. Then for each index i, I treat a[i] as the first
+    // ?    element and look for two elements to its right summing to -a[i], using two
+    // ?    pointers j = i+1 and k = n-1. If the total is below zero I move j right; above
+    // ?    zero I move k left; equal means I record the triplet and move both pointers.
+    // ?    For uniqueness: I skip an i whose value equals the previous i, and after a hit
+    // ?    I advance j and k past duplicates. That way every unique triplet is produced
+    // ?    exactly once without a set. Sorting is O(n log n) and the two-pointer scans are
+    // ?    O(n) for each i, so O(n^2) total with O(1) extra space."
     //
-    // DRY RUN  sorted a = [-4, -1, -1, 0, 1, 2]
+    // * DRY RUN  sorted a = [-4, -1, -1, 0, 1, 2]
     //   i=0 (-4): j=1,k=5: -4-1+2=-3 <0 j++ ; j=2: -3 j++ ; j=3: -2 j++ ; j=4: -1 j++ ; j==k stop
     //   i=1 (-1): j=2,k=5: -1-1+2=0  -> [-1,-1,2]; j=3,k=4
     //             j=3,k=4: -1+0+1=0  -> [-1,0,1];  j=4,k=3 stop
@@ -163,14 +163,14 @@ public class P112_ThreeSum {
     //   i=4 (1) : a[i] > 0 -> break
     //   Result: [[-1,-1,2], [-1,0,1]]
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n log n) sort + O(n^2) for the scans = O(n^2).
     //   Space: O(1) extra (ignoring output and the sort's internal stack; the input is
     //          cloned here only to avoid mutating the caller's array).
     //
-    // EDGE CASES
-    //   - All zeros [0,0,0,0] -> [[0,0,0]] once (dupe skipping).
-    //   - Fewer than 3 elements -> [].
+    // ! EDGE CASES
+    // !   - All zeros [0,0,0,0] -> [[0,0,0]] once (dupe skipping).
+    // !   - Fewer than 3 elements -> [].
     // =================================================================================
     static List<List<Integer>> threeSum(int[] nums) {
         List<List<Integer>> res = new ArrayList<>();

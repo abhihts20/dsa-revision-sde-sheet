@@ -40,13 +40,13 @@ public class P335_VerticalOrderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 1 — Collect (col, row, val) triples, sort, group
+    // * APPROACH 1 — Collect (col, row, val) triples, sort, group
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I traverse the tree recording (column, row, value) for every node. Sorting those
-    //    triples by column, then row, then value gives exactly the required order; I then
-    //    group consecutive entries with the same column. O(n log n)."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I traverse the tree recording (column, row, value) for every node. Sorting those
+    // ?    triples by column, then row, then value gives exactly the required order; I then
+    // ?    group consecutive entries with the same column. O(n log n)."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<List<Integer>> verticalSort(TreeNode root) {
         List<int[]> triples = new ArrayList<>();
@@ -72,20 +72,20 @@ public class P335_VerticalOrderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS into TreeMap<col, TreeMap<row, PriorityQueue>>
+    // * APPROACH 2 — BFS into TreeMap<col, TreeMap<row, PriorityQueue>>
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I do a BFS where each queue entry carries the node, its row and its column. I
-    //    insert the value into a nested map keyed by column, then row, with a min-heap for
-    //    values that land on the same row and column. Because TreeMaps keep keys sorted,
-    //    reading columns left to right, rows top to bottom, and polling each heap gives
-    //    the answer directly. O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I do a BFS where each queue entry carries the node, its row and its column. I
+    // ?    insert the value into a nested map keyed by column, then row, with a min-heap for
+    // ?    values that land on the same row and column. Because TreeMaps keep keys sorted,
+    // ?    reading columns left to right, rows top to bottom, and polling each heap gives
+    // ?    the answer directly. O(n log n)."
     //
-    // DRY RUN ([1, 2, 3, 4, 5, 6, 7])
+    // * DRY RUN ([1, 2, 3, 4, 5, 6, 7])
     //   1 (0,0) ; 2 (1,-1) ; 3 (1,1) ; 4 (2,-2) ; 5 (2,0) ; 6 (2,0) ; 7 (2,2)
     //   col -2: [4] ; col -1: [2] ; col 0: row0 [1], row2 [5,6] -> [1,5,6] ; col 1: [3] ; col 2: [7]
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<List<Integer>> verticalTraversal(TreeNode root) {
         TreeMap<Integer, TreeMap<Integer, PriorityQueue<Integer>>> map = new TreeMap<>();

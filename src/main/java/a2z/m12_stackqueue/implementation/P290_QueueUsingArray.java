@@ -23,12 +23,12 @@ package a2z.m12_stackqueue.implementation;
 public class P290_QueueUsingArray {
 
     // =================================================================================
-    // APPROACH 1 — Naive linear array queue (wastes space)
+    // * APPROACH 1 — Naive linear array queue (wastes space)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The simplest version keeps front and rear indices into an array. push writes at
-    //    rear++, pop reads at front++. The problem: once rear reaches the end, I can't push
-    //    any more even if I've popped elements, because those front slots are never reused."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The simplest version keeps front and rear indices into an array. push writes at
+    // ?    rear++, pop reads at front++. The problem: once rear reaches the end, I can't push
+    // ?    any more even if I've popped elements, because those front slots are never reused."
     // =================================================================================
     static class LinearQueue {
         private final int[] arr;
@@ -55,16 +55,16 @@ public class P290_QueueUsingArray {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: circular array queue
+    // * APPROACH 2 — OPTIMAL: circular array queue
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I treat the array as circular. 'start' is the index of the front element and 'size'
-    //    the number of elements. push writes at (start + size) % cap; pop reads at start
-    //    and moves start = (start + 1) % cap. The size counter distinguishes an empty queue
-    //    from a full one, since start and end coincide in both cases. All O(1), and every
-    //    slot gets reused."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I treat the array as circular. 'start' is the index of the front element and 'size'
+    // ?    the number of elements. push writes at (start + size) % cap; pop reads at start
+    // ?    and moves start = (start + 1) % cap. The size counter distinguishes an empty queue
+    // ?    from a full one, since start and end coincide in both cases. All O(1), and every
+    // ?    slot gets reused."
     //
-    // DRY RUN (cap 3): push 2 -> [2,_,_] start0 size1 ; push 7 -> [2,7,_] size2 ;
+    // * DRY RUN (cap 3): push 2 -> [2,_,_] start0 size1 ; push 7 -> [2,7,_] size2 ;
     //   peek -> 2 ; pop -> 2, start=1 size1 ; push 4, push 9 -> 9 wraps to index 0
     // =================================================================================
     static class CircularQueue {

@@ -22,12 +22,12 @@ package a2z.m11_slidingwindow;
 public class P285_CountNiceSubarrays {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every subarray counting odds
+    // * APPROACH 1 — BRUTE: every subarray counting odds
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start, extend right counting odd numbers; count the subarray whenever the
-    //    odd count equals k and stop once it exceeds k. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start, extend right counting odd numbers; count the subarray whenever the
+    // ?    odd count equals k and stop once it exceeds k. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int countBrute(int[] nums, int k) {
         int cnt = 0;
@@ -43,13 +43,13 @@ public class P285_CountNiceSubarrays {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: prefix count of odds + count array
+    // * APPROACH 2 — BETTER: prefix count of odds + count array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Let prefix = number of odds so far. A subarray ending here has exactly k odds when
-    //    an earlier prefix equals prefix - k. Prefix values range over 0..n, so a plain
-    //    array works as the map. O(n) time, O(n) space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Let prefix = number of odds so far. A subarray ending here has exactly k odds when
+    // ?    an earlier prefix equals prefix - k. Prefix values range over 0..n, so a plain
+    // ?    array works as the map. O(n) time, O(n) space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int countPrefix(int[] nums, int k) {
         int[] freq = new int[nums.length + 1];
@@ -64,19 +64,19 @@ public class P285_CountNiceSubarrays {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: atMost(k) - atMost(k - 1) on parity
+    // * APPROACH 3 — OPTIMAL: atMost(k) - atMost(k - 1) on parity
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Treating odd numbers as 1 and even as 0, this is 'binary subarrays with sum k'.
-    //    Subarrays with at most k odds can be counted with a sliding window, adding
-    //    r - l + 1 for each right end. Exactly k = atMost(k) - atMost(k - 1). O(n) time,
-    //    O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Treating odd numbers as 1 and even as 0, this is 'binary subarrays with sum k'.
+    // ?    Subarrays with at most k odds can be counted with a sliding window, adding
+    // ?    r - l + 1 for each right end. Exactly k = atMost(k) - atMost(k - 1). O(n) time,
+    // ?    O(1) space."
     //
-    // DRY RUN (example, k = 2): the two odds are at indices 3 and 6.
+    // * DRY RUN (example, k = 2): the two odds are at indices 3 and 6.
     //   Choices for start: indices 0..3 (4 ways). Choices for end: indices 6..9 (4 ways).
     //   4 * 4 = 16 nice subarrays — the atMost difference computes exactly this.
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int numberOfSubarrays(int[] nums, int k) {
         return atMost(nums, k) - atMost(nums, k - 1);

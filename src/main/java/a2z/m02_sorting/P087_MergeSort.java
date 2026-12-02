@@ -50,23 +50,23 @@ import java.util.Arrays;
 public class P087_MergeSort {
 
     // =================================================================================
-    // APPROACH 1 — Top-down (recursive) merge sort
+    // * APPROACH 1 — Top-down (recursive) merge sort
     // =================================================================================
-    // INTUITION
-    //   A single element is trivially sorted. Two sorted halves can be merged into one
-    //   sorted array in linear time by repeatedly taking the smaller front element.
-    //   Recursion splits until single elements, then merges back up.
+    // ? INTUITION
+    // ?   A single element is trivially sorted. Two sorted halves can be merged into one
+    // ?   sorted array in linear time by repeatedly taking the smaller front element.
+    // ?   Recursion splits until single elements, then merges back up.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Merge sort is divide and conquer. mergeSort(low, high): if there's one element
-    //    or none, return. Otherwise compute mid, recursively sort low..mid and mid+1..high,
-    //    and merge them. The merge uses two pointers, one at the start of each half: I
-    //    copy the smaller of the two into a temp array, and when one half runs out I copy
-    //    the rest of the other. Then I copy temp back. Using <= when comparing makes it
-    //    stable. The recursion depth is log n, each level does O(n) merging work, so it's
-    //    O(n log n) in every case, with O(n) extra space for the temp array."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Merge sort is divide and conquer. mergeSort(low, high): if there's one element
+    // ?    or none, return. Otherwise compute mid, recursively sort low..mid and mid+1..high,
+    // ?    and merge them. The merge uses two pointers, one at the start of each half: I
+    // ?    copy the smaller of the two into a temp array, and when one half runs out I copy
+    // ?    the rest of the other. Then I copy temp back. Using <= when comparing makes it
+    // ?    stable. The recursion depth is log n, each level does O(n) merging work, so it's
+    // ?    O(n log n) in every case, with O(n) extra space for the temp array."
     //
-    // DRY RUN  ([8, 3, 5, 1, 9])
+    // * DRY RUN  ([8, 3, 5, 1, 9])
     //   split:            [8, 3, 5 | 1, 9]
     //   split left:       [8, 3 | 5]        split right: [1 | 9]
     //   split:            [8 | 3]
@@ -77,7 +77,7 @@ public class P087_MergeSort {
     //       3 vs 1 -> 1 ; 3 vs 9 -> 3 ; 5 vs 9 -> 5 ; 8 vs 9 -> 8 ; left done -> 9
     //       -> [1, 3, 5, 8, 9]
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n log n) — log n levels, O(n) merge work per level.
     //   Space: O(n) temp arrays + O(log n) recursion stack.
     // =================================================================================
@@ -108,25 +108,25 @@ public class P087_MergeSort {
     }
 
     // =================================================================================
-    // APPROACH 2 — Bottom-up (iterative) merge sort
+    // * APPROACH 2 — Bottom-up (iterative) merge sort
     // =================================================================================
-    // INTUITION
-    //   Skip the recursion: treat every element as a sorted run of width 1, merge
-    //   neighbouring runs into width 2, then 4, 8, ... until one run covers the array.
-    //   One buffer is allocated once and reused.
+    // ? INTUITION
+    // ?   Skip the recursion: treat every element as a sorted run of width 1, merge
+    // ?   neighbouring runs into width 2, then 4, 8, ... until one run covers the array.
+    // ?   One buffer is allocated once and reused.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If recursion depth is a concern, I can do merge sort bottom-up. I start with
-    //    runs of size 1 and merge adjacent pairs of runs, doubling the run width each
-    //    round: 1, 2, 4, and so on. There are log n rounds and each round is O(n), so
-    //    it's still O(n log n), with one O(n) buffer and no recursion stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If recursion depth is a concern, I can do merge sort bottom-up. I start with
+    // ?    runs of size 1 and merge adjacent pairs of runs, doubling the run width each
+    // ?    round: 1, 2, 4, and so on. There are log n rounds and each round is O(n), so
+    // ?    it's still O(n log n), with one O(n) buffer and no recursion stack."
     //
-    // DRY RUN  ([8, 3, 5, 1, 9])
+    // * DRY RUN  ([8, 3, 5, 1, 9])
     //   width 1: [3,8] [1,5] [9]       -> [3, 8, 1, 5, 9]
     //   width 2: [1,3,5,8] [9]         -> [1, 3, 5, 8, 9]
     //   width 4: [1,3,5,8,9]           -> [1, 3, 5, 8, 9]
     //
-    // COMPLEXITY: Time O(n log n), Space O(n), no recursion.
+    // * COMPLEXITY: Time O(n log n), Space O(n), no recursion.
     // =================================================================================
     static void mergeSortBottomUp(int[] nums) {
         int n = nums.length;

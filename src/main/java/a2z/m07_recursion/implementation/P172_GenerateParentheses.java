@@ -35,13 +35,13 @@ import java.util.List;
 public class P172_GenerateParentheses {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: generate every string, filter valid ones
+    // * APPROACH 1 — BRUTE: generate every string, filter valid ones
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each of the 2n positions can be '(' or ')', so recursively I can generate all
-    //    2^(2n) strings and check each with a balance counter. Most are invalid, so that's
-    //    a lot of wasted work: O(2^(2n) * n)."
-    // COMPLEXITY: Time O(2^(2n) * n), Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each of the 2n positions can be '(' or ')', so recursively I can generate all
+    // ?    2^(2n) strings and check each with a balance counter. Most are invalid, so that's
+    // ?    a lot of wasted work: O(2^(2n) * n)."
+    // * COMPLEXITY: Time O(2^(2n) * n), Space O(n) recursion.
     // =================================================================================
     static List<String> generateBrute(int n) {
         List<String> res = new ArrayList<>();
@@ -70,29 +70,29 @@ public class P172_GenerateParentheses {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: backtracking with open/close counts
+    // * APPROACH 2 — OPTIMAL: backtracking with open/close counts
     // =================================================================================
-    // INTUITION
-    //   State = (current string, open used, close used). Two choices:
-    //     - add '(' if open < n
-    //     - add ')' if close < open  (there's an unmatched '(' to close)
-    //   When the length is 2n, the string is valid by construction.
+    // ? INTUITION
+    // ?   State = (current string, open used, close used). Two choices:
+    // ?     - add '(' if open < n
+    // ?     - add ')' if close < open  (there's an unmatched '(' to close)
+    // ?   When the length is 2n, the string is valid by construction.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I build the string one character at a time and only make choices that keep it
-    //    valid. I can add an opening bracket if I've used fewer than n, and a closing
-    //    bracket only if there are more opens than closes so far. When the string reaches
-    //    length 2n, it's guaranteed well-formed, so I add it. Every path leads to a valid
-    //    answer, so the work is proportional to the output: Catalan(n) strings of length
-    //    2n."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I build the string one character at a time and only make choices that keep it
+    // ?    valid. I can add an opening bracket if I've used fewer than n, and a closing
+    // ?    bracket only if there are more opens than closes so far. When the string reaches
+    // ?    length 2n, it's guaranteed well-formed, so I add it. Every path leads to a valid
+    // ?    answer, so the work is proportional to the output: Catalan(n) strings of length
+    // ?    2n."
     //
-    // DRY RUN (n = 2) — recursion tree (open, close)
+    // * DRY RUN (n = 2) — recursion tree (open, close)
     //   "" (0,0)
     //    └─ "(" (1,0)
     //        ├─ "((" (2,0) ── "(()" (2,1) ── "(())" ✓
     //        └─ "()" (1,1) ── "()(" (2,1) ── "()()" ✓
     //
-    // COMPLEXITY: Time O(Catalan(n) * n), Space O(n) recursion (+ output).
+    // * COMPLEXITY: Time O(Catalan(n) * n), Space O(n) recursion (+ output).
     // =================================================================================
     static List<String> generate(int n) {
         List<String> res = new ArrayList<>();

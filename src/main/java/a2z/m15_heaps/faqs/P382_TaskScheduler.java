@@ -32,23 +32,23 @@ import java.util.Queue;
 public class P382_TaskScheduler {
 
     // =================================================================================
-    // APPROACH 1 — Max-heap simulation with a cooldown queue
+    // * APPROACH 1 — Max-heap simulation with a cooldown queue
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count the tasks and put the counts in a max-heap. I simulate time: each unit, if
-    //    the heap isn't empty, I run the task with the largest remaining count, decrement
-    //    it, and if copies remain I put it in a cooldown queue with readyTime = now + n + 1.
-    //    I also move tasks whose readyTime has arrived back into the heap. If the heap is
-    //    empty but tasks are cooling down, that unit is idle. When both are empty, the
-    //    current time is the answer."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count the tasks and put the counts in a max-heap. I simulate time: each unit, if
+    // ?    the heap isn't empty, I run the task with the largest remaining count, decrement
+    // ?    it, and if copies remain I put it in a cooldown queue with readyTime = now + n + 1.
+    // ?    I also move tasks whose readyTime has arrived back into the heap. If the heap is
+    // ?    empty but tasks are cooling down, that unit is idle. When both are empty, the
+    // ?    current time is the answer."
     //
-    // DRY RUN (A, A, B ; n = 2)
+    // * DRY RUN (A, A, B ; n = 2)
     //   t=1: run A (A left 1, ready at 4)
     //   t=2: run B (done)
     //   t=3: idle
     //   t=4: A ready -> run A                       -> 4
     //
-    // COMPLEXITY: Time O(T log 26) = O(T), Space O(26).
+    // * COMPLEXITY: Time O(T log 26) = O(T), Space O(26).
     // =================================================================================
     static int leastIntervalSim(char[] tasks, int n) {
         int[] freq = new int[26];
@@ -69,20 +69,20 @@ public class P382_TaskScheduler {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: counting formula
+    // * APPROACH 2 — OPTIMAL: counting formula
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The most frequent task decides the skeleton: if it appears maxF times, there are
-    //    maxF - 1 gaps, each needing n other slots, so (maxF - 1) * (n + 1) slots plus the
-    //    final occurrence. If several tasks share the max frequency, they all appear in the
-    //    final row, so I add their count instead of 1. Other tasks fill the idle slots. If
-    //    there are more tasks than slots, no idling is needed and the answer is the task
-    //    count. So answer = max(tasks.length, (maxF - 1) * (n + 1) + cnt). O(T)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The most frequent task decides the skeleton: if it appears maxF times, there are
+    // ?    maxF - 1 gaps, each needing n other slots, so (maxF - 1) * (n + 1) slots plus the
+    // ?    final occurrence. If several tasks share the max frequency, they all appear in the
+    // ?    final row, so I add their count instead of 1. Other tasks fill the idle slots. If
+    // ?    there are more tasks than slots, no idling is needed and the answer is the task
+    // ?    count. So answer = max(tasks.length, (maxF - 1) * (n + 1) + cnt). O(T)."
     //
-    // DRY RUN (AAABBB, n = 2): maxF 3, cnt 2 -> (3-1)*3 + 2 = 8 ; max(6, 8) = 8
-    // DRY RUN (AAB, n = 2)   : maxF 2, cnt 1 -> (2-1)*3 + 1 = 4 ; max(3, 4) = 4
+    // * DRY RUN (AAABBB, n = 2): maxF 3, cnt 2 -> (3-1)*3 + 2 = 8 ; max(6, 8) = 8
+    // * DRY RUN (AAB, n = 2)   : maxF 2, cnt 1 -> (2-1)*3 + 1 = 4 ; max(3, 4) = 4
     //
-    // COMPLEXITY: Time O(T), Space O(26).
+    // * COMPLEXITY: Time O(T), Space O(26).
     // =================================================================================
     static int leastInterval(char[] tasks, int n) {
         int[] freq = new int[26];

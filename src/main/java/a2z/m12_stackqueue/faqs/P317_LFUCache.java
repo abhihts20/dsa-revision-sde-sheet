@@ -43,12 +43,12 @@ import java.util.Map;
 public class P317_LFUCache {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: track freq & last-used time, scan to evict
+    // * APPROACH 1 — BRUTE: track freq & last-used time, scan to evict
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I store each key's value, use count and last-access timestamp. get updates count
-    //    and time. When full, put scans all keys for the smallest count, breaking ties by
-    //    the oldest timestamp, and evicts it. Eviction is O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I store each key's value, use count and last-access timestamp. get updates count
+    // ?    and time. When full, put scans all keys for the smallest count, breaking ties by
+    // ?    the oldest timestamp, and evicts it. Eviction is O(n)."
     // =================================================================================
     static class LFUBrute {
         private final int cap;
@@ -91,19 +91,19 @@ public class P317_LFUCache {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: frequency buckets (LinkedHashSet) + minFreq
+    // * APPROACH 2 — OPTIMAL: frequency buckets (LinkedHashSet) + minFreq
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For O(1) operations, I group keys by their frequency. Each group is a
-    //    LinkedHashSet, so it keeps insertion order, and its first element is the least
-    //    recently used key with that frequency. I also track minFreq. On a get or update, I
-    //    move the key from its frequency bucket to the next one; if the old bucket becomes
-    //    empty and it was minFreq, minFreq increases by one. To evict, I take the first key
-    //    from the minFreq bucket, the least frequent and among those least recent. A new
-    //    key always starts with frequency 1, so minFreq resets to 1. Every operation is
-    //    O(1) amortised."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For O(1) operations, I group keys by their frequency. Each group is a
+    // ?    LinkedHashSet, so it keeps insertion order, and its first element is the least
+    // ?    recently used key with that frequency. I also track minFreq. On a get or update, I
+    // ?    move the key from its frequency bucket to the next one; if the old bucket becomes
+    // ?    empty and it was minFreq, minFreq increases by one. To evict, I take the first key
+    // ?    from the minFreq bucket, the least frequent and among those least recent. A new
+    // ?    key always starts with frequency 1, so minFreq resets to 1. Every operation is
+    // ?    O(1) amortised."
     //
-    // DRY RUN (capacity 2)
+    // * DRY RUN (capacity 2)
     //   put(1,1): groups {1:[1]} min=1
     //   put(2,2): groups {1:[1,2]} min=1
     //   get(1)  : 1 -> freq 2 : groups {1:[2], 2:[1]} min=1 -> returns 1

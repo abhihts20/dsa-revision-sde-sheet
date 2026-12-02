@@ -29,10 +29,10 @@ public class P431_MakingLargeIsland {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every flip
+    // * APPROACH 1 — BRUTE: try every flip
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each 0, set it to 1, DFS its island size, restore it.
-    //   Also handle the no-zero case. O(n^4)."
+    // ? INTERVIEW SCRIPT (say this): "For each 0, set it to 1, DFS its island size, restore it.
+    // ?   Also handle the no-zero case. O(n^4)."
     // =================================================================================
     static int largestBrute(int[][] grid) {
         int n = grid.length, best = 0;
@@ -57,19 +57,19 @@ public class P431_MakingLargeIsland {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: DSU with sizes, then evaluate each 0
+    // * APPROACH 2 — OPTIMAL: DSU with sizes, then evaluate each 0
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Step 1: union every land cell with its land neighbours, using DSU by size.
-    //    Step 2: for each 0 cell, collect the ROOTS of its land neighbours in a set (so the
-    //    same island isn't counted twice), and the candidate is 1 + sum of size[root]. Track
-    //    the max. Also take the max over existing islands in case there are no zeros.
-    //    O(n^2 α)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Step 1: union every land cell with its land neighbours, using DSU by size.
+    // ?    Step 2: for each 0 cell, collect the ROOTS of its land neighbours in a set (so the
+    // ?    same island isn't counted twice), and the candidate is 1 + sum of size[root]. Track
+    // ?    the max. Also take the max over existing islands in case there are no zeros.
+    // ?    O(n^2 α)."
     //
-    // DRY RUN ([[1,1],[1,0]]): the three 1s form one island of size 3 ; the 0 at (1,1) has
+    // * DRY RUN ([[1,1],[1,0]]): the three 1s form one island of size 3 ; the 0 at (1,1) has
     //   neighbours (0,1) and (1,0), the same root -> 1 + 3 = 4
     //
-    // COMPLEXITY: Time O(n^2), Space O(n^2).
+    // * COMPLEXITY: Time O(n^2), Space O(n^2).
     // =================================================================================
     static int largest(int[][] grid) {
         int n = grid.length;

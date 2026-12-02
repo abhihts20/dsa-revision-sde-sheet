@@ -27,7 +27,7 @@ package patterns.t07_linkedlist;
 public class Q05_SwapNodesInPairs {
 
     // =================================================================================
-    // APPROACH 1 — Swapping values (interviewers usually forbid this; shown for contrast)
+    // * APPROACH 1 — Swapping values (interviewers usually forbid this; shown for contrast)
     // =================================================================================
     static ListNode swapValues(ListNode head) {
         for (ListNode c = head; c != null && c.next != null; c = c.next.next) {
@@ -37,10 +37,10 @@ public class Q05_SwapNodesInPairs {
     }
 
     // =================================================================================
-    // APPROACH 2 — Recursion
+    // * APPROACH 2 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "swap(head): second = head.next ; head.next = swap(the
-    //   rest after second) ; second.next = head ; return second. O(n) stack."
+    // ? INTERVIEW SCRIPT (say this): "swap(head): second = head.next ; head.next = swap(the
+    // ?   rest after second) ; second.next = head ; return second. O(n) stack."
     // =================================================================================
     static ListNode recursive(ListNode head) {
         if (head == null || head.next == null) return head;
@@ -51,15 +51,15 @@ public class Q05_SwapNodesInPairs {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: iterative
+    // * APPROACH 3 — OPTIMAL: iterative
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "prev starts at the dummy. While two nodes a, b follow prev: a.next = b.next ;
-    //    b.next = a ; prev.next = b ; then prev = a (a is now second in the pair).
-    //    O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "prev starts at the dummy. While two nodes a, b follow prev: a.next = b.next ;
+    // ?    b.next = a ; prev.next = b ; then prev = a (a is now second in the pair).
+    // ?    O(n), O(1)."
     //
-    // DRY RUN [1,2,3,4]: prev=d: d->2->1->3->4, prev=1 ; then 1->4->3 -> [2,1,4,3]
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN [1,2,3,4]: prev=d: d->2->1->3->4, prev=1 ; then 1->4->3 -> [2,1,4,3]
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static ListNode optimal(ListNode head) {
         ListNode dummy = new ListNode(0);

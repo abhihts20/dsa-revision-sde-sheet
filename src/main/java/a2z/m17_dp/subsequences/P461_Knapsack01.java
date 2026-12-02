@@ -27,7 +27,7 @@ import java.util.Arrays;
 public class P461_Knapsack01 {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
     static int recursion(int[] val, int[] wt, int W) {
         return rec(val.length - 1, W, val, wt);
@@ -41,7 +41,7 @@ public class P461_Knapsack01 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
     static int memo(int[] val, int[] wt, int W) {
         int[][] dp = new int[val.length][W + 1];
@@ -58,7 +58,7 @@ public class P461_Knapsack01 {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation
+    // * APPROACH 3 — Tabulation
     // =================================================================================
     static int tabulation(int[] val, int[] wt, int W) {
         int n = val.length;
@@ -73,14 +73,14 @@ public class P461_Knapsack01 {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: single row, capacity descending
+    // * APPROACH 4 — OPTIMAL: single row, capacity descending
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[w] = best value with capacity w. For each item, sweep w from W down to wt[i]:
-    //    dp[w] = max(dp[w], val[i] + dp[w - wt[i]]). Going downward guarantees dp[w - wt]
-    //    is from BEFORE this item, so each item is used at most once. O(n*W), O(W)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[w] = best value with capacity w. For each item, sweep w from W down to wt[i]:
+    // ?    dp[w] = max(dp[w], val[i] + dp[w - wt[i]]). Going downward guarantees dp[w - wt]
+    // ?    is from BEFORE this item, so each item is used at most once. O(n*W), O(W)."
     //
-    // DRY RUN (W = 50): item1 -> dp[10..50] = 60 ; item2 -> dp[30..50] = 160, dp[20..29] = 100 ;
+    // * DRY RUN (W = 50): item1 -> dp[10..50] = 60 ; item2 -> dp[30..50] = 160, dp[20..29] = 100 ;
     //   item3 -> dp[50] = max(160, 120 + dp[20] = 220) = 220
     // =================================================================================
     static int optimal(int[] val, int[] wt, int W) {

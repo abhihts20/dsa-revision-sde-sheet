@@ -43,13 +43,13 @@ import java.util.Map;
 public class P316_LRUCache {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: HashMap for values + ArrayList for recency order
+    // * APPROACH 1 — BRUTE: HashMap for values + ArrayList for recency order
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A simple version keeps values in a HashMap and the recency order in a list.
-    //    Every access removes the key from the list and appends it at the end, and eviction
-    //    removes the first element. List removal by value is O(n), so each operation is
-    //    O(n). The fix is to make removal O(1) with a doubly linked list."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A simple version keeps values in a HashMap and the recency order in a list.
+    // ?    Every access removes the key from the list and appends it at the end, and eviction
+    // ?    removes the first element. List removal by value is O(n), so each operation is
+    // ?    O(n). The fix is to make removal O(1) with a doubly linked list."
     // =================================================================================
     static class LRUBrute {
         private final int cap;
@@ -78,18 +78,18 @@ public class P316_LRUCache {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: HashMap + doubly linked list with sentinels
+    // * APPROACH 2 — OPTIMAL: HashMap + doubly linked list with sentinels
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I combine a HashMap from key to node with a doubly linked list ordered by recency,
-    //    using dummy head and tail nodes. The node right after head is the most recent and
-    //    the node right before tail is the least recent. get looks up the node; if found, I
-    //    unlink it and re-insert it after head in O(1), then return its value. put updates
-    //    and moves an existing node; for a new key, if the cache is full, I remove the node
-    //    before tail from both the list and the map, then insert the new node after head
-    //    and into the map. Every step is O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I combine a HashMap from key to node with a doubly linked list ordered by recency,
+    // ?    using dummy head and tail nodes. The node right after head is the most recent and
+    // ?    the node right before tail is the least recent. get looks up the node; if found, I
+    // ?    unlink it and re-insert it after head in O(1), then return its value. put updates
+    // ?    and moves an existing node; for a new key, if the cache is full, I remove the node
+    // ?    before tail from both the list and the map, then insert the new node after head
+    // ?    and into the map. Every step is O(1)."
     //
-    // DRY RUN (capacity 2)
+    // * DRY RUN (capacity 2)
     //   put(1,1): list H<->1<->T
     //   put(2,2): H<->2<->1<->T
     //   get(1)  : move 1 to front -> H<->1<->2<->T ; return 1
@@ -154,12 +154,12 @@ public class P316_LRUCache {
     }
 
     // =================================================================================
-    // APPROACH 3 — Library: LinkedHashMap with accessOrder = true
+    // * APPROACH 3 — Library: LinkedHashMap with accessOrder = true
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In Java, LinkedHashMap with access order maintains exactly this structure
-    //    internally, and overriding removeEldestEntry evicts automatically. I'd mention it,
-    //    but interviewers usually want the manual version."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In Java, LinkedHashMap with access order maintains exactly this structure
+    // ?    internally, and overriding removeEldestEntry evicts automatically. I'd mention it,
+    // ?    but interviewers usually want the manual version."
     // =================================================================================
     static class LRULibrary extends LinkedHashMap<Integer, Integer> {
         private final int cap;

@@ -27,12 +27,12 @@ import java.util.Arrays;
 public class P371_BuildHeap {
 
     // =================================================================================
-    // APPROACH 1 — Insert one by one with sift up
+    // * APPROACH 1 — Insert one by one with sift up
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I treat the first i elements as a heap and 'insert' element i by sifting it up.
-    //    Each insertion is O(log n): O(n log n) total."
-    // COMPLEXITY: Time O(n log n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I treat the first i elements as a heap and 'insert' element i by sifting it up.
+    // ?    Each insertion is O(log n): O(n log n) total."
+    // * COMPLEXITY: Time O(n log n), Space O(1).
     // =================================================================================
     static void buildByInsert(int[] a) {
         for (int i = 1; i < a.length; i++) {
@@ -46,19 +46,19 @@ public class P371_BuildHeap {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: bottom-up heapify (Floyd's algorithm)
+    // * APPROACH 2 — OPTIMAL: bottom-up heapify (Floyd's algorithm)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Leaves are already one-element heaps. So I start from the last internal node,
-    //    index n/2 - 1, and go backward to the root, sifting each node down. When I process
-    //    a node, both its subtrees are already heaps, so one sift-down fixes it. Most nodes
-    //    are near the bottom and sift only a little, so the total is O(n), not O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Leaves are already one-element heaps. So I start from the last internal node,
+    // ?    index n/2 - 1, and go backward to the root, sifting each node down. When I process
+    // ?    a node, both its subtrees are already heaps, so one sift-down fixes it. Most nodes
+    // ?    are near the bottom and sift only a little, so the total is O(n), not O(n log n)."
     //
-    // DRY RUN ([9, 4, 7, 1])   n = 4, start at index 1
+    // * DRY RUN ([9, 4, 7, 1])   n = 4, start at index 1
     //   i=1 (4): child 1 at index 3 is smaller -> swap -> [9, 1, 7, 4]
     //   i=0 (9): children 1, 7 -> swap with 1 -> [1, 9, 7, 4] ; index 1: child 4 < 9 -> [1, 4, 7, 9]
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void buildHeap(int[] a) {
         for (int i = a.length / 2 - 1; i >= 0; i--) P370_HeapifyAlgorithm.siftDown(a, i, a.length);

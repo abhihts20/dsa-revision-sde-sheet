@@ -26,9 +26,9 @@ import java.util.Arrays;
 public class P486_PalindromePartitioningII {
 
     // =================================================================================
-    // APPROACH 1 — Memoised front partition with an on-the-fly palindrome check
+    // * APPROACH 1 — Memoised front partition with an on-the-fly palindrome check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "n states x n choices x O(n) check = O(n^3)."
+    // ? INTERVIEW SCRIPT (say this): "n states x n choices x O(n) check = O(n^3)."
     // =================================================================================
     static int memo(String s) {
         int[] dp = new int[s.length()];
@@ -51,12 +51,12 @@ public class P486_PalindromePartitioningII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: precomputed palindrome table + 1D dp
+    // * APPROACH 2 — OPTIMAL: precomputed palindrome table + 1D dp
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First isPal[i][j] for all ranges in O(n^2). Then cuts[j] = min cuts for s[0..j]:
-    //    if s[0..j] is a palindrome, 0; else min over i of cuts[i-1] + 1 where s[i..j] is a
-    //    palindrome. O(n^2) time and space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First isPal[i][j] for all ranges in O(n^2). Then cuts[j] = min cuts for s[0..j]:
+    // ?    if s[0..j] is a palindrome, 0; else min over i of cuts[i-1] + 1 where s[i..j] is a
+    // ?    palindrome. O(n^2) time and space."
     // =================================================================================
     static int optimal(String s) {
         int n = s.length();

@@ -34,14 +34,14 @@ import java.util.List;
 public class P268_MergeIntervals {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort, then for each start absorb all overlapping later ones
+    // * APPROACH 1 — BRUTE: sort, then for each start absorb all overlapping later ones
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "After sorting by start, I take interval i as a new group, then scan forward,
-    //    absorbing every interval that starts within the group's current end. I skip i if
-    //    it's already inside the last added group. The nested scan is O(n^2) in the worst
-    //    case."
-    // COMPLEXITY: Time O(n log n + n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After sorting by start, I take interval i as a new group, then scan forward,
+    // ?    absorbing every interval that starts within the group's current end. I skip i if
+    // ?    it's already inside the last added group. The nested scan is O(n^2) in the worst
+    // ?    case."
+    // * COMPLEXITY: Time O(n log n + n^2), Space O(n).
     // =================================================================================
     static int[][] mergeBrute(int[][] intervals) {
         int[][] a = intervals.clone();
@@ -60,20 +60,20 @@ public class P268_MergeIntervals {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort by start, single sweep
+    // * APPROACH 2 — OPTIMAL: sort by start, single sweep
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort intervals by start. Then I go through them: if the result is empty, or the
-    //    current interval starts after the last merged interval ends, it starts a new
-    //    group, so I append it. Otherwise it overlaps, and I extend the last interval's
-    //    end to the max of both ends. The sort is O(n log n) and the sweep O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort intervals by start. Then I go through them: if the result is empty, or the
+    // ?    current interval starts after the last merged interval ends, it starts a new
+    // ?    group, so I append it. Otherwise it overlaps, and I extend the last interval's
+    // ?    end to the max of both ends. The sort is O(n log n) and the sweep O(n)."
     //
-    // DRY RUN ([[1,4],[4,5],[7,9]])
+    // * DRY RUN ([[1,4],[4,5],[7,9]])
     //   [1,4] -> res [[1,4]]
     //   [4,5] : 4 <= 4 overlap -> end = max(4,5) -> [[1,5]]
     //   [7,9] : 7 > 5 new      -> [[1,5],[7,9]]
     //
-    // COMPLEXITY: Time O(n log n), Space O(n) for the output.
+    // * COMPLEXITY: Time O(n log n), Space O(n) for the output.
     // =================================================================================
     static int[][] merge(int[][] intervals) {
         int[][] a = intervals.clone();

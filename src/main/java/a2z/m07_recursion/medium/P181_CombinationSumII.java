@@ -42,15 +42,15 @@ import java.util.Set;
 public class P181_CombinationSumII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: pick/not-pick every subset, dedupe with a Set
+    // * APPROACH 1 — BRUTE: pick/not-pick every subset, dedupe with a Set
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort the array so each combination comes out in sorted order, then do
-    //    pick/not-pick where picking moves to i+1 (each element used once). When the
-    //    remaining target hits 0, I add the combination to a HashSet of lists, which
-    //    removes duplicates. Correct, but it explores all 2^n subsets and does extra
-    //    hashing."
-    // COMPLEXITY: Time O(2^n * k), Space O(#combinations * k).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort the array so each combination comes out in sorted order, then do
+    // ?    pick/not-pick where picking moves to i+1 (each element used once). When the
+    // ?    remaining target hits 0, I add the combination to a HashSet of lists, which
+    // ?    removes duplicates. Correct, but it explores all 2^n subsets and does extra
+    // ?    hashing."
+    // * COMPLEXITY: Time O(2^n * k), Space O(#combinations * k).
     // =================================================================================
     static List<List<Integer>> combinationSum2Brute(int[] cand, int target) {
         int[] a = cand.clone();
@@ -79,19 +79,19 @@ public class P181_CombinationSumII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort + skip equal candidates at the same level
+    // * APPROACH 2 — OPTIMAL: sort + skip equal candidates at the same level
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort the candidates. Each recursion level chooses the next element from index
-    //    'start' onward, and recurses with j + 1 since each element is used once. To avoid
-    //    duplicate combinations, in the loop I skip any candidate equal to the previous
-    //    one at the same level: j > start and a[j] == a[j-1]. Picking it would only repeat
-    //    combinations already generated with the first copy. Using equal values at
-    //    different depths is still allowed, which produces [1,1,6]. I also break when the
-    //    candidate exceeds the remaining target, since the array is sorted. Duplicates are
-    //    never created, so no set is needed."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort the candidates. Each recursion level chooses the next element from index
+    // ?    'start' onward, and recurses with j + 1 since each element is used once. To avoid
+    // ?    duplicate combinations, in the loop I skip any candidate equal to the previous
+    // ?    one at the same level: j > start and a[j] == a[j-1]. Picking it would only repeat
+    // ?    combinations already generated with the first copy. Using equal values at
+    // ?    different depths is still allowed, which produces [1,1,6]. I also break when the
+    // ?    candidate exceeds the remaining target, since the array is sorted. Duplicates are
+    // ?    never created, so no set is needed."
     //
-    // DRY RUN (sorted a = [1, 1, 2, 5, 6, 7, 10], target = 8)   level 0, start=0
+    // * DRY RUN (sorted a = [1, 1, 2, 5, 6, 7, 10], target = 8)   level 0, start=0
     //   j=0 (1) -> level 1, rem 7, start=1:
     //        j=1 (1) -> rem 6: j=2 (2) rem 4 ... j=4 (6) rem 0 ✓ [1,1,6]
     //        j=2 (2) -> rem 5: j=3 (5) rem 0 ✓ [1,2,5]
@@ -101,7 +101,7 @@ public class P181_CombinationSumII {
     //   j=2 (2) -> rem 6: j=4 (6) ✓ [2,6]
     //   j=3 (5) -> rem 3: nothing ; j=4 (6) rem 2: nothing ; j=5 (7) rem 1: nothing ; 10 > 8 break
     //
-    // COMPLEXITY: Time O(2^n * k) worst, Space O(n) recursion (+ output).
+    // * COMPLEXITY: Time O(2^n * k) worst, Space O(n) recursion (+ output).
     // =================================================================================
     static List<List<Integer>> combinationSum2(int[] cand, int target) {
         int[] a = cand.clone();

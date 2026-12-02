@@ -36,21 +36,21 @@ public class P349_SerializeDeserialize {
     }
 
     // =================================================================================
-    // APPROACH 1 — Level order (BFS) with '#' markers
+    // * APPROACH 1 — Level order (BFS) with '#' markers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To serialize, I do a BFS and write each node's value, or '#' for null, separated by
-    //    commas, and I enqueue children of non-null nodes only. To deserialize, I split the
-    //    string; the first token is the root. I keep a queue of nodes waiting for children,
-    //    and for each polled node I read two tokens for its left and right child, creating
-    //    nodes for non-'#' tokens and enqueuing them. O(n) time and space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To serialize, I do a BFS and write each node's value, or '#' for null, separated by
+    // ?    commas, and I enqueue children of non-null nodes only. To deserialize, I split the
+    // ?    string; the first token is the root. I keep a queue of nodes waiting for children,
+    // ?    and for each polled node I read two tokens for its left and right child, creating
+    // ?    nodes for non-'#' tokens and enqueuing them. O(n) time and space."
     //
-    // DRY RUN ([1, 2, 3, null, null, 4, 5])
+    // * DRY RUN ([1, 2, 3, null, null, 4, 5])
     //   serialize: "1,2,3,#,#,4,5,#,#,#,#"
     //   deserialize: root 1 ; poll 1 -> children 2, 3 ; poll 2 -> #, # ; poll 3 -> 4, 5 ;
     //                poll 4 -> #, # ; poll 5 -> #, #
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static String serializeBfs(TreeNode root) {
         if (root == null) return "";
@@ -85,18 +85,18 @@ public class P349_SerializeDeserialize {
     }
 
     // =================================================================================
-    // APPROACH 2 — Preorder (DFS) with '#' markers
+    // * APPROACH 2 — Preorder (DFS) with '#' markers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Alternatively I serialize in preorder, writing '#' for nulls. To deserialize, I read
-    //    tokens in order: a '#' means null; otherwise I create the node, then recursively
-    //    build its left subtree, then its right subtree, which consume exactly their own
-    //    tokens. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Alternatively I serialize in preorder, writing '#' for nulls. To deserialize, I read
+    // ?    tokens in order: a '#' means null; otherwise I create the node, then recursively
+    // ?    build its left subtree, then its right subtree, which consume exactly their own
+    // ?    tokens. O(n)."
     //
-    // DRY RUN: "1,2,#,#,3,4,#,#,5,#,#"
+    // * DRY RUN: "1,2,#,#,3,4,#,#,5,#,#"
     //   1 -> left: 2 -> left #, right # ; right: 3 -> left 4 (#,#), right 5 (#,#)
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static String serializeDfs(TreeNode root) {
         StringBuilder sb = new StringBuilder();

@@ -30,22 +30,22 @@ public class Q05_SortedArrayToBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sequential inserts (demonstrates why it fails)
+    // * APPROACH 1 — BRUTE: sequential inserts (demonstrates why it fails)
     // =================================================================================
     static PatternGuide.Node brute(int[] a) {
         return PatternGuide.build(a);                  // sorted input -> a right-leaning chain
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "build(lo, hi): if lo > hi return null ; mid = (lo + hi) / 2 ; the root is a[mid],
-    //    left = build(lo, mid-1), right = build(mid+1, hi). The halves differ in size by at
-    //    most 1, so the heights differ by at most 1, which is balanced. Inorder stays sorted
-    //    because all left values < a[mid] < all right values. O(n) time, O(log n) recursion."
-    // DRY RUN: mid 0 -> left [-10,-3] (root -10, right -3) ; right [5,9] (root 5, right 9)
-    // COMPLEXITY: Time O(n), Space O(log n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "build(lo, hi): if lo > hi return null ; mid = (lo + hi) / 2 ; the root is a[mid],
+    // ?    left = build(lo, mid-1), right = build(mid+1, hi). The halves differ in size by at
+    // ?    most 1, so the heights differ by at most 1, which is balanced. Inorder stays sorted
+    // ?    because all left values < a[mid] < all right values. O(n) time, O(log n) recursion."
+    // * DRY RUN: mid 0 -> left [-10,-3] (root -10, right -3) ; right [5,9] (root 5, right 9)
+    // * COMPLEXITY: Time O(n), Space O(log n).
     // =================================================================================
     static PatternGuide.Node optimal(int[] a) {
         return build(a, 0, a.length - 1);

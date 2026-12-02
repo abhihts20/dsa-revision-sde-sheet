@@ -27,18 +27,18 @@ import java.util.Arrays;
 public class P077_ReverseStringRecursive {
 
     // =================================================================================
-    // APPROACH 1 — Two-pointer recursion
+    // * APPROACH 1 — Two-pointer recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "reverse(l, r) swaps s[l] and s[r], which puts the outermost pair in its final
-    //    place, then reverses the inner part with reverse(l+1, r-1). The base case is
-    //    l >= r: zero or one character, already reversed. n/2 calls, so O(n) time and
-    //    O(n) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "reverse(l, r) swaps s[l] and s[r], which puts the outermost pair in its final
+    // ?    place, then reverses the inner part with reverse(l+1, r-1). The base case is
+    // ?    l >= r: zero or one character, already reversed. n/2 calls, so O(n) time and
+    // ?    O(n) stack."
     //
-    // DRY RUN ([a, b, c, d])
+    // * DRY RUN ([a, b, c, d])
     //   r(0,3): swap a,d -> [d,b,c,a] -> r(1,2): swap b,c -> [d,c,b,a] -> r(2,1): stop
     //
-    // COMPLEXITY: Time O(n), Space O(n) stack.
+    // * COMPLEXITY: Time O(n), Space O(n) stack.
     // =================================================================================
     static void reverse(char[] s, int l, int r) {
         if (l >= r) return;                         // nothing left to swap
@@ -49,14 +49,14 @@ public class P077_ReverseStringRecursive {
     }
 
     // =================================================================================
-    // APPROACH 2 — Single-index recursion (mirror = n-1-i)
+    // * APPROACH 2 — Single-index recursion (mirror = n-1-i)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I only need one parameter: position i's partner is n-1-i. Swap them and recurse
-    //    on i+1 until i reaches the middle, n/2."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I only need one parameter: position i's partner is n-1-i. Swap them and recurse
+    // ?    on i+1 until i reaches the middle, n/2."
     //
-    // DRY RUN ([a,b,c,d]): i=0 swap(0,3) ; i=1 swap(1,2) ; i=2 == n/2 stop
-    // COMPLEXITY: Time O(n), Space O(n) stack.
+    // * DRY RUN ([a,b,c,d]): i=0 swap(0,3) ; i=1 swap(1,2) ; i=2 == n/2 stop
+    // * COMPLEXITY: Time O(n), Space O(n) stack.
     // =================================================================================
     static void reverseSingle(char[] s, int i) {
         int n = s.length;

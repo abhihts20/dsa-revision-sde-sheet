@@ -27,7 +27,7 @@ import java.util.Arrays;
 public class P452_BuySellStockIII {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation f(i, buy, cap)
+    // * APPROACH 1 — Memoisation f(i, buy, cap)
     // =================================================================================
     static int memo(int[] a) {
         int[][][] dp = new int[a.length][2][3];
@@ -45,10 +45,10 @@ public class P452_BuySellStockIII {
     }
 
     // =================================================================================
-    // APPROACH 2 — Tabulation with two 2x3 layers
+    // * APPROACH 2 — Tabulation with two 2x3 layers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Iterate i from n-1 down, cap from 1..2, and buy in {0,1},
-    //   reading from 'ahead'. cap = 0 stays 0. O(6n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this): "Iterate i from n-1 down, cap from 1..2, and buy in {0,1},
+    // ?   reading from 'ahead'. cap = 0 stays 0. O(6n) time, O(1) space."
     // =================================================================================
     static int tabulation(int[] a) {
         int[][] ahead = new int[2][3];
@@ -64,16 +64,16 @@ public class P452_BuySellStockIII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: four running states
+    // * APPROACH 3 — OPTIMAL: four running states
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "buy1 = best balance after the 1st buy, sell1 after the 1st sell, buy2 after the 2nd
-    //    buy (funded by sell1), sell2 after the 2nd sell. Each day:
-    //      buy1 = max(buy1, -p)     sell1 = max(sell1, buy1 + p)
-    //      buy2 = max(buy2, sell1 - p)   sell2 = max(sell2, buy2 + p)
-    //    The answer is sell2. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "buy1 = best balance after the 1st buy, sell1 after the 1st sell, buy2 after the 2nd
+    // ?    buy (funded by sell1), sell2 after the 2nd sell. Each day:
+    // ?      buy1 = max(buy1, -p)     sell1 = max(sell1, buy1 + p)
+    // ?      buy2 = max(buy2, sell1 - p)   sell2 = max(sell2, buy2 + p)
+    // ?    The answer is sell2. O(n), O(1)."
     //
-    // DRY RUN (abridged): after the 0 at day 3: buy1 = 0 ; at 3 -> sell1 = 3, buy2 = 3 - 1 = 2
+    // * DRY RUN (abridged): after the 0 at day 3: buy1 = 0 ; at 3 -> sell1 = 3, buy2 = 3 - 1 = 2
     //   at day 6 (price 1) ; at 4 -> sell2 = 2 + 4 = 6
     // =================================================================================
     static int optimal(int[] a) {

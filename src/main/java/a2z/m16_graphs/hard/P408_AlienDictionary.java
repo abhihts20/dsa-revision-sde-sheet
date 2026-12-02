@@ -36,16 +36,16 @@ import java.util.Queue;
 public class P408_AlienDictionary {
 
     // =================================================================================
-    // APPROACH — Build edges from adjacent pairs + Kahn's topological sort
+    // * APPROACH — Build edges from adjacent pairs + Kahn's topological sort
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each adjacent pair, I scan to the first position where they differ and add an
-    //    edge from w1's char to w2's char, then stop (later characters tell nothing). If
-    //    there's no difference and w1 is longer, the input is invalid. Then I run Kahn's
-    //    algorithm over the K letters. If I output fewer than K letters there's a cycle, so
-    //    return "". O(total characters + K)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each adjacent pair, I scan to the first position where they differ and add an
+    // ?    edge from w1's char to w2's char, then stop (later characters tell nothing). If
+    // ?    there's no difference and w1 is longer, the input is invalid. Then I run Kahn's
+    // ?    algorithm over the K letters. If I output fewer than K letters there's a cycle, so
+    // ?    return "". O(total characters + K)."
     //
-    // DRY RUN
+    // * DRY RUN
     //   baa  vs abcd -> b < a      abcd vs abca -> d < a
     //   abca vs cab  -> a < c      cab  vs cad  -> b < d
     //   indeg: a=2, b=0, c=1, d=1 -> q [b] -> b (d freed, a=1) -> d (a freed) -> a (c freed) -> c
@@ -53,7 +53,7 @@ public class P408_AlienDictionary {
     //
     // WHY IT WORKS: sorted order means the first mismatch decides the comparison, so that
     //   letter pair must be ordered. Any topological order respects all such constraints.
-    // COMPLEXITY: Time O(C + K) (C = total chars), Space O(K + E).
+    // * COMPLEXITY: Time O(C + K) (C = total chars), Space O(K + E).
     // =================================================================================
     static String findOrder(String[] words, int K) {
         List<List<Integer>> adj = new ArrayList<>();

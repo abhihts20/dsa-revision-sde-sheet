@@ -27,14 +27,14 @@ import java.util.Queue;
 public class P407_CourseScheduleII {
 
     // =================================================================================
-    // APPROACH 1 — Kahn's algorithm
+    // * APPROACH 1 — Kahn's algorithm
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Edges b -> a, compute in-degrees, enqueue the zero ones, and append to the order as
-    //    I pop. Return the order if its size is N, else []."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Edges b -> a, compute in-degrees, enqueue the zero ones, and append to the order as
+    // ?    I pop. Return the order if its size is N, else []."
     //
-    // DRY RUN: indeg [0,1,1,2] -> 0 -> (1,2 freed) -> 1 -> 2 -> (3 freed) -> 3 => [0,1,2,3]
-    // COMPLEXITY: Time O(N + P), Space O(N + P).
+    // * DRY RUN: indeg [0,1,1,2] -> 0 -> (1,2 freed) -> 1 -> 2 -> (3 freed) -> 3 => [0,1,2,3]
+    // * COMPLEXITY: Time O(N + P), Space O(N + P).
     // =================================================================================
     static int[] findOrder(int N, int[][] prereq) {
         List<List<Integer>> adj = new ArrayList<>();
@@ -54,10 +54,10 @@ public class P407_CourseScheduleII {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS post-order (reversed), with cycle check
+    // * APPROACH 2 — DFS post-order (reversed), with cycle check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "DFS with 3 states; on finishing a course push it. If a
-    //   back edge is found, return []. Reverse the finish order. O(N + P)."
+    // ? INTERVIEW SCRIPT (say this): "DFS with 3 states; on finishing a course push it. If a
+    // ?   back edge is found, return []. Reverse the finish order. O(N + P)."
     // =================================================================================
     static int[] findOrderDfs(int N, int[][] prereq) {
         List<List<Integer>> adj = new ArrayList<>();

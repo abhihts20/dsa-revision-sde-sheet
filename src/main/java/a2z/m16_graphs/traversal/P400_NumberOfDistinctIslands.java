@@ -34,19 +34,19 @@ public class P400_NumberOfDistinctIslands {
     private static final int[] DR = {-1, 0, 1, 0}, DC = {0, 1, 0, -1};
 
     // =================================================================================
-    // APPROACH 1 — Relative offsets from the base cell
+    // * APPROACH 1 — Relative offsets from the base cell
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan row by row; at an unvisited land cell (r0, c0) I DFS the island and record,
-    //    for each cell, (r - r0, c - c0). That list is translation-invariant. I put it in a
-    //    HashSet of lists; the set's size is the answer. Traversal is O(n*m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan row by row; at an unvisited land cell (r0, c0) I DFS the island and record,
+    // ?    for each cell, (r - r0, c - c0). That list is translation-invariant. I put it in a
+    // ?    HashSet of lists; the set's size is the answer. Traversal is O(n*m)."
     //
-    // DRY RUN: island at (0,0),(0,1) -> [(0,0),(0,1)] ; island (0,3),(0,4) -> same list ;
+    // * DRY RUN: island at (0,0),(0,1) -> [(0,0),(0,1)] ; island (0,3),(0,4) -> same list ;
     //   (2,0),(2,1) -> same ; (2,4) -> [(0,0)] -> set size 2.
     //
     // WHY IT WORKS: the DFS visiting order depends only on the shape (fixed direction order
     //   and a fixed start = top-left-most cell), so identical shapes give identical lists.
-    // COMPLEXITY: Time O(n*m) (+ hashing the lists), Space O(n*m).
+    // * COMPLEXITY: Time O(n*m) (+ hashing the lists), Space O(n*m).
     // =================================================================================
     static int distinctOffsets(int[][] grid) {
         int n = grid.length, m = grid[0].length;
@@ -73,13 +73,13 @@ public class P400_NumberOfDistinctIslands {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS path signature with backtrack markers
+    // * APPROACH 2 — DFS path signature with backtrack markers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Alternatively, I record the move taken into each cell (U/R/D/L) and append 'b'
-    //    when I return from it. Without the 'b' markers, an L-shape and a straight line can
-    //    produce the same string. The signature string goes into a HashSet. O(n*m)."
-    // COMPLEXITY: Time O(n*m), Space O(n*m).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Alternatively, I record the move taken into each cell (U/R/D/L) and append 'b'
+    // ?    when I return from it. Without the 'b' markers, an L-shape and a straight line can
+    // ?    produce the same string. The signature string goes into a HashSet. O(n*m)."
+    // * COMPLEXITY: Time O(n*m), Space O(n*m).
     // =================================================================================
     static int distinctPath(int[][] grid) {
         int n = grid.length, m = grid[0].length;

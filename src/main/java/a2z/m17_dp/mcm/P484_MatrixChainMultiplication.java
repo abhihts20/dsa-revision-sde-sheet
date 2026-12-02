@@ -29,7 +29,7 @@ import java.util.Arrays;
 public class P484_MatrixChainMultiplication {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
     static int recursion(int[] nums) {
         return rec(1, nums.length - 1, nums);
@@ -43,9 +43,9 @@ public class P484_MatrixChainMultiplication {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "O(n^2) ranges x O(n) split points = O(n^3)."
+    // ? INTERVIEW SCRIPT (say this): "O(n^2) ranges x O(n) split points = O(n^3)."
     // =================================================================================
     static int memo(int[] nums) {
         int n = nums.length;
@@ -63,12 +63,12 @@ public class P484_MatrixChainMultiplication {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (iterative): tabulation
+    // * APPROACH 3 — OPTIMAL (iterative): tabulation
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "f(i, j) needs f(i, k) (same i, smaller j) and f(k+1, j)
-    //   (larger i). So loop i from n-1 down to 1 and j from i+1 up to n-1."
+    // ? INTERVIEW SCRIPT (say this): "f(i, j) needs f(i, k) (same i, smaller j) and f(k+1, j)
+    // ?   (larger i). So loop i from n-1 down to 1 and j from i+1 up to n-1."
     //
-    // DRY RUN ([1,2,3,4]): dp[1][2] = 1*2*3 = 6 ; dp[2][3] = 2*3*4 = 24 ;
+    // * DRY RUN ([1,2,3,4]): dp[1][2] = 1*2*3 = 6 ; dp[2][3] = 2*3*4 = 24 ;
     //   dp[1][3] = min(k=1: 0 + 24 + 1*2*4 = 32, k=2: 6 + 0 + 1*3*4 = 18) = 18
     // =================================================================================
     static int tabulation(int[] nums) {

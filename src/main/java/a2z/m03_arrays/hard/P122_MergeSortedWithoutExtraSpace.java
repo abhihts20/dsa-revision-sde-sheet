@@ -46,16 +46,16 @@ import java.util.Arrays;
 public class P122_MergeSortedWithoutExtraSpace {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: merge into a temp array, then copy back
+    // * APPROACH 1 — BRUTE: merge into a temp array, then copy back
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The standard merge from merge sort: two pointers over nums1's first m elements
-    //    and nums2, always taking the smaller, writing into a temp array of size m + n,
-    //    then copying it into nums1. O(m+n) time but O(m+n) extra space, which the
-    //    problem forbids."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The standard merge from merge sort: two pointers over nums1's first m elements
+    // ?    and nums2, always taking the smaller, writing into a temp array of size m + n,
+    // ?    then copying it into nums1. O(m+n) time but O(m+n) extra space, which the
+    // ?    problem forbids."
     //
-    // DRY RUN: [1,4,7] & [2,5] -> 1,2,4,5,7
-    // COMPLEXITY: Time O(m+n), Space O(m+n).
+    // * DRY RUN: [1,4,7] & [2,5] -> 1,2,4,5,7
+    // * COMPLEXITY: Time O(m+n), Space O(m+n).
     // =================================================================================
     static void mergeBrute(int[] nums1, int m, int[] nums2, int n) {
         int[] temp = new int[m + n];
@@ -67,26 +67,26 @@ public class P122_MergeSortedWithoutExtraSpace {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: three pointers, fill from the back
+    // * APPROACH 2 — OPTIMAL: three pointers, fill from the back
     // =================================================================================
-    // INTUITION
-    //   i = last real element of nums1 (m-1), j = last of nums2 (n-1), k = last slot
-    //   (m+n-1). Repeatedly put the larger of nums1[i] and nums2[j] at k and step back.
-    //   When nums2 is exhausted, nums1's remaining prefix is already in place. When
-    //   nums1 is exhausted first, copy nums2's leftovers.
-    //   Safety: k = i + j + 1 >= i at every step, so we never overwrite an unread nums1
-    //   element.
+    // ? INTUITION
+    // ?   i = last real element of nums1 (m-1), j = last of nums2 (n-1), k = last slot
+    // ?   (m+n-1). Repeatedly put the larger of nums1[i] and nums2[j] at k and step back.
+    // ?   When nums2 is exhausted, nums1's remaining prefix is already in place. When
+    // ?   nums1 is exhausted first, copy nums2's leftovers.
+    // ?   Safety: k = i + j + 1 >= i at every step, so we never overwrite an unread nums1
+    // ?   element.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Since the empty slots are at the end of nums1, I merge from the back. I keep i at
-    //    the last real element of nums1, j at the end of nums2, and k at the very last
-    //    slot. At each step I write the larger of nums1[i] and nums2[j] into nums1[k] and
-    //    move that pointer and k back. k is always at least i, so I never overwrite
-    //    something I haven't read. When j runs out I'm done, because the rest of nums1 is
-    //    already sorted in place. If i runs out first, I copy the remaining nums2
-    //    elements. O(m+n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since the empty slots are at the end of nums1, I merge from the back. I keep i at
+    // ?    the last real element of nums1, j at the end of nums2, and k at the very last
+    // ?    slot. At each step I write the larger of nums1[i] and nums2[j] into nums1[k] and
+    // ?    move that pointer and k back. k is always at least i, so I never overwrite
+    // ?    something I haven't read. When j runs out I'm done, because the rest of nums1 is
+    // ?    already sorted in place. If i runs out first, I copy the remaining nums2
+    // ?    elements. O(m+n) time and O(1) space."
     //
-    // DRY RUN (nums1 = [1, 4, 7, 0, 0], m = 3, nums2 = [2, 5], n = 2)
+    // * DRY RUN (nums1 = [1, 4, 7, 0, 0], m = 3, nums2 = [2, 5], n = 2)
     //   i j k | compare        | write    | nums1
     //   2 1 4 | 7 vs 5 -> 7    | nums1[4] | [1,4,7,0,7]
     //   1 1 3 | 4 vs 5 -> 5    | nums1[3] | [1,4,7,5,7]
@@ -94,8 +94,8 @@ public class P122_MergeSortedWithoutExtraSpace {
     //   0 0 1 | 1 vs 2 -> 2    | nums1[1] | [1,2,4,5,7]
     //   j < 0 -> stop.   Result [1, 2, 4, 5, 7]
     //
-    // COMPLEXITY: Time O(m + n), Space O(1).
-    // EDGE CASES: m = 0 (copy all of nums2); n = 0 (nothing to do).
+    // * COMPLEXITY: Time O(m + n), Space O(1).
+    // ! EDGE CASES: m = 0 (copy all of nums2); n = 0 (nothing to do).
     // =================================================================================
     static void merge(int[] nums1, int m, int[] nums2, int n) {
         int i = m - 1;                               // last real element in nums1
@@ -112,29 +112,29 @@ public class P122_MergeSortedWithoutExtraSpace {
     }
 
     // =================================================================================
-    // VARIANT A — Two FULL arrays a (size n) and b (size m) that must stay separate.
+    // * VARIANT A — Two FULL arrays a (size n) and b (size m) that must stay separate.
     //             Optimal #1: swap the largest of a with the smallest of b, then sort both.
     // =================================================================================
-    // INTUITION
-    //   After merging, a should hold the n smallest values. Walk i from the END of a and
-    //   j from the START of b: while a[i] > b[j], swap them. a's largest gets exchanged
-    //   for b's smallest, and once a[i] <= b[j], every remaining pair is in order too.
-    //   Then each array has the right SET of elements but unsorted, so sort both.
+    // ? INTUITION
+    // ?   After merging, a should hold the n smallest values. Walk i from the END of a and
+    // ?   j from the START of b: while a[i] > b[j], swap them. a's largest gets exchanged
+    // ?   for b's smallest, and once a[i] <= b[j], every remaining pair is in order too.
+    // ?   Then each array has the right SET of elements but unsorted, so sort both.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If both arrays are full and must remain separate, the first array must end up
-    //    with the n smallest elements. I compare a's largest with b's smallest; if a's is
-    //    bigger, they're on the wrong sides, so I swap and move inward. Once a's element is
-    //    not bigger, everything is on the correct side. Then I sort each array. That's
-    //    O(min(n,m)) swaps plus O(n log n + m log m) for sorting, with O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If both arrays are full and must remain separate, the first array must end up
+    // ?    with the n smallest elements. I compare a's largest with b's smallest; if a's is
+    // ?    bigger, they're on the wrong sides, so I swap and move inward. Once a's element is
+    // ?    not bigger, everything is on the correct side. Then I sort each array. That's
+    // ?    O(min(n,m)) swaps plus O(n log n + m log m) for sorting, with O(1) extra space."
     //
-    // DRY RUN (a = [1, 4, 8, 10], b = [2, 3, 9])
+    // * DRY RUN (a = [1, 4, 8, 10], b = [2, 3, 9])
     //   a[3]=10 > b[0]=2 swap -> a=[1,4,8,2], b=[10,3,9]
     //   a[2]=8  > b[1]=3 swap -> a=[1,4,3,2], b=[10,8,9]
     //   a[1]=4  < b[2]=9 stop
     //   sort -> a=[1,2,3,4], b=[8,9,10]
     //
-    // COMPLEXITY: Time O(min(n,m) + n log n + m log m), Space O(1).
+    // * COMPLEXITY: Time O(min(n,m) + n log n + m log m), Space O(1).
     // =================================================================================
     static void mergeTwoFullSwapSort(int[] a, int[] b) {
         int i = a.length - 1, j = 0;
@@ -150,24 +150,24 @@ public class P122_MergeSortedWithoutExtraSpace {
     }
 
     // =================================================================================
-    // VARIANT B — Two FULL arrays, Optimal #2: the Gap method (Shell sort idea)
+    // * VARIANT B — Two FULL arrays, Optimal #2: the Gap method (Shell sort idea)
     // =================================================================================
-    // INTUITION
-    //   View a and b as ONE virtual array of length len = n + m. Start with
-    //   gap = ceil(len / 2). Compare elements `gap` apart; swap if out of order. Halve the
-    //   gap (ceiling) and repeat until a pass with gap = 1 is done. Comparing far-apart
-    //   elements first moves elements long distances quickly, like Shell sort.
-    //   Index mapping: virtual idx < n -> a[idx], else b[idx - n].
+    // ? INTUITION
+    // ?   View a and b as ONE virtual array of length len = n + m. Start with
+    // ?   gap = ceil(len / 2). Compare elements `gap` apart; swap if out of order. Halve the
+    // ?   gap (ceiling) and repeat until a pass with gap = 1 is done. Comparing far-apart
+    // ?   elements first moves elements long distances quickly, like Shell sort.
+    // ?   Index mapping: virtual idx < n -> a[idx], else b[idx - n].
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid sorting at the end, I can use the gap method from Shell sort. I treat
-    //    both arrays as one virtual array. With gap = ceil(total / 2), I compare each pair
-    //    of elements gap apart, which may be in a, in b, or one in each, and swap if the
-    //    left is bigger. Then gap = ceil(gap / 2) and repeat, finishing with gap 1. Each
-    //    pass is O(n + m) and there are log(n + m) passes, so O((n + m) log(n + m)) time,
-    //    O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid sorting at the end, I can use the gap method from Shell sort. I treat
+    // ?    both arrays as one virtual array. With gap = ceil(total / 2), I compare each pair
+    // ?    of elements gap apart, which may be in a, in b, or one in each, and swap if the
+    // ?    left is bigger. Then gap = ceil(gap / 2) and repeat, finishing with gap 1. Each
+    // ?    pass is O(n + m) and there are log(n + m) passes, so O((n + m) log(n + m)) time,
+    // ?    O(1) space."
     //
-    // DRY RUN (a = [1, 4, 8, 10], b = [2, 3, 9])  virtual = [1,4,8,10 | 2,3,9], len = 7
+    // * DRY RUN (a = [1, 4, 8, 10], b = [2, 3, 9])  virtual = [1,4,8,10 | 2,3,9], len = 7
     //   gap 4: (0,4) 1<2 ok ; (1,5) 4>3 swap ; (2,6) 8<9 ok
     //          -> [1,3,8,10 | 2,4,9]
     //   gap 2: (0,2) ok ; (1,3) ok ; (2,4) 8>2 swap ; (3,5) 10>4 swap ; (4,6) 8<9 ok
@@ -175,7 +175,7 @@ public class P122_MergeSortedWithoutExtraSpace {
     //   gap 1: (1,2) 3>2 swap ; (5,6) 10>9 swap ; others ok
     //          -> [1,2,3,4 | 8,9,10]   => a = [1,2,3,4], b = [8,9,10]
     //
-    // COMPLEXITY: Time O((n+m) log(n+m)), Space O(1).
+    // * COMPLEXITY: Time O((n+m) log(n+m)), Space O(1).
     // =================================================================================
     static void mergeTwoFullGap(int[] a, int[] b) {
         int n = a.length, m = b.length, len = n + m;

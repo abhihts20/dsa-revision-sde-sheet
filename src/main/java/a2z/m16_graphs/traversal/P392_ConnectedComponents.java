@@ -27,15 +27,15 @@ import java.util.Queue;
 public class P392_ConnectedComponents {
 
     // =================================================================================
-    // APPROACH 1 — Traversal from each unvisited vertex
+    // * APPROACH 1 — Traversal from each unvisited vertex
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I build the adjacency list. Then for each vertex, if it isn't visited yet, I
-    //    increment the component count and BFS from it to mark everything reachable. Each
-    //    vertex and edge is processed once overall: O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I build the adjacency list. Then for each vertex, if it isn't visited yet, I
+    // ?    increment the component count and BFS from it to mark everything reachable. Each
+    // ?    vertex and edge is processed once overall: O(V + E)."
     //
-    // DRY RUN: 0 unvisited -> count 1, BFS marks 0,1,2 ; 3 unvisited -> count 2, marks 3,4
-    // COMPLEXITY: Time O(V + E), Space O(V + E).
+    // * DRY RUN: 0 unvisited -> count 1, BFS marks 0,1,2 ; 3 unvisited -> count 2, marks 3,4
+    // * COMPLEXITY: Time O(V + E), Space O(V + E).
     // =================================================================================
     static int countBfs(int V, int[][] edges) {
         List<List<Integer>> adj = new ArrayList<>();
@@ -58,13 +58,13 @@ public class P392_ConnectedComponents {
     }
 
     // =================================================================================
-    // APPROACH 2 — Disjoint Set Union
+    // * APPROACH 2 — Disjoint Set Union
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With union-find, I start with V separate components. Each edge whose endpoints are
-    //    in different sets merges two components, so the count drops by one. The final
-    //    count is the answer. Near-linear time with path compression and union by size."
-    // COMPLEXITY: Time O(E α(V)), Space O(V).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With union-find, I start with V separate components. Each edge whose endpoints are
+    // ?    in different sets merges two components, so the count drops by one. The final
+    // ?    count is the answer. Near-linear time with path compression and union by size."
+    // * COMPLEXITY: Time O(E α(V)), Space O(V).
     // =================================================================================
     static int countDsu(int V, int[][] edges) {
         int[] parent = new int[V], size = new int[V];

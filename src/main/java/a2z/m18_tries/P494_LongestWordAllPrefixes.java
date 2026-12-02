@@ -27,7 +27,7 @@ import java.util.Set;
 public class P494_LongestWordAllPrefixes {
 
     // =================================================================================
-    // APPROACH 1 — HashSet prefix checks
+    // * APPROACH 1 — HashSet prefix checks
     // =================================================================================
     static String brute(String[] words) {
         Set<String> set = new HashSet<>(Arrays.asList(words));
@@ -41,14 +41,14 @@ public class P494_LongestWordAllPrefixes {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Trie with "all prefixes are words" check
+    // * APPROACH 2 — OPTIMAL: Trie with "all prefixes are words" check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Insert everything. For each word, walk its path and require isEnd at every node
-    //    (each prefix is a complete word). Keep the best by (length desc, lexicographic asc).
-    //    O(total chars)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Insert everything. For each word, walk its path and require isEnd at every node
+    // ?    (each prefix is a complete word). Keep the best by (length desc, lexicographic asc).
+    // ?    O(total chars)."
     //
-    // DRY RUN: "app": a(end) p(end) p(end) -> ok ; "apl": a, p, l all ends -> ok ;
+    // * DRY RUN: "app": a(end) p(end) p(end) -> ok ; "apl": a, p, l all ends -> ok ;
     //   "apple": a p p l(no word "appl") -> fail ; best of app/apl (len 3) -> "apl"
     // =================================================================================
     static String optimal(String[] words) {

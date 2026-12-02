@@ -24,7 +24,7 @@ import java.util.List;
 public class P509_PrimeFactorisation {
 
     // =================================================================================
-    // APPROACH 1 — Trial division
+    // * APPROACH 1 — Trial division
     // =================================================================================
     static List<Integer> trial(int x) {
         List<Integer> f = new ArrayList<>();
@@ -35,12 +35,12 @@ public class P509_PrimeFactorisation {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: smallest-prime-factor sieve
+    // * APPROACH 2 — OPTIMAL: smallest-prime-factor sieve
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "spf[i] = i initially. For each prime p with p*p <= N, for multiples m from p*p, if
-    //    spf[m] is still m, set it to p. A query: while x > 1, record spf[x], x /= spf[x]."
-    // DRY RUN (30): spf 2 -> 15 ; spf 3 -> 5 ; spf 5 -> 1 -> [2, 3, 5]
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "spf[i] = i initially. For each prime p with p*p <= N, for multiples m from p*p, if
+    // ?    spf[m] is still m, set it to p. A query: while x > 1, record spf[x], x /= spf[x]."
+    // * DRY RUN (30): spf 2 -> 15 ; spf 3 -> 5 ; spf 5 -> 1 -> [2, 3, 5]
     // =================================================================================
     static int[] spfSieve(int N) {
         int[] spf = new int[N + 1];

@@ -31,7 +31,7 @@ import java.util.List;
 public class Q05_FindAllAnagrams {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static List<Integer> brute(String s, String p) {
         List<Integer> res = new ArrayList<>();
@@ -46,10 +46,10 @@ public class Q05_FindAllAnagrams {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: slide counts, compare arrays
+    // * APPROACH 2 — BETTER: slide counts, compare arrays
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Maintain the 26-count of the current window; when the
-    //   window has size m compare it with p's counts (26 ops). O(26 n)."
+    // ? INTERVIEW SCRIPT (say this): "Maintain the 26-count of the current window; when the
+    // ?   window has size m compare it with p's counts (26 ops). O(26 n)."
     // =================================================================================
     static List<Integer> better(String s, String p) {
         List<Integer> res = new ArrayList<>();
@@ -65,20 +65,20 @@ public class Q05_FindAllAnagrams {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: "remaining need" + count of satisfied letters
+    // * APPROACH 3 — OPTIMAL: "remaining need" + count of satisfied letters
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "need[c] = how many more c's the window still needs (starts as p's counts; it goes
-    //    negative for surplus). 'missing' = total characters still needed, initially m.
-    //    When a char enters: if need[c] > 0 it fulfils a need, so missing--; then need[c]--.
-    //    When a char leaves: need[c]++; if need[c] > 0 afterwards, it was a needed char, so
-    //    missing++. The window is an anagram exactly when missing == 0 and its size is m.
-    //    O(1) per step: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "need[c] = how many more c's the window still needs (starts as p's counts; it goes
+    // ?    negative for surplus). 'missing' = total characters still needed, initially m.
+    // ?    When a char enters: if need[c] > 0 it fulfils a need, so missing--; then need[c]--.
+    // ?    When a char leaves: need[c]++; if need[c] > 0 afterwards, it was a needed char, so
+    // ?    missing++. The window is an anagram exactly when missing == 0 and its size is m.
+    // ?    O(1) per step: O(n)."
     //
-    // DRY RUN (s = "cbaebabacd", p = "abc")
+    // * DRY RUN (s = "cbaebabacd", p = "abc")
     //   i=0..2 "cba": each fulfils a need -> missing 0 -> record 0
     //   ... "bac" at i=6..8 -> missing 0 -> record 6        => [0, 6]
-    // COMPLEXITY: Time O(n + m), Space O(26).
+    // * COMPLEXITY: Time O(n + m), Space O(26).
     // =================================================================================
     static List<Integer> optimal(String s, String p) {
         List<Integer> res = new ArrayList<>();

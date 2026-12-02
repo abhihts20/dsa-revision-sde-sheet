@@ -26,7 +26,7 @@ package patterns.t04_binarysearch;
 public class Q02_MinInRotatedWithDuplicates {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] a) {
         int m = a[0];
@@ -35,19 +35,19 @@ public class Q02_MinInRotatedWithDuplicates {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: compare with the right end
+    // * APPROACH 2 — OPTIMAL: compare with the right end
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I compare a[mid] with a[hi].
-    //    a[mid] > a[hi]: the drop is to the right of mid, so lo = mid + 1.
-    //    a[mid] < a[hi]: mid..hi is sorted, so the minimum is at mid or to its left: hi = mid.
-    //    a[mid] == a[hi]: I can't tell, but a[hi] has a duplicate at mid, so discarding hi
-    //    loses nothing: hi--.
-    //    Why compare with hi and not lo? With lo, a sorted (unrotated) array is
-    //    indistinguishable from a rotated one."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I compare a[mid] with a[hi].
+    // ?    a[mid] > a[hi]: the drop is to the right of mid, so lo = mid + 1.
+    // ?    a[mid] < a[hi]: mid..hi is sorted, so the minimum is at mid or to its left: hi = mid.
+    // ?    a[mid] == a[hi]: I can't tell, but a[hi] has a duplicate at mid, so discarding hi
+    // ?    loses nothing: hi--.
+    // ?    Why compare with hi and not lo? With lo, a sorted (unrotated) array is
+    // ?    indistinguishable from a rotated one."
     //
-    // DRY RUN [3,3,1,3]: lo0 hi3 mid1: 3 == 3 -> hi2 ; mid1: 3 > 1 -> lo2 ; lo == hi -> a[2] = 1
-    // COMPLEXITY: Time O(log n) average, O(n) worst (all duplicates), Space O(1).
+    // * DRY RUN [3,3,1,3]: lo0 hi3 mid1: 3 == 3 -> hi2 ; mid1: 3 > 1 -> lo2 ; lo == hi -> a[2] = 1
+    // * COMPLEXITY: Time O(log n) average, O(n) worst (all duplicates), Space O(1).
     // =================================================================================
     static int optimal(int[] a) {
         int lo = 0, hi = a.length - 1;

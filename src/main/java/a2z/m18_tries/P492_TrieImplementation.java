@@ -31,10 +31,10 @@ import java.util.Set;
 public class P492_TrieImplementation {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: HashSet of words
+    // * APPROACH 1 — BRUTE: HashSet of words
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "search is set.contains O(L); startsWith loops over all
-    //   words: O(N*L). Fine for few queries, slow for many prefix queries."
+    // ? INTERVIEW SCRIPT (say this): "search is set.contains O(L); startsWith loops over all
+    // ?   words: O(N*L). Fine for few queries, slow for many prefix queries."
     // =================================================================================
     static class SetTrie {
         private final Set<String> words = new HashSet<>();
@@ -50,19 +50,19 @@ public class P492_TrieImplementation {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Trie with a 26-array of children
+    // * APPROACH 2 — OPTIMAL: Trie with a 26-array of children
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Node = children[26] + isEnd. insert: from the root, for each char create the child
-    //    if it's missing and move down; mark isEnd at the end. search: walk down; if any
-    //    child is missing, return false; at the end return isEnd. startsWith: same walk,
-    //    return true if the walk completes. All O(L)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Node = children[26] + isEnd. insert: from the root, for each char create the child
+    // ?    if it's missing and move down; mark isEnd at the end. search: walk down; if any
+    // ?    child is missing, return false; at the end return isEnd. startsWith: same walk,
+    // ?    return true if the walk completes. All O(L)."
     //
-    // DRY RUN: insert "apple" builds a-p-p-l-e, with e.isEnd = true
+    // * DRY RUN: insert "apple" builds a-p-p-l-e, with e.isEnd = true
     //   search "app" -> reaches the second p, isEnd false -> false
     //   startsWith "app" -> the path exists -> true
     //
-    // COMPLEXITY: Time O(L) per op, Space O(26 * total chars).
+    // * COMPLEXITY: Time O(L) per op, Space O(26 * total chars).
     // =================================================================================
     static class Trie {
         static class Node {

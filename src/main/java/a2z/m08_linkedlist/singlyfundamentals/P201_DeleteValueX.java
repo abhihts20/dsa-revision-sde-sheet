@@ -32,18 +32,18 @@ public class P201_DeleteValueX {
     }
 
     // =================================================================================
-    // APPROACH 1 — Walk with prev; bypass the first match
+    // * APPROACH 1 — Walk with prev; bypass the first match
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the head itself has value X, I return head.next. Otherwise I walk with prev
-    //    and temp; when temp.val equals X, I link prev.next to temp.next and stop, since
-    //    only the first occurrence is removed. If X isn't present, the list is unchanged.
-    //    O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the head itself has value X, I return head.next. Otherwise I walk with prev
+    // ?    and temp; when temp.val equals X, I link prev.next to temp.next and stop, since
+    // ?    only the first occurrence is removed. If X isn't present, the list is unchanged.
+    // ?    O(n) time, O(1) space."
     //
-    // DRY RUN (4 -> 7 -> 1, X = 7)
+    // * DRY RUN (4 -> 7 -> 1, X = 7)
     //   head 4 != 7 ; prev=4, temp=7 matches -> 4.next = 1 -> 4 -> 1
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node deleteValue(Node head, int x) {
         if (head == null) return null;
@@ -61,13 +61,13 @@ public class P201_DeleteValueX {
     }
 
     // =================================================================================
-    // APPROACH 2 — Dummy node
+    // * APPROACH 2 — Dummy node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With a dummy node in front, every real node has a predecessor, so I can look one
-    //    step ahead from prev: while prev.next isn't the target, advance; then splice it
-    //    out. No special head case."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With a dummy node in front, every real node has a predecessor, so I can look one
+    // ?    step ahead from prev: while prev.next isn't the target, advance; then splice it
+    // ?    out. No special head case."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node deleteValueDummy(Node head, int x) {
         Node dummy = new Node(0);

@@ -25,19 +25,19 @@ package a2z.m01_beginner.patterns;
 public class P015_Pattern3 {
 
     // =================================================================================
-    // APPROACH 1 — Nested loops, print the column index
+    // * APPROACH 1 — Nested loops, print the column index
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The shape is a right triangle like Pattern 2, so row i has i cells. The value
-    //    in each cell is its column number: column 1 shows 1, column 2 shows 2. So the
-    //    inner loop runs j from 1 to i and prints j. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The shape is a right triangle like Pattern 2, so row i has i cells. The value
+    // ?    in each cell is its column number: column 1 shows 1, column 2 shows 2. So the
+    // ?    inner loop runs j from 1 to i and prints j. O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 3)
+    // * DRY RUN (n = 3)
     //   i=1: j=1     -> "1"
     //   i=2: j=1,2   -> "12"
     //   i=3: j=1,2,3 -> "123"
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int i = 1; i <= n; i++) {
@@ -49,13 +49,13 @@ public class P015_Pattern3 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Incremental: row i = row (i-1) + "i"
+    // * APPROACH 2 — Incremental: row i = row (i-1) + "i"
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each row is the previous row with the number i appended, so I keep one
-    //    StringBuilder and append i before printing row i."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each row is the previous row with the number i appended, so I keep one
+    // ?    StringBuilder and append i before printing row i."
     //
-    // COMPLEXITY: Time O(n^2) output, Space O(n).
+    // * COMPLEXITY: Time O(n^2) output, Space O(n).
     // =================================================================================
     static void printIncremental(int n) {
         StringBuilder row = new StringBuilder();

@@ -41,13 +41,13 @@ public class P362_BSTFromPreorder {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: insert values one by one
+    // * APPROACH 1 — BRUTE: insert values one by one
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Inserting the preorder values into an empty BST, in order, reproduces the tree,
-    //    because each value lands where it was originally. Each insert is O(h): O(n^2) for a
-    //    skewed tree."
-    // COMPLEXITY: Time O(n * h), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Inserting the preorder values into an empty BST, in order, reproduces the tree,
+    // ?    because each value lands where it was originally. Each insert is O(h): O(n^2) for a
+    // ?    skewed tree."
+    // * COMPLEXITY: Time O(n * h), Space O(h).
     // =================================================================================
     static TreeNode buildByInsert(int[] pre) {
         TreeNode root = null;
@@ -63,13 +63,13 @@ public class P362_BSTFromPreorder {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: inorder = sorted preorder, then pre + in construction
+    // * APPROACH 2 — BETTER: inorder = sorted preorder, then pre + in construction
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The inorder of a BST is just the sorted values, so I sort the preorder to get the
-    //    inorder and apply the standard 'build from preorder and inorder' algorithm. Since
-    //    the inorder is sorted, I can find the root's position by binary search. O(n log n)."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The inorder of a BST is just the sorted values, so I sort the preorder to get the
+    // ?    inorder and apply the standard 'build from preorder and inorder' algorithm. Since
+    // ?    the inorder is sorted, I can find the root's position by binary search. O(n log n)."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static TreeNode buildBySorting(int[] pre) {
         int[] in = pre.clone();
@@ -88,17 +88,17 @@ public class P362_BSTFromPreorder {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: single pass with an upper bound
+    // * APPROACH 3 — OPTIMAL: single pass with an upper bound
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I read the preorder with a global index. build(bound) creates a subtree using only
-    //    values smaller than bound. If the next value is >= bound, or none remain, this
-    //    subtree is empty. Otherwise the next value is the subtree's root; its left subtree
-    //    is build(root.val), since it must be smaller than the root, and its right subtree is
-    //    build(bound), larger than the root but still under the inherited bound. Each value
-    //    is consumed exactly once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I read the preorder with a global index. build(bound) creates a subtree using only
+    // ?    values smaller than bound. If the next value is >= bound, or none remain, this
+    // ?    subtree is empty. Otherwise the next value is the subtree's root; its left subtree
+    // ?    is build(root.val), since it must be smaller than the root, and its right subtree is
+    // ?    build(bound), larger than the root but still under the inherited bound. Each value
+    // ?    is consumed exactly once: O(n)."
     //
-    // DRY RUN ([5, 3, 1, 4, 7])
+    // * DRY RUN ([5, 3, 1, 4, 7])
     //   build(inf)  : take 5
     //     5.left  = build(5) : take 3
     //       3.left  = build(3) : take 1
@@ -108,7 +108,7 @@ public class P362_BSTFromPreorder {
     //     5.right = build(inf): take 7 ; input exhausted -> no children
     //   -> [5, 3, 7, 1, 4]
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     private static int idx;
 

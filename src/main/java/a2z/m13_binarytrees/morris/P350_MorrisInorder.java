@@ -40,10 +40,10 @@ public class P350_MorrisInorder {
     }
 
     // =================================================================================
-    // APPROACH 1 — Iterative stack (baseline, O(h) space)
+    // * APPROACH 1 — Iterative stack (baseline, O(h) space)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "The standard iterative inorder: go left pushing nodes, pop, visit, go right. O(h) space."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this): "The standard iterative inorder: go left pushing nodes, pop, visit, go right. O(h) space."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> inorderStack(TreeNode root) {
         List<Integer> res = new ArrayList<>();
@@ -59,19 +59,19 @@ public class P350_MorrisInorder {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Morris inorder (threaded binary tree)
+    // * APPROACH 2 — OPTIMAL: Morris inorder (threaded binary tree)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid the stack, I need a way to come back up to a node after finishing its left
-    //    subtree. The node visited just before cur in inorder is the rightmost node of cur's
-    //    left subtree, its predecessor, and its right pointer is null. So I temporarily point
-    //    it back to cur, a thread. If cur has no left child, I visit it and move right. If it
-    //    does, I find the predecessor: if its right is null, I create the thread and go left;
-    //    if it already points to cur, I've come back through the thread, so the left subtree
-    //    is done. I remove the thread, visit cur, and go right. O(n) time, O(1) extra space,
-    //    and the tree is restored."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid the stack, I need a way to come back up to a node after finishing its left
+    // ?    subtree. The node visited just before cur in inorder is the rightmost node of cur's
+    // ?    left subtree, its predecessor, and its right pointer is null. So I temporarily point
+    // ?    it back to cur, a thread. If cur has no left child, I visit it and move right. If it
+    // ?    does, I find the predecessor: if its right is null, I create the thread and go left;
+    // ?    if it already points to cur, I've come back through the thread, so the left subtree
+    // ?    is done. I remove the thread, visit cur, and go right. O(n) time, O(1) extra space,
+    // ?    and the tree is restored."
     //
-    // DRY RUN ([4, 2, 6, 1, 3])      4
+    // * DRY RUN ([4, 2, 6, 1, 3])      4
     //                               / \
     //                              2   6
     //                             / \
@@ -84,7 +84,7 @@ public class P350_MorrisInorder {
     //   cur=4: pred = 3, 3.right == 4 -> remove, visit 4 ; cur = 6
     //   cur=6: visit 6 ; cur = null          -> [1, 2, 3, 4, 6]
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static List<Integer> morrisInorder(TreeNode root) {
         List<Integer> res = new ArrayList<>();

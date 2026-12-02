@@ -25,15 +25,15 @@ package a2z.m12_stackqueue.implementation;
 public class P289_StackUsingArray {
 
     // =================================================================================
-    // APPROACH 1 — Fixed-capacity array stack
+    // * APPROACH 1 — Fixed-capacity array stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep an int array and an index top starting at -1. push increments top and
-    //    stores x there, throwing if the array is full. pop returns arr[top] and decrements
-    //    top. top() returns arr[top] without changing it. isEmpty checks top == -1. Every
-    //    operation is O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep an int array and an index top starting at -1. push increments top and
+    // ?    stores x there, throwing if the array is full. pop returns arr[top] and decrements
+    // ?    top. top() returns arr[top] without changing it. isEmpty checks top == -1. Every
+    // ?    operation is O(1)."
     //
-    // DRY RUN: push 2 -> [2], top=0 ; push 7 -> [2,7], top=1 ; top() = 7 ; pop() = 7, top=0 ;
+    // * DRY RUN: push 2 -> [2], top=0 ; push 7 -> [2,7], top=1 ; top() = 7 ; pop() = 7, top=0 ;
     //          isEmpty -> false
     // =================================================================================
     static class FixedStack {
@@ -61,12 +61,12 @@ public class P289_StackUsingArray {
     }
 
     // =================================================================================
-    // APPROACH 2 — Dynamic array stack (doubling)
+    // * APPROACH 2 — Dynamic array stack (doubling)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To remove the capacity limit, when the array is full I allocate one twice as large
-    //    and copy. A copy costs O(n), but it happens only after n cheap pushes, so the
-    //    amortised cost per push stays O(1). That's the standard dynamic-array argument."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To remove the capacity limit, when the array is full I allocate one twice as large
+    // ?    and copy. A copy costs O(n), but it happens only after n cheap pushes, so the
+    // ?    amortised cost per push stays O(1). That's the standard dynamic-array argument."
     // =================================================================================
     static class DynamicStack {
         private int[] arr = new int[2];

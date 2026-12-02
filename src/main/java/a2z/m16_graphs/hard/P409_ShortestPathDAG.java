@@ -36,11 +36,11 @@ public class P409_ShortestPathDAG {
     static final int INF = Integer.MAX_VALUE;
 
     // =================================================================================
-    // APPROACH 1 — Bellman-Ford style: relax all edges V - 1 times
+    // * APPROACH 1 — Bellman-Ford style: relax all edges V - 1 times
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Without using the DAG property, relaxing every edge V - 1
-    //   times guarantees shortest paths (each pass extends correct paths by one edge).
-    //   O(V*E)."
+    // ? INTERVIEW SCRIPT (say this): "Without using the DAG property, relaxing every edge V - 1
+    // ?   times guarantees shortest paths (each pass extends correct paths by one edge).
+    // ?   O(V*E)."
     // =================================================================================
     static int[] shortestBellman(int N, int[][] edges) {
         int[] dist = new int[N];
@@ -54,19 +54,19 @@ public class P409_ShortestPathDAG {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: topological sort, then relax in that order
+    // * APPROACH 2 — OPTIMAL: topological sort, then relax in that order
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First I get a topological order with DFS and a stack. dist[0] = 0, everything else
-    //    infinity. Then I pop vertices in topo order; for a reachable u, I relax every
-    //    outgoing edge: dist[v] = min(dist[v], dist[u] + w). Since all predecessors of u
-    //    come before u, dist[u] is final when I use it. Finally, unreachable vertices become
-    //    -1. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First I get a topological order with DFS and a stack. dist[0] = 0, everything else
+    // ?    infinity. Then I pop vertices in topo order; for a reachable u, I relax every
+    // ?    outgoing edge: dist[v] = min(dist[v], dist[u] + w). Since all predecessors of u
+    // ?    come before u, dist[u] is final when I use it. Finally, unreachable vertices become
+    // ?    -1. O(V + E)."
     //
-    // DRY RUN: topo order 0, 2, 1, 3
+    // * DRY RUN: topo order 0, 2, 1, 3
     //   u=0: dist1=3, dist2=1 ; u=2: dist1=min(3, 1+1)=2 ; u=1: dist3=2+2=4 ; u=3 -> [0,2,1,4]
     //
-    // COMPLEXITY: Time O(V + E), Space O(V + E).
+    // * COMPLEXITY: Time O(V + E), Space O(V + E).
     // =================================================================================
     static int[] shortestTopo(int N, int[][] edges) {
         List<List<int[]>> adj = new ArrayList<>();

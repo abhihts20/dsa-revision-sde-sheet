@@ -28,14 +28,14 @@ package a2z.m01_beginner.basicmaths;
 public class P045_CountOddDigits {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: string scan
+    // * APPROACH 1 — BRUTE: string scan
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I can convert to a string, and for each character subtract '0' to get the digit
-    //    value, then check if it's odd. Simple, but it uses O(d) extra memory."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can convert to a string, and for each character subtract '0' to get the digit
+    // ?    value, then check if it's odd. Simple, but it uses O(d) extra memory."
     //
-    // DRY RUN: "13586" -> 1 odd, 3 odd, 5 odd, 8 even, 6 even -> 3
-    // COMPLEXITY: Time O(d), Space O(d).
+    // * DRY RUN: "13586" -> 1 odd, 3 odd, 5 odd, 8 even, 6 even -> 3
+    // * COMPLEXITY: Time O(d), Space O(d).
     // =================================================================================
     static int countByString(int n) {
         int count = 0;
@@ -46,14 +46,14 @@ public class P045_CountOddDigits {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: digit extraction
+    // * APPROACH 2 — OPTIMAL: digit extraction
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Using the standard digit loop: while n > 0, I take digit = n % 10, check if it's
-    //    odd with digit & 1, increment the counter if so, and drop the digit with
-    //    n /= 10. That's O(number of digits) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Using the standard digit loop: while n > 0, I take digit = n % 10, check if it's
+    // ?    odd with digit & 1, increment the counter if so, and drop the digit with
+    // ?    n /= 10. That's O(number of digits) time and O(1) space."
     //
-    // DRY RUN (n = 13586)
+    // * DRY RUN (n = 13586)
     //   n     | digit | odd? | count
     //   13586 |   6   |  no  |  0
     //   1358  |   8   |  no  |  0
@@ -62,7 +62,7 @@ public class P045_CountOddDigits {
     //   1     |   1   |  yes |  3
     //   0     -> stop, answer 3
     //
-    // COMPLEXITY: Time O(log10 n), Space O(1).
+    // * COMPLEXITY: Time O(log10 n), Space O(1).
     // =================================================================================
     static int countByDivision(int n) {
         int count = 0;

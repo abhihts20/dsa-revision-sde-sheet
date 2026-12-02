@@ -42,13 +42,13 @@ public class P232_StartOfLoop {
     }
 
     // =================================================================================
-    // APPROACH 1 — HashSet: first repeated node
+    // * APPROACH 1 — HashSet: first repeated node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "While walking, the first node I see a second time is where the loop begins,
-    //    since that's the first node reachable from two directions. A HashSet of
-    //    references finds it. O(n) time and space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "While walking, the first node I see a second time is where the loop begins,
+    // ?    since that's the first node reachable from two directions. A HashSet of
+    // ?    references finds it. O(n) time and space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static Node startHash(Node head) {
         Set<Node> seen = new HashSet<>();
@@ -59,22 +59,22 @@ public class P232_StartOfLoop {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Floyd's algorithm, two phases
+    // * APPROACH 2 — OPTIMAL: Floyd's algorithm, two phases
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Phase one is the usual tortoise and hare to find a meeting point inside the
-    //    cycle; if fast hits null, there's no cycle. In phase two I move slow back to the
-    //    head and advance slow and fast one step at a time; where they meet is the start
-    //    of the cycle. The math: if L is the distance to the cycle start and d the
-    //    distance from the start to the meeting point, then L = kC - d. Walking L steps
-    //    from the head and from the meeting point both arrive at the start together.
-    //    O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Phase one is the usual tortoise and hare to find a meeting point inside the
+    // ?    cycle; if fast hits null, there's no cycle. In phase two I move slow back to the
+    // ?    head and advance slow and fast one step at a time; where they meet is the start
+    // ?    of the cycle. The math: if L is the distance to the cycle start and d the
+    // ?    distance from the start to the meeting point, then L = kC - d. Walking L steps
+    // ?    from the head and from the meeting point both arrive at the start together.
+    // ?    O(n) time, O(1) space."
     //
-    // DRY RUN (3 -> 2 -> 0 -> -4 -> back to 2)    L = 1, C = 3
+    // * DRY RUN (3 -> 2 -> 0 -> -4 -> back to 2)    L = 1, C = 3
     //   phase 1 meet at -4 (see #231)
     //   phase 2: slow=3, fast=-4 -> slow=2, fast=2 -> meet -> start = node 2 ✓
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node startOfLoop(Node head) {
         Node slow = head, fast = head;

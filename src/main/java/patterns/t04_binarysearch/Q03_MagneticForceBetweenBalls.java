@@ -38,10 +38,10 @@ public class Q03_MagneticForceBetweenBalls {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: increase d until infeasible
+    // * APPROACH 1 — BRUTE: increase d until infeasible
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Sort, then try d = 1, 2, ... while it's feasible; the
-    //   last feasible d is the answer. O(n * (max - min))."
+    // ? INTERVIEW SCRIPT (say this): "Sort, then try d = 1, 2, ... while it's feasible; the
+    // ?   last feasible d is the answer. O(n * (max - min))."
     // =================================================================================
     static int brute(int[] position, int m) {
         int[] p = position.clone();
@@ -52,18 +52,18 @@ public class Q03_MagneticForceBetweenBalls {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search the largest feasible d
+    // * APPROACH 2 — OPTIMAL: binary search the largest feasible d
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort the positions. The answer lies in [1, (max-min)/(m-1)]. For mid, the greedy
-    //    check places balls left to right whenever the gap >= mid. Greedy is optimal because
-    //    placing a ball earlier never hurts later placements. If feasible, try larger
-    //    (lo = mid), else smaller (hi = mid - 1). I use the upper mid to avoid an infinite
-    //    loop. O(n log n) sort + O(n log range)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort the positions. The answer lies in [1, (max-min)/(m-1)]. For mid, the greedy
+    // ?    check places balls left to right whenever the gap >= mid. Greedy is optimal because
+    // ?    placing a ball earlier never hurts later placements. If feasible, try larger
+    // ?    (lo = mid), else smaller (hi = mid - 1). I use the upper mid to avoid an infinite
+    // ?    loop. O(n log n) sort + O(n log range)."
     //
-    // DRY RUN ([1,2,3,4,7], m=3): range [1, 3]
+    // * DRY RUN ([1,2,3,4,7], m=3): range [1, 3]
     //   mid 2: place 1, 3, 7 -> ok -> lo 2 ; mid 3: place 1, 4, 7 -> ok -> lo 3 -> answer 3
-    // COMPLEXITY: Time O(n log n + n log(range)), Space O(1).
+    // * COMPLEXITY: Time O(n log n + n log(range)), Space O(1).
     // =================================================================================
     static int optimal(int[] position, int m) {
         int[] p = position.clone();

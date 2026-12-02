@@ -31,12 +31,12 @@ public class P424_SwimInRisingWater {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — Binary search on time + BFS
+    // * APPROACH 1 — Binary search on time + BFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If I can finish by time t, I can finish by any later t, so feasibility is monotonic.
-    //    Search t in [grid[0][0], n^2 - 1] and check with a BFS over cells with elevation
-    //    <= t. O(n^2 log n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I can finish by time t, I can finish by any later t, so feasibility is monotonic.
+    // ?    Search t in [grid[0][0], n^2 - 1] and check with a BFS over cells with elevation
+    // ?    <= t. O(n^2 log n^2)."
     // =================================================================================
     static int swimBinarySearch(int[][] g) {
         int n = g.length, lo = g[0][0], hi = n * n - 1;
@@ -69,17 +69,17 @@ public class P424_SwimInRisingWater {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: min-heap expansion (Dijkstra on max)
+    // * APPROACH 2 — OPTIMAL: min-heap expansion (Dijkstra on max)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a min-heap of frontier cells keyed by elevation, starting at (0,0). I always
-    //    pop the lowest cell; the answer so far is the max elevation popped. When I pop the
-    //    bottom-right cell, that max is the minimum possible time, because I only ever went
-    //    higher when forced to. O(n^2 log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a min-heap of frontier cells keyed by elevation, starting at (0,0). I always
+    // ?    pop the lowest cell; the answer so far is the max elevation popped. When I pop the
+    // ?    bottom-right cell, that max is the minimum possible time, because I only ever went
+    // ?    higher when forced to. O(n^2 log n)."
     //
-    // DRY RUN ([[0,2],[1,3]]): pop 0 (max 0) -> push 2, 1 ; pop 1 (max 1) -> push 3 ;
+    // * DRY RUN ([[0,2],[1,3]]): pop 0 (max 0) -> push 2, 1 ; pop 1 (max 1) -> push 3 ;
     //   pop 2 (max 2) ; pop 3 = target (max 3) -> 3
-    // COMPLEXITY: Time O(n^2 log n), Space O(n^2).
+    // * COMPLEXITY: Time O(n^2 log n), Space O(n^2).
     // =================================================================================
     static int swim(int[][] g) {
         int n = g.length, ans = 0;

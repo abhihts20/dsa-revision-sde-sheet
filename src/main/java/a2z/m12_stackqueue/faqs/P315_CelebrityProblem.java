@@ -37,12 +37,12 @@ import java.util.Deque;
 public class P315_CelebrityProblem {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: in-degree / out-degree counting
+    // * APPROACH 1 — BRUTE: in-degree / out-degree counting
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For every pair I record how many people each person knows and how many people know
-    //    them. A celebrity knows 0 people and is known by n - 1. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For every pair I record how many people each person knows and how many people know
+    // ?    them. A celebrity knows 0 people and is known by n - 1. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int celebrityBrute(int[][] M) {
         int n = M.length;
@@ -55,14 +55,14 @@ public class P315_CelebrityProblem {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: stack elimination
+    // * APPROACH 2 — BETTER: stack elimination
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I push everyone onto a stack. While more than one person remains, I pop a and b. If
-    //    a knows b, a can't be the celebrity, so I push b back; otherwise b can't be, since
-    //    a doesn't know b, so I push a back. The last person standing is the only possible
-    //    candidate, which I verify with one O(n) check of their row and column."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push everyone onto a stack. While more than one person remains, I pop a and b. If
+    // ?    a knows b, a can't be the celebrity, so I push b back; otherwise b can't be, since
+    // ?    a doesn't know b, so I push a back. The last person standing is the only possible
+    // ?    candidate, which I verify with one O(n) check of their row and column."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int celebrityStack(int[][] M) {
         int n = M.length;
@@ -76,20 +76,20 @@ public class P315_CelebrityProblem {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: two pointers elimination
+    // * APPROACH 3 — OPTIMAL: two pointers elimination
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I use two pointers, top = 0 and down = n-1. If top knows down, top isn't the
-    //    celebrity, so top++. Otherwise down isn't known by top, so down isn't the
-    //    celebrity, and down--. When they meet, that's the only candidate. Then I verify
-    //    that it knows nobody and everybody knows it. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I use two pointers, top = 0 and down = n-1. If top knows down, top isn't the
+    // ?    celebrity, so top++. Otherwise down isn't known by top, so down isn't the
+    // ?    celebrity, and down--. When they meet, that's the only candidate. Then I verify
+    // ?    that it knows nobody and everybody knows it. O(n) time, O(1) space."
     //
-    // DRY RUN (M = [[0,1,0],[0,0,0],[0,1,0]])
+    // * DRY RUN (M = [[0,1,0],[0,0,0],[0,1,0]])
     //   top=0, down=2: M[0][2] = 0 -> down = 1
     //   top=0, down=1: M[0][1] = 1 -> top = 1 -> meet at 1
     //   verify 1: row 1 all 0 ✓, column 1 (excluding self): M[0][1]=1, M[2][1]=1 ✓ -> 1
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int celebrity(int[][] M) {
         int top = 0, down = M.length - 1;

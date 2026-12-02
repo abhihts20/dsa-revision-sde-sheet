@@ -28,18 +28,18 @@ public class P216_InsertBeforeTailDLL {
     }
 
     // =================================================================================
-    // APPROACH — walk to the tail and splice before it
+    // * APPROACH — walk to the tail and splice before it
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If there's only one node, inserting before the tail is the same as inserting
-    //    before the head. Otherwise I walk to the tail and take back = tail.prev. The new
-    //    node gets prev = back and next = tail; then back.next = new node and tail.prev =
-    //    new node. Four pointer updates. O(n) to reach the tail."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If there's only one node, inserting before the tail is the same as inserting
+    // ?    before the head. Otherwise I walk to the tail and take back = tail.prev. The new
+    // ?    node gets prev = back and next = tail; then back.next = new node and tail.prev =
+    // ?    new node. Four pointer updates. O(n) to reach the tail."
     //
-    // DRY RUN (2 <-> 4 <-> 8, X = 6)
+    // * DRY RUN (2 <-> 4 <-> 8, X = 6)
     //   tail = 8, back = 4 ; new(6).prev = 4, new.next = 8 ; 4.next = 6 ; 8.prev = 6
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node insertBeforeTail(Node head, int x) {
         if (head == null) return new Node(x);

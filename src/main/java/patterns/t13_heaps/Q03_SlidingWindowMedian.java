@@ -34,7 +34,7 @@ import java.util.PriorityQueue;
 public class Q03_SlidingWindowMedian {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static double[] brute(int[] a, int k) {
         double[] res = new double[a.length - k + 1];
@@ -47,7 +47,7 @@ public class Q03_SlidingWindowMedian {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: two heaps with direct remove (O(k) per removal)
+    // * APPROACH 2 — BETTER: two heaps with direct remove (O(k) per removal)
     // =================================================================================
     static double[] better(int[] a, int k) {
         PriorityQueue<Integer> low = new PriorityQueue<>(Collections.reverseOrder()), high = new PriorityQueue<>();
@@ -63,17 +63,17 @@ public class Q03_SlidingWindowMedian {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: lazy deletion
+    // * APPROACH 3 — OPTIMAL: lazy deletion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "low (max-heap) holds the smaller half, high (min-heap) the larger. I track a
-    //    'balance' instead of the physical sizes, because heaps may contain dead elements.
-    //    Slide: (1) the outgoing value is marked in a delayed map; balance changes by -1 on
-    //    its side. (2) The incoming value goes to low if <= low.top else high; balance +1 on
-    //    that side. (3) Rebalance by moving one top across. (4) Prune dead tops from both
-    //    heaps so the tops are valid. The median comes from the tops. Every element is
-    //    pushed and popped O(1) times: O(n log n)."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "low (max-heap) holds the smaller half, high (min-heap) the larger. I track a
+    // ?    'balance' instead of the physical sizes, because heaps may contain dead elements.
+    // ?    Slide: (1) the outgoing value is marked in a delayed map; balance changes by -1 on
+    // ?    its side. (2) The incoming value goes to low if <= low.top else high; balance +1 on
+    // ?    that side. (3) Rebalance by moving one top across. (4) Prune dead tops from both
+    // ?    heaps so the tops are valid. The median comes from the tops. Every element is
+    // ?    pushed and popped O(1) times: O(n log n)."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static double[] optimal(int[] a, int k) {
         PriorityQueue<Integer> low = new PriorityQueue<>(Collections.reverseOrder()), high = new PriorityQueue<>();

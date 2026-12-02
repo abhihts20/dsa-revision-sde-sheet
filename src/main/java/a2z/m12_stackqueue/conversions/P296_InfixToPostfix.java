@@ -41,18 +41,18 @@ public class P296_InfixToPostfix {
     }
 
     // =================================================================================
-    // APPROACH — operator stack with precedence & associativity (optimal)
+    // * APPROACH — operator stack with precedence & associativity (optimal)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan left to right, keeping an operator stack. Operands go straight to the
-    //    output. An opening bracket is pushed. A closing bracket pops operators to the
-    //    output until the matching opening bracket, which is discarded. For an operator, I
-    //    first pop every operator on the stack that should be applied before it: those with
-    //    higher precedence, or equal precedence when the new operator is left-associative,
-    //    which excludes '^'. Then I push it. At the end I pop whatever remains. Each
-    //    character is pushed and popped at most once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan left to right, keeping an operator stack. Operands go straight to the
+    // ?    output. An opening bracket is pushed. A closing bracket pops operators to the
+    // ?    output until the matching opening bracket, which is discarded. For an operator, I
+    // ?    first pop every operator on the stack that should be applied before it: those with
+    // ?    higher precedence, or equal precedence when the new operator is left-associative,
+    // ?    which excludes '^'. Then I push it. At the end I pop whatever remains. Each
+    // ?    character is pushed and popped at most once: O(n)."
     //
-    // DRY RUN ("a*(b+c)-d")
+    // * DRY RUN ("a*(b+c)-d")
     //   ch | action                          | stack | output
     //   a  | operand                         |       | a
     //   *  | push                            | *     | a
@@ -65,7 +65,7 @@ public class P296_InfixToPostfix {
     //   d  | operand                         | -     | abc+*d
     //   end| pop all                         |       | abc+*d-
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static String infixToPostfix(String s) {
         StringBuilder out = new StringBuilder();

@@ -36,19 +36,19 @@ public class P187_WordSearch {
     private static final int[] DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — DFS with a separate visited matrix
+    // * APPROACH 1 — DFS with a separate visited matrix
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For every cell that matches the first letter, I start a DFS. dfs(r, c, k) checks
-    //    the cell is in bounds, not visited, and equals word[k]. If k is the last index,
-    //    I've matched the whole word. Otherwise I mark the cell visited, try the four
-    //    neighbours with k + 1, and unmark it before returning, so other search paths can
-    //    use it. O(n*m*3^L) time, O(n*m) for visited plus O(L) recursion."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For every cell that matches the first letter, I start a DFS. dfs(r, c, k) checks
+    // ?    the cell is in bounds, not visited, and equals word[k]. If k is the last index,
+    // ?    I've matched the whole word. Otherwise I mark the cell visited, try the four
+    // ?    neighbours with k + 1, and unmark it before returning, so other search paths can
+    // ?    use it. O(n*m*3^L) time, O(n*m) for visited plus O(L) recursion."
     //
-    // DRY RUN (CARS)
+    // * DRY RUN (CARS)
     //   start (0,0) 'C' ✓ -> neighbours: (0,1) 'A' ✓ -> (1,1) 'R' ✓ -> (1,2) 'S' ✓ last -> true
     //
-    // COMPLEXITY: Time O(n*m*3^L), Space O(n*m + L).
+    // * COMPLEXITY: Time O(n*m*3^L), Space O(n*m + L).
     // =================================================================================
     static boolean existVisited(char[][] board, String word) {
         int n = board.length, m = board[0].length;
@@ -72,13 +72,13 @@ public class P187_WordSearch {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS with in-place marking (O(1) extra space besides recursion)
+    // * APPROACH 2 — DFS with in-place marking (O(1) extra space besides recursion)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid the visited matrix, I temporarily overwrite the current cell with a
-    //    character that can't appear in the word, like '#', and restore the original
-    //    letter after exploring. Same logic, O(L) extra space for the recursion only."
-    // COMPLEXITY: Time O(n*m*3^L), Space O(L).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid the visited matrix, I temporarily overwrite the current cell with a
+    // ?    character that can't appear in the word, like '#', and restore the original
+    // ?    letter after exploring. Same logic, O(L) extra space for the recursion only."
+    // * COMPLEXITY: Time O(n*m*3^L), Space O(L).
     // =================================================================================
     static boolean exist(char[][] board, String word) {
         for (int r = 0; r < board.length; r++)

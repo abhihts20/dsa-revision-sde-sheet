@@ -26,10 +26,10 @@ import java.util.Arrays;
 public class P442_HouseRobberII {
 
     // =================================================================================
-    // APPROACH 1 — Memoised linear robber on both ranges
+    // * APPROACH 1 — Memoised linear robber on both ranges
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Run the memoised pick/not-pick on a[0..n-2] and on
-    //   a[1..n-1]; return the max. O(n) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this): "Run the memoised pick/not-pick on a[0..n-2] and on
+    // ?   a[1..n-1]; return the max. O(n) time, O(n) space."
     // =================================================================================
     static int robMemo(int[] a) {
         int n = a.length;
@@ -51,12 +51,12 @@ public class P442_HouseRobberII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two O(1)-space linear passes
+    // * APPROACH 2 — OPTIMAL: two O(1)-space linear passes
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same split, but each linear pass keeps only prev and prev2. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same split, but each linear pass keeps only prev and prev2. O(n) time, O(1) space."
     //
-    // DRY RUN ([2,3,2]): range [2,3] -> 3 ; range [3,2] -> 3 -> max 3
+    // * DRY RUN ([2,3,2]): range [2,3] -> 3 ; range [3,2] -> 3 -> max 3
     // =================================================================================
     static int rob(int[] a) {
         int n = a.length;

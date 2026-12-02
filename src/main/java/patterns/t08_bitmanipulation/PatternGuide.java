@@ -38,21 +38,21 @@ import java.util.List;
  */
 public class PatternGuide {
 
-    // PATTERN 1 — XOR: the element appearing once when all others appear twice
+    // * PATTERN 1 — XOR: the element appearing once when all others appear twice
     static int singleNumber(int[] a) {
         int x = 0;
         for (int v : a) x ^= v;                       // pairs cancel
         return x;
     }
 
-    // PATTERN 2 — Kernighan: each iteration removes the lowest set bit
+    // * PATTERN 2 — Kernighan: each iteration removes the lowest set bit
     static int popcount(int x) {
         int c = 0;
         while (x != 0) { x &= x - 1; c++; }
         return c;
     }
 
-    // PATTERN 3 — enumerate subsets with masks
+    // * PATTERN 3 — enumerate subsets with masks
     static List<List<Integer>> subsets(int[] a) {
         List<List<Integer>> out = new ArrayList<>();
         for (int mask = 0; mask < (1 << a.length); mask++) {
@@ -63,7 +63,7 @@ public class PatternGuide {
         return out;
     }
 
-    // PATTERN 3b — iterate over all SUBMASKS of a mask (used in subset DP): O(3^n) total
+    // * PATTERN 3b — iterate over all SUBMASKS of a mask (used in subset DP): O(3^n) total
     static int countSubmasks(int mask) {
         int c = 0;
         for (int sub = mask; ; sub = (sub - 1) & mask) {

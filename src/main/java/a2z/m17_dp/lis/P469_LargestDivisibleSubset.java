@@ -28,10 +28,10 @@ import java.util.List;
 public class P469_LargestDivisibleSubset {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: all subsets
+    // * APPROACH 1 — BRUTE: all subsets
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Generate every subset of the sorted array and keep the
-    //   largest that is a divisibility chain. O(2^n * n)."
+    // ? INTERVIEW SCRIPT (say this): "Generate every subset of the sorted array and keep the
+    // ?   largest that is a divisibility chain. O(2^n * n)."
     // =================================================================================
     static List<Integer> brute(int[] nums) {
         int[] a = nums.clone();
@@ -51,13 +51,13 @@ public class P469_LargestDivisibleSubset {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort + LIS dp with parent pointers
+    // * APPROACH 2 — OPTIMAL: sort + LIS dp with parent pointers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort. dp[i] = largest chain ending at a[i]; for j < i, if a[i] % a[j] == 0, extend.
-    //    Track the parent to rebuild the chain. O(n^2) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort. dp[i] = largest chain ending at a[i]; for j < i, if a[i] % a[j] == 0, extend.
+    // ?    Track the parent to rebuild the chain. O(n^2) time, O(n) space."
     //
-    // DRY RUN (sorted [1,2,3,4,8]): dp = [1,2,2,3,4], parents 8->4->2->1 -> [1,2,4,8]
+    // * DRY RUN (sorted [1,2,3,4,8]): dp = [1,2,2,3,4], parents 8->4->2->1 -> [1,2,4,8]
     // =================================================================================
     static List<Integer> optimal(int[] nums) {
         int[] a = nums.clone();

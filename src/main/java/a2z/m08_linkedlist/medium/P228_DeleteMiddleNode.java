@@ -34,13 +34,13 @@ public class P228_DeleteMiddleNode {
     }
 
     // =================================================================================
-    // APPROACH 1 — Count then delete node floor(n/2)+1
+    // * APPROACH 1 — Count then delete node floor(n/2)+1
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count n; the middle is at 0-based index n/2. I walk n/2 - 1 steps to its
-    //    predecessor and bypass it. A single node becomes an empty list."
-    // DRY RUN (1->2->3->4): n=4, middle index 2 (value 3) ; predecessor index 1 (value 2)
-    // COMPLEXITY: Time O(1.5n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count n; the middle is at 0-based index n/2. I walk n/2 - 1 steps to its
+    // ?    predecessor and bypass it. A single node becomes an empty list."
+    // * DRY RUN (1->2->3->4): n=4, middle index 2 (value 3) ; predecessor index 1 (value 2)
+    // * COMPLEXITY: Time O(1.5n), Space O(1).
     // =================================================================================
     static Node deleteMiddleCount(Node head) {
         if (head == null || head.next == null) return null;
@@ -53,20 +53,20 @@ public class P228_DeleteMiddleNode {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: slow/fast where fast skips one extra step first
+    // * APPROACH 2 — OPTIMAL: slow/fast where fast skips one extra step first
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I start slow at head and fast two nodes ahead, at head.next.next. Then I move slow
-    //    one step and fast two steps while fast and fast.next exist. Because fast started
-    //    one hop further than usual, slow ends exactly one node before the middle, so I
-    //    delete slow.next. One pass, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I start slow at head and fast two nodes ahead, at head.next.next. Then I move slow
+    // ?    one step and fast two steps while fast and fast.next exist. Because fast started
+    // ?    one hop further than usual, slow ends exactly one node before the middle, so I
+    // ?    delete slow.next. One pass, O(1) space."
     //
-    // DRY RUN (1 -> 2 -> 3 -> 4)
+    // * DRY RUN (1 -> 2 -> 3 -> 4)
     //   slow=1, fast=3 ; fast.next=4 exists -> slow=2, fast=null -> stop
     //   delete slow.next (3) -> 1 -> 2 -> 4
-    // DRY RUN (1 -> 2 -> 3 -> 4 -> 5): slow=1 fast=3 -> slow=2 fast=5 (fast.next null) -> delete 3
+    // * DRY RUN (1 -> 2 -> 3 -> 4 -> 5): slow=1 fast=3 -> slow=2 fast=5 (fast.next null) -> delete 3
     //
-    // COMPLEXITY: Time O(n/2), Space O(1).
+    // * COMPLEXITY: Time O(n/2), Space O(1).
     // =================================================================================
     static Node deleteMiddle(Node head) {
         if (head == null || head.next == null) return null;

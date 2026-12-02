@@ -21,11 +21,11 @@ package a2z.m17_dp.strings;
 public class P475_LongestPalindromicSubsequence {
 
     // =================================================================================
-    // APPROACH 1 — Interval DP on (i, j)
+    // * APPROACH 1 — Interval DP on (i, j)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[i][j] = LPS inside s[i..j]. Ends equal -> they wrap the inner answer (+2).
-    //    Otherwise drop one end. Fill by increasing length. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[i][j] = LPS inside s[i..j]. Ends equal -> they wrap the inner answer (+2).
+    // ?    Otherwise drop one end. Fill by increasing length. O(n^2)."
     // =================================================================================
     static int interval(String s) {
         int n = s.length();
@@ -39,9 +39,9 @@ public class P475_LongestPalindromicSubsequence {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: LCS(s, reverse(s)) with two rows
+    // * APPROACH 2 — OPTIMAL: LCS(s, reverse(s)) with two rows
     // =================================================================================
-    // DRY RUN: LCS("bbbab", "babbb") = "bbbb" -> 4
+    // * DRY RUN: LCS("bbbab", "babbb") = "bbbb" -> 4
     // =================================================================================
     static int optimal(String s) {
         String r = new StringBuilder(s).reverse().toString();

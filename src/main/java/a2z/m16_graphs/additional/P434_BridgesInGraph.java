@@ -38,10 +38,10 @@ public class P434_BridgesInGraph {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: remove each edge, test connectivity
+    // * APPROACH 1 — BRUTE: remove each edge, test connectivity
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each edge, DFS from one endpoint while ignoring that
-    //   edge; if the other endpoint is unreachable, it's a bridge. O(E*(V+E))."
+    // ? INTERVIEW SCRIPT (say this): "For each edge, DFS from one endpoint while ignoring that
+    // ?   edge; if the other endpoint is unreachable, it's a bridge. O(E*(V+E))."
     // =================================================================================
     static List<List<Integer>> bridgesBrute(int V, int[][] edges) {
         List<List<Integer>> res = new ArrayList<>();
@@ -63,21 +63,21 @@ public class P434_BridgesInGraph {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Tarjan's tin/low
+    // * APPROACH 2 — OPTIMAL: Tarjan's tin/low
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "DFS with a timer. On entering u: tin[u] = low[u] = timer++. For each neighbour v
-    //    except the parent: if unvisited, recurse, then low[u] = min(low[u], low[v]); and if
-    //    low[v] > tin[u], edge u-v is a bridge. If v is already visited, it's a back edge,
-    //    so low[u] = min(low[u], tin[v]). O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "DFS with a timer. On entering u: tin[u] = low[u] = timer++. For each neighbour v
+    // ?    except the parent: if unvisited, recurse, then low[u] = min(low[u], low[v]); and if
+    // ?    low[v] > tin[u], edge u-v is a bridge. If v is already visited, it's a back edge,
+    // ?    so low[u] = min(low[u], tin[v]). O(V + E)."
     //
-    // DRY RUN
+    // * DRY RUN
     //   dfs0 tin0 -> dfs1 tin1 -> dfs2 tin2: back edge to 0 -> low2 = 0
     //     dfs3 tin3 -> dfs4 tin4: low4 = 4 > tin3 = 3 -> bridge (3,4)
     //     low3 = 3 > tin2 = 2 -> bridge (2,3)
     //   low1 = 0 (not > tin0) -> (0,1),(1,2) are not bridges -> [[2,3],[3,4]]
     //
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     private static int timer;
 

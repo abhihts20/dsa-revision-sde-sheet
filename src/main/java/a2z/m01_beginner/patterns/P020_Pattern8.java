@@ -23,15 +23,15 @@ package a2z.m01_beginner.patterns;
 public class P020_Pattern8 {
 
     // =================================================================================
-    // APPROACH 1 — Nested loops with formulas
+    // * APPROACH 1 — Nested loops with formulas
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "This is Pattern 7 upside down. Using 0-based rows: spaces are 0, 1, 2, which is
-    //    just i, and stars are 5, 3, 1, which is 2(n - i) - 1. I check it on row 0:
-    //    2n - 1 stars, correct. Two inner loops per row. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "This is Pattern 7 upside down. Using 0-based rows: spaces are 0, 1, 2, which is
+    // ?    just i, and stars are 5, 3, 1, which is 2(n - i) - 1. I check it on row 0:
+    // ?    2n - 1 stars, correct. Two inner loops per row. O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 3): i=0 -> "*****"; i=1 -> " ***"; i=2 -> "  *"
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 3): i=0 -> "*****"; i=1 -> " ***"; i=2 -> "  *"
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int i = 0; i < n; i++) {
@@ -42,12 +42,12 @@ public class P020_Pattern8 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Reuse Pattern 7's rows in reverse order
+    // * APPROACH 2 — Reuse Pattern 7's rows in reverse order
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Row i here equals row (n - i) of Pattern 7, so I loop Pattern 7's row index from
-    //    n down to 1 using the same formulas."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Row i here equals row (n - i) of Pattern 7, so I loop Pattern 7's row index from
+    // ?    n down to 1 using the same formulas."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printReverseOfPyramid(int n) {
         StringBuilder out = new StringBuilder();

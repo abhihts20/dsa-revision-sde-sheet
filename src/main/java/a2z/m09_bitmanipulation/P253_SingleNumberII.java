@@ -41,10 +41,10 @@ import java.util.Map;
 public class P253_SingleNumberII {
 
     // =================================================================================
-    // APPROACH 1 — HashMap counts
+    // * APPROACH 1 — HashMap counts
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Count every value; return the one with count 1. O(n) time and space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this): "Count every value; return the one with count 1. O(n) time and space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int singleHash(int[] nums) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -54,14 +54,14 @@ public class P253_SingleNumberII {
     }
 
     // =================================================================================
-    // APPROACH 2 — Sort, then check in steps of 3
+    // * APPROACH 2 — Sort, then check in steps of 3
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "After sorting, each triple occupies indices i, i+1, i+2. I check positions 1, 4,
-    //    7, ...: if nums[i] != nums[i-1], then nums[i-1] is the single element. If no
-    //    mismatch is found, the single is the last element. O(n log n)."
-    // DRY RUN: sorted [0,0,0,1,1,1,99] ; i=1: 0==0 ; i=4: 1==1 ; end -> last = 99
-    // COMPLEXITY: Time O(n log n), Space O(1) if sorting in place.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "After sorting, each triple occupies indices i, i+1, i+2. I check positions 1, 4,
+    // ?    7, ...: if nums[i] != nums[i-1], then nums[i-1] is the single element. If no
+    // ?    mismatch is found, the single is the last element. O(n log n)."
+    // * DRY RUN: sorted [0,0,0,1,1,1,99] ; i=1: 0==0 ; i=4: 1==1 ; end -> last = 99
+    // * COMPLEXITY: Time O(n log n), Space O(1) if sorting in place.
     // =================================================================================
     static int singleSort(int[] nums) {
         int[] a = nums.clone();
@@ -73,15 +73,15 @@ public class P253_SingleNumberII {
     }
 
     // =================================================================================
-    // APPROACH 3 — Count each bit modulo 3
+    // * APPROACH 3 — Count each bit modulo 3
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For every bit position 0 to 31, I count how many numbers have that bit set. Each
-    //    triple contributes 0 or 3, so count % 3 is exactly that bit of the single number.
-    //    I rebuild the answer from those bits. O(32n), O(1) space, and it works for
-    //    negatives since I rebuild all 32 bits including the sign."
-    // DRY RUN: bit 0: 1 appears 3 times (the 1s) + 99 has bit0=1 -> 4 % 3 = 1 -> set ; ...
-    // COMPLEXITY: Time O(32n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For every bit position 0 to 31, I count how many numbers have that bit set. Each
+    // ?    triple contributes 0 or 3, so count % 3 is exactly that bit of the single number.
+    // ?    I rebuild the answer from those bits. O(32n), O(1) space, and it works for
+    // ?    negatives since I rebuild all 32 bits including the sign."
+    // * DRY RUN: bit 0: 1 appears 3 times (the 1s) + 99 has bit0=1 -> 4 % 3 = 1 -> set ; ...
+    // * COMPLEXITY: Time O(32n), Space O(1).
     // =================================================================================
     static int singleBitCount(int[] nums) {
         int ans = 0;
@@ -94,24 +94,24 @@ public class P253_SingleNumberII {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: "ones" and "twos" buckets
+    // * APPROACH 4 — OPTIMAL: "ones" and "twos" buckets
     // =================================================================================
-    // INTUITION
-    //   For each bit, track how many times (mod 3) it has been seen:
-    //     ones has the bit if seen 1 time (mod 3), twos has it if seen 2 times.
-    //   Processing x:
-    //     ones = (ones ^ x) & ~twos  -> add x to ones, unless the bit is already in twos
-    //     twos = (twos ^ x) & ~ones  -> add x to twos, unless the bit just went into ones
-    //   A bit seen the third time leaves twos and doesn't enter ones: reset to 0.
+    // ? INTUITION
+    // ?   For each bit, track how many times (mod 3) it has been seen:
+    // ?     ones has the bit if seen 1 time (mod 3), twos has it if seen 2 times.
+    // ?   Processing x:
+    // ?     ones = (ones ^ x) & ~twos  -> add x to ones, unless the bit is already in twos
+    // ?     twos = (twos ^ x) & ~ones  -> add x to twos, unless the bit just went into ones
+    // ?   A bit seen the third time leaves twos and doesn't enter ones: reset to 0.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I maintain two masks. 'ones' holds bits seen once so far mod 3, 'twos' holds bits
-    //    seen twice. For each number: it goes into ones if it's not in twos, and into twos
-    //    if it was in ones before, and on the third occurrence both clear. After all
-    //    numbers, every tripled bit is cleared and 'ones' contains exactly the single
-    //    number's bits. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I maintain two masks. 'ones' holds bits seen once so far mod 3, 'twos' holds bits
+    // ?    seen twice. For each number: it goes into ones if it's not in twos, and into twos
+    // ?    if it was in ones before, and on the third occurrence both clear. After all
+    // ?    numbers, every tripled bit is cleared and 'ones' contains exactly the single
+    // ?    number's bits. O(n) time, O(1) space."
     //
-    // DRY RUN ([2, 2, 3, 2])   (binary: 2 = 10, 3 = 11)
+    // * DRY RUN ([2, 2, 3, 2])   (binary: 2 = 10, 3 = 11)
     //   x  | ones           | twos
     //   2  | (0^2)&~0 = 2   | (0^2)&~2 = 0
     //   2  | (2^2)&~0 = 0   | (0^2)&~0 = 2
@@ -119,7 +119,7 @@ public class P253_SingleNumberII {
     //   2  | (1^2)&~0 = 3   | (0^2)&~3 = 0
     //   final ones = 3 (binary 11) -> the single number is 3 ✓
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int single(int[] nums) {
         int ones = 0, twos = 0;

@@ -29,34 +29,34 @@ package a2z.m01_beginner.basicmaths;
 public class P046_ReverseNumber {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: reverse the string, parse back
+    // * APPROACH 1 — BRUTE: reverse the string, parse back
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Convert to a string, reverse it, and parse it back. Parsing drops leading
-    //    zeros automatically: '0021' becomes 21. Uses O(d) extra memory."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Convert to a string, reverse it, and parse it back. Parsing drops leading
+    // ?    zeros automatically: '0021' becomes 21. Uses O(d) extra memory."
     //
-    // DRY RUN: "1200" -> "0021" -> 21
-    // COMPLEXITY: Time O(d), Space O(d).
+    // * DRY RUN: "1200" -> "0021" -> 21
+    // * COMPLEXITY: Time O(d), Space O(d).
     // =================================================================================
     static long reverseByString(int n) {
         return Long.parseLong(new StringBuilder(String.valueOf(n)).reverse().toString());
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: build the reversed number digit by digit
+    // * APPROACH 2 — OPTIMAL: build the reversed number digit by digit
     // =================================================================================
-    // INTUITION
-    //   Pop the last digit of n and push it onto the end of rev. Pushing onto the end of
-    //   a number = multiply by 10 then add the digit.
+    // ? INTUITION
+    // ?   Pop the last digit of n and push it onto the end of rev. Pushing onto the end of
+    // ?   a number = multiply by 10 then add the digit.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep rev = 0. While n > 0, I take the last digit with n % 10, append it to
-    //    rev with rev = rev * 10 + digit, and remove it from n with n /= 10. Leading
-    //    zeros vanish naturally: appending 0 to rev = 0 keeps it 0. I store rev in a long
-    //    because the reversed value can overflow an int. O(number of digits) time, O(1)
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep rev = 0. While n > 0, I take the last digit with n % 10, append it to
+    // ?    rev with rev = rev * 10 + digit, and remove it from n with n /= 10. Leading
+    // ?    zeros vanish naturally: appending 0 to rev = 0 keeps it 0. I store rev in a long
+    // ?    because the reversed value can overflow an int. O(number of digits) time, O(1)
+    // ?    space."
     //
-    // DRY RUN (n = 1200)
+    // * DRY RUN (n = 1200)
     //   n    | digit | rev = rev*10 + digit
     //   1200 |   0   | 0
     //   120  |   0   | 0
@@ -64,8 +64,8 @@ public class P046_ReverseNumber {
     //   1    |   1   | 21
     //   0    -> stop, answer 21
     //
-    // COMPLEXITY: Time O(log10 n), Space O(1).
-    // EDGE CASES: n = 0 -> 0; trailing zeros vanish; overflow avoided with long.
+    // * COMPLEXITY: Time O(log10 n), Space O(1).
+    // ! EDGE CASES: n = 0 -> 0; trailing zeros vanish; overflow avoided with long.
     // =================================================================================
     static long reverseByMath(int n) {
         long rev = 0;

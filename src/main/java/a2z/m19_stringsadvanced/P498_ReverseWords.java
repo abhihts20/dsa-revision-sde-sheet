@@ -24,7 +24,7 @@ package a2z.m19_stringsadvanced;
 public class P498_ReverseWords {
 
     // =================================================================================
-    // APPROACH 1 — split + reverse join
+    // * APPROACH 1 — split + reverse join
     // =================================================================================
     static String library(String s) {
         String[] w = s.trim().split("\\s+");
@@ -37,11 +37,11 @@ public class P498_ReverseWords {
     }
 
     // =================================================================================
-    // APPROACH 2 — Right-to-left scan
+    // * APPROACH 2 — Right-to-left scan
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Pointer i from the end: skip spaces; mark end; move left over non-spaces; that
-    //    gives one word s[i+1..end]. Append it with a separating space. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Pointer i from the end: skip spaces; mark end; move left over non-spaces; that
+    // ?    gives one word s[i+1..end]. Append it with a separating space. O(n)."
     // =================================================================================
     static String scan(String s) {
         StringBuilder sb = new StringBuilder();
@@ -58,9 +58,9 @@ public class P498_ReverseWords {
     }
 
     // =================================================================================
-    // APPROACH 3 — In-place: reverse all, reverse each word, compact spaces
+    // * APPROACH 3 — In-place: reverse all, reverse each word, compact spaces
     // =================================================================================
-    // DRY RUN: "the sky" -> reverse all "yks eht" -> reverse words "sky the"
+    // * DRY RUN: "the sky" -> reverse all "yks eht" -> reverse words "sky the"
     // =================================================================================
     static String inPlace(String s) {
         char[] c = s.toCharArray();

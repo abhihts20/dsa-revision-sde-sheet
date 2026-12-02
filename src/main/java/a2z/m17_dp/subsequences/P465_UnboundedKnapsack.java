@@ -24,7 +24,7 @@ import java.util.Arrays;
 public class P465_UnboundedKnapsack {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int[] val, int[] wt, int W) {
         int[][] dp = new int[val.length][W + 1];
@@ -41,9 +41,9 @@ public class P465_UnboundedKnapsack {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 1D, capacity ascending
+    // * APPROACH 2 — OPTIMAL: 1D, capacity ascending
     // =================================================================================
-    // DRY RUN (W=10): item(2,5): dp[w] = 5*(w/2) -> dp[10]=25 ; item(4,11): dp[4]=11, dp[6]=16,
+    // * DRY RUN (W=10): item(2,5): dp[w] = 5*(w/2) -> dp[10]=25 ; item(4,11): dp[4]=11, dp[6]=16,
     //   dp[8]=22, dp[10]=max(25, 11+dp[6]=27)=27 ; item(6,13): dp[10]=max(27, 13+dp[4]=24)=27
     // =================================================================================
     static int optimal(int[] val, int[] wt, int W) {

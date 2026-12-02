@@ -43,12 +43,12 @@ import java.util.Deque;
 public class P312_LargestRectangleHistogram {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every range with its minimum height
+    // * APPROACH 1 — BRUTE: every range with its minimum height
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start i, I extend j and keep the minimum height in [i..j]. The rectangle
-    //    over that range has area min * (j - i + 1). I keep the maximum. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start i, I extend j and keep the minimum height in [i..j]. The rectangle
+    // ?    over that range has area min * (j - i + 1). I keep the maximum. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int largestBrute(int[] h) {
         int best = 0;
@@ -63,15 +63,15 @@ public class P312_LargestRectangleHistogram {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: previous/next smaller element arrays
+    // * APPROACH 2 — BETTER: previous/next smaller element arrays
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If bar i is the shortest bar of a rectangle, the rectangle can stretch until the
-    //    previous smaller bar on the left and the next smaller bar on the right. I compute
-    //    both for all bars with monotonic stacks, then the area for bar i is h[i] *
-    //    (nse[i] - pse[i] - 1). Three O(n) passes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If bar i is the shortest bar of a rectangle, the rectangle can stretch until the
+    // ?    previous smaller bar on the left and the next smaller bar on the right. I compute
+    // ?    both for all bars with monotonic stacks, then the area for bar i is h[i] *
+    // ?    (nse[i] - pse[i] - 1). Three O(n) passes."
     //
-    // DRY RUN ([2, 1, 5, 6, 2, 3])
+    // * DRY RUN ([2, 1, 5, 6, 2, 3])
     //   i | h | pse | nse | width | area
     //   0 | 2 | -1  |  1  |   1   |  2
     //   1 | 1 | -1  |  6  |   6   |  6
@@ -80,7 +80,7 @@ public class P312_LargestRectangleHistogram {
     //   4 | 2 |  1  |  6  |   4   |  8
     //   5 | 3 |  4  |  6  |   1   |  3
     //
-    // COMPLEXITY: Time O(3n), Space O(n).
+    // * COMPLEXITY: Time O(3n), Space O(n).
     // =================================================================================
     static int largestPseNse(int[] h) {
         int n = h.length;
@@ -103,24 +103,24 @@ public class P312_LargestRectangleHistogram {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: single pass monotonic increasing stack
+    // * APPROACH 3 — OPTIMAL: single pass monotonic increasing stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a stack of indices with increasing heights. When the current bar is
-    //    shorter than the bar at the top, that top bar can't extend further right, so the
-    //    current index is its next smaller. After popping it, the new top is its previous
-    //    smaller. So its width is i - newTop - 1, and I compute its area immediately. At the
-    //    end I process the remaining bars with i = n as the right boundary. Each index is
-    //    pushed and popped once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a stack of indices with increasing heights. When the current bar is
+    // ?    shorter than the bar at the top, that top bar can't extend further right, so the
+    // ?    current index is its next smaller. After popping it, the new top is its previous
+    // ?    smaller. So its width is i - newTop - 1, and I compute its area immediately. At the
+    // ?    end I process the remaining bars with i = n as the right boundary. Each index is
+    // ?    pushed and popped once: O(n)."
     //
-    // DRY RUN ([2, 1, 5, 6, 2, 3])
+    // * DRY RUN ([2, 1, 5, 6, 2, 3])
     //   i=1 (1): pop 2 (idx0): width = 1 -> area 2
     //   i=4 (2): pop 6 (idx3): left=2 -> width 1 -> 6 ; pop 5 (idx2): left=1 -> width 2 -> 10
     //   end (i=6): pop 3 (idx5): left=4 -> 3 ; pop 2 (idx4): left=1 -> width 4 -> 8 ;
     //              pop 1 (idx1): empty -> width 6 -> 6
     //   best = 10
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int largestRectangleArea(int[] h) {
         Deque<Integer> st = new ArrayDeque<>();

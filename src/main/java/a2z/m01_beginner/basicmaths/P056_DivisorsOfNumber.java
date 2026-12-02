@@ -34,12 +34,12 @@ import java.util.List;
 public class P056_DivisorsOfNumber {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: check every i from 1 to n
+    // * APPROACH 1 — BRUTE: check every i from 1 to n
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Loop i from 1 to n and collect i when it divides n. Results come out already
-    //    sorted. O(n) time."
-    // COMPLEXITY: Time O(n), Space O(1) extra (output excluded).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Loop i from 1 to n and collect i when it divides n. Results come out already
+    // ?    sorted. O(n) time."
+    // * COMPLEXITY: Time O(n), Space O(1) extra (output excluded).
     // =================================================================================
     static List<Integer> divisorsBrute(int n) {
         List<Integer> res = new ArrayList<>();
@@ -50,15 +50,15 @@ public class P056_DivisorsOfNumber {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: sqrt pairs, then sort
+    // * APPROACH 2 — BETTER: sqrt pairs, then sort
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every divisor i <= sqrt(n) has a partner n / i >= sqrt(n). Looping i up to
-    //    sqrt(n), I add both, taking care not to add the square root twice for perfect
-    //    squares. The list isn't ordered, so I sort it at the end."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every divisor i <= sqrt(n) has a partner n / i >= sqrt(n). Looping i up to
+    // ?    sqrt(n), I add both, taking care not to add the square root twice for perfect
+    // ?    squares. The list isn't ordered, so I sort it at the end."
     //
-    // DRY RUN (12): i=1 -> 1,12 ; i=2 -> 2,6 ; i=3 -> 3,4 ; sort -> [1,2,3,4,6,12]
-    // COMPLEXITY: Time O(√n + D log D), Space O(D), D = number of divisors.
+    // * DRY RUN (12): i=1 -> 1,12 ; i=2 -> 2,6 ; i=3 -> 3,4 ; sort -> [1,2,3,4,6,12]
+    // * COMPLEXITY: Time O(√n + D log D), Space O(D), D = number of divisors.
     // =================================================================================
     static List<Integer> divisorsSqrtSort(int n) {
         List<Integer> res = new ArrayList<>();
@@ -73,15 +73,15 @@ public class P056_DivisorsOfNumber {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: sqrt pairs, no sorting
+    // * APPROACH 3 — OPTIMAL: sqrt pairs, no sorting
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I can avoid the sort. As i increases, the small divisors i increase and their
-    //    partners n/i decrease. So I keep two lists: 'small' in increasing order, and
-    //    'large' in decreasing order. The answer is small followed by large reversed,
-    //    which takes O(sqrt n) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can avoid the sort. As i increases, the small divisors i increase and their
+    // ?    partners n/i decrease. So I keep two lists: 'small' in increasing order, and
+    // ?    'large' in decreasing order. The answer is small followed by large reversed,
+    // ?    which takes O(sqrt n) time."
     //
-    // DRY RUN (n = 36)
+    // * DRY RUN (n = 36)
     //   i | small        | large
     //   1 | [1]          | [36]
     //   2 | [1,2]        | [36,18]
@@ -90,7 +90,7 @@ public class P056_DivisorsOfNumber {
     //   6 | [1,2,3,4,6]  | (6 == 36/6 -> no partner)
     //   result: [1,2,3,4,6] + [9,12,18,36]
     //
-    // COMPLEXITY: Time O(√n), Space O(D).
+    // * COMPLEXITY: Time O(√n), Space O(D).
     // =================================================================================
     static List<Integer> divisorsSqrt(int n) {
         List<Integer> small = new ArrayList<>(), large = new ArrayList<>();

@@ -28,7 +28,7 @@ package patterns.t08_bitmanipulation;
 public class Q04_ReverseBits {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: via a padded binary string
+    // * APPROACH 1 — BRUTE: via a padded binary string
     // =================================================================================
     static int brute(int n) {
         String s = String.format("%32s", Integer.toBinaryString(n)).replace(' ', '0');
@@ -36,10 +36,10 @@ public class Q04_ReverseBits {
     }
 
     // =================================================================================
-    // APPROACH 2 — Bit-by-bit
+    // * APPROACH 2 — Bit-by-bit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "32 times: res = (res << 1) | (n & 1) ; n >>>= 1. The
-    //   logical shift avoids sign extension for negative inputs."
+    // ? INTERVIEW SCRIPT (say this): "32 times: res = (res << 1) | (n & 1) ; n >>>= 1. The
+    // ?   logical shift avoids sign extension for negative inputs."
     // =================================================================================
     static int loop(int n) {
         int res = 0;
@@ -51,12 +51,12 @@ public class Q04_ReverseBits {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: divide and conquer with masks
+    // * APPROACH 3 — OPTIMAL: divide and conquer with masks
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Reversing 32 bits = swap the 16-bit halves, then within each half swap the bytes,
-    //    then the nibbles, then the pairs, then single bits. Each level is one
-    //    mask-shift-or. 5 steps, no branches. Useful when it's called many times."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Reversing 32 bits = swap the 16-bit halves, then within each half swap the bytes,
+    // ?    then the nibbles, then the pairs, then single bits. Each level is one
+    // ?    mask-shift-or. 5 steps, no branches. Useful when it's called many times."
     // =================================================================================
     static int masks(int n) {
         n = (n >>> 16) | (n << 16);

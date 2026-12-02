@@ -30,13 +30,13 @@ import java.util.TreeSet;
 public class Q02_RemoveDuplicateLetters {
 
     // =================================================================================
-    // APPROACH 1 — Character-by-character greedy (recursive suffix)
+    // * APPROACH 1 — Character-by-character greedy (recursive suffix)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The first character of the answer is the smallest letter c such that the suffix
-    //    starting at c's first occurrence still contains every distinct letter. Choose it,
-    //    remove all c's from that suffix, and recurse. Each step scans O(n), and there are
-    //    at most 26 steps (with up to 26 candidates)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The first character of the answer is the smallest letter c such that the suffix
+    // ?    starting at c's first occurrence still contains every distinct letter. Choose it,
+    // ?    remove all c's from that suffix, and recurse. Each step scans O(n), and there are
+    // ?    at most 26 steps (with up to 26 candidates)."
     // =================================================================================
     static String greedy(String s) {
         if (s.isEmpty()) return "";
@@ -53,19 +53,19 @@ public class Q02_RemoveDuplicateLetters {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: monotonic stack
+    // * APPROACH 2 — OPTIMAL: monotonic stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "last[c] = the last index of c. I build the answer in a stack (StringBuilder) and
-    //    inStack[] marks the letters already chosen. For each char c: if it's already in
-    //    the stack, skip it. Otherwise, while the top is greater than c and the top letter
-    //    appears again later (last[top] > i), pop it, since we can take it later in a
-    //    better position. Then push c. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "last[c] = the last index of c. I build the answer in a stack (StringBuilder) and
+    // ?    inStack[] marks the letters already chosen. For each char c: if it's already in
+    // ?    the stack, skip it. Otherwise, while the top is greater than c and the top letter
+    // ?    appears again later (last[top] > i), pop it, since we can take it later in a
+    // ?    better position. Then push c. O(n)."
     //
-    // DRY RUN ("cbacdcbc")
+    // * DRY RUN ("cbacdcbc")
     //   c ; b pops c (c appears later) -> b ; a pops b -> a ; c -> ac ; d -> acd ;
     //   c in stack skip ; b: d > b but d doesn't appear later -> push -> acdb ; c skip -> "acdb"
-    // COMPLEXITY: Time O(n), Space O(26).
+    // * COMPLEXITY: Time O(n), Space O(26).
     // =================================================================================
     static String optimal(String s) {
         int[] last = new int[26];

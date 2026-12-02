@@ -45,28 +45,28 @@ import java.util.Arrays;
 public class P109_RotateMatrix90 {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: copy into a new matrix
+    // * APPROACH 1 — BRUTE: copy into a new matrix
     // =================================================================================
-    // INTUITION
-    //   Write the matrix out and look at where each value ends up:
-    //     1 2 3        7 4 1
-    //     4 5 6   ->   8 5 2
-    //     7 8 9        9 6 3
-    //   Row 0 [1,2,3] becomes column 2 (the last column), top to bottom.
-    //   In general row i becomes column n-1-i, and column j becomes row j:
-    //   (i, j) -> (j, n-1-i).
+    // ? INTUITION
+    // ?   Write the matrix out and look at where each value ends up:
+    // ?     1 2 3        7 4 1
+    // ?     4 5 6   ->   8 5 2
+    // ?     7 8 9        9 6 3
+    // ?   Row 0 [1,2,3] becomes column 2 (the last column), top to bottom.
+    // ?   In general row i becomes column n-1-i, and column j becomes row j:
+    // ?   (i, j) -> (j, n-1-i).
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If I trace the example, the first row ends up as the last column, the second
-    //    row as the second-last column, and so on. So element (i, j) moves to
-    //    (j, n-1-i). The easiest implementation is a second n x n matrix filled with
-    //    that formula and copied back. That's O(n^2) time and O(n^2) space, but the
-    //    problem asks for in place."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I trace the example, the first row ends up as the last column, the second
+    // ?    row as the second-last column, and so on. So element (i, j) moves to
+    // ?    (j, n-1-i). The easiest implementation is a second n x n matrix filled with
+    // ?    that formula and copied back. That's O(n^2) time and O(n^2) space, but the
+    // ?    problem asks for in place."
     //
-    // DRY RUN  (3x3): 1 at (0,0) -> (0,2); 2 at (0,1) -> (1,2); 3 at (0,2) -> (2,2);
+    // * DRY RUN  (3x3): 1 at (0,0) -> (0,2); 2 at (0,1) -> (1,2); 3 at (0,2) -> (2,2);
     //                 4 at (1,0) -> (0,1); ... 7 at (2,0) -> (0,0).
     //
-    // COMPLEXITY: Time O(n^2), Space O(n^2).
+    // * COMPLEXITY: Time O(n^2), Space O(n^2).
     // =================================================================================
     static void rotateBrute(int[][] mat) {
         int n = mat.length;
@@ -80,32 +80,32 @@ public class P109_RotateMatrix90 {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL #1: transpose, then reverse every row
+    // * APPROACH 2 — OPTIMAL #1: transpose, then reverse every row
     // =================================================================================
-    // INTUITION
-    //   Break the mapping (i, j) -> (j, n-1-i) into two easy in-place steps:
-    //     Transpose      : (i, j) -> (j, i)            swap across the main diagonal
-    //     Reverse rows   : (j, i) -> (j, n-1-i)        mirror each row left-right
-    //   Together they produce the rotation.
+    // ? INTUITION
+    // ?   Break the mapping (i, j) -> (j, n-1-i) into two easy in-place steps:
+    // ?     Transpose      : (i, j) -> (j, i)            swap across the main diagonal
+    // ?     Reverse rows   : (j, i) -> (j, n-1-i)        mirror each row left-right
+    // ?   Together they produce the rotation.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To do it in place, I notice the mapping (i, j) -> (j, n-1-i) is two simple
-    //    operations combined. First transpose: swap mat[i][j] with mat[j][i], only for
-    //    j > i, otherwise I'd swap every pair twice and undo it. Then reverse each row
-    //    with two pointers. Both steps are in place: O(n^2) time and O(1) space. For an
-    //    anticlockwise rotation I'd reverse each column instead of each row."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To do it in place, I notice the mapping (i, j) -> (j, n-1-i) is two simple
+    // ?    operations combined. First transpose: swap mat[i][j] with mat[j][i], only for
+    // ?    j > i, otherwise I'd swap every pair twice and undo it. Then reverse each row
+    // ?    with two pointers. Both steps are in place: O(n^2) time and O(1) space. For an
+    // ?    anticlockwise rotation I'd reverse each column instead of each row."
     //
-    // DRY RUN (3x3)
+    // * DRY RUN (3x3)
     //   original      transpose      reverse each row
     //   1 2 3         1 4 7          7 4 1
     //   4 5 6   ->    2 5 8    ->    8 5 2
     //   7 8 9         3 6 9          9 6 3
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n^2) — transpose touches n(n-1)/2 pairs, reversing touches n^2/2 pairs.
     //   Space: O(1).
     //
-    // EDGE CASES: n = 1 -> unchanged. n = 0 -> nothing to do.
+    // ! EDGE CASES: n = 1 -> unchanged. n = 0 -> nothing to do.
     // =================================================================================
     static void rotate(int[][] mat) {
         int n = mat.length;
@@ -128,29 +128,29 @@ public class P109_RotateMatrix90 {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL #2: rotate 4 cells at a time, layer by layer
+    // * APPROACH 3 — OPTIMAL #2: rotate 4 cells at a time, layer by layer
     // =================================================================================
-    // INTUITION
-    //   Under rotation, cells move in cycles of four: a top cell goes to the right
-    //   side, right goes to bottom, bottom goes to left, left goes to top. Process the
-    //   matrix as concentric layers. For each position along a layer's top edge,
-    //   rotate its 4-cycle using a single temp variable. Each cell is written exactly
-    //   once, versus twice with transpose + reverse.
+    // ? INTUITION
+    // ?   Under rotation, cells move in cycles of four: a top cell goes to the right
+    // ?   side, right goes to bottom, bottom goes to left, left goes to top. Process the
+    // ?   matrix as concentric layers. For each position along a layer's top edge,
+    // ?   rotate its 4-cycle using a single temp variable. Each cell is written exactly
+    // ?   once, versus twice with transpose + reverse.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Another in-place way: every element is part of a cycle of four positions
-    //    (top, right, bottom, left) within its ring. For each ring, and for each offset
-    //    along its top edge, I save the top value, move left into top, bottom into
-    //    left, right into bottom, and the saved top into right. It's still O(n^2) time
-    //    and O(1) space, with one write per cell, but the indices are trickier."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Another in-place way: every element is part of a cycle of four positions
+    // ?    (top, right, bottom, left) within its ring. For each ring, and for each offset
+    // ?    along its top edge, I save the top value, move left into top, bottom into
+    // ?    left, right into bottom, and the saved top into right. It's still O(n^2) time
+    // ?    and O(1) space, with one write per cell, but the indices are trickier."
     //
-    // DRY RUN (3x3, layer 0: first=0, last=2)
+    // * DRY RUN (3x3, layer 0: first=0, last=2)
     //   i=0 (off=0): cycle (0,0)->(0,2)->(2,2)->(2,0): top=1, left 7 -> top,
     //                bottom 9 -> left, right 3 -> bottom, 1 -> right
     //   i=1 (off=1): cycle (0,1)->(1,2)->(2,1)->(1,0): 2,6,8,4 rotate similarly
     //   Result: [[7,4,1],[8,5,2],[9,6,3]]
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void rotateLayers(int[][] mat) {
         int n = mat.length;

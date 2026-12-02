@@ -33,7 +33,7 @@ import java.util.List;
 public class Q01_PacificAtlantic {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static List<List<Integer>> brute(int[][] h) {
         int n = h.length, m = h[0].length;
@@ -59,17 +59,17 @@ public class Q01_PacificAtlantic {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: climb uphill from each ocean
+    // * APPROACH 2 — OPTIMAL: climb uphill from each ocean
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "pac[][] and atl[][] mark the cells that can drain into each ocean. Seed a DFS from
-    //    every Pacific border cell (row 0, col 0), moving only to neighbours at least as
-    //    HIGH (the reversed flow). Same for the Atlantic (last row, last col). The answer is
-    //    the cells marked in both. Each search touches each cell once: O(nm)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "pac[][] and atl[][] mark the cells that can drain into each ocean. Seed a DFS from
+    // ?    every Pacific border cell (row 0, col 0), moving only to neighbours at least as
+    // ?    HIGH (the reversed flow). Same for the Atlantic (last row, last col). The answer is
+    // ?    the cells marked in both. Each search touches each cell once: O(nm)."
     //
-    // DRY RUN (corner): (0,4) height 5 is a Pacific border (row 0) and an Atlantic border
+    // * DRY RUN (corner): (0,4) height 5 is a Pacific border (row 0) and an Atlantic border
     //   (last column) -> in both.
-    // COMPLEXITY: Time O(n*m), Space O(n*m).
+    // * COMPLEXITY: Time O(n*m), Space O(n*m).
     // =================================================================================
     static List<List<Integer>> optimal(int[][] h) {
         int n = h.length, m = h[0].length;

@@ -30,7 +30,7 @@ import java.util.List;
 public class Q03_PartitionList {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static ListNode brute(ListNode head, int x) {
         List<Integer> small = new ArrayList<>(), big = new ArrayList<>();
@@ -42,16 +42,16 @@ public class Q03_PartitionList {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two dummy-headed chains
+    // * APPROACH 2 — OPTIMAL: two dummy-headed chains
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep two chains, 'less' and 'greaterOrEqual', each with a dummy head and a tail
-    //    pointer. I walk the list appending each node to its chain (stable). Then I end the
-    //    second chain with null and link the first chain's tail to the second chain's head.
-    //    O(n) time, O(1) extra: nodes are relinked, not copied."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep two chains, 'less' and 'greaterOrEqual', each with a dummy head and a tail
+    // ?    pointer. I walk the list appending each node to its chain (stable). Then I end the
+    // ?    second chain with null and link the first chain's tail to the second chain's head.
+    // ?    O(n) time, O(1) extra: nodes are relinked, not copied."
     //
-    // DRY RUN (x=3): less: 1 -> 2 -> 2 ; ge: 4 -> 3 -> 5 -> joined [1,2,2,4,3,5]
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN (x=3): less: 1 -> 2 -> 2 ; ge: 4 -> 3 -> 5 -> joined [1,2,2,4,3,5]
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static ListNode optimal(ListNode head, int x) {
         ListNode lessDummy = new ListNode(0), geDummy = new ListNode(0), less = lessDummy, ge = geDummy;

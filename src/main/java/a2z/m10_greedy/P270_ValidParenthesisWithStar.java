@@ -36,13 +36,13 @@ package a2z.m10_greedy;
 public class P270_ValidParenthesisWithStar {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: recursion over all '*' interpretations
+    // * APPROACH 1 — BRUTE: recursion over all '*' interpretations
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I process characters left to right with the current open count. '(' adds one,
-    //    ')' subtracts one, and '*' branches three ways. If the count ever goes negative,
-    //    that branch fails. At the end the count must be zero. O(3^n) without memoisation."
-    // COMPLEXITY: Time O(3^n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I process characters left to right with the current open count. '(' adds one,
+    // ?    ')' subtracts one, and '*' branches three ways. If the count ever goes negative,
+    // ?    that branch fails. At the end the count must be zero. O(3^n) without memoisation."
+    // * COMPLEXITY: Time O(3^n), Space O(n).
     // =================================================================================
     static boolean checkRecursive(String s) {
         return rec(s, 0, 0);
@@ -58,12 +58,12 @@ public class P270_ValidParenthesisWithStar {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: memoise on (index, open)
+    // * APPROACH 2 — BETTER: memoise on (index, open)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The recursion's state is just (index, open count), and open is at most n, so
-    //    memoising gives O(n^2) time and space."
-    // COMPLEXITY: Time O(n^2), Space O(n^2).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The recursion's state is just (index, open count), and open is at most n, so
+    // ?    memoising gives O(n^2) time and space."
+    // * COMPLEXITY: Time O(n^2), Space O(n^2).
     // =================================================================================
     static boolean checkMemo(String s) {
         Boolean[][] memo = new Boolean[s.length() + 1][s.length() + 1];
@@ -83,17 +83,17 @@ public class P270_ValidParenthesisWithStar {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: greedy range of possible open counts
+    // * APPROACH 3 — OPTIMAL: greedy range of possible open counts
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Rather than tracking every choice, I track the minimum and maximum possible number
-    //    of unmatched '(' so far. An open bracket raises both; a close bracket lowers both;
-    //    a star could be any of the three, so it lowers min and raises max. If max ever
-    //    drops below zero, even treating every star as '(' can't save it, so false. Min
-    //    can't usefully go below zero, so I clamp it at 0. At the end, if min is 0, a
-    //    balanced interpretation exists. One pass, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Rather than tracking every choice, I track the minimum and maximum possible number
+    // ?    of unmatched '(' so far. An open bracket raises both; a close bracket lowers both;
+    // ?    a star could be any of the three, so it lowers min and raises max. If max ever
+    // ?    drops below zero, even treating every star as '(' can't save it, so false. Min
+    // ?    can't usefully go below zero, so I clamp it at 0. At the end, if min is 0, a
+    // ?    balanced interpretation exists. One pass, O(1) space."
     //
-    // DRY RUN ("(*))")
+    // * DRY RUN ("(*))")
     //   ch | min | max
     //   (  |  1  |  1
     //   *  |  0  |  2
@@ -101,7 +101,7 @@ public class P270_ValidParenthesisWithStar {
     //   )  |  0 (clamped)         |  0
     //   end: min == 0 -> true
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean checkValidString(String s) {
         int min = 0, max = 0;

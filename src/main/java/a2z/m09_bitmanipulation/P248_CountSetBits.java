@@ -28,13 +28,13 @@ package a2z.m09_bitmanipulation;
 public class P248_CountSetBits {
 
     // =================================================================================
-    // APPROACH 1 — Check every bit
+    // * APPROACH 1 — Check every bit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I look at the lowest bit with n & 1, add it to the count, then shift n right by
-    //    one with the unsigned shift, until n becomes 0. O(number of bits)."
-    // DRY RUN (1101): +1 -> 110 ; +0 -> 11 ; +1 -> 1 ; +1 -> 0  => 3
-    // COMPLEXITY: Time O(32), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I look at the lowest bit with n & 1, add it to the count, then shift n right by
+    // ?    one with the unsigned shift, until n becomes 0. O(number of bits)."
+    // * DRY RUN (1101): +1 -> 110 ; +0 -> 11 ; +1 -> 1 ; +1 -> 0  => 3
+    // * COMPLEXITY: Time O(32), Space O(1).
     // =================================================================================
     static int countBitByBit(int n) {
         int cnt = 0;
@@ -46,20 +46,20 @@ public class P248_CountSetBits {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Brian Kernighan's algorithm
+    // * APPROACH 2 — OPTIMAL: Brian Kernighan's algorithm
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "n - 1 flips the lowest set bit to 0 and all bits below it to 1, so n & (n - 1)
-    //    deletes exactly the lowest set bit. I repeat until n is 0 and count the
-    //    iterations; that's the number of set bits. The loop runs only as many times as
-    //    there are ones."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "n - 1 flips the lowest set bit to 0 and all bits below it to 1, so n & (n - 1)
+    // ?    deletes exactly the lowest set bit. I repeat until n is 0 and count the
+    // ?    iterations; that's the number of set bits. The loop runs only as many times as
+    // ?    there are ones."
     //
-    // DRY RUN (n = 13 = 1101)
+    // * DRY RUN (n = 13 = 1101)
     //   1101 & 1100 = 1100  (cnt 1)
     //   1100 & 1011 = 1000  (cnt 2)
     //   1000 & 0111 = 0000  (cnt 3)  -> 3
     //
-    // COMPLEXITY: Time O(#set bits), Space O(1).
+    // * COMPLEXITY: Time O(#set bits), Space O(1).
     // =================================================================================
     static int countKernighan(int n) {
         int cnt = 0;

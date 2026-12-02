@@ -43,24 +43,24 @@ import java.util.PriorityQueue;
 public class P156_MinimiseMaxDistanceGasStation {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: add stations one by one into the currently largest section
+    // * APPROACH 1 — BRUTE: add stations one by one into the currently largest section
     // =================================================================================
-    // INTUITION
-    //   howMany[i] = stations added to gap i (between arr[i] and arr[i+1]).
-    //   Current section length of gap i = (arr[i+1] - arr[i]) / (howMany[i] + 1).
-    //   Repeat k times: find the gap with the largest section, add a station there.
+    // ? INTUITION
+    // ?   howMany[i] = stations added to gap i (between arr[i] and arr[i+1]).
+    // ?   Current section length of gap i = (arr[i+1] - arr[i]) / (howMany[i] + 1).
+    // ?   Repeat k times: find the gap with the largest section, add a station there.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep, for each gap, how many stations I've added. The current section length of
-    //    a gap is its length divided by (added + 1). Each time I place a station, I put it
-    //    into the gap whose section is currently the largest, since only that can reduce
-    //    the answer. After k placements, the answer is the largest section. Finding the
-    //    largest by scanning is O(n), so O(k * n) total."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep, for each gap, how many stations I've added. The current section length of
+    // ?    a gap is its length divided by (added + 1). Each time I place a station, I put it
+    // ?    into the gap whose section is currently the largest, since only that can reduce
+    // ?    the answer. After k placements, the answer is the largest section. Finding the
+    // ?    largest by scanning is O(n), so O(k * n) total."
     //
-    // DRY RUN (arr = [1, 7], k = 2): one gap of length 6
+    // * DRY RUN (arr = [1, 7], k = 2): one gap of length 6
     //   add 1: section 6/2 = 3 ; add 2: section 6/3 = 2 -> answer 2.0
     //
-    // COMPLEXITY: Time O(k * n), Space O(n).
+    // * COMPLEXITY: Time O(k * n), Space O(n).
     // =================================================================================
     static double minMaxDistBrute(int[] arr, int k) {
         int n = arr.length;
@@ -80,15 +80,15 @@ public class P156_MinimiseMaxDistanceGasStation {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: same greedy with a max-heap of sections
+    // * APPROACH 2 — BETTER: same greedy with a max-heap of sections
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid rescanning, I keep the gaps in a max-heap keyed by their current section
-    //    length. I pop the largest, add a station to that gap, recompute its section, and
-    //    push it back. Each of the k steps is O(log n), so O(n + k log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid rescanning, I keep the gaps in a max-heap keyed by their current section
+    // ?    length. I pop the largest, add a station to that gap, recompute its section, and
+    // ?    push it back. Each of the k steps is O(log n), so O(n + k log n)."
     //
-    // DRY RUN (arr = [1, 7], k = 2): heap {6} -> pop 6, push 6/2=3 -> pop 3, push 6/3=2 -> top = 2
-    // COMPLEXITY: Time O(n log n + k log n), Space O(n).
+    // * DRY RUN (arr = [1, 7], k = 2): heap {6} -> pop 6, push 6/2=3 -> pop 3, push 6/3=2 -> top = 2
+    // * COMPLEXITY: Time O(n log n + k log n), Space O(n).
     // =================================================================================
     static double minMaxDistHeap(int[] arr, int k) {
         int n = arr.length;
@@ -107,30 +107,30 @@ public class P156_MinimiseMaxDistanceGasStation {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search on the (real-valued) answer
+    // * APPROACH 3 — OPTIMAL: binary search on the (real-valued) answer
     // =================================================================================
-    // INTUITION
-    //   For a candidate max distance d, a gap of length g needs
-    //       ceil(g / d) - 1  new stations
-    //   (when g is an exact multiple of d, g/d - 1 stations suffice).
-    //   Sum over gaps = stationsNeeded(d), which is non-increasing in d. Find the smallest
-    //   d with stationsNeeded(d) <= k. The search space is continuous, so loop until
-    //   high - low < 1e-6.
+    // ? INTUITION
+    // ?   For a candidate max distance d, a gap of length g needs
+    // ?       ceil(g / d) - 1  new stations
+    // ?   (when g is an exact multiple of d, g/d - 1 stations suffice).
+    // ?   Sum over gaps = stationsNeeded(d), which is non-increasing in d. Find the smallest
+    // ?   d with stationsNeeded(d) <= k. The search space is continuous, so loop until
+    // ?   high - low < 1e-6.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I can also binary search the answer directly, on real numbers. For a candidate
-    //    maximum distance d, I compute how many stations each gap needs so that no section
-    //    exceeds d: for a gap g, that's ceil(g/d) - 1. If the total is at most k, d is
-    //    achievable and I try smaller; otherwise larger. The range is 0 to the largest
-    //    gap, and I stop when the interval is narrower than 1e-6. Each check is O(n), and
-    //    the number of iterations is log(maxGap / 1e-6), roughly 50."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can also binary search the answer directly, on real numbers. For a candidate
+    // ?    maximum distance d, I compute how many stations each gap needs so that no section
+    // ?    exceeds d: for a gap g, that's ceil(g/d) - 1. If the total is at most k, d is
+    // ?    achievable and I try smaller; otherwise larger. The range is 0 to the largest
+    // ?    gap, and I stop when the interval is narrower than 1e-6. Each check is O(n), and
+    // ?    the number of iterations is log(maxGap / 1e-6), roughly 50."
     //
-    // DRY RUN (arr = [1, 7], k = 2): gap 6
+    // * DRY RUN (arr = [1, 7], k = 2): gap 6
     //   d = 3.0 -> ceil(6/3)-1 = 1 <= 2 -> feasible -> go smaller
     //   d = 1.5 -> ceil(4)-1   = 3 >  2 -> infeasible -> go larger
     //   ... converges to 2.0 (ceil(6/2)-1 = 2 exactly)
     //
-    // COMPLEXITY: Time O(n * log(maxGap / 1e-6)), Space O(1).
+    // * COMPLEXITY: Time O(n * log(maxGap / 1e-6)), Space O(1).
     // =================================================================================
     static double minMaxDist(int[] arr, int k) {
         double low = 0, high = 0;

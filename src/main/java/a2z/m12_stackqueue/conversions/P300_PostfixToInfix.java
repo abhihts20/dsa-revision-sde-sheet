@@ -27,17 +27,17 @@ import java.util.Deque;
 public class P300_PostfixToInfix {
 
     // =================================================================================
-    // APPROACH — left-to-right scan with a stack of strings
+    // * APPROACH — left-to-right scan with a stack of strings
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I scan left to right, pushing operands. On an operator, the most recent entry is
-    //    its right operand and the one below is its left operand. So I pop t1 then t2 and
-    //    push (t2 op t1). At the end the single stack entry is the infix expression."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I scan left to right, pushing operands. On an operator, the most recent entry is
+    // ?    its right operand and the one below is its left operand. So I pop t1 then t2 and
+    // ?    push (t2 op t1). At the end the single stack entry is the infix expression."
     //
-    // DRY RUN ("abc*+")
+    // * DRY RUN ("abc*+")
     //   a, b, c pushed ; * -> t1 = c, t2 = b -> "(b*c)" ; + -> t1 = (b*c), t2 = a -> "(a+(b*c))"
     //
-    // COMPLEXITY: Time O(n) stack ops, Space O(n).
+    // * COMPLEXITY: Time O(n) stack ops, Space O(n).
     // =================================================================================
     static String postfixToInfix(String s) {
         Deque<String> st = new ArrayDeque<>();

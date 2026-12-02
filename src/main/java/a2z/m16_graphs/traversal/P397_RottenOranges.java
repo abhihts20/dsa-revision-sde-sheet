@@ -41,14 +41,14 @@ public class P397_RottenOranges {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: simulate each minute with a full-grid scan
+    // * APPROACH 1 — BRUTE: simulate each minute with a full-grid scan
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each minute I copy the grid, and for every rotten cell rot its fresh neighbours in
-    //    the copy. If nothing changed, I stop. Then if a fresh orange remains, return -1.
-    //    Up to n*m minutes times n*m per scan."
-    // BOTTLENECK -> NEXT STEP: rescanning cells that rotted long ago. Process only the
-    //   frontier, which is a BFS queue.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each minute I copy the grid, and for every rotten cell rot its fresh neighbours in
+    // ?    the copy. If nothing changed, I stop. Then if a fresh orange remains, return -1.
+    // ?    Up to n*m minutes times n*m per scan."
+    // ! BOTTLENECK -> NEXT STEP: rescanning cells that rotted long ago. Process only the
+    // !   frontier, which is a BFS queue.
     // =================================================================================
     static int orangesBrute(int[][] grid) {
         int n = grid.length, m = grid[0].length, minutes = 0;
@@ -77,27 +77,27 @@ public class P397_RottenOranges {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: multi-source BFS, level = minute
+    // * APPROACH 2 — OPTIMAL: multi-source BFS, level = minute
     // =================================================================================
-    // INTUITION
-    //   Think of all rotten oranges as one "super source". Rot spreads one ring per minute,
-    //   which is exactly what BFS layers are.
+    // ? INTUITION
+    // ?   Think of all rotten oranges as one "super source". Rot spreads one ring per minute,
+    // ?   which is exactly what BFS layers are.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I enqueue every rotten orange with time 0 and count the fresh ones. Then I BFS:
-    //    for each popped cell with time t, every fresh 4-neighbour becomes rotten. I mark it
-    //    2 immediately so it's not enqueued twice, decrement the fresh count, and enqueue it
-    //    with time t + 1. The answer is the largest time seen. If fresh is still positive
-    //    at the end, some orange was unreachable, so -1. Each cell is processed once:
-    //    O(n*m)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I enqueue every rotten orange with time 0 and count the fresh ones. Then I BFS:
+    // ?    for each popped cell with time t, every fresh 4-neighbour becomes rotten. I mark it
+    // ?    2 immediately so it's not enqueued twice, decrement the fresh count, and enqueue it
+    // ?    with time t + 1. The answer is the largest time seen. If fresh is still positive
+    // ?    at the end, some orange was unreachable, so -1. Each cell is processed once:
+    // ?    O(n*m)."
     //
-    // ALGORITHM
+    // * ALGORITHM
     //   1. Queue <- all (r, c, 0) with value 2 ; fresh <- count of 1s.
     //   2. While the queue is non-empty: pop (r, c, t); ans = max(ans, t); for fresh
     //      neighbours: rot them, fresh--, push (nr, nc, t + 1).
     //   3. Return fresh == 0 ? ans : -1.
     //
-    // DRY RUN ([[2,1,1],[1,1,0],[0,1,1]])
+    // * DRY RUN ([[2,1,1],[1,1,0],[0,1,1]])
     //   t=0: (0,0)            -> rots (0,1), (1,0)
     //   t=1: (0,1), (1,0)     -> rots (0,2), (1,1)
     //   t=2: (0,2), (1,1)     -> rots (2,1)
@@ -106,8 +106,8 @@ public class P397_RottenOranges {
     //
     // WHY IT WORKS: BFS from multiple sources yields, for every cell, its shortest distance
     //   to the NEAREST source, which is exactly the minute it rots.
-    // EDGE CASES: no fresh -> 0 ; fresh but no rotten -> -1 ; an isolated fresh -> -1.
-    // COMPLEXITY: Time O(n*m), Space O(n*m).
+    // ! EDGE CASES: no fresh -> 0 ; fresh but no rotten -> -1 ; an isolated fresh -> -1.
+    // * COMPLEXITY: Time O(n*m), Space O(n*m).
     // =================================================================================
     static int oranges(int[][] grid) {
         int n = grid.length, m = grid[0].length, fresh = 0, ans = 0;

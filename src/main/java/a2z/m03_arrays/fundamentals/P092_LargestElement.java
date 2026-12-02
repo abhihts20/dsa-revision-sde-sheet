@@ -33,15 +33,15 @@ import java.util.Arrays;
 public class P092_LargestElement {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort and take the last element
+    // * APPROACH 1 — BRUTE: sort and take the last element
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The simplest idea: sort ascending, and the largest is at the last index. That
-    //    costs O(n log n) and sorts everything when I only need one value, so it does
-    //    far more work than necessary."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The simplest idea: sort ascending, and the largest is at the last index. That
+    // ?    costs O(n log n) and sorts everything when I only need one value, so it does
+    // ?    far more work than necessary."
     //
-    // DRY RUN: sorted [3, 8, 12, 45, 45] -> last = 45
-    // COMPLEXITY: Time O(n log n), Space O(n) for the copy (we don't mutate input).
+    // * DRY RUN: sorted [3, 8, 12, 45, 45] -> last = 45
+    // * COMPLEXITY: Time O(n log n), Space O(n) for the copy (we don't mutate input).
     // =================================================================================
     static int largestBySort(int[] nums) {
         int[] c = nums.clone();                     // avoid changing caller's array
@@ -50,19 +50,19 @@ public class P092_LargestElement {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: one pass with a running maximum
+    // * APPROACH 2 — OPTIMAL: one pass with a running maximum
     // =================================================================================
-    // INTUITION
-    //   Keep the "largest so far". Each new element either beats it (replace) or not.
-    //   After the last element, "largest so far" is the largest overall.
+    // ? INTUITION
+    // ?   Keep the "largest so far". Each new element either beats it (replace) or not.
+    // ?   After the last element, "largest so far" is the largest overall.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll keep a variable max initialised to the first element. Not zero, because
-    //    the array might be all negative. Then I walk through the rest, and whenever an
-    //    element is bigger than max, I update max. One pass: O(n) time, O(1) space, and
-    //    it's optimal because I must look at every element at least once."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll keep a variable max initialised to the first element. Not zero, because
+    // ?    the array might be all negative. Then I walk through the rest, and whenever an
+    // ?    element is bigger than max, I update max. One pass: O(n) time, O(1) space, and
+    // ?    it's optimal because I must look at every element at least once."
     //
-    // DRY RUN  ([12, 45, 3, 45, 8])
+    // * DRY RUN  ([12, 45, 3, 45, 8])
     //   i | nums[i] | max
     //   0 |   12    | 12  (init)
     //   1 |   45    | 45
@@ -70,8 +70,8 @@ public class P092_LargestElement {
     //   3 |   45    | 45  (not strictly bigger)
     //   4 |    8    | 45
     //
-    // COMPLEXITY: Time O(n), Space O(1).
-    // EDGE CASES: single element -> itself; all negative [-5, -2] -> -2.
+    // * COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: single element -> itself; all negative [-5, -2] -> -2.
     // =================================================================================
     static int largest(int[] nums) {
         int max = nums[0];                          // NOT 0: values may all be negative

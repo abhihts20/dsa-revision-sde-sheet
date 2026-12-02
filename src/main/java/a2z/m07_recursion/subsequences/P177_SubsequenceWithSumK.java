@@ -28,20 +28,20 @@ package a2z.m07_recursion.subsequences;
 public class P177_SubsequenceWithSumK {
 
     // =================================================================================
-    // APPROACH 1 — Pick / Not-pick recursion with short-circuit
+    // * APPROACH 1 — Pick / Not-pick recursion with short-circuit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "My recursive function takes the index and the sum still needed. If the needed
-    //    sum is 0, I found a subsequence, so I return true. If I've run out of elements,
-    //    I return false. Otherwise I try picking nums[i], reducing the remaining sum, and
-    //    if that returns true I stop immediately; else I try not picking it. In the worst
-    //    case it's O(2^n), but it stops at the first success. With positive numbers I can
-    //    also prune when the remaining sum goes negative."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "My recursive function takes the index and the sum still needed. If the needed
+    // ?    sum is 0, I found a subsequence, so I return true. If I've run out of elements,
+    // ?    I return false. Otherwise I try picking nums[i], reducing the remaining sum, and
+    // ?    if that returns true I stop immediately; else I try not picking it. In the worst
+    // ?    case it's O(2^n), but it stops at the first success. With positive numbers I can
+    // ?    also prune when the remaining sum goes negative."
     //
-    // DRY RUN (nums = [4, 2, 9], k = 6)
+    // * DRY RUN (nums = [4, 2, 9], k = 6)
     //   f(0, 6): pick 4 -> f(1, 2): pick 2 -> f(2, 0) -> rem == 0 -> TRUE (stop)
     //
-    // COMPLEXITY: Time O(2^n) worst, Space O(n) recursion.
+    // * COMPLEXITY: Time O(2^n) worst, Space O(n) recursion.
     // =================================================================================
     static boolean existsRecursive(int[] nums, int k) {
         return solve(nums, 0, k);
@@ -55,25 +55,25 @@ public class P177_SubsequenceWithSumK {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL for non-negative numbers & moderate k: subset-sum DP
+    // * APPROACH 2 — OPTIMAL for non-negative numbers & moderate k: subset-sum DP
     // =================================================================================
-    // INTUITION
-    //   can[s] = true if some subsequence of the processed prefix sums to s.
-    //   For each x, update s from k down to x: can[s] |= can[s - x]. Iterating s downward
-    //   ensures each element is used at most once.
+    // ? INTUITION
+    // ?   can[s] = true if some subsequence of the processed prefix sums to s.
+    // ?   For each x, update s from k down to x: can[s] |= can[s - x]. Iterating s downward
+    // ?   ensures each element is used at most once.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The recursion revisits the same (index, remaining sum) states, so it can be
-    //    memoised into a DP. With a one-dimensional boolean array of size k + 1, can[0] is
-    //    true, and for each number I update sums from high to low, so each number is used
-    //    at most once. O(n * k) time, O(k) space. This is the classic subset-sum DP."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The recursion revisits the same (index, remaining sum) states, so it can be
+    // ?    memoised into a DP. With a one-dimensional boolean array of size k + 1, can[0] is
+    // ?    true, and for each number I update sums from high to low, so each number is used
+    // ?    at most once. O(n * k) time, O(k) space. This is the classic subset-sum DP."
     //
-    // DRY RUN (nums = [4, 2, 9], k = 6)
+    // * DRY RUN (nums = [4, 2, 9], k = 6)
     //   start can = {0}
     //   x=4 -> {0,4}
     //   x=2 -> {0,2,4,6}   -> can[6] = true
     //
-    // COMPLEXITY: Time O(n * k), Space O(k).
+    // * COMPLEXITY: Time O(n * k), Space O(k).
     // =================================================================================
     static boolean existsDp(int[] nums, int k) {
         boolean[] can = new boolean[k + 1];

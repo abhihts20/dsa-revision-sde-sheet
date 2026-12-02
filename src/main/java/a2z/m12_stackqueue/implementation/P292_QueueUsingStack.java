@@ -27,12 +27,12 @@ import java.util.Deque;
 public class P292_QueueUsingStack {
 
     // =================================================================================
-    // APPROACH 1 — Costly push: keep s1 always in queue order
+    // * APPROACH 1 — Costly push: keep s1 always in queue order
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To push x, I move everything from s1 to s2, push x onto s1, and move everything
-    //    back. Now the oldest element is on top of s1, so pop and peek are O(1), but every
-    //    push is O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To push x, I move everything from s1 to s2, push x onto s1, and move everything
+    // ?    back. Now the oldest element is on top of s1, so pop and peek are O(1), but every
+    // ?    push is O(n)."
     // =================================================================================
     static class CostlyPushQueue {
         private final Deque<Integer> s1 = new ArrayDeque<>(), s2 = new ArrayDeque<>();
@@ -49,15 +49,15 @@ public class P292_QueueUsingStack {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: input/output stacks, amortised O(1)
+    // * APPROACH 2 — OPTIMAL: input/output stacks, amortised O(1)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I push new elements onto an input stack. For pop or peek, if the output stack is
-    //    empty, I transfer everything from input to output. That reversal puts the oldest
-    //    element on top of output. If output isn't empty, I just use its top. Each element
-    //    is pushed and popped at most twice in total, so all operations are amortised O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I push new elements onto an input stack. For pop or peek, if the output stack is
+    // ?    empty, I transfer everything from input to output. That reversal puts the oldest
+    // ?    element on top of output. If output isn't empty, I just use its top. Each element
+    // ?    is pushed and popped at most twice in total, so all operations are amortised O(1)."
     //
-    // DRY RUN: push 1, push 5 -> in [1,5] (5 on top)
+    // * DRY RUN: push 1, push 5 -> in [1,5] (5 on top)
     //   pop: out empty -> transfer -> out [5,1] (1 on top) -> pop 1
     //   peek: out not empty -> 5
     // =================================================================================

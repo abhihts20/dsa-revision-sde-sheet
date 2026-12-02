@@ -42,7 +42,7 @@ public class Q04_MinSpeedToArriveOnTime {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE (with an early cap for the demo)
+    // * APPROACH 1 — BRUTE (with an early cap for the demo)
     // =================================================================================
     static int brute(int[] d, double hour) {
         for (int s = 1; s <= MAX; s++) if (onTime(d, hour, s)) return s;
@@ -50,18 +50,18 @@ public class Q04_MinSpeedToArriveOnTime {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: first feasible speed
+    // * APPROACH 2 — OPTIMAL: first feasible speed
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If hour <= n-1 it's impossible, since the first n-1 legs take at least one full
-    //    hour each, plus a positive last leg. Otherwise binary search speed in [1, 10^7]
-    //    with the half-open 'first true' template. The check is O(n) using an integer
-    //    ceil for the waited legs. O(n log 10^7)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If hour <= n-1 it's impossible, since the first n-1 legs take at least one full
+    // ?    hour each, plus a positive last leg. Otherwise binary search speed in [1, 10^7]
+    // ?    with the half-open 'first true' template. The check is O(n) using an integer
+    // ?    ceil for the waited legs. O(n log 10^7)."
     //
-    // DRY RUN (hour 2.7): speed 3 -> ceil(1/3) + ceil(3/3) + 2/3 = 1 + 1 + 0.67 = 2.67 <= 2.7 ok ;
+    // * DRY RUN (hour 2.7): speed 3 -> ceil(1/3) + ceil(3/3) + 2/3 = 1 + 1 + 0.67 = 2.67 <= 2.7 ok ;
     //   speed 2 -> 1 + 2 + 1 = 4 > 2.7 -> answer 3
-    // EDGE CASES: floating error with values like 2.01 -> compare with a small epsilon.
-    // COMPLEXITY: Time O(n log 10^7), Space O(1).
+    // ! EDGE CASES: floating error with values like 2.01 -> compare with a small epsilon.
+    // * COMPLEXITY: Time O(n log 10^7), Space O(1).
     // =================================================================================
     static int optimal(int[] d, double hour) {
         if (hour <= d.length - 1) return -1;

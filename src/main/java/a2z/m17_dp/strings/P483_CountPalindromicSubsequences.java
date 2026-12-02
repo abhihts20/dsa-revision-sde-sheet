@@ -28,7 +28,7 @@ public class P483_CountPalindromicSubsequences {
     static final long MOD = 1_000_000_007L;
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static long brute(String s) {
         int n = s.length();
@@ -42,12 +42,12 @@ public class P483_CountPalindromicSubsequences {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: interval DP with inclusion-exclusion
+    // * APPROACH 2 — OPTIMAL: interval DP with inclusion-exclusion
     // =================================================================================
-    // DRY RUN ("aab")
+    // * DRY RUN ("aab")
     //   singles: 1,1,1 ; (0,1) 'a'=='a' -> 1 + 1 + 1 = 3 ; (1,2) a!=b -> 1+1-0 = 2
     //   (0,2) a!=b -> cnt(1,2) + cnt(0,1) - cnt(1,1) = 2 + 3 - 1 = 4
-    // COMPLEXITY: Time O(n^2), Space O(n^2).
+    // * COMPLEXITY: Time O(n^2), Space O(n^2).
     // =================================================================================
     static long optimal(String s) {
         int n = s.length();

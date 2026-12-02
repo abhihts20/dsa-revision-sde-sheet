@@ -34,13 +34,13 @@ import java.util.List;
 public class P190_MColoring {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: enumerate every colouring, validate at the end
+    // * APPROACH 1 — BRUTE: enumerate every colouring, validate at the end
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I can generate every possible assignment of M colours to N vertices recursively,
-    //    and only at the end check whether any edge has both endpoints the same colour.
-    //    There are M^N assignments, each checked in O(E)."
-    // COMPLEXITY: Time O(M^N * E), Space O(N).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can generate every possible assignment of M colours to N vertices recursively,
+    // ?    and only at the end check whether any edge has both endpoints the same colour.
+    // ?    There are M^N assignments, each checked in O(E)."
+    // * COMPLEXITY: Time O(M^N * E), Space O(N).
     // =================================================================================
     static boolean canColorBrute(int n, int m, int[][] edges) {
         return assignAll(new int[n], 0, n, m, edges);
@@ -59,23 +59,23 @@ public class P190_MColoring {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (backtracking): check safety while assigning
+    // * APPROACH 2 — OPTIMAL (backtracking): check safety while assigning
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I build an adjacency list and colour vertices from 0 to N-1. For vertex v, I try
-    //    colours 1..M; a colour is safe if no neighbour already has it. If it's safe, I
-    //    assign it and recurse to v + 1; if that eventually fails, I reset the colour and
-    //    try the next. If no colour works, I backtrack. Reaching v == N means every vertex
-    //    is coloured, so I return true. Checking safety early prunes most of the M^N
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I build an adjacency list and colour vertices from 0 to N-1. For vertex v, I try
+    // ?    colours 1..M; a colour is safe if no neighbour already has it. If it's safe, I
+    // ?    assign it and recurse to v + 1; if that eventually fails, I reset the colour and
+    // ?    try the next. If no colour works, I backtrack. Reaching v == N means every vertex
+    // ?    is coloured, so I return true. Checking safety early prunes most of the M^N
+    // ?    space."
     //
-    // DRY RUN (triangle, M = 2)
+    // * DRY RUN (triangle, M = 2)
     //   v0: colour 1 ✓
     //   v1: colour 1 ✗ (neighbour v0 is 1), colour 2 ✓
     //   v2: colour 1 ✗ (v0), colour 2 ✗ (v1) -> no colour -> backtrack
     //   v1: no more colours -> backtrack ; v0: colour 2 -> symmetric failure -> false
     //
-    // COMPLEXITY: Time O(M^N * deg) worst, Space O(N + E).
+    // * COMPLEXITY: Time O(M^N * deg) worst, Space O(N + E).
     // =================================================================================
     static boolean canColor(int n, int m, int[][] edges) {
         List<List<Integer>> adj = new ArrayList<>();

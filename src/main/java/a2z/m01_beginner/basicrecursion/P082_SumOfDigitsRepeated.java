@@ -28,18 +28,18 @@ package a2z.m01_beginner.basicrecursion;
 public class P082_SumOfDigitsRepeated {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If num is already a single digit, that's the answer. Otherwise I compute its
-    //    digit sum with the usual % 10 / 10 loop and recurse on that sum. The first sum is
-    //    O(number of digits), and after that the numbers are tiny, so the total is
-    //    O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If num is already a single digit, that's the answer. Otherwise I compute its
+    // ?    digit sum with the usual % 10 / 10 loop and recurse on that sum. The first sum is
+    // ?    O(number of digits), and after that the numbers are tiny, so the total is
+    // ?    O(log n)."
     //
-    // DRY RUN (9875)
+    // * DRY RUN (9875)
     //   f(9875): sum = 29 -> f(29): sum = 11 -> f(11): sum = 2 -> f(2) = 2
     //
-    // COMPLEXITY: Time O(log n), Space O(number of rounds) stack.
+    // * COMPLEXITY: Time O(log n), Space O(number of rounds) stack.
     // =================================================================================
     static int digitalRootRecursive(int num) {
         if (num < 10) return num;                   // single digit -> done
@@ -52,10 +52,10 @@ public class P082_SumOfDigitsRepeated {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative loop (same idea, no stack)
+    // * APPROACH 2 — Iterative loop (same idea, no stack)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "The same simulation with a while loop, so no stack."
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "The same simulation with a while loop, so no stack."
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int digitalRootIterative(int num) {
         while (num >= 10) {
@@ -67,23 +67,23 @@ public class P082_SumOfDigitsRepeated {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: digital root formula
+    // * APPROACH 3 — OPTIMAL: digital root formula
     // =================================================================================
-    // INTUITION
-    //   num = d_k*10^k + ... + d_0, and 10^k ≡ 1 (mod 9), so num ≡ (sum of digits) mod 9.
-    //   The process keeps num mod 9 fixed and ends in 1..9 (for num > 0).
-    //   The single digit with that remainder is: 9 if num % 9 == 0, else num % 9,
-    //   which is compactly 1 + (num - 1) % 9.
+    // ? INTUITION
+    // ?   num = d_k*10^k + ... + d_0, and 10^k ≡ 1 (mod 9), so num ≡ (sum of digits) mod 9.
+    // ?   The process keeps num mod 9 fixed and ends in 1..9 (for num > 0).
+    // ?   The single digit with that remainder is: 9 if num % 9 == 0, else num % 9,
+    // ?   which is compactly 1 + (num - 1) % 9.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "There's a math shortcut. Since 10 leaves remainder 1 when divided by 9, every
-    //    number has the same remainder mod 9 as the sum of its digits. So the final
-    //    single digit has the same remainder mod 9 as the original number, and it's
-    //    between 1 and 9. That's 1 + (num - 1) % 9, which maps multiples of 9 to 9.
-    //    num = 0 is special and returns 0. O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There's a math shortcut. Since 10 leaves remainder 1 when divided by 9, every
+    // ?    number has the same remainder mod 9 as the sum of its digits. So the final
+    // ?    single digit has the same remainder mod 9 as the original number, and it's
+    // ?    between 1 and 9. That's 1 + (num - 1) % 9, which maps multiples of 9 to 9.
+    // ?    num = 0 is special and returns 0. O(1)."
     //
-    // DRY RUN (9875): (9875 - 1) % 9 = 9874 % 9 = 1 -> 1 + 1 = 2 ✓
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN (9875): (9875 - 1) % 9 = 9874 % 9 = 1 -> 1 + 1 = 2 ✓
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static int digitalRootMath(int num) {
         if (num == 0) return 0;

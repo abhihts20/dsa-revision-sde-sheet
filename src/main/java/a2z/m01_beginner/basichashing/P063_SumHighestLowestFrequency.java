@@ -29,16 +29,16 @@ import java.util.Map;
 public class P063_SumHighestLowestFrequency {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: count each value once using a visited array
+    // * APPROACH 1 — BRUTE: count each value once using a visited array
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each index not yet visited, I count how many times its value appears from
-    //    there to the end and mark those positions visited so the value isn't counted
-    //    again. I track the max and min of these counts. O(n^2) time, O(n) space for the
-    //    visited array."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each index not yet visited, I count how many times its value appears from
+    // ?    there to the end and mark those positions visited so the value isn't counted
+    // ?    again. I track the max and min of these counts. O(n^2) time, O(n) space for the
+    // ?    visited array."
     //
-    // DRY RUN ([8,8,8,3,5,5]): 8 -> 3 ; 3 -> 1 ; 5 -> 2 -> max 3, min 1 -> 4
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // * DRY RUN ([8,8,8,3,5,5]): 8 -> 3 ; 3 -> 1 ; 5 -> 2 -> max 3, min 1 -> 4
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int sumBrute(int[] arr) {
         int n = arr.length, maxF = 0, minF = Integer.MAX_VALUE;
@@ -59,14 +59,14 @@ public class P063_SumHighestLowestFrequency {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: HashMap counting
+    // * APPROACH 2 — OPTIMAL: HashMap counting
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count frequencies in a HashMap in one pass, then scan the map's values once
-    //    to find the max and min frequency and return their sum. O(n) time, O(k) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count frequencies in a HashMap in one pass, then scan the map's values once
+    // ?    to find the max and min frequency and return their sum. O(n) time, O(k) space."
     //
-    // DRY RUN: {8:3, 3:1, 5:2} -> max 3, min 1 -> 4
-    // COMPLEXITY: Time O(n) average, Space O(k).
+    // * DRY RUN: {8:3, 3:1, 5:2} -> max 3, min 1 -> 4
+    // * COMPLEXITY: Time O(n) average, Space O(k).
     // =================================================================================
     static int sumMap(int[] arr) {
         Map<Integer, Integer> freq = new HashMap<>();

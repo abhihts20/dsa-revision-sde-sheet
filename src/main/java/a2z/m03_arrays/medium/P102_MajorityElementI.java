@@ -50,34 +50,34 @@ import java.util.Map;
 public class P102_MajorityElementI {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: count every element
+    // * APPROACH 1 — BRUTE FORCE: count every element
     // =================================================================================
-    // INTUITION
-    //   Take each element in turn and count how many times it appears by scanning the
-    //   whole array. The first one whose count exceeds n/2 is the answer.
+    // ? INTUITION
+    // ?   Take each element in turn and count how many times it appears by scanning the
+    // ?   whole array. The first one whose count exceeds n/2 is the answer.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The simplest approach is: for every element, scan the array again and count
-    //    its occurrences. As soon as I find one with count greater than n/2, I return
-    //    it. This is O(n^2) time and O(1) space. The repeated counting is the waste, so
-    //    the next step is to count everything in a single pass."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The simplest approach is: for every element, scan the array again and count
+    // ?    its occurrences. As soon as I find one with count greater than n/2, I return
+    // ?    it. This is O(n^2) time and O(1) space. The repeated counting is the waste, so
+    // ?    the next step is to count everything in a single pass."
     //
-    // ALGORITHM
+    // * ALGORITHM
     //   1. For each x in nums:
     //        a. cnt = number of y in nums with y == x.
     //        b. If cnt > n/2 return x.
     //   2. Return -1 (only reachable if no majority exists).
     //
-    // DRY RUN  (nums = [3, 1, 3, 3, 2], n/2 = 2)
+    // * DRY RUN  (nums = [3, 1, 3, 3, 2], n/2 = 2)
     //   x=3 -> scan: 3,1,3,3,2 -> cnt = 3 > 2 -> return 3
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n^2) — for each of n elements, a full O(n) scan.
     //   Space: O(1).
     //
-    // BOTTLENECK -> NEXT STEP
-    //   The same value is counted again and again. Counting all values once with a
-    //   hash map removes the inner loop.
+    // ! BOTTLENECK -> NEXT STEP
+    // !   The same value is counted again and again. Counting all values once with a
+    // !   hash map removes the inner loop.
     // =================================================================================
     static int majorityBrute(int[] nums) {
         int n = nums.length;
@@ -92,37 +92,37 @@ public class P102_MajorityElementI {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: HashMap frequency count
+    // * APPROACH 2 — BETTER: HashMap frequency count
     // =================================================================================
-    // INTUITION
-    //   A hash map lets me store "value -> how many times I've seen it" and update it in
-    //   O(1). As soon as any count crosses n/2 I can return immediately.
+    // ? INTUITION
+    // ?   A hash map lets me store "value -> how many times I've seen it" and update it in
+    // ?   O(1). As soon as any count crosses n/2 I can return immediately.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll use a HashMap from value to count. In one pass I increment the count of
-    //    each element, and the moment a count goes above n/2 I return that element.
-    //    That's O(n) time on average, but it uses O(n) extra space in the worst case
-    //    when most values are distinct. The interviewer will usually ask for O(1) space
-    //    next, which leads to Moore's voting."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll use a HashMap from value to count. In one pass I increment the count of
+    // ?    each element, and the moment a count goes above n/2 I return that element.
+    // ?    That's O(n) time on average, but it uses O(n) extra space in the worst case
+    // ?    when most values are distinct. The interviewer will usually ask for O(1) space
+    // ?    next, which leads to Moore's voting."
     //
-    // ALGORITHM
+    // * ALGORITHM
     //   1. map = {}.
     //   2. For each x: map[x]++; if map[x] > n/2 return x.
     //
-    // DRY RUN  (nums = [3, 1, 3, 3, 2])
+    // * DRY RUN  (nums = [3, 1, 3, 3, 2])
     //   x | map after          | > 2 ?
     //   3 | {3:1}              | no
     //   1 | {3:1, 1:1}         | no
     //   3 | {3:2, 1:1}         | no
     //   3 | {3:3, 1:1}         | YES -> return 3
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n) average (HashMap ops are O(1) average; O(n log n) with TreeMap).
     //   Space: O(n) — up to n distinct keys.
     //
-    // BOTTLENECK -> NEXT STEP
-    //   The extra memory. Can we find the majority without remembering every value?
-    //   Yes, using the cancellation idea.
+    // ! BOTTLENECK -> NEXT STEP
+    // !   The extra memory. Can we find the majority without remembering every value?
+    // !   Yes, using the cancellation idea.
     // =================================================================================
     static int majorityHash(int[] nums) {
         Map<Integer, Integer> cnt = new HashMap<>();   // value -> frequency so far
@@ -134,30 +134,30 @@ public class P102_MajorityElementI {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: Moore's Voting Algorithm
+    // * APPROACH 3 — OPTIMAL: Moore's Voting Algorithm
     // =================================================================================
-    // INTUITION
-    //   Treat it like an election. Keep one "candidate" and a "vote count".
-    //     - Same value as the candidate        -> vote +1.
-    //     - Different value                    -> vote -1. One candidate vote cancels
-    //                                             one "other" vote.
-    //     - Votes reach 0                      -> no current leader. The next element
-    //                                             becomes the new candidate.
-    //   Each cancellation removes one majority vote AND one non-majority vote at most.
-    //   The majority has more than n/2 votes, more than all others combined, so it can
-    //   never be fully cancelled. It is the candidate left standing at the end.
+    // ? INTUITION
+    // ?   Treat it like an election. Keep one "candidate" and a "vote count".
+    // ?     - Same value as the candidate        -> vote +1.
+    // ?     - Different value                    -> vote -1. One candidate vote cancels
+    // ?                                             one "other" vote.
+    // ?     - Votes reach 0                      -> no current leader. The next element
+    // ?                                             becomes the new candidate.
+    // ?   Each cancellation removes one majority vote AND one non-majority vote at most.
+    // ?   The majority has more than n/2 votes, more than all others combined, so it can
+    // ?   never be fully cancelled. It is the candidate left standing at the end.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll keep a candidate and a count. Walking the array: if count is zero, I make
-    //    the current element the candidate with count 1. Otherwise if the element equals
-    //    the candidate I increment, else I decrement. The reasoning is that every
-    //    decrement pairs one candidate occurrence with one different element and
-    //    discards both. Since the majority element is more than half of the array, it
-    //    can't be wiped out by pairing, so it ends as the candidate. If a majority isn't
-    //    guaranteed, I do a second pass to verify the candidate's count is above n/2.
-    //    It's O(n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll keep a candidate and a count. Walking the array: if count is zero, I make
+    // ?    the current element the candidate with count 1. Otherwise if the element equals
+    // ?    the candidate I increment, else I decrement. The reasoning is that every
+    // ?    decrement pairs one candidate occurrence with one different element and
+    // ?    discards both. Since the majority element is more than half of the array, it
+    // ?    can't be wiped out by pairing, so it ends as the candidate. If a majority isn't
+    // ?    guaranteed, I do a second pass to verify the candidate's count is above n/2.
+    // ?    It's O(n) time and O(1) space."
     //
-    // ALGORITHM
+    // * ALGORITHM
     //   1. cnt = 0, el = undefined.
     //   2. For each x:
     //        if cnt == 0  -> el = x, cnt = 1
@@ -165,7 +165,7 @@ public class P102_MajorityElementI {
     //        else         -> cnt--
     //   3. (Verification) count occurrences of el; return el if > n/2.
     //
-    // DRY RUN  (nums = [7, 7, 5, 7, 5, 1, 5, 7, 5, 5, 7, 7, 5, 5, 5, 5])  majority = 5
+    // * DRY RUN  (nums = [7, 7, 5, 7, 5, 1, 5, 7, 5, 5, 7, 7, 5, 5, 5, 5])  majority = 5
     //   i : x | before cnt | action               | el | cnt
     //   0 : 7 |     0      | new candidate        | 7  | 1
     //   1 : 7 |     1      | same -> +1           | 7  | 2
@@ -189,14 +189,14 @@ public class P102_MajorityElementI {
     //   array must therefore be a majority of the remaining suffix. The algorithm then
     //   solves the same problem on that suffix, so the final candidate is the majority.
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n) — one pass (two with verification -> still O(n)).
     //   Space: O(1) — just el and cnt.
     //
-    // EDGE CASES
-    //   - n = 1 -> that element.
-    //   - No majority (if not guaranteed): the candidate is arbitrary, so the
-    //     verification pass is mandatory.
+    // ! EDGE CASES
+    // !   - n = 1 -> that element.
+    // !   - No majority (if not guaranteed): the candidate is arbitrary, so the
+    // !     verification pass is mandatory.
     // =================================================================================
     static int majorityMoore(int[] nums) {
         int cnt = 0;                                // current candidate's net votes

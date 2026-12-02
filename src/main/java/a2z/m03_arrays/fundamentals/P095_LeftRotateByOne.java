@@ -31,14 +31,14 @@ import java.util.Arrays;
 public class P095_LeftRotateByOne {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: build the rotated array in a temp copy
+    // * APPROACH 1 — BRUTE: build the rotated array in a temp copy
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I can create a temp array where temp[i-1] = nums[i] for i >= 1 and the last
-    //    slot gets nums[0], then copy it back. Simple, but O(n) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I can create a temp array where temp[i-1] = nums[i] for i >= 1 and the last
+    // ?    slot gets nums[0], then copy it back. Simple, but O(n) extra space."
     //
-    // DRY RUN: temp = [8, 15, 16, _] then temp[3] = 4 -> [8, 15, 16, 4]
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * DRY RUN: temp = [8, 15, 16, _] then temp[3] = 4 -> [8, 15, 16, 4]
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static void rotateTemp(int[] nums) {
         int n = nums.length;
@@ -50,26 +50,26 @@ public class P095_LeftRotateByOne {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: save the first element, shift, place it at the end
+    // * APPROACH 2 — OPTIMAL: save the first element, shift, place it at the end
     // =================================================================================
-    // INTUITION
-    //   Shifting left overwrites nums[0] first. Every other value is copied before it
-    //   is overwritten. So only nums[0] needs saving.
+    // ? INTUITION
+    // ?   Shifting left overwrites nums[0] first. Every other value is copied before it
+    // ?   is overwritten. So only nums[0] needs saving.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I store nums[0] in a variable, then for i from 1 to n-1 copy nums[i] into
-    //    nums[i-1]. That shifts everything left by one. Finally I put the saved value
-    //    in the last position. O(n) time, O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I store nums[0] in a variable, then for i from 1 to n-1 copy nums[i] into
+    // ?    nums[i-1]. That shifts everything left by one. Finally I put the saved value
+    // ?    in the last position. O(n) time, O(1) extra space."
     //
-    // DRY RUN  ([4, 8, 15, 16])
+    // * DRY RUN  ([4, 8, 15, 16])
     //   first = 4
     //   i=1: [8, 8, 15, 16]
     //   i=2: [8, 15, 15, 16]
     //   i=3: [8, 15, 16, 16]
     //   end: [8, 15, 16, 4]
     //
-    // COMPLEXITY: Time O(n), Space O(1).
-    // EDGE CASES: n = 0 or 1 -> unchanged.
+    // * COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: n = 0 or 1 -> unchanged.
     // =================================================================================
     static void rotate(int[] nums) {
         int n = nums.length;

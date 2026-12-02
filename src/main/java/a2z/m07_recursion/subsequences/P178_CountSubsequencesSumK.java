@@ -32,20 +32,20 @@ package a2z.m07_recursion.subsequences;
 public class P178_CountSubsequencesSumK {
 
     // =================================================================================
-    // APPROACH 1 — Pick / Not-pick counting recursion
+    // * APPROACH 1 — Pick / Not-pick counting recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "count(i, rem) returns how many subsequences of nums[i..] sum to rem. At the end
-    //    of the array I return 1 if rem is 0, else 0. Otherwise the count is
-    //    count(i+1, rem - nums[i]) for picking plus count(i+1, rem) for skipping. With
-    //    positive numbers I can return 0 early once rem goes negative. O(2^n) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "count(i, rem) returns how many subsequences of nums[i..] sum to rem. At the end
+    // ?    of the array I return 1 if rem is 0, else 0. Otherwise the count is
+    // ?    count(i+1, rem - nums[i]) for picking plus count(i+1, rem) for skipping. With
+    // ?    positive numbers I can return 0 early once rem goes negative. O(2^n) time."
     //
-    // DRY RUN (nums = [1, 2, 3, 3], k = 6) — leaves that reach rem 0:
+    // * DRY RUN (nums = [1, 2, 3, 3], k = 6) — leaves that reach rem 0:
     //   pick 1, pick 2, pick 3(idx2), skip 3(idx3) -> 1
     //   pick 1, pick 2, skip 3(idx2), pick 3(idx3) -> 1
     //   skip 1, skip 2, pick 3, pick 3            -> 1      total 3
     //
-    // COMPLEXITY: Time O(2^n), Space O(n) recursion.
+    // * COMPLEXITY: Time O(2^n), Space O(n) recursion.
     // =================================================================================
     static int countRecursive(int[] nums, int k) {
         return count(nums, 0, k);
@@ -59,12 +59,12 @@ public class P178_CountSubsequencesSumK {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoization on (index, remaining)
+    // * APPROACH 2 — Memoization on (index, remaining)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The recursion's result depends only on (i, rem), and there are n * (k + 1) such
-    //    states. Caching them turns exponential into O(n * k)."
-    // COMPLEXITY: Time O(n * k), Space O(n * k) + O(n) stack.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The recursion's result depends only on (i, rem), and there are n * (k + 1) such
+    // ?    states. Caching them turns exponential into O(n * k)."
+    // * COMPLEXITY: Time O(n * k), Space O(n * k) + O(n) stack.
     // =================================================================================
     static int countMemo(int[] nums, int k) {
         Integer[][] memo = new Integer[nums.length + 1][k + 1];
@@ -79,22 +79,22 @@ public class P178_CountSubsequencesSumK {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: 1D DP over sums
+    // * APPROACH 3 — OPTIMAL: 1D DP over sums
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Bottom-up: ways[s] = number of subsequences of the processed prefix with sum s,
-    //    starting with ways[0] = 1 for the empty subsequence. For each number x, going
-    //    from s = k down to x, I add ways[s - x] to ways[s]. The downward order makes
-    //    sure each element is used at most once. O(n * k) time, O(k) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Bottom-up: ways[s] = number of subsequences of the processed prefix with sum s,
+    // ?    starting with ways[0] = 1 for the empty subsequence. For each number x, going
+    // ?    from s = k down to x, I add ways[s - x] to ways[s]. The downward order makes
+    // ?    sure each element is used at most once. O(n * k) time, O(k) space."
     //
-    // DRY RUN (nums = [1, 2, 3, 3], k = 6)   ways index 0..6
+    // * DRY RUN (nums = [1, 2, 3, 3], k = 6)   ways index 0..6
     //   start      : [1,0,0,0,0,0,0]
     //   x=1        : [1,1,0,0,0,0,0]
     //   x=2        : [1,1,1,1,0,0,0]
     //   x=3        : [1,1,1,2,1,1,1]
     //   x=3        : [1,1,1,3,2,2,3]   -> ways[6] = 3
     //
-    // COMPLEXITY: Time O(n * k), Space O(k).
+    // * COMPLEXITY: Time O(n * k), Space O(k).
     // =================================================================================
     static int countDp(int[] nums, int k) {
         int[] ways = new int[k + 1];

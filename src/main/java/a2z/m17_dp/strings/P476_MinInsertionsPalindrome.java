@@ -21,10 +21,10 @@ package a2z.m17_dp.strings;
 public class P476_MinInsertionsPalindrome {
 
     // =================================================================================
-    // APPROACH 1 — Interval DP directly on insertions
+    // * APPROACH 1 — Interval DP directly on insertions
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "If the ends match, no cost for them; else insert a copy of
-    //   one end on the other side (+1) and solve the rest. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "If the ends match, no cost for them; else insert a copy of
+    // ?   one end on the other side (+1) and solve the rest. O(n^2)."
     // =================================================================================
     static int interval(String s) {
         int n = s.length();
@@ -36,9 +36,9 @@ public class P476_MinInsertionsPalindrome {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: n - LPS
+    // * APPROACH 2 — OPTIMAL: n - LPS
     // =================================================================================
-    // DRY RUN: LPS("mbadm") = "mam"/"mbm"/"mdm" = 3 -> 5 - 3 = 2
+    // * DRY RUN: LPS("mbadm") = "mam"/"mbm"/"mdm" = 3 -> 5 - 3 = 2
     // =================================================================================
     static int optimal(String s) {
         return s.length() - P475_LongestPalindromicSubsequence.optimal(s);

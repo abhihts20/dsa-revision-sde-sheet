@@ -35,13 +35,13 @@ public class P235_RotateLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: one rotation at a time
+    // * APPROACH 1 — BRUTE: one rotation at a time
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A single right rotation moves the last node to the front: walk to the
-    //    second-last, detach the last, and make it the head. Repeating k times is O(n*k);
-    //    reducing k mod n first helps but it's still O(n^2) worst case."
-    // COMPLEXITY: Time O(n * min(k, n)), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A single right rotation moves the last node to the front: walk to the
+    // ?    second-last, detach the last, and make it the head. Repeating k times is O(n*k);
+    // ?    reducing k mod n first helps but it's still O(n^2) worst case."
+    // * COMPLEXITY: Time O(n * min(k, n)), Space O(1).
     // =================================================================================
     static Node rotateBrute(Node head, int k) {
         if (head == null || head.next == null) return head;
@@ -60,22 +60,22 @@ public class P235_RotateLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: make it circular, break at the new tail
+    // * APPROACH 2 — OPTIMAL: make it circular, break at the new tail
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I find the length n and the tail in one pass and reduce k = k % n; if it's 0,
-    //    nothing changes. Rotating right by k means the last k nodes move to the front, so
-    //    the new tail is the (n - k)-th node. I link the old tail to the head, making a
-    //    circle, walk n - k steps from the head to reach the new tail, set the new head to
-    //    its next, and break the circle by setting newTail.next = null. O(n) time, O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I find the length n and the tail in one pass and reduce k = k % n; if it's 0,
+    // ?    nothing changes. Rotating right by k means the last k nodes move to the front, so
+    // ?    the new tail is the (n - k)-th node. I link the old tail to the head, making a
+    // ?    circle, walk n - k steps from the head to reach the new tail, set the new head to
+    // ?    its next, and break the circle by setting newTail.next = null. O(n) time, O(1)."
     //
-    // DRY RUN (0 -> 1 -> 2, k = 4)
+    // * DRY RUN (0 -> 1 -> 2, k = 4)
     //   n = 3, tail = 2, k = 4 % 3 = 1
     //   circle: 2.next = 0
     //   new tail = node (n - k) = 2nd node = 1 ; new head = 1.next = 2 ; 1.next = null
     //   -> 2 -> 0 -> 1
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node rotate(Node head, int k) {
         if (head == null || head.next == null || k == 0) return head;

@@ -25,18 +25,18 @@ package a2z.m01_beginner.basicrecursion;
 public class P078_PalindromeRecursive {
 
     // =================================================================================
-    // APPROACH 1 — Recursion on i with mirror n-1-i
+    // * APPROACH 1 — Recursion on i with mirror n-1-i
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "check(i) compares s[i] with its mirror s[n-1-i]. If they differ, I return false
-    //    right away. Otherwise I recurse on i+1. When i reaches the middle, everything
-    //    matched, so I return true. O(n) time, O(n) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "check(i) compares s[i] with its mirror s[n-1-i]. If they differ, I return false
+    // ?    right away. Otherwise I recurse on i+1. When i reaches the middle, everything
+    // ?    matched, so I return true. O(n) time, O(n) stack."
     //
-    // DRY RUN ("level", n = 5)
+    // * DRY RUN ("level", n = 5)
     //   i=0: 'l' vs 'l' ✓ -> i=1: 'e' vs 'e' ✓ -> i=2 >= 5/2 -> true
-    // DRY RUN ("hello"): i=0: 'h' vs 'o' ✗ -> false
+    // * DRY RUN ("hello"): i=0: 'h' vs 'o' ✗ -> false
     //
-    // COMPLEXITY: Time O(n), Space O(n) stack.
+    // * COMPLEXITY: Time O(n), Space O(n) stack.
     // =================================================================================
     static boolean isPalindrome(String s, int i) {
         int n = s.length();
@@ -46,12 +46,12 @@ public class P078_PalindromeRecursive {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative two pointers (what you'd use in production)
+    // * APPROACH 2 — Iterative two pointers (what you'd use in production)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Recursion here is just a loop in disguise. Iteratively, two pointers from both
-    //    ends give the same O(n) time with O(1) space."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Recursion here is just a loop in disguise. Iteratively, two pointers from both
+    // ?    ends give the same O(n) time with O(1) space."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean isPalindromeIterative(String s) {
         for (int l = 0, r = s.length() - 1; l < r; l++, r--) {

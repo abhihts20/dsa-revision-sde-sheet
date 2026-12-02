@@ -29,7 +29,7 @@ import java.util.Arrays;
 public class P510_CountPrimesInRange {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int[] brute(int[][] queries) {
         int[] res = new int[queries.length];
@@ -45,9 +45,9 @@ public class P510_CountPrimesInRange {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sieve + prefix counts
+    // * APPROACH 2 — OPTIMAL: sieve + prefix counts
     // =================================================================================
-    // DRY RUN: cnt[10] = 4, cnt[9] = 4, cnt[0] = 0 -> [1,10] = 4 - 0 = 4 ; [10,20] = 8 - 4 = 4
+    // * DRY RUN: cnt[10] = 4, cnt[9] = 4, cnt[0] = 0 -> [1,10] = 4 - 0 = 4 ; [10,20] = 8 - 4 = 4
     // =================================================================================
     static int[] optimal(int[][] queries) {
         int max = 2;

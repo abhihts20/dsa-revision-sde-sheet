@@ -41,7 +41,7 @@ public class PatternGuide {
         return a / gcd(a, b) * b;                     // divide first to avoid overflow
     }
 
-    // PATTERN 2 — binary exponentiation: a^b mod m
+    // * PATTERN 2 — binary exponentiation: a^b mod m
     static long powMod(long a, long b, long m) {
         long res = 1 % m;
         a %= m;
@@ -54,7 +54,7 @@ public class PatternGuide {
         return res;
     }
 
-    // PATTERN 4 — modular inverse for a prime modulus (Fermat's little theorem)
+    // * PATTERN 4 — modular inverse for a prime modulus (Fermat's little theorem)
     static long inverse(long a, long p) {
         return powMod(a, p - 2, p);
     }

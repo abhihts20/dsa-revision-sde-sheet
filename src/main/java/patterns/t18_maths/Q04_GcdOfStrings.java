@@ -31,7 +31,7 @@ public class Q04_GcdOfStrings {
         return true;
     }
 
-    // APPROACH 1 — brute
+    // * APPROACH 1 — brute
     static String brute(String a, String b) {
         for (int len = Math.min(a.length(), b.length()); len >= 1; len--) {
             if (a.length() % len != 0 || b.length() % len != 0) continue;
@@ -42,15 +42,15 @@ public class Q04_GcdOfStrings {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If a + b != b + a, no common base exists, so return "". Otherwise both are
-    //    repetitions of a common base t, and the largest divisor is the prefix of length
-    //    gcd(|a|, |b|), by the same argument as Euclid's algorithm on the repetition
-    //    counts. O(n + m) for the concatenation check."
-    // DRY RUN ("ABABAB", "ABAB"): equal concatenations ; gcd(6, 4) = 2 -> "AB"
-    // COMPLEXITY: Time O(n + m), Space O(n + m).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If a + b != b + a, no common base exists, so return "". Otherwise both are
+    // ?    repetitions of a common base t, and the largest divisor is the prefix of length
+    // ?    gcd(|a|, |b|), by the same argument as Euclid's algorithm on the repetition
+    // ?    counts. O(n + m) for the concatenation check."
+    // * DRY RUN ("ABABAB", "ABAB"): equal concatenations ; gcd(6, 4) = 2 -> "AB"
+    // * COMPLEXITY: Time O(n + m), Space O(n + m).
     // =================================================================================
     static String optimal(String a, String b) {
         if (!(a + b).equals(b + a)) return "";

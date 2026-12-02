@@ -37,12 +37,12 @@ public class P236_MergeTwoSortedLists {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: collect, sort, rebuild
+    // * APPROACH 1 — BRUTE: collect, sort, rebuild
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Put every value from both lists into an array, sort it, and build a new list.
-    //    O((n+m) log(n+m)) and extra space, ignoring that the inputs are already sorted."
-    // COMPLEXITY: Time O((n+m) log(n+m)), Space O(n+m).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Put every value from both lists into an array, sort it, and build a new list.
+    // ?    O((n+m) log(n+m)) and extra space, ignoring that the inputs are already sorted."
+    // * COMPLEXITY: Time O((n+m) log(n+m)), Space O(n+m).
     // =================================================================================
     static Node mergeBrute(Node a, Node b) {
         List<Integer> vals = new ArrayList<>();
@@ -55,19 +55,19 @@ public class P236_MergeTwoSortedLists {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: iterative merge with a dummy node
+    // * APPROACH 2 — OPTIMAL: iterative merge with a dummy node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I use a dummy node and a tail pointer. While both lists have nodes, I attach the
-    //    smaller head to tail and advance that list. When one list runs out, I attach the
-    //    remainder of the other in one step, since it's already sorted. I reuse the
-    //    existing nodes, so it's O(n+m) time and O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I use a dummy node and a tail pointer. While both lists have nodes, I attach the
+    // ?    smaller head to tail and advance that list. When one list runs out, I attach the
+    // ?    remainder of the other in one step, since it's already sorted. I reuse the
+    // ?    existing nodes, so it's O(n+m) time and O(1) extra space."
     //
-    // DRY RUN (1->3->5, 2->4)
+    // * DRY RUN (1->3->5, 2->4)
     //   1<2 take 1 ; 3>2 take 2 ; 3<4 take 3 ; 5>4 take 4 ; b empty -> attach 5
     //   -> 1 -> 2 -> 3 -> 4 -> 5
     //
-    // COMPLEXITY: Time O(n+m), Space O(1).
+    // * COMPLEXITY: Time O(n+m), Space O(1).
     // =================================================================================
     static Node merge(Node a, Node b) {
         Node dummy = new Node(-1), tail = dummy;
@@ -81,12 +81,12 @@ public class P236_MergeTwoSortedLists {
     }
 
     // =================================================================================
-    // APPROACH 3 — Recursive merge
+    // * APPROACH 3 — Recursive merge
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Recursively: the smaller head is the head of the result, and its next is the merge
-    //    of the rest. Concise, but O(n+m) stack depth."
-    // COMPLEXITY: Time O(n+m), Space O(n+m) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Recursively: the smaller head is the head of the result, and its next is the merge
+    // ?    of the rest. Concise, but O(n+m) stack depth."
+    // * COMPLEXITY: Time O(n+m), Space O(n+m) recursion.
     // =================================================================================
     static Node mergeRecursive(Node a, Node b) {
         if (a == null) return b;

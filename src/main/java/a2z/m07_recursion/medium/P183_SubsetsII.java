@@ -37,13 +37,13 @@ import java.util.Set;
 public class P183_SubsetsII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: pick/not-pick on the sorted array + HashSet
+    // * APPROACH 1 — BRUTE: pick/not-pick on the sorted array + HashSet
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort first so equal subsets look identical, generate all 2^n subsets with
-    //    pick/not-pick, and add each to a HashSet of lists. Extra time for hashing and
-    //    extra memory for the set."
-    // COMPLEXITY: Time O(n * 2^n), Space O(n * 2^n) for the set.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort first so equal subsets look identical, generate all 2^n subsets with
+    // ?    pick/not-pick, and add each to a HashSet of lists. Extra time for hashing and
+    // ?    extra memory for the set."
+    // * COMPLEXITY: Time O(n * 2^n), Space O(n * 2^n) for the set.
     // =================================================================================
     static List<List<Integer>> subsetsWithDupBrute(int[] nums) {
         int[] a = nums.clone();
@@ -65,17 +65,17 @@ public class P183_SubsetsII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort + skip duplicates at each level
+    // * APPROACH 2 — OPTIMAL: sort + skip duplicates at each level
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort the array. My recursive function first records the current subset, since
-    //    every partial selection is a valid subset. Then it loops j from start, adds a[j],
-    //    recurses with j + 1, and removes it. To avoid duplicates I skip a[j] when it
-    //    equals a[j-1] and j > start: at this level, starting with that value again would
-    //    regenerate the same subsets. Taking equal values at different levels, like
-    //    [2, 2], is still allowed. O(n * 2^n) worst case, with no set needed."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort the array. My recursive function first records the current subset, since
+    // ?    every partial selection is a valid subset. Then it loops j from start, adds a[j],
+    // ?    recurses with j + 1, and removes it. To avoid duplicates I skip a[j] when it
+    // ?    equals a[j-1] and j > start: at this level, starting with that value again would
+    // ?    regenerate the same subsets. Taking equal values at different levels, like
+    // ?    [2, 2], is still allowed. O(n * 2^n) worst case, with no set needed."
     //
-    // DRY RUN (sorted [1, 2, 2])
+    // * DRY RUN (sorted [1, 2, 2])
     //   rec([])          -> record []
     //     j=0 add 1 -> rec([1])        -> record [1]
     //        j=1 add 2 -> rec([1,2])   -> record [1,2]
@@ -86,7 +86,7 @@ public class P183_SubsetsII {
     //     j=2 (2 == a[1], j > start=0) SKIP
     //   Result: [], [1], [1,2], [1,2,2], [2], [2,2]
     //
-    // COMPLEXITY: Time O(n * 2^n), Space O(n) recursion (+ output).
+    // * COMPLEXITY: Time O(n * 2^n), Space O(n) recursion (+ output).
     // =================================================================================
     static List<List<Integer>> subsetsWithDup(int[] nums) {
         int[] a = nums.clone();

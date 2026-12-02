@@ -42,19 +42,19 @@ public class P345_FlattenToLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursion in (right, left, root) order with a prev pointer
+    // * APPROACH 1 — Recursion in (right, left, root) order with a prev pointer
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If I process nodes in the exact reverse of preorder, which is right subtree, then
-    //    left subtree, then the node, then when I handle a node, 'prev' is the node that
-    //    should come right after it in the flattened list. So I set node.right = prev,
-    //    node.left = null, and prev = node. O(n) time, O(h) recursion."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I process nodes in the exact reverse of preorder, which is right subtree, then
+    // ?    left subtree, then the node, then when I handle a node, 'prev' is the node that
+    // ?    should come right after it in the flattened list. So I set node.right = prev,
+    // ?    node.left = null, and prev = node. O(n) time, O(h) recursion."
     //
-    // DRY RUN ([1, 2, 5, 3, 4, null, 6]) reverse preorder: 6, 5, 4, 3, 2, 1
+    // * DRY RUN ([1, 2, 5, 3, 4, null, 6]) reverse preorder: 6, 5, 4, 3, 2, 1
     //   6: right=null ; 5: right=6 ; 4: right=5 ; 3: right=4 ; 2: right=3, left=null ;
     //   1: right=2, left=null   -> 1-2-3-4-5-6
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     private static TreeNode prev;
 
@@ -73,13 +73,13 @@ public class P345_FlattenToLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative with a stack
+    // * APPROACH 2 — Iterative with a stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I simulate preorder with a stack: pop a node, push its right child then its left
-    //    child. The node's next in preorder is whatever is now on top of the stack, so I set
-    //    node.right = stack.peek() and node.left = null."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I simulate preorder with a stack: pop a node, push its right child then its left
+    // ?    child. The node's next in preorder is whatever is now on top of the stack, so I set
+    // ?    node.right = stack.peek() and node.left = null."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static void flattenStack(TreeNode root) {
         if (root == null) return;
@@ -95,22 +95,22 @@ public class P345_FlattenToLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: Morris-style rewiring, O(1) space
+    // * APPROACH 3 — OPTIMAL: Morris-style rewiring, O(1) space
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For O(1) space: at each node with a left child, the left subtree must come before
-    //    the right subtree in the flattened order. The rightmost node of the left subtree is
-    //    the last one visited in it, so I attach the current right subtree to that
-    //    rightmost node's right, move the left subtree into the right pointer, and clear
-    //    left. Then I move to the right child and repeat. Each edge is walked a bounded
-    //    number of times: O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For O(1) space: at each node with a left child, the left subtree must come before
+    // ?    the right subtree in the flattened order. The rightmost node of the left subtree is
+    // ?    the last one visited in it, so I attach the current right subtree to that
+    // ?    rightmost node's right, move the left subtree into the right pointer, and clear
+    // ?    left. Then I move to the right child and repeat. Each edge is walked a bounded
+    // ?    number of times: O(n) time, O(1) space."
     //
-    // DRY RUN ([1, 2, 5, 3, 4, null, 6])
+    // * DRY RUN ([1, 2, 5, 3, 4, null, 6])
     //   at 1: rightmost of left (2-3-4) is 4 ; 4.right = 5 ; 1.right = 2 ; 1.left = null
     //   at 2: rightmost of left (3) is 3 ; 3.right = 4 ; 2.right = 3 ; 2.left = null
     //   at 3, 4, 5: no left children ; 5.right = 6 already
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void flatten(TreeNode root) {
         TreeNode cur = root;

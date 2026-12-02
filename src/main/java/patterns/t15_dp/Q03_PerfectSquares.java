@@ -33,7 +33,7 @@ import java.util.Queue;
  */
 public class Q03_PerfectSquares {
 
-    // APPROACH 1 — recursion (try every square)
+    // * APPROACH 1 — recursion (try every square)
     static int recursion(int n) {
         if (n == 0) return 0;
         int best = Integer.MAX_VALUE;
@@ -42,11 +42,11 @@ public class Q03_PerfectSquares {
     }
 
     // =================================================================================
-    // APPROACH 2 — DP
+    // * APPROACH 2 — DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "dp[0] = 0 ; for t = 1..n: dp[t] = 1 + min over squares
-    //   s*s <= t of dp[t - s*s]. O(n sqrt n)."
-    // DRY RUN: dp[4] = 1, dp[8] = 2, dp[12] = 1 + dp[8] = 3
+    // ? INTERVIEW SCRIPT (say this): "dp[0] = 0 ; for t = 1..n: dp[t] = 1 + min over squares
+    // ?   s*s <= t of dp[t - s*s]. O(n sqrt n)."
+    // * DRY RUN: dp[4] = 1, dp[8] = 2, dp[12] = 1 + dp[8] = 3
     // =================================================================================
     static int dp(int n) {
         int[] dp = new int[n + 1];
@@ -58,7 +58,7 @@ public class Q03_PerfectSquares {
     }
 
     // =================================================================================
-    // APPROACH 3 — BFS: level = number of squares used
+    // * APPROACH 3 — BFS: level = number of squares used
     // =================================================================================
     static int bfs(int n) {
         boolean[] seen = new boolean[n + 1];
@@ -79,12 +79,12 @@ public class Q03_PerfectSquares {
     }
 
     // =================================================================================
-    // APPROACH 4 — Math: the answer is 1, 2, 3 or 4
+    // * APPROACH 4 — Math: the answer is 1, 2, 3 or 4
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "1 if n is a square. 4 if n = 4^a (8b + 7) (Legendre's three-square theorem). 2 if
-    //    some square s*s has n - s*s also a square. Otherwise 3. O(sqrt n). Mention it as a
-    //    bonus; the DP is what interviewers expect."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "1 if n is a square. 4 if n = 4^a (8b + 7) (Legendre's three-square theorem). 2 if
+    // ?    some square s*s has n - s*s also a square. Otherwise 3. O(sqrt n). Mention it as a
+    // ?    bonus; the DP is what interviewers expect."
     // =================================================================================
     static int math(int n) {
         if (isSquare(n)) return 1;

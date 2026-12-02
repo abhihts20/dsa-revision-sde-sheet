@@ -32,11 +32,11 @@ import java.util.Deque;
 public class Q03_BasicCalculatorII {
 
     // =================================================================================
-    // APPROACH 1 — Stack of terms
+    // * APPROACH 1 — Stack of terms
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I read numbers digit by digit. When I hit an operator (or the end), I apply the
-    //    PREVIOUS operator to the number just read: + pushes it, - pushes its negative,
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I read numbers digit by digit. When I hit an operator (or the end), I apply the
+    // ?    PREVIOUS operator to the number just read: + pushes it, - pushes its negative,
     //    * and / combine it with the stack top. Finally I sum the stack."
     // =================================================================================
     static int withStack(String s) {
@@ -61,16 +61,16 @@ public class Q03_BasicCalculatorII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: O(1) space
+    // * APPROACH 2 — OPTIMAL: O(1) space
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The stack's top is the only element ever modified, so keep it as lastTerm and
-    //    fold everything below it into result. On + or -, the last term is final: result
-    //    += lastTerm, and the new lastTerm = ±num. On * or /, lastTerm = lastTerm op num.
-    //    At the end, result + lastTerm. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The stack's top is the only element ever modified, so keep it as lastTerm and
+    // ?    fold everything below it into result. On + or -, the last term is final: result
+    // ?    += lastTerm, and the new lastTerm = ±num. On * or /, lastTerm = lastTerm op num.
+    // ?    At the end, result + lastTerm. O(n), O(1)."
     //
-    // DRY RUN ("3+2*2"): '+': last=3 ; '*': result=3, last=2 ; end: last = 2*2 = 4 -> 3 + 4 = 7
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN ("3+2*2"): '+': last=3 ; '*': result=3, last=2 ; end: last = 2*2 = 4 -> 3 + 4 = 7
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(String s) {
         int result = 0, last = 0, num = 0;

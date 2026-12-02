@@ -35,15 +35,15 @@ package a2z.m01_beginner.basicstrings;
 public class P066_LargestOddNumberInString {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: check every substring
+    // * APPROACH 1 — BRUTE: check every substring
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I enumerate every substring s[i..j]. If its last digit is odd, I strip leading
-    //    zeros and compare it with the best so far, longer first and then
-    //    lexicographically for equal lengths. That's O(n^2) substrings with O(n) work
-    //    each: O(n^3)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I enumerate every substring s[i..j]. If its last digit is odd, I strip leading
+    // ?    zeros and compare it with the best so far, longer first and then
+    // ?    lexicographically for equal lengths. That's O(n^2) substrings with O(n) work
+    // ?    each: O(n^3)."
     //
-    // COMPLEXITY: Time O(n^3), Space O(n).
+    // * COMPLEXITY: Time O(n^3), Space O(n).
     // =================================================================================
     static String largestOddBrute(String s) {
         String best = "";
@@ -67,23 +67,23 @@ public class P066_LargestOddNumberInString {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: last odd digit + skip leading zeros
+    // * APPROACH 2 — OPTIMAL: last odd digit + skip leading zeros
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Two facts: a number is odd only if its last digit is odd, and a longer number
-    //    without leading zeros is always bigger. So the best substring ends at the
-    //    rightmost odd digit and starts as far left as possible. I scan from the right
-    //    to find that last odd digit; if there isn't one, I return an empty string. Then
-    //    I skip leading zeros from the left and return the substring between. O(n) time,
-    //    O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Two facts: a number is odd only if its last digit is odd, and a longer number
+    // ?    without leading zeros is always bigger. So the best substring ends at the
+    // ?    rightmost odd digit and starts as far left as possible. I scan from the right
+    // ?    to find that last odd digit; if there isn't one, I return an empty string. Then
+    // ?    I skip leading zeros from the left and return the substring between. O(n) time,
+    // ?    O(1) extra space."
     //
-    // DRY RUN ("0214638")
+    // * DRY RUN ("0214638")
     //   scan from right: '8' even, '3' odd -> end = 5
     //   skip zeros from left: s[0]='0' -> start = 1
     //   answer = s[1..5] = "21463"
     //
-    // COMPLEXITY: Time O(n), Space O(1) (besides the output).
-    // EDGE CASES: no odd digit -> ""; all zeros then an odd digit "0005" -> "5".
+    // * COMPLEXITY: Time O(n), Space O(1) (besides the output).
+    // ! EDGE CASES: no odd digit -> ""; all zeros then an odd digit "0005" -> "5".
     // =================================================================================
     static String largestOdd(String s) {
         int end = -1;

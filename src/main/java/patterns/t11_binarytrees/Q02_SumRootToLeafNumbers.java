@@ -31,7 +31,7 @@ import java.util.Queue;
 public class Q02_SumRootToLeafNumbers {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: build the path strings
+    // * APPROACH 1 — BRUTE: build the path strings
     // =================================================================================
     static int brute(TreeNode root) {
         List<List<Integer>> paths = new ArrayList<>();
@@ -46,13 +46,13 @@ public class Q02_SumRootToLeafNumbers {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: DFS with the number so far
+    // * APPROACH 2 — OPTIMAL: DFS with the number so far
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dfs(node, cur): cur = cur * 10 + node.val. At a leaf, return cur; otherwise return
-    //    dfs(left) + dfs(right). Null children contribute 0. Each node is visited once."
-    // DRY RUN: 4 -> 49 -> 495 (leaf), 491 (leaf) ; 4 -> 40 (leaf) -> 1026
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dfs(node, cur): cur = cur * 10 + node.val. At a leaf, return cur; otherwise return
+    // ?    dfs(left) + dfs(right). Null children contribute 0. Each node is visited once."
+    // * DRY RUN: 4 -> 49 -> 495 (leaf), 491 (leaf) ; 4 -> 40 (leaf) -> 1026
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int optimal(TreeNode root) {
         return dfs(root, 0);
@@ -66,7 +66,7 @@ public class Q02_SumRootToLeafNumbers {
     }
 
     // =================================================================================
-    // APPROACH 3 — BFS variant
+    // * APPROACH 3 — BFS variant
     // =================================================================================
     static int bfs(TreeNode root) {
         if (root == null) return 0;

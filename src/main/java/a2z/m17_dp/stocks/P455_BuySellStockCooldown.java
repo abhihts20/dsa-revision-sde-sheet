@@ -26,7 +26,7 @@ import java.util.Arrays;
 public class P455_BuySellStockCooldown {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int[] a) {
         int[][] dp = new int[a.length][2];
@@ -42,7 +42,7 @@ public class P455_BuySellStockCooldown {
     }
 
     // =================================================================================
-    // APPROACH 2 — Tabulation
+    // * APPROACH 2 — Tabulation
     // =================================================================================
     static int tabulation(int[] a) {
         int n = a.length;
@@ -55,14 +55,14 @@ public class P455_BuySellStockCooldown {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: three-state forward DP (hold, sold, rest)
+    // * APPROACH 3 — OPTIMAL: three-state forward DP (hold, sold, rest)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "hold = best while holding; sold = I sold today; rest = free and not in cooldown.
-    //    Each day: hold' = max(hold, rest - p) ; sold' = hold + p ; rest' = max(rest, sold).
-    //    The answer is max(sold, rest). O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "hold = best while holding; sold = I sold today; rest = free and not in cooldown.
+    // ?    Each day: hold' = max(hold, rest - p) ; sold' = hold + p ; rest' = max(rest, sold).
+    // ?    The answer is max(sold, rest). O(n), O(1)."
     //
-    // DRY RUN: p1: hold -1, sold -inf, rest 0 ; p2: hold -1, sold 1, rest 0 ;
+    // * DRY RUN: p1: hold -1, sold -inf, rest 0 ; p2: hold -1, sold 1, rest 0 ;
     //   p3: hold -1, sold 2, rest 1 ; p0: hold 1, sold -1, rest 2 ; p2: hold 1, sold 3, rest 2 -> 3
     // =================================================================================
     static int optimal(int[] a) {

@@ -30,13 +30,13 @@ package a2z.m01_beginner.basicmaths;
 public class P051_PerfectNumber {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every i from 1 to n-1
+    // * APPROACH 1 — BRUTE: try every i from 1 to n-1
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I loop i from 1 to n-1, add i whenever it divides n, and compare the sum with n.
-    //    O(n) time, O(1) space."
-    // DRY RUN (28): divisors 1,2,4,7,14 -> sum 28 -> true
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I loop i from 1 to n-1, add i whenever it divides n, and compare the sum with n.
+    // ?    O(n) time, O(1) space."
+    // * DRY RUN (28): divisors 1,2,4,7,14 -> sum 28 -> true
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean isPerfectBrute(int n) {
         if (n <= 1) return false;
@@ -48,12 +48,12 @@ public class P051_PerfectNumber {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: only up to n/2
+    // * APPROACH 2 — BETTER: only up to n/2
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A proper divisor can't be larger than n/2, since the next one up would be n
-    //    itself. So I can stop at n/2. Still linear, just half the work."
-    // COMPLEXITY: Time O(n/2) = O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A proper divisor can't be larger than n/2, since the next one up would be n
+    // ?    itself. So I can stop at n/2. Still linear, just half the work."
+    // * COMPLEXITY: Time O(n/2) = O(n), Space O(1).
     // =================================================================================
     static boolean isPerfectHalf(int n) {
         if (n <= 1) return false;
@@ -65,22 +65,22 @@ public class P051_PerfectNumber {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: divisor pairs up to sqrt(n)
+    // * APPROACH 3 — OPTIMAL: divisor pairs up to sqrt(n)
     // =================================================================================
-    // INTUITION
-    //   If i divides n, so does n/i. For i <= sqrt(n) the partner n/i >= sqrt(n).
-    //   Sum both members of each pair. Careful:
-    //     - When i == n/i (perfect square), add it once.
-    //     - Exclude n itself, which is the partner of 1. Start sum at 1 and loop from 2.
+    // ? INTUITION
+    // ?   If i divides n, so does n/i. For i <= sqrt(n) the partner n/i >= sqrt(n).
+    // ?   Sum both members of each pair. Careful:
+    // ?     - When i == n/i (perfect square), add it once.
+    // ?     - Exclude n itself, which is the partner of 1. Start sum at 1 and loop from 2.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Divisors come in pairs: if i divides n then n/i does too, and one of them is
-    //    at most sqrt(n). So I loop i from 2 while i*i <= n. When i divides n, I add both
-    //    i and n/i, unless they're equal, in which case I add it once. I start the sum at
-    //    1 to include the divisor 1 but not its partner n, since n isn't a proper
-    //    divisor. That's O(sqrt n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Divisors come in pairs: if i divides n then n/i does too, and one of them is
+    // ?    at most sqrt(n). So I loop i from 2 while i*i <= n. When i divides n, I add both
+    // ?    i and n/i, unless they're equal, in which case I add it once. I start the sum at
+    // ?    1 to include the divisor 1 but not its partner n, since n isn't a proper
+    // ?    divisor. That's O(sqrt n) time and O(1) space."
     //
-    // DRY RUN (n = 28, sqrt ≈ 5.29)
+    // * DRY RUN (n = 28, sqrt ≈ 5.29)
     //   start sum = 1
     //   i | 28 % i | pair      | sum
     //   2 |   0    | 2, 14     | 17
@@ -89,7 +89,7 @@ public class P051_PerfectNumber {
     //   5 |   3    | -         | 28
     //   i=6: 36 > 28 stop -> sum 28 == 28 -> true
     //
-    // COMPLEXITY: Time O(√n), Space O(1).
+    // * COMPLEXITY: Time O(√n), Space O(1).
     // =================================================================================
     static boolean isPerfectSqrt(int n) {
         if (n <= 1) return false;

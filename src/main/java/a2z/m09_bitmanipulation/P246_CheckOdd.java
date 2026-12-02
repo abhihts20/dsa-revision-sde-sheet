@@ -22,25 +22,25 @@ package a2z.m09_bitmanipulation;
 public class P246_CheckOdd {
 
     // =================================================================================
-    // APPROACH 1 — Modulo
+    // * APPROACH 1 — Modulo
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The arithmetic way is n % 2 != 0. I compare with != 0 because Java's remainder of
-    //    a negative odd number is -1."
-    // COMPLEXITY: Time O(1), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The arithmetic way is n % 2 != 0. I compare with != 0 because Java's remainder of
+    // ?    a negative odd number is -1."
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static boolean isOddModulo(int n) {
         return n % 2 != 0;
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: lowest bit
+    // * APPROACH 2 — OPTIMAL: lowest bit
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Only the least significant bit contributes an odd amount (2^0 = 1), so n is odd
-    //    exactly when n & 1 is 1. A single AND instruction."
-    // DRY RUN: 14 = 1110 -> & 1 = 0 -> even ; 7 = 0111 -> & 1 = 1 -> odd
-    // COMPLEXITY: Time O(1), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Only the least significant bit contributes an odd amount (2^0 = 1), so n is odd
+    // ?    exactly when n & 1 is 1. A single AND instruction."
+    // * DRY RUN: 14 = 1110 -> & 1 = 0 -> even ; 7 = 0111 -> & 1 = 1 -> odd
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static boolean isOdd(int n) {
         return (n & 1) == 1;

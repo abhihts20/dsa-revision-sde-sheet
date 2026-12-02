@@ -37,16 +37,16 @@ import java.util.Set;
 public class P412_WordLadderII {
 
     // =================================================================================
-    // APPROACH 1 — BFS over paths, level-wise deletion
+    // * APPROACH 1 — BFS over paths, level-wise deletion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The queue holds whole sequences. For each level I track the words used in that
-    //    level; after finishing the level I remove them from the set, so words can be shared
-    //    within a level but not reused later (which would make a longer path). When a path
-    //    ends at the target, I record it and stop after finishing that level. Memory can be
-    //    large: exponential number of paths."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The queue holds whole sequences. For each level I track the words used in that
+    // ?    level; after finishing the level I remove them from the set, so words can be shared
+    // ?    within a level but not reused later (which would make a longer path). When a path
+    // ?    ends at the target, I record it and stop after finishing that level. Memory can be
+    // ?    large: exponential number of paths."
     //
-    // DRY RUN
+    // * DRY RUN
     //   L1 [hit] ; L2 [hit,hot] ; L3 [..,dot], [..,lot] ; L4 [..,dog], [..,log]
     //   L5 [..,dog,cog], [..,log,cog] -> both reach cog -> answer 2 paths
     // =================================================================================
@@ -84,21 +84,21 @@ public class P412_WordLadderII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: BFS levels + backtracking DFS from target
+    // * APPROACH 2 — OPTIMAL: BFS levels + backtracking DFS from target
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First a plain BFS (like Ladder I) records level[word] = distance from start for
-    //    every reachable word. If the target is unreached, return empty. Then I DFS from the
-    //    TARGET backwards: from word w, I try all one-letter mutations and move only to words
-    //    whose level is level[w] - 1. Those are exactly predecessors on shortest paths. When I
-    //    reach start, I reverse the current path and record it. Going backwards from the
-    //    target means I never explore dead ends that don't lead to it."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First a plain BFS (like Ladder I) records level[word] = distance from start for
+    // ?    every reachable word. If the target is unreached, return empty. Then I DFS from the
+    // ?    TARGET backwards: from word w, I try all one-letter mutations and move only to words
+    // ?    whose level is level[w] - 1. Those are exactly predecessors on shortest paths. When I
+    // ?    reach start, I reverse the current path and record it. Going backwards from the
+    // ?    target means I never explore dead ends that don't lead to it."
     //
-    // DRY RUN: levels hit1 hot2 dot3 lot3 dog4 log4 cog5
+    // * DRY RUN: levels hit1 hot2 dot3 lot3 dog4 log4 cog5
     //   dfs(cog): dog (4), log (4) ; dog -> dot (3) -> hot (2) -> hit (1) -> record
     //   log -> lot (3) -> hot -> hit -> record
     //
-    // COMPLEXITY: BFS O(N * L * 26 * L); DFS proportional to the number/length of output paths.
+    // * COMPLEXITY: BFS O(N * L * 26 * L); DFS proportional to the number/length of output paths.
     // =================================================================================
     static List<List<String>> ladders(String start, String target, List<String> wordList) {
         Set<String> set = new HashSet<>(wordList);

@@ -23,17 +23,17 @@ import java.util.Deque;
 public class P299_PrefixToPostfix {
 
     // =================================================================================
-    // APPROACH — right-to-left scan, combine t1 t2 op
+    // * APPROACH — right-to-left scan, combine t1 t2 op
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Scanning the prefix from right to left, I push operands. For an operator I pop the
-    //    first operand t1 and the second t2, then push t1 + t2 + operator, which is postfix
-    //    order. The final stack element is the answer."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Scanning the prefix from right to left, I push operands. For an operator I pop the
+    // ?    first operand t1 and the second t2, then push t1 + t2 + operator, which is postfix
+    // ?    order. The final stack element is the answer."
     //
-    // DRY RUN ("*+abc")
+    // * DRY RUN ("*+abc")
     //   c, b, a pushed ; + -> "ab+" ; * -> t1 = "ab+", t2 = "c" -> "ab+c*"
     //
-    // COMPLEXITY: Time O(n) stack ops, Space O(n).
+    // * COMPLEXITY: Time O(n) stack ops, Space O(n).
     // =================================================================================
     static String prefixToPostfix(String s) {
         Deque<String> st = new ArrayDeque<>();

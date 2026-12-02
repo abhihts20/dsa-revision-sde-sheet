@@ -32,12 +32,12 @@ import java.util.Arrays;
 public class P272_JumpGameII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: recursion over every jump length
+    // * APPROACH 1 — BRUTE: recursion over every jump length
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "From index i, try every jump length and take 1 + the minimum over the results. At
-    //    or past the last index, 0 more jumps are needed. Exponential time."
-    // COMPLEXITY: Time exponential, Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "From index i, try every jump length and take 1 + the minimum over the results. At
+    // ?    or past the last index, 0 more jumps are needed. Exponential time."
+    // * COMPLEXITY: Time exponential, Space O(n).
     // =================================================================================
     static int jumpRecursive(int[] nums, int i) {
         if (i >= nums.length - 1) return 0;
@@ -50,13 +50,13 @@ public class P272_JumpGameII {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: DP forward
+    // * APPROACH 2 — BETTER: DP forward
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[i] is the minimum jumps to reach i, with dp[0] = 0. From each reachable i, I
-    //    relax every index i+1 .. i+nums[i] with dp[i] + 1. O(n^2) time, O(n) space."
-    // DRY RUN ([2,3,0,1,4]): dp = [0,1,1,2,2] -> 2
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[i] is the minimum jumps to reach i, with dp[0] = 0. From each reachable i, I
+    // ?    relax every index i+1 .. i+nums[i] with dp[i] + 1. O(n^2) time, O(n) space."
+    // * DRY RUN ([2,3,0,1,4]): dp = [0,1,1,2,2] -> 2
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int jumpDp(int[] nums) {
         int n = nums.length;
@@ -73,23 +73,23 @@ public class P272_JumpGameII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: greedy BFS levels (window [l, r])
+    // * APPROACH 3 — OPTIMAL: greedy BFS levels (window [l, r])
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I think of it as BFS where each level is a range of indices reachable with the
-    //    same number of jumps. Start with the range [0, 0] and 0 jumps. While the range's
-    //    right end hasn't reached the last index, I compute the farthest index reachable
-    //    from any index in the current range; the next range is r + 1 to that farthest
-    //    point, and the jump count goes up by one. Each index is scanned once: O(n) time,
-    //    O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I think of it as BFS where each level is a range of indices reachable with the
+    // ?    same number of jumps. Start with the range [0, 0] and 0 jumps. While the range's
+    // ?    right end hasn't reached the last index, I compute the farthest index reachable
+    // ?    from any index in the current range; the next range is r + 1 to that farthest
+    // ?    point, and the jump count goes up by one. Each index is scanned once: O(n) time,
+    // ?    O(1) space."
     //
-    // DRY RUN ([2, 3, 0, 1, 4])
+    // * DRY RUN ([2, 3, 0, 1, 4])
     //   jumps | window [l, r] | farthest from window
     //     0   |   [0, 0]      | 0 + 2 = 2
     //     1   |   [1, 2]      | max(1+3, 2+0) = 4
     //     2   |   [3, 4]      | r = 4 >= last -> stop  -> 2 jumps
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int jump(int[] nums) {
         int jumps = 0, l = 0, r = 0, n = nums.length;

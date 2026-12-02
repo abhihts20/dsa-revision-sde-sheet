@@ -34,33 +34,33 @@ package a2z.m01_beginner.basicmaths;
 public class P044_CountAllDigits {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: convert to a string
+    // * APPROACH 1 — BRUTE: convert to a string
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The quickest code is to convert the number to a string and return its length.
-    //    That uses O(d) extra memory for the string, and interviewers usually want the
-    //    arithmetic version."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The quickest code is to convert the number to a string and return its length.
+    // ?    That uses O(d) extra memory for the string, and interviewers usually want the
+    // ?    arithmetic version."
     //
-    // DRY RUN: "90210".length() = 5
-    // COMPLEXITY: Time O(d), Space O(d), with d = number of digits.
+    // * DRY RUN: "90210".length() = 5
+    // * COMPLEXITY: Time O(d), Space O(d), with d = number of digits.
     // =================================================================================
     static int countByString(int n) {
         return String.valueOf(n).length();          // "0" has length 1 -> handles n = 0
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: strip digits with / 10
+    // * APPROACH 2 — BETTER: strip digits with / 10
     // =================================================================================
-    // INTUITION
-    //   Every division by 10 removes exactly one digit. Count the divisions until 0.
+    // ? INTUITION
+    // ?   Every division by 10 removes exactly one digit. Count the divisions until 0.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Dividing by 10 drops the last digit. So I keep dividing n by 10 and count how
-    //    many times I can do it before n becomes 0. That's the digit count. I special-
-    //    case n = 0, because the loop wouldn't run and would return 0. O(number of
-    //    digits) = O(log10 n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Dividing by 10 drops the last digit. So I keep dividing n by 10 and count how
+    // ?    many times I can do it before n becomes 0. That's the digit count. I special-
+    // ?    case n = 0, because the loop wouldn't run and would return 0. O(number of
+    // ?    digits) = O(log10 n) time, O(1) space."
     //
-    // DRY RUN (n = 90210)
+    // * DRY RUN (n = 90210)
     //   n      | count
     //   90210  | 0
     //   9021   | 1
@@ -69,7 +69,7 @@ public class P044_CountAllDigits {
     //   9      | 4
     //   0      | 5   -> stop, answer 5
     //
-    // COMPLEXITY: Time O(log10 n), Space O(1).
+    // * COMPLEXITY: Time O(log10 n), Space O(1).
     // =================================================================================
     static int countByDivision(int n) {
         if (n == 0) return 1;                       // edge case: loop wouldn't run
@@ -82,20 +82,20 @@ public class P044_CountAllDigits {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: logarithm
+    // * APPROACH 3 — OPTIMAL: logarithm
     // =================================================================================
-    // INTUITION
-    //   A d-digit number lies in [10^(d-1), 10^d), so log10(n) lies in [d-1, d).
-    //   Therefore d = floor(log10(n)) + 1.
+    // ? INTUITION
+    // ?   A d-digit number lies in [10^(d-1), 10^d), so log10(n) lies in [d-1, d).
+    // ?   Therefore d = floor(log10(n)) + 1.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Mathematically, a number with d digits is between 10^(d-1) and 10^d - 1, so
-    //    the integer part of log10(n) is d-1. That gives the answer in O(1). It still
-    //    needs n = 0 special-cased since log10(0) is undefined, and I'd mention floating-
-    //    point precision for very large values, though it's fine in int range."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Mathematically, a number with d digits is between 10^(d-1) and 10^d - 1, so
+    // ?    the integer part of log10(n) is d-1. That gives the answer in O(1). It still
+    // ?    needs n = 0 special-cased since log10(0) is undefined, and I'd mention floating-
+    // ?    point precision for very large values, though it's fine in int range."
     //
-    // DRY RUN: log10(90210) = 4.955 -> floor 4 -> +1 = 5
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN: log10(90210) = 4.955 -> floor 4 -> +1 = 5
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static int countByLog(int n) {
         if (n == 0) return 1;

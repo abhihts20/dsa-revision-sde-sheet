@@ -22,12 +22,12 @@ package a2z.m09_bitmanipulation;
 public class P251_MinBitFlips {
 
     // =================================================================================
-    // APPROACH 1 — Compare each bit position
+    // * APPROACH 1 — Compare each bit position
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each of the 32 bit positions, I extract the bit from both numbers and count
-    //    the positions where they differ. O(32)."
-    // COMPLEXITY: Time O(32), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each of the 32 bit positions, I extract the bit from both numbers and count
+    // ?    the positions where they differ. O(32)."
+    // * COMPLEXITY: Time O(32), Space O(1).
     // =================================================================================
     static int flipsBitByBit(int start, int goal) {
         int cnt = 0;
@@ -38,15 +38,15 @@ public class P251_MinBitFlips {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: popcount of XOR
+    // * APPROACH 2 — OPTIMAL: popcount of XOR
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "XOR gives 1 exactly where the bits differ, so the number of flips is the number of
-    //    set bits in start ^ goal. I count them with Brian Kernighan's trick, which loops
-    //    only over the differing bits."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "XOR gives 1 exactly where the bits differ, so the number of flips is the number of
+    // ?    set bits in start ^ goal. I count them with Brian Kernighan's trick, which loops
+    // ?    only over the differing bits."
     //
-    // DRY RUN: 011 ^ 100 = 111 -> 3 set bits -> 3 flips
-    // COMPLEXITY: Time O(#differing bits), Space O(1).
+    // * DRY RUN: 011 ^ 100 = 111 -> 3 set bits -> 3 flips
+    // * COMPLEXITY: Time O(#differing bits), Space O(1).
     // =================================================================================
     static int minBitFlips(int start, int goal) {
         int x = start ^ goal;                        // 1s mark the differing positions

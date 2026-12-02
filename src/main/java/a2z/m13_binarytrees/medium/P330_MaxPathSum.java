@@ -36,14 +36,14 @@ public class P330_MaxPathSum {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: for each node, compute the best path turning there
+    // * APPROACH 1 — BRUTE: for each node, compute the best path turning there
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every path has a top-most node. For each node I compute, from scratch, the best
-    //    downward gain into its left and right subtrees, clamped at zero, and form
-    //    val + leftGain + rightGain. The maximum over all nodes is the answer. Gains are
-    //    recomputed for each ancestor: O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every path has a top-most node. For each node I compute, from scratch, the best
+    // ?    downward gain into its left and right subtrees, clamped at zero, and form
+    // ?    val + leftGain + rightGain. The maximum over all nodes is the answer. Gains are
+    // ?    recomputed for each ancestor: O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static int maxPathSumBrute(TreeNode root) {
         if (root == null) return Integer.MIN_VALUE;
@@ -57,24 +57,24 @@ public class P330_MaxPathSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: one pass returning downward gain, tracking the global best
+    // * APPROACH 2 — OPTIMAL: one pass returning downward gain, tracking the global best
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In one postorder pass, each call returns the best sum of a path that starts at
-    //    this node and goes down one side, so the parent can extend it. Negative child gains
-    //    are replaced by zero, meaning I don't take that branch. At each node I also
-    //    consider the path that goes through it and uses both sides: val + left + right,
-    //    and update a global maximum with it. That covers paths that don't pass through
-    //    the root. O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In one postorder pass, each call returns the best sum of a path that starts at
+    // ?    this node and goes down one side, so the parent can extend it. Negative child gains
+    // ?    are replaced by zero, meaning I don't take that branch. At each node I also
+    // ?    consider the path that goes through it and uses both sides: val + left + right,
+    // ?    and update a global maximum with it. That covers paths that don't pass through
+    // ?    the root. O(n) time, O(h) space."
     //
-    // DRY RUN ([-10, 9, 20, null, null, 15, 7])
+    // * DRY RUN ([-10, 9, 20, null, null, 15, 7])
     //   node 9 : gains (0,0) -> through 9   -> best 9  ; return 9
     //   node 15: return 15 (best 15) ; node 7: return 7
     //   node 20: through 20 + 15 + 7 = 42 -> best 42 ; return 20 + 15 = 35
     //   node -10: through -10 + 9 + 35 = 34 (< 42) ; return 25
     //   answer 42
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int maxPathSum(TreeNode root) {
         int[] best = {Integer.MIN_VALUE};

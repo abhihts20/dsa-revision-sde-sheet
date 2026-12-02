@@ -31,12 +31,12 @@ package a2z.m05_binarysearch.onanswers;
 public class P146_KokoEatingBananas {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every speed
+    // * APPROACH 1 — BRUTE: try every speed
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each speed k from 1 to the largest pile, compute total hours as the sum of
-    //    ceil(pile / k), and return the first k that fits within h. O(max * n)."
-    // COMPLEXITY: Time O(max * n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each speed k from 1 to the largest pile, compute total hours as the sum of
+    // ?    ceil(pile / k), and return the first k that fits within h. O(max * n)."
+    // * COMPLEXITY: Time O(max * n), Space O(1).
     // =================================================================================
     static int minSpeedLinear(int[] piles, int h) {
         int max = 0;
@@ -48,23 +48,23 @@ public class P146_KokoEatingBananas {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on speed
+    // * APPROACH 2 — OPTIMAL: binary search on speed
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The answer lies between 1 and the largest pile. If Koko can finish at speed k,
-    //    she can also finish at any faster speed, so feasibility is monotonic. I binary
-    //    search for the smallest feasible k: if hours(mid) <= h, I record mid and try
-    //    slower; otherwise I go faster. Each feasibility check is O(n), giving
-    //    O(n log max). I sum hours in a long since it can be large at slow speeds."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The answer lies between 1 and the largest pile. If Koko can finish at speed k,
+    // ?    she can also finish at any faster speed, so feasibility is monotonic. I binary
+    // ?    search for the smallest feasible k: if hours(mid) <= h, I record mid and try
+    // ?    slower; otherwise I go faster. Each feasibility check is O(n), giving
+    // ?    O(n log max). I sum hours in a long since it can be large at slow speeds."
     //
-    // DRY RUN (piles = [3, 6, 7, 11], h = 8)          ans = 11
+    // * DRY RUN (piles = [3, 6, 7, 11], h = 8)          ans = 11
     //   low high mid | hours                       | <= 8? | action
     //    1   11   6  | 1+1+2+2 = 6                 | yes   | ans=6, high=5
     //    1    5   3  | 1+2+3+4 = 10                | no    | low=4
     //    4    5   4  | 1+2+2+3 = 8                 | yes   | ans=4, high=3
     //   return 4
     //
-    // COMPLEXITY: Time O(n log max), Space O(1).
+    // * COMPLEXITY: Time O(n log max), Space O(1).
     // =================================================================================
     static int minSpeed(int[] piles, int h) {
         int max = 0;

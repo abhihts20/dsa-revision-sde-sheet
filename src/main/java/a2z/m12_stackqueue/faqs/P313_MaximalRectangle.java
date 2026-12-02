@@ -34,13 +34,13 @@ import java.util.Deque;
 public class P313_MaximalRectangle {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every rectangle, checked with a 2D prefix sum
+    // * APPROACH 1 — BRUTE: every rectangle, checked with a 2D prefix sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With a 2D prefix sum I can get the number of ones in any rectangle in O(1). Then I
-    //    try every top-left and bottom-right corner; a rectangle is all ones if its sum
-    //    equals its area. O(n^2 m^2)."
-    // COMPLEXITY: Time O(n^2 * m^2), Space O(n * m).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With a 2D prefix sum I can get the number of ones in any rectangle in O(1). Then I
+    // ?    try every top-left and bottom-right corner; a rectangle is all ones if its sum
+    // ?    equals its area. O(n^2 m^2)."
+    // * COMPLEXITY: Time O(n^2 * m^2), Space O(n * m).
     // =================================================================================
     static int maximalBrute(int[][] mat) {
         int n = mat.length, m = mat[0].length;
@@ -61,22 +61,22 @@ public class P313_MaximalRectangle {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: histogram per row + largest rectangle in histogram
+    // * APPROACH 2 — OPTIMAL: histogram per row + largest rectangle in histogram
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I maintain a heights array over the columns. For each row, heights[j] becomes
-    //    heights[j] + 1 if the cell is 1, or 0 if it's 0, so it's the height of a bar of
-    //    ones standing on this row. Any all-ones rectangle has some bottom row, and on that
-    //    row it's a rectangle in this histogram. So I run the O(m) stack-based largest
-    //    rectangle on each row's histogram and take the best. O(n * m) time, O(m) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I maintain a heights array over the columns. For each row, heights[j] becomes
+    // ?    heights[j] + 1 if the cell is 1, or 0 if it's 0, so it's the height of a bar of
+    // ?    ones standing on this row. Any all-ones rectangle has some bottom row, and on that
+    // ?    row it's a rectangle in this histogram. So I run the O(m) stack-based largest
+    // ?    rectangle on each row's histogram and take the best. O(n * m) time, O(m) space."
     //
-    // DRY RUN ([[0,1,1],[1,1,1],[0,1,1]])
+    // * DRY RUN ([[0,1,1],[1,1,1],[0,1,1]])
     //   row 0: heights [0,1,1] -> best 2
     //   row 1: heights [1,2,2] -> best 4 (height 2 x width 2) ; also 1 x 3 = 3
     //   row 2: heights [0,3,3] -> best 6 (height 3 x width 2)
     //   answer 6
     //
-    // COMPLEXITY: Time O(n * m), Space O(m).
+    // * COMPLEXITY: Time O(n * m), Space O(m).
     // =================================================================================
     static int maximalRectangle(int[][] mat) {
         int m = mat[0].length, best = 0;

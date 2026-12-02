@@ -25,10 +25,10 @@ package a2z.m17_dp.grids;
 public class P449_CountSquareSubmatrices {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Try each top-left corner and each side length, growing
-    //   the side while the new bottom row and right column are all 1 (stop at the first failure)."
+    // ? INTERVIEW SCRIPT (say this): "Try each top-left corner and each side length, growing
+    // ?   the side while the new bottom row and right column are all 1 (stop at the first failure)."
     // =================================================================================
     static int brute(int[][] a) {
         int n = a.length, m = a[0].length, count = 0;
@@ -45,14 +45,14 @@ public class P449_CountSquareSubmatrices {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: dp of the largest square ending at each cell
+    // * APPROACH 2 — OPTIMAL: dp of the largest square ending at each cell
     // =================================================================================
-    // DRY RUN (example)
+    // * DRY RUN (example)
     //   dp row0: 0 1 1 1
     //   dp row1: 1 1 2 2
     //   dp row2: 0 1 2 3
     //   sum = 3 + 6 + 6 = 15
-    // COMPLEXITY: Time O(n*m), Space O(n*m) (or O(m) with one row).
+    // * COMPLEXITY: Time O(n*m), Space O(n*m) (or O(m) with one row).
     // =================================================================================
     static int countSquares(int[][] a) {
         int n = a.length, m = a[0].length, total = 0;

@@ -28,15 +28,15 @@ public class P202_InsertAtHead {
     }
 
     // =================================================================================
-    // APPROACH — new node points to the old head (optimal)
+    // * APPROACH — new node points to the old head (optimal)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I create a node with value X, set its next to the current head, and return it as
-    //    the new head. If the list was empty, next is null and the new node is the only
-    //    node. Constant time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I create a node with value X, set its next to the current head, and return it as
+    // ?    the new head. If the list was empty, next is null and the new node is the only
+    // ?    node. Constant time."
     //
-    // DRY RUN (5 -> 6, X = 1): node(1).next = 5 -> head = 1 -> 1 -> 5 -> 6
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN (5 -> 6, X = 1): node(1).next = 5 -> head = 1 -> 1 -> 5 -> 6
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static Node insertAtHead(Node head, int x) {
         Node node = new Node(x);

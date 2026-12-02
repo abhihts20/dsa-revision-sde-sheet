@@ -51,24 +51,24 @@ import java.util.Map;
 public class P111_TwoSum {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: check every pair
+    // * APPROACH 1 — BRUTE FORCE: check every pair
     // =================================================================================
-    // INTUITION
-    //   An answer is a pair (i, j) with i < j. Enumerate all pairs and test the sum.
-    //   Starting j at i+1 avoids reusing the same element and checking a pair twice.
+    // ? INTUITION
+    // ?   An answer is a pair (i, j) with i < j. Enumerate all pairs and test the sum.
+    // ?   Starting j at i+1 avoids reusing the same element and checking a pair twice.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The brute force is to try all pairs: for each i, for each j after i, check
-    //    whether nums[i] + nums[j] equals target. j starts from i+1, so I never use an
-    //    element twice or look at the same pair twice. That's O(n^2) time and O(1) space.
-    //    The inner loop is really searching for the value target - nums[i], and a hash
-    //    map can do that search in O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The brute force is to try all pairs: for each i, for each j after i, check
+    // ?    whether nums[i] + nums[j] equals target. j starts from i+1, so I never use an
+    // ?    element twice or look at the same pair twice. That's O(n^2) time and O(1) space.
+    // ?    The inner loop is really searching for the value target - nums[i], and a hash
+    // ?    map can do that search in O(1)."
     //
-    // DRY RUN  (nums = [3, 8, 11, 5], target = 13)
+    // * DRY RUN  (nums = [3, 8, 11, 5], target = 13)
     //   i=0 (3): 3+8=11, 3+11=14, 3+5=8          no
     //   i=1 (8): 8+11=19, 8+5=13  -> return [1, 3]
     //
-    // COMPLEXITY: Time O(n^2) — n(n-1)/2 pairs. Space O(1).
+    // * COMPLEXITY: Time O(n^2) — n(n-1)/2 pairs. Space O(1).
     // =================================================================================
     static int[] twoSumBrute(int[] nums, int target) {
         for (int i = 0; i < nums.length; i++) {
@@ -82,37 +82,37 @@ public class P111_TwoSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (for returning indices): HashMap of value -> index
+    // * APPROACH 2 — OPTIMAL (for returning indices): HashMap of value -> index
     // =================================================================================
-    // INTUITION
-    //   When I'm at element x, the only partner that works is need = target - x. If
-    //   need appeared EARLIER in the array, I've found the pair. So while scanning, I
-    //   store every value I pass in a map (value -> index) and query it in O(1).
-    //   Check BEFORE inserting the current element. That guarantees the partner is a
-    //   different index, and it handles duplicates like [3, 3] with target 6.
+    // ? INTUITION
+    // ?   When I'm at element x, the only partner that works is need = target - x. If
+    // ?   need appeared EARLIER in the array, I've found the pair. So while scanning, I
+    // ?   store every value I pass in a map (value -> index) and query it in O(1).
+    // ?   Check BEFORE inserting the current element. That guarantees the partner is a
+    // ?   different index, and it handles duplicates like [3, 3] with target 6.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll scan once, keeping a HashMap from value to index for everything I've seen
-    //    so far. For the current element I compute need = target - nums[i]. If need is
-    //    already in the map, I return its index and i. Otherwise I put nums[i] into the
-    //    map and continue. I check before I insert, so an element can never pair with
-    //    itself. One pass: O(n) average time and O(n) space for the map."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll scan once, keeping a HashMap from value to index for everything I've seen
+    // ?    so far. For the current element I compute need = target - nums[i]. If need is
+    // ?    already in the map, I return its index and i. Otherwise I put nums[i] into the
+    // ?    map and continue. I check before I insert, so an element can never pair with
+    // ?    itself. One pass: O(n) average time and O(n) space for the map."
     //
-    // DRY RUN  (nums = [3, 8, 11, 5], target = 13)
+    // * DRY RUN  (nums = [3, 8, 11, 5], target = 13)
     //   i | nums[i] | need | map before          | found?
     //   0 |    3    |  10  | {}                  | no -> put 3:0
     //   1 |    8    |   5  | {3:0}               | no -> put 8:1
     //   2 |   11    |   2  | {3:0, 8:1}          | no -> put 11:2
     //   3 |    5    |   8  | {3:0, 8:1, 11:2}    | YES -> [map[8], 3] = [1, 3]
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n) average — each lookup/insert is O(1) average (O(n log n) worst with
     //          Java 8+ treeified buckets; mention that a TreeMap gives O(n log n) guaranteed).
     //   Space: O(n) — the map.
     //
-    // EDGE CASES
-    //   - Duplicates [3, 3], target 6 -> at i=1, need=3 is in map (index 0) -> [0, 1].
-    //   - Negative numbers work the same way.
+    // ! EDGE CASES
+    // !   - Duplicates [3, 3], target 6 -> at i=1, need=3 is in map (index 0) -> [0, 1].
+    // !   - Negative numbers work the same way.
     // =================================================================================
     static int[] twoSum(int[] nums, int target) {
         Map<Integer, Integer> idx = new HashMap<>();         // value -> index where we saw it
@@ -127,27 +127,27 @@ public class P111_TwoSum {
     }
 
     // =================================================================================
-    // APPROACH 3 — SORT + TWO POINTERS (optimal space for the yes/no variant)
+    // * APPROACH 3 — SORT + TWO POINTERS (optimal space for the yes/no variant)
     // =================================================================================
-    // INTUITION
-    //   In a SORTED array, put l at the smallest and r at the largest element.
-    //     sum < target -> the only way to increase the sum is to move l right.
-    //     sum > target -> the only way to decrease it is to move r left.
-    //   Each move discards an element that can't be part of any answer, so the scan is
-    //   linear. Sorting destroys indices, so for the index version sort (value, index)
-    //   pairs instead.
+    // ? INTUITION
+    // ?   In a SORTED array, put l at the smallest and r at the largest element.
+    // ?     sum < target -> the only way to increase the sum is to move l right.
+    // ?     sum > target -> the only way to decrease it is to move r left.
+    // ?   Each move discards an element that can't be part of any answer, so the scan is
+    // ?   linear. Sorting destroys indices, so for the index version sort (value, index)
+    // ?   pairs instead.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "If I'm allowed to sort, I can avoid the hash map. With the array sorted, I put
-    //    one pointer at each end. If the sum is too small I move the left pointer right
-    //    to increase it; if it's too large I move the right pointer left. When I discard
-    //    the left element, it's because even paired with the largest remaining element
-    //    the sum is too small, so it can't be in any pair. That makes it O(n) after an
-    //    O(n log n) sort. To return original indices I sort value-index pairs, which
-    //    costs O(n) space. For a pure yes/no answer I could sort in place with O(1)
-    //    extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If I'm allowed to sort, I can avoid the hash map. With the array sorted, I put
+    // ?    one pointer at each end. If the sum is too small I move the left pointer right
+    // ?    to increase it; if it's too large I move the right pointer left. When I discard
+    // ?    the left element, it's because even paired with the largest remaining element
+    // ?    the sum is too small, so it can't be in any pair. That makes it O(n) after an
+    // ?    O(n log n) sort. To return original indices I sort value-index pairs, which
+    // ?    costs O(n) space. For a pure yes/no answer I could sort in place with O(1)
+    // ?    extra space."
     //
-    // DRY RUN  (nums = [3, 8, 11, 5], target = 13)
+    // * DRY RUN  (nums = [3, 8, 11, 5], target = 13)
     //   sorted pairs: (3,0) (5,3) (8,1) (11,2)
     //   l=0,r=3: 3+11=14 > 13 -> r--
     //   l=0,r=2: 3+8 =11 < 13 -> l++
@@ -157,7 +157,7 @@ public class P111_TwoSum {
     //   If a[l] + a[r] < target, then a[l] + a[k] < target for every k <= r, so a[l] has
     //   no partner left. Symmetric argument for discarding a[r].
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n log n) for sorting + O(n) scan.
     //   Space: O(n) for (value, index) pairs; O(1) for the yes/no variant.
     // =================================================================================

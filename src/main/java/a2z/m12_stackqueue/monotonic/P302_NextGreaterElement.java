@@ -34,12 +34,12 @@ import java.util.Deque;
 public class P302_NextGreaterElement {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: for each element, scan to the right
+    // * APPROACH 1 — BRUTE: for each element, scan to the right
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each index i, I scan j from i+1 and stop at the first value greater than
-    //    arr[i]; if none, -1. O(n^2) in the worst case, such as a decreasing array."
-    // COMPLEXITY: Time O(n^2), Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each index i, I scan j from i+1 and stop at the first value greater than
+    // ?    arr[i]; if none, -1. O(n^2) in the worst case, such as a decreasing array."
+    // * COMPLEXITY: Time O(n^2), Space O(1) extra.
     // =================================================================================
     static int[] ngeBrute(int[] arr) {
         int n = arr.length;
@@ -54,17 +54,17 @@ public class P302_NextGreaterElement {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: monotonic decreasing stack, scanning from the right
+    // * APPROACH 2 — OPTIMAL: monotonic decreasing stack, scanning from the right
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I traverse from right to left with a stack of values that could be someone's next
-    //    greater element. For the current element, I pop everything less than or equal to
-    //    it, since those are blocked by the current element and can never be the answer
-    //    for anything further left. Then the top of the stack, if any, is the next greater
-    //    element. Finally I push the current element as a candidate for elements to its
-    //    left. Each element is pushed and popped at most once, so O(n) time and O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I traverse from right to left with a stack of values that could be someone's next
+    // ?    greater element. For the current element, I pop everything less than or equal to
+    // ?    it, since those are blocked by the current element and can never be the answer
+    // ?    for anything further left. Then the top of the stack, if any, is the next greater
+    // ?    element. Finally I push the current element as a candidate for elements to its
+    // ?    left. Each element is pushed and popped at most once, so O(n) time and O(n) space."
     //
-    // DRY RUN ([6, 8, 0, 1, 3]) scanning right to left
+    // * DRY RUN ([6, 8, 0, 1, 3]) scanning right to left
     //   i | x | pop (<= x)  | answer | stack after (bottom..top)
     //   4 | 3 |             |  -1    | [3]
     //   3 | 1 |             |   3    | [3, 1]
@@ -73,7 +73,7 @@ public class P302_NextGreaterElement {
     //   0 | 6 |             |   8    | [8, 6]
     //   -> [8, -1, 1, 3, -1]
     //
-    // COMPLEXITY: Time O(n) (each element pushed/popped once), Space O(n).
+    // * COMPLEXITY: Time O(n) (each element pushed/popped once), Space O(n).
     // =================================================================================
     static int[] nextGreater(int[] arr) {
         int n = arr.length;

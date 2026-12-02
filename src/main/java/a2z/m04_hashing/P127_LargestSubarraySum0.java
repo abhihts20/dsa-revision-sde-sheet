@@ -36,17 +36,17 @@ import java.util.Map;
 public class P127_LargestSubarraySum0 {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every start, extend with a running sum
+    // * APPROACH 1 — BRUTE: every start, extend with a running sum
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start i, I extend j and keep a running sum; whenever it's zero I update
-    //    the best length j - i + 1. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start i, I extend j and keep a running sum; whenever it's zero I update
+    // ?    the best length j - i + 1. O(n^2) time, O(1) space."
     //
-    // DRY RUN ([1,-1,3,2,-2,-3,3])
+    // * DRY RUN ([1,-1,3,2,-2,-3,3])
     //   i=0: sums 1, 0 (len 2), 3, 5, 3, 0 (len 6), 3  -> best 6
     //   later starts can't beat 6 (remaining lengths <= 6)
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int largestBrute(int[] arr) {
         int best = 0;
@@ -61,29 +61,29 @@ public class P127_LargestSubarraySum0 {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: prefix sum + HashMap (first occurrence)
+    // * APPROACH 2 — OPTIMAL: prefix sum + HashMap (first occurrence)
     // =================================================================================
-    // INTUITION
-    //   Let prefix(x) = nums[0] + ... + nums[x]. For i < j, the subarray strictly after i
-    //   and up to j sums to prefix(j) - prefix(i). Now suppose I'm at index j with running
-    //   prefix sum S, and the SAME value S was already seen earlier at index i. Then
-    //       sum(i+1..j) = prefix(j) - prefix(i) = S - S = 0,
-    //   so nums[i+1..j] is a zero-sum subarray of length j - i.
-    //   Example: nums = [1, -1, 3, 2, -5]. Prefix sums: 1, 0, 3, 5, 0. The value 0 appears
-    //   at i = 1 and again at j = 4, so nums[2..4] = [3, 2, -5] sums to 0, length 4 - 1 = 3.
-    //   Seed the map with {0: -1} so a prefix that is itself 0 (subarray from index 0)
-    //   is handled. Never overwrite an existing entry; the earliest index gives the
-    //   longest length.
+    // ? INTUITION
+    // ?   Let prefix(x) = nums[0] + ... + nums[x]. For i < j, the subarray strictly after i
+    // ?   and up to j sums to prefix(j) - prefix(i). Now suppose I'm at index j with running
+    // ?   prefix sum S, and the SAME value S was already seen earlier at index i. Then
+    // ?       sum(i+1..j) = prefix(j) - prefix(i) = S - S = 0,
+    // ?   so nums[i+1..j] is a zero-sum subarray of length j - i.
+    // ?   Example: nums = [1, -1, 3, 2, -5]. Prefix sums: 1, 0, 3, 5, 0. The value 0 appears
+    // ?   at i = 1 and again at j = 4, so nums[2..4] = [3, 2, -5] sums to 0, length 4 - 1 = 3.
+    // ?   Seed the map with {0: -1} so a prefix that is itself 0 (subarray from index 0)
+    // ?   is handled. Never overwrite an existing entry; the earliest index gives the
+    // ?   longest length.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a running prefix sum and a HashMap from each prefix sum to the first index
-    //    where it occurred, with 0 mapped to -1 at the start. At each index, if the
-    //    current prefix sum was seen before, the elements after that earlier index up to
-    //    here sum to zero, so I update the best length with j minus that index.
-    //    Otherwise I record this index as the first occurrence. One pass: O(n) time,
-    //    O(n) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a running prefix sum and a HashMap from each prefix sum to the first index
+    // ?    where it occurred, with 0 mapped to -1 at the start. At each index, if the
+    // ?    current prefix sum was seen before, the elements after that earlier index up to
+    // ?    here sum to zero, so I update the best length with j minus that index.
+    // ?    Otherwise I record this index as the first occurrence. One pass: O(n) time,
+    // ?    O(n) space."
     //
-    // DRY RUN (arr = [1, -1, 3, 2, -2, -3, 3])   map = {0: -1}
+    // * DRY RUN (arr = [1, -1, 3, 2, -2, -3, 3])   map = {0: -1}
     //   j | x  | S | seen before? | len      | map
     //   0 | 1  | 1 | no           |          | 1:0
     //   1 | -1 | 0 | yes at -1    | 1-(-1)=2 |
@@ -94,7 +94,7 @@ public class P127_LargestSubarraySum0 {
     //   6 | 3  | 3 | yes at 2     | 4        |
     //   best = 6
     //
-    // COMPLEXITY: Time O(n) average, Space O(n).
+    // * COMPLEXITY: Time O(n) average, Space O(n).
     // =================================================================================
     static int largestZeroSum(int[] arr) {
         Map<Long, Integer> firstIdx = new HashMap<>();

@@ -39,17 +39,17 @@ public class P195_TraversalInLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — Iterative traversal with a temp pointer
+    // * APPROACH 1 — Iterative traversal with a temp pointer
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I start a pointer temp at head. While temp isn't null, I record temp.val and move
-    //    temp to temp.next. I use a separate pointer so head still refers to the start of
-    //    the list. O(n) time, O(1) extra space apart from the output."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I start a pointer temp at head. While temp isn't null, I record temp.val and move
+    // ?    temp to temp.next. I use a separate pointer so head still refers to the start of
+    // ?    the list. O(n) time, O(1) extra space apart from the output."
     //
-    // DRY RUN (2 -> 9 -> 4)
+    // * DRY RUN (2 -> 9 -> 4)
     //   temp=2 -> [2] ; temp=9 -> [2,9] ; temp=4 -> [2,9,4] ; temp=null -> stop
     //
-    // COMPLEXITY: Time O(n), Space O(1) extra.
+    // * COMPLEXITY: Time O(n), Space O(1) extra.
     // =================================================================================
     static List<Integer> traverse(Node head) {
         List<Integer> res = new ArrayList<>();
@@ -62,13 +62,13 @@ public class P195_TraversalInLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — Recursive traversal
+    // * APPROACH 2 — Recursive traversal
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Recursively: visit the current node, then traverse the rest of the list starting
-    //    at node.next. The base case is null. It uses O(n) stack space, so it's riskier
-    //    for very long lists."
-    // COMPLEXITY: Time O(n), Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Recursively: visit the current node, then traverse the rest of the list starting
+    // ?    at node.next. The base case is null. It uses O(n) stack space, so it's riskier
+    // ?    for very long lists."
+    // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static void traverseRecursive(Node node, List<Integer> out) {
         if (node == null) return;                    // end of list

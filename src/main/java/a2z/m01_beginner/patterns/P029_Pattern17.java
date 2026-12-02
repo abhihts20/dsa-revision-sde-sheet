@@ -25,22 +25,22 @@ package a2z.m01_beginner.patterns;
 public class P029_Pattern17 {
 
     // =================================================================================
-    // APPROACH 1 — Breakpoint technique
+    // * APPROACH 1 — Breakpoint technique
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The outline is the pyramid from Pattern 7: n-1-i spaces and 2i+1 cells in row i.
-    //    For the letters, I start each row at 'A'. The middle column, at index
-    //    (2i+1)/2, is the breakpoint: before it I increment the letter after printing,
-    //    after it I decrement. That builds A, B, C, B, A. O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The outline is the pyramid from Pattern 7: n-1-i spaces and 2i+1 cells in row i.
+    // ?    For the letters, I start each row at 'A'. The middle column, at index
+    // ?    (2i+1)/2, is the breakpoint: before it I increment the letter after printing,
+    // ?    after it I decrement. That builds A, B, C, B, A. O(n^2) time, O(1) space."
     //
-    // DRY RUN (row i = 2, width 5, breakpoint 2)
+    // * DRY RUN (row i = 2, width 5, breakpoint 2)
     //   j=0: print A (j<2 -> B)
     //   j=1: print B (j<2 -> C)
     //   j=2: print C (j>=2 -> B)
     //   j=3: print B (-> A)
     //   j=4: print A          => "ABCBA"
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printBreakpoint(int n) {
         for (int i = 0; i < n; i++) {
@@ -58,19 +58,19 @@ public class P029_Pattern17 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Distance-from-centre formula
+    // * APPROACH 2 — Distance-from-centre formula
     // =================================================================================
-    // INTUITION
-    //   In row i (width 2i+1), the centre column is j = i. The letter at column j is
-    //   'A' + (i - |i - j|): highest at the centre, 'A' at both ends.
+    // ? INTUITION
+    // ?   In row i (width 2i+1), the centre column is j = i. The letter at column j is
+    // ?   'A' + (i - |i - j|): highest at the centre, 'A' at both ends.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Without the running char: the letter at column j depends on how far j is from
-    //    the centre column i. It's 'A' plus (i minus that distance). This 'distance from
-    //    the centre' idea works for any symmetric hill or diamond pattern."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Without the running char: the letter at column j depends on how far j is from
+    // ?    the centre column i. It's 'A' plus (i minus that distance). This 'distance from
+    // ?    the centre' idea works for any symmetric hill or diamond pattern."
     //
-    // DRY RUN (i = 2): j=0 -> 2-2=0 'A'; j=1 -> 1 'B'; j=2 -> 2 'C'; j=3 -> 'B'; j=4 -> 'A'
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // * DRY RUN (i = 2): j=0 -> 2-2=0 'A'; j=1 -> 1 'B'; j=2 -> 2 'C'; j=3 -> 'B'; j=4 -> 'A'
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printFormula(int n) {
         for (int i = 0; i < n; i++) {

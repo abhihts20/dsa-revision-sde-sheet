@@ -24,15 +24,15 @@ package a2z.m10_greedy;
 public class P260_LemonadeChange {
 
     // =================================================================================
-    // APPROACH — count $5 and $10 bills, greedy change for $20 (optimal)
+    // * APPROACH — count $5 and $10 bills, greedy change for $20 (optimal)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I track how many $5 and $10 bills I have. For a $5, I just take it. For a $10, I
-    //    need to give back a $5, and if I have none, I fail. For a $20, I need $15: I
-    //    prefer one $10 plus one $5, since $5s are more flexible; otherwise three $5s;
-    //    otherwise I fail. One pass, O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I track how many $5 and $10 bills I have. For a $5, I just take it. For a $10, I
+    // ?    need to give back a $5, and if I have none, I fail. For a $20, I need $15: I
+    // ?    prefer one $10 plus one $5, since $5s are more flexible; otherwise three $5s;
+    // ?    otherwise I fail. One pass, O(n) time, O(1) space."
     //
-    // DRY RUN ([5, 5, 10, 10, 20])
+    // * DRY RUN ([5, 5, 10, 10, 20])
     //   bill | action                 | fives tens
     //    5   | keep                   |   1    0
     //    5   | keep                   |   2    0
@@ -44,7 +44,7 @@ public class P260_LemonadeChange {
     //   A $10 can only serve $20 customers, while a $5 serves both $10 and $20 customers.
     //   Spending a $10 when possible never reduces future options.
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean lemonadeChange(int[] bills) {
         int fives = 0, tens = 0;

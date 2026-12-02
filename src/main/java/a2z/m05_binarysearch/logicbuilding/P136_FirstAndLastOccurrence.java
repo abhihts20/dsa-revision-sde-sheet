@@ -31,12 +31,12 @@ import java.util.Arrays;
 public class P136_FirstAndLastOccurrence {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: linear scan
+    // * APPROACH 1 — BRUTE: linear scan
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Scan once: the first time I see target I record first, and every time I see it I
-    //    update last. O(n), which degrades badly when the target repeats a lot."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Scan once: the first time I see target I record first, and every time I see it I
+    // ?    update last. O(n), which degrades badly when the target repeats a lot."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int[] firstLastLinear(int[] nums, int target) {
         int first = -1, last = -1;
@@ -50,15 +50,15 @@ public class P136_FirstAndLastOccurrence {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: lower bound and upper bound
+    // * APPROACH 2 — BETTER: lower bound and upper bound
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The first occurrence is the lower bound of target, provided the element there is
-    //    actually the target. The last occurrence is upper bound minus one. Two binary
-    //    searches, O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The first occurrence is the lower bound of target, provided the element there is
+    // ?    actually the target. The last occurrence is upper bound minus one. Two binary
+    // ?    searches, O(log n)."
     //
-    // DRY RUN ([1,2,2,2,3], 2): lowerBound = 1 (value 2 ✓), upperBound = 4 -> [1, 3]
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * DRY RUN ([1,2,2,2,3], 2): lowerBound = 1 (value 2 ✓), upperBound = 4 -> [1, 3]
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int[] firstLastBounds(int[] nums, int target) {
         int lb = bound(nums, target, false);         // first >= target
@@ -84,26 +84,26 @@ public class P136_FirstAndLastOccurrence {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (Striver): two biased binary searches
+    // * APPROACH 3 — OPTIMAL (Striver): two biased binary searches
     // =================================================================================
-    // INTUITION
-    //   Plain binary search, but on finding target:
-    //     - for FIRST: record mid, then search LEFT (high = mid - 1);
-    //     - for LAST : record mid, then search RIGHT (low = mid + 1).
+    // ? INTUITION
+    // ?   Plain binary search, but on finding target:
+    // ?     - for FIRST: record mid, then search LEFT (high = mid - 1);
+    // ?     - for LAST : record mid, then search RIGHT (low = mid + 1).
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I write binary search twice. In the 'first' version, when nums[mid] equals the
-    //    target I save mid and keep searching the left half, since an earlier occurrence
-    //    could exist. In the 'last' version I save mid and keep searching the right half.
-    //    If the first search returns -1, the target is absent and I skip the second.
-    //    O(log n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I write binary search twice. In the 'first' version, when nums[mid] equals the
+    // ?    target I save mid and keep searching the left half, since an earlier occurrence
+    // ?    could exist. In the 'last' version I save mid and keep searching the right half.
+    // ?    If the first search returns -1, the target is absent and I skip the second.
+    // ?    O(log n) time, O(1) space."
     //
-    // DRY RUN (nums = [1, 2, 2, 2, 3], target = 2)
+    // * DRY RUN (nums = [1, 2, 2, 2, 3], target = 2)
     //   FIRST: (0,4,2) ==2 first=2 high=1 ; (0,1,0) 1<2 low=1 ; (1,1,1) ==2 first=1 high=0 -> 1
     //   LAST : (0,4,2) ==2 last=2 low=3  ; (3,4,3) ==2 last=3 low=4 ; (4,4,4) 3>2 high=3 -> 3
     //   -> [1, 3]
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int[] firstLast(int[] nums, int target) {
         int first = firstOcc(nums, target);

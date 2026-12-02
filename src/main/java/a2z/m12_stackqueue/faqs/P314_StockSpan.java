@@ -27,10 +27,10 @@ import java.util.Deque;
 public class P314_StockSpan {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: walk back from each day
+    // * APPROACH 1 — BRUTE: walk back from each day
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each day, count backwards while prices are <= today's. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "For each day, count backwards while prices are <= today's. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int[] spanBrute(int[] p) {
         int[] res = new int[p.length];
@@ -43,16 +43,16 @@ public class P314_StockSpan {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: previous greater element via a monotonic stack
+    // * APPROACH 2 — OPTIMAL: previous greater element via a monotonic stack
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The span ends at the most recent day with a strictly higher price, the previous
-    //    greater element. I keep a stack of indices with decreasing prices. For day i, I pop
-    //    all indices with price <= p[i]; they're inside today's span and blocked for the
-    //    future. The remaining top is the previous greater, so the span is i - top, or i + 1
-    //    if the stack is empty. Then I push i. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The span ends at the most recent day with a strictly higher price, the previous
+    // ?    greater element. I keep a stack of indices with decreasing prices. For day i, I pop
+    // ?    all indices with price <= p[i]; they're inside today's span and blocked for the
+    // ?    future. The remaining top is the previous greater, so the span is i - top, or i + 1
+    // ?    if the stack is empty. Then I push i. O(n)."
     //
-    // DRY RUN ([100, 80, 60, 70, 60, 75, 85])
+    // * DRY RUN ([100, 80, 60, 70, 60, 75, 85])
     //   i | p   | popped        | prev greater | span
     //   0 | 100 |               |  -1          | 1
     //   1 | 80  |               |   0          | 1
@@ -62,7 +62,7 @@ public class P314_StockSpan {
     //   5 | 75  | 60, 70        |   1          | 4
     //   6 | 85  | 75, 80        |   0          | 6
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] stockSpan(int[] p) {
         int[] res = new int[p.length];

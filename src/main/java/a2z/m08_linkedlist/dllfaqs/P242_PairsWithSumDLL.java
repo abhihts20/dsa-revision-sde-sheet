@@ -40,13 +40,13 @@ public class P242_PairsWithSumDLL {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every pair
+    // * APPROACH 1 — BRUTE: every pair
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each node, check every later node and record the pair when the sum matches.
-    //    Since the list is sorted, I can break the inner loop once the sum exceeds the
-    //    target. O(n^2) worst case."
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each node, check every later node and record the pair when the sum matches.
+    // ?    Since the list is sorted, I can break the inner loop once the sum exceeds the
+    // ?    target. O(n^2) worst case."
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static List<List<Integer>> pairsBrute(Node head, int target) {
         List<List<Integer>> res = new ArrayList<>();
@@ -59,13 +59,13 @@ public class P242_PairsWithSumDLL {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: HashSet of seen values
+    // * APPROACH 2 — BETTER: HashSet of seen values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Walking forward, for each value x I check whether target - x was already seen; if
-    //    so, (target - x, x) is a pair with the smaller value first, because the list is
-    //    sorted. O(n) time but O(n) space. The output order is by the second element."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Walking forward, for each value x I check whether target - x was already seen; if
+    // ?    so, (target - x, x) is a pair with the smaller value first, because the list is
+    // ?    sorted. O(n) time but O(n) space. The output order is by the second element."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static List<List<Integer>> pairsHash(Node head, int target) {
         List<List<Integer>> res = new ArrayList<>();
@@ -79,21 +79,21 @@ public class P242_PairsWithSumDLL {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: two pointers from both ends
+    // * APPROACH 3 — OPTIMAL: two pointers from both ends
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put left at the head and right at the tail, walking there once. While left's
-    //    value is less than right's: if the sum equals the target I record it and move
-    //    both inward; if it's too small I move left forward; if too large I move right
-    //    backward using prev. That's why the doubly linked structure matters. O(n) time
-    //    and O(1) space, with pairs coming out in increasing order of the first element."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put left at the head and right at the tail, walking there once. While left's
+    // ?    value is less than right's: if the sum equals the target I record it and move
+    // ?    both inward; if it's too small I move left forward; if too large I move right
+    // ?    backward using prev. That's why the doubly linked structure matters. O(n) time
+    // ?    and O(1) space, with pairs coming out in increasing order of the first element."
     //
-    // DRY RUN (1 <-> 2 <-> 3 <-> 4 <-> 9, target 5)
+    // * DRY RUN (1 <-> 2 <-> 3 <-> 4 <-> 9, target 5)
     //   L=1 R=9: 10 > 5 -> R=4
     //   L=1 R=4: 5 ✓ [1,4] -> L=2, R=3
     //   L=2 R=3: 5 ✓ [2,3] -> L=3, R=2 -> stop
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static List<List<Integer>> pairs(Node head, int target) {
         List<List<Integer>> res = new ArrayList<>();

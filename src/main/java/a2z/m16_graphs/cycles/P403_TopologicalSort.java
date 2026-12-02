@@ -33,19 +33,19 @@ import java.util.Queue;
 public class P403_TopologicalSort {
 
     // =================================================================================
-    // APPROACH 1 — DFS finish order (reverse post-order)
+    // * APPROACH 1 — DFS finish order (reverse post-order)
     // =================================================================================
-    // INTUITION: when dfs(u) finishes, every vertex reachable from u has already finished
-    //   and been pushed. Pushing u after them and then popping the stack puts u before all
-    //   of them.
+    // ? INTUITION: when dfs(u) finishes, every vertex reachable from u has already finished
+    // ?   and been pushed. Pushing u after them and then popping the stack puts u before all
+    // ?   of them.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I DFS from every unvisited vertex; after exploring all of u's neighbours I push u
-    //    on a stack. Popping the stack gives the order. O(V + E)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I DFS from every unvisited vertex; after exploring all of u's neighbours I push u
+    // ?    on a stack. Popping the stack gives the order. O(V + E)."
     //
-    // DRY RUN: dfs(0) -> dfs(1) -> dfs(3) push 3 ; push 1 ; dfs(2) (3 visited) push 2 ; push 0
+    // * DRY RUN: dfs(0) -> dfs(1) -> dfs(3) push 3 ; push 1 ; dfs(2) (3 visited) push 2 ; push 0
     //   stack top->bottom: 0, 2, 1, 3 -> [0, 2, 1, 3]  (valid)
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static List<Integer> topoDfs(int V, List<List<Integer>> adj) {
         boolean[] vis = new boolean[V];
@@ -61,24 +61,24 @@ public class P403_TopologicalSort {
     }
 
     // =================================================================================
-    // APPROACH 2 — Kahn's algorithm (BFS on in-degrees)
+    // * APPROACH 2 — Kahn's algorithm (BFS on in-degrees)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I compute in-degrees and enqueue every vertex with in-degree 0. Then: pop u, append
-    //    it to the answer, and for each edge u -> v decrement indeg[v]; if it hits 0, v's
-    //    prerequisites are all done, so enqueue it. Every vertex and edge is handled once:
-    //    O(V + E). If the answer has fewer than V vertices, there was a cycle."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I compute in-degrees and enqueue every vertex with in-degree 0. Then: pop u, append
+    // ?    it to the answer, and for each edge u -> v decrement indeg[v]; if it hits 0, v's
+    // ?    prerequisites are all done, so enqueue it. Every vertex and edge is handled once:
+    // ?    O(V + E). If the answer has fewer than V vertices, there was a cycle."
     //
-    // ALGORITHM
+    // * ALGORITHM
     //   indeg[v] = number of incoming edges ; queue = {v : indeg[v] == 0}
     //   while the queue is non-empty: u = poll ; order.add(u) ; for v in adj[u]: if --indeg[v] == 0, push v
     //
-    // DRY RUN: indeg [0,1,1,2] ; q [0] -> out 0, indeg[1]=0, indeg[2]=0 -> q [1,2]
+    // * DRY RUN: indeg [0,1,1,2] ; q [0] -> out 0, indeg[1]=0, indeg[2]=0 -> q [1,2]
     //   out 1 -> indeg[3]=1 ; out 2 -> indeg[3]=0 -> q [3] ; out 3 => [0, 1, 2, 3]
     //
     // WHY IT WORKS: a vertex is emitted only after all its predecessors were emitted
     //   (its in-degree reached 0 by their removal).
-    // COMPLEXITY: Time O(V + E), Space O(V).
+    // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static List<Integer> topoKahn(int V, List<List<Integer>> adj) {
         int[] indeg = new int[V];

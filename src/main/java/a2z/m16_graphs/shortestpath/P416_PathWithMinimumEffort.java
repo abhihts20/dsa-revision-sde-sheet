@@ -32,12 +32,12 @@ public class P416_PathWithMinimumEffort {
     private static final int[] DR = {-1, 1, 0, 0}, DC = {0, 0, -1, 1};
 
     // =================================================================================
-    // APPROACH 1 — Binary search on effort + BFS feasibility
+    // * APPROACH 1 — Binary search on effort + BFS feasibility
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If effort E works, any larger E works too, so the answer is the smallest feasible E.
-    //    I binary search E in [0, 10^6] and check feasibility with a BFS that only crosses
-    //    edges with |diff| <= E. O(n*m * log(10^6))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If effort E works, any larger E works too, so the answer is the smallest feasible E.
+    // ?    I binary search E in [0, 10^6] and check feasibility with a BFS that only crosses
+    // ?    edges with |diff| <= E. O(n*m * log(10^6))."
     // =================================================================================
     static int minEffortBinarySearch(int[][] h) {
         int lo = 0, hi = 1_000_000;
@@ -70,20 +70,20 @@ public class P416_PathWithMinimumEffort {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Dijkstra on max-edge cost
+    // * APPROACH 2 — OPTIMAL: Dijkstra on max-edge cost
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "effort[r][c] = the smallest maximum-step needed to reach (r, c). Start with 0 at the
-    //    origin. Pop the cell with the smallest effort; for each neighbour, the candidate is
-    //    max(current effort, |height diff|). If it's smaller than the neighbour's recorded
-    //    effort, update and push. The first time I pop the destination, that effort is final.
-    //    O(n*m log(n*m))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "effort[r][c] = the smallest maximum-step needed to reach (r, c). Start with 0 at the
+    // ?    origin. Pop the cell with the smallest effort; for each neighbour, the candidate is
+    // ?    max(current effort, |height diff|). If it's smaller than the neighbour's recorded
+    // ?    effort, update and push. The first time I pop the destination, that effort is final.
+    // ?    O(n*m log(n*m))."
     //
-    // DRY RUN (abridged): from (0,0) effort 0: (0,1) 1, (1,0) 2 ; the route through
+    // * DRY RUN (abridged): from (0,0) effort 0: (0,1) 1, (1,0) 2 ; the route through
     //   (1,0),(2,0),(2,1),(2,2) has diffs 2,2,2,2 -> 2 ; the route via 8 costs >= 5 ; answer 2
     //
     // WHY IT WORKS: Dijkstra needs costs that don't decrease along a path; max() satisfies that.
-    // COMPLEXITY: Time O(n*m log(n*m)), Space O(n*m).
+    // * COMPLEXITY: Time O(n*m log(n*m)), Space O(n*m).
     // =================================================================================
     static int minEffort(int[][] h) {
         int n = h.length, m = h[0].length;

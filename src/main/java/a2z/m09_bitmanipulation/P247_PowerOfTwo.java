@@ -29,13 +29,13 @@ package a2z.m09_bitmanipulation;
 public class P247_PowerOfTwo {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: divide by 2 while even
+    // * APPROACH 1 — BRUTE: divide by 2 while even
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If n is positive, I keep dividing by 2 while it's even. A power of two ends at
-    //    exactly 1. O(log n)."
-    // DRY RUN (64): 64,32,16,8,4,2,1 -> true ; (12): 12,6,3 -> 3 != 1 -> false
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If n is positive, I keep dividing by 2 while it's even. A power of two ends at
+    // ?    exactly 1. O(log n)."
+    // * DRY RUN (64): 64,32,16,8,4,2,1 -> true ; (12): 12,6,3 -> 3 != 1 -> false
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static boolean isPowerLoop(int n) {
         if (n <= 0) return false;
@@ -44,30 +44,30 @@ public class P247_PowerOfTwo {
     }
 
     // =================================================================================
-    // APPROACH 2 — Count set bits
+    // * APPROACH 2 — Count set bits
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Powers of two have exactly one set bit, so I count the set bits and check that
-    //    the count is 1. Integer.bitCount does this in O(1) on modern CPUs."
-    // COMPLEXITY: Time O(1) with hardware popcount (O(log n) manually), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Powers of two have exactly one set bit, so I count the set bits and check that
+    // ?    the count is 1. Integer.bitCount does this in O(1) on modern CPUs."
+    // * COMPLEXITY: Time O(1) with hardware popcount (O(log n) manually), Space O(1).
     // =================================================================================
     static boolean isPowerPopcount(int n) {
         return n > 0 && Integer.bitCount(n) == 1;
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: n & (n - 1) == 0
+    // * APPROACH 3 — OPTIMAL: n & (n - 1) == 0
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "n & (n - 1) removes the lowest set bit of n. A power of two has only one set bit,
-    //    so the result is zero; any other positive number still has a set bit left. I also
-    //    require n > 0, since zero and negatives aren't powers of two. Constant time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "n & (n - 1) removes the lowest set bit of n. A power of two has only one set bit,
+    // ?    so the result is zero; any other positive number still has a set bit left. I also
+    // ?    require n > 0, since zero and negatives aren't powers of two. Constant time."
     //
-    // DRY RUN
+    // * DRY RUN
     //   n = 64 = 1000000, n-1 = 0111111 -> AND = 0 -> true
     //   n = 12 = 1100,    n-1 = 1011    -> AND = 1000 != 0 -> false
     //
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static boolean isPowerOfTwo(int n) {
         return n > 0 && (n & (n - 1)) == 0;

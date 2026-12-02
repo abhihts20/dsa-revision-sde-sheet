@@ -33,10 +33,10 @@ import java.util.PriorityQueue;
 public class Q02_CarPooling {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: simulate the load at every kilometre
+    // * APPROACH 1 — BRUTE: simulate the load at every kilometre
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each trip add p to load[from..to-1] (they leave AT
-    //   'to'), then check the max. O(n * L) with L = road length."
+    // ? INTERVIEW SCRIPT (say this): "For each trip add p to load[from..to-1] (they leave AT
+    // ?   'to'), then check the max. O(n * L) with L = road length."
     // =================================================================================
     static boolean brute(int[][] trips, int cap) {
         int[] load = new int[1001];
@@ -47,12 +47,12 @@ public class Q02_CarPooling {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: sort by start + min-heap of drop-offs (no road-length bound)
+    // * APPROACH 2 — BETTER: sort by start + min-heap of drop-offs (no road-length bound)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Process trips in order of pickup. Before boarding a trip, pop every trip whose
-    //    drop-off <= this pickup and free its seats. Then board and check the capacity.
-    //    O(n log n), and it works even when coordinates are huge (no array of size L)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Process trips in order of pickup. Before boarding a trip, pop every trip whose
+    // ?    drop-off <= this pickup and free its seats. Then board and check the capacity.
+    // ?    O(n log n), and it works even when coordinates are huge (no array of size L)."
     // =================================================================================
     static boolean better(int[][] trips, int cap) {
         int[][] t = trips.clone();
@@ -69,24 +69,24 @@ public class Q02_CarPooling {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: difference array
+    // * APPROACH 3 — OPTIMAL: difference array
     // =================================================================================
-    // INTUITION
-    //   A trip changes the load only at two points: +p at 'from' and -p at 'to'. Record just
-    //   those, then a prefix sum reconstructs the load at every km.
+    // ? INTUITION
+    // ?   A trip changes the load only at two points: +p at 'from' and -p at 'to'. Record just
+    // ?   those, then a prefix sum reconstructs the load at every km.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "diff[from] += p and diff[to] -= p for every trip, in O(1) each. Then I sweep
-    //    kilometres keeping a running sum, which is the number of passengers in the car.
-    //    If it ever exceeds the capacity, return false. O(n + L)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "diff[from] += p and diff[to] -= p for every trip, in O(1) each. Then I sweep
+    // ?    kilometres keeping a running sum, which is the number of passengers in the car.
+    // ?    If it ever exceeds the capacity, return false. O(n + L)."
     //
-    // DRY RUN (cap 4): diff[1] += 2, diff[5] -= 2, diff[3] += 3, diff[7] -= 3
+    // * DRY RUN (cap 4): diff[1] += 2, diff[5] -= 2, diff[3] += 3, diff[7] -= 3
     //   running: km1 2, km2 2, km3 5 > 4 -> false
     //
     // WHY IT WORKS: the prefix sum of the difference array equals the sum of all active
     //   trips at that km. Note 'to' gets -p (not to+1) because they leave AT 'to'.
-    // EDGE CASES: a trip ending where another starts (from == to of the other) -> no overlap.
-    // COMPLEXITY: Time O(n + L), Space O(L).
+    // ! EDGE CASES: a trip ending where another starts (from == to of the other) -> no overlap.
+    // * COMPLEXITY: Time O(n + L), Space O(L).
     // =================================================================================
     static boolean optimal(int[][] trips, int cap) {
         int[] diff = new int[1002];

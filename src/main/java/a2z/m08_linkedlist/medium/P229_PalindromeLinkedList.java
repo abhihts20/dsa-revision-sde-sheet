@@ -38,14 +38,14 @@ public class P229_PalindromeLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — Stack of all values
+    // * APPROACH 1 — Stack of all values
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Pushing all values onto a stack gives them in reverse. Walking the list again
-    //    while popping compares the first value with the last, the second with the
-    //    second-last, and so on. Any mismatch means it's not a palindrome. O(n) time and
-    //    O(n) space."
-    // COMPLEXITY: Time O(2n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Pushing all values onto a stack gives them in reverse. Walking the list again
+    // ?    while popping compares the first value with the last, the second with the
+    // ?    second-last, and so on. Any mismatch means it's not a palindrome. O(n) time and
+    // ?    O(n) space."
+    // * COMPLEXITY: Time O(2n), Space O(n).
     // =================================================================================
     static boolean isPalindromeStack(Node head) {
         Deque<Integer> st = new ArrayDeque<>();
@@ -57,22 +57,22 @@ public class P229_PalindromeLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: reverse the second half in place
+    // * APPROACH 2 — OPTIMAL: reverse the second half in place
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First I find the end of the first half with slow/fast pointers, stopping at the
-    //    FIRST middle. Then I reverse the list after it, the second half. Now I compare
-    //    node by node from the head and from the reversed half's head; the second half is
-    //    never longer, so I stop when it ends. Any mismatch means false. Before returning,
-    //    I reverse the second half back and reattach it, so the list is unchanged. O(n)
-    //    time, O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First I find the end of the first half with slow/fast pointers, stopping at the
+    // ?    FIRST middle. Then I reverse the list after it, the second half. Now I compare
+    // ?    node by node from the head and from the reversed half's head; the second half is
+    // ?    never longer, so I stop when it ends. Any mismatch means false. Before returning,
+    // ?    I reverse the second half back and reattach it, so the list is unchanged. O(n)
+    // ?    time, O(1) extra space."
     //
-    // DRY RUN (1 -> 2 -> 2 -> 1)
+    // * DRY RUN (1 -> 2 -> 2 -> 1)
     //   first middle: slow = 2 (index 1)
     //   reverse after it: 2 -> 1 becomes 1 -> 2   (second = 1)
     //   compare: 1 vs 1 ✓, 2 vs 2 ✓ -> true ; restore the list
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean isPalindrome(Node head) {
         if (head == null || head.next == null) return true;

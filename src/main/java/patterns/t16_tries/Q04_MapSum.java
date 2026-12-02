@@ -30,7 +30,7 @@ import java.util.Map;
  */
 public class Q04_MapSum {
 
-    // APPROACH 1 — brute
+    // * APPROACH 1 — brute
     static class MapSumBrute {
         private final Map<String, Integer> map = new HashMap<>();
 
@@ -44,14 +44,14 @@ public class Q04_MapSum {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: per-node sums with delta updates
+    // * APPROACH 3 — OPTIMAL: per-node sums with delta updates
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each node keeps the total value of the keys passing through it. insert(key, val):
-    //    delta = val - (the old value of key, or 0) ; add delta to every node on the path
-    //    (and the root). sum(prefix) = walk to the prefix node and return its sum, or 0 if
-    //    the path doesn't exist. Both O(L)."
-    // DRY RUN: apple=3 -> nodes a,p,p,l,e += 3 ; app=2 -> a,p,p += 2 (ap node = 5) ;
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each node keeps the total value of the keys passing through it. insert(key, val):
+    // ?    delta = val - (the old value of key, or 0) ; add delta to every node on the path
+    // ?    (and the root). sum(prefix) = walk to the prefix node and return its sum, or 0 if
+    // ?    the path doesn't exist. Both O(L)."
+    // * DRY RUN: apple=3 -> nodes a,p,p,l,e += 3 ; app=2 -> a,p,p += 2 (ap node = 5) ;
     //   apple=1 -> delta -2 along apple -> ap node = 3
     // =================================================================================
     static class MapSum {

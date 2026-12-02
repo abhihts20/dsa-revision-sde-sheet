@@ -25,16 +25,16 @@ package a2z.m17_dp.strings;
 public class P478_ShortestCommonSupersequence {
 
     // =================================================================================
-    // APPROACH 1 — Length only
+    // * APPROACH 1 — Length only
     // =================================================================================
     static int length(String a, String b) {
         return a.length() + b.length() - P473_LongestCommonSubsequence.optimal(a, b);
     }
 
     // =================================================================================
-    // APPROACH 2 — Construct via the LCS table backtrack
+    // * APPROACH 2 — Construct via the LCS table backtrack
     // =================================================================================
-    // DRY RUN ("abac", "cab"): LCS = "ab" (2) -> length 5 ; the backtrack emits the
+    // * DRY RUN ("abac", "cab"): LCS = "ab" (2) -> length 5 ; the backtrack emits the
     //   characters in reverse; reversed -> "cabac"
     // =================================================================================
     static String scs(String a, String b) {

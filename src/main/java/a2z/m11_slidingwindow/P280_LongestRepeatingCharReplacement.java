@@ -34,13 +34,13 @@ package a2z.m11_slidingwindow;
 public class P280_LongestRepeatingCharReplacement {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every start, extend while replacements needed <= k
+    // * APPROACH 1 — BRUTE: every start, extend while replacements needed <= k
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start, I extend right while tracking letter counts and the max count. The
-    //    replacements needed is length - maxCount; while that's at most k I record the
-    //    length, and once it exceeds k I stop. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(26).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start, I extend right while tracking letter counts and the max count. The
+    // ?    replacements needed is length - maxCount; while that's at most k I record the
+    // ?    length, and once it exceeds k I stop. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(26).
     // =================================================================================
     static int characterReplacementBrute(String s, int k) {
         int best = 0;
@@ -57,13 +57,13 @@ public class P280_LongestRepeatingCharReplacement {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: sliding window, shrink with while, recompute max frequency
+    // * APPROACH 2 — BETTER: sliding window, shrink with while, recompute max frequency
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep a window with letter counts. After adding s[r], while length - maxFreq > k,
-    //    I remove s[l] and recompute maxFreq over the 26 counts. Then the window is valid.
-    //    O(26 n)."
-    // COMPLEXITY: Time O(26 n), Space O(26).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep a window with letter counts. After adding s[r], while length - maxFreq > k,
+    // ?    I remove s[l] and recompute maxFreq over the 26 counts. Then the window is valid.
+    // ?    O(26 n)."
+    // * COMPLEXITY: Time O(26 n), Space O(26).
     // =================================================================================
     static int characterReplacementWindow(String s, int k) {
         int[] f = new int[26];
@@ -81,16 +81,16 @@ public class P280_LongestRepeatingCharReplacement {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: maxFreq never decreases, shrink by at most one
+    // * APPROACH 3 — OPTIMAL: maxFreq never decreases, shrink by at most one
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Key trick: the answer can only improve if some window has a larger maxFreq than
-    //    ever before. So I keep maxFreq as the best ever seen and never decrease it. When
-    //    length - maxFreq > k, I move l by one, which slides the window and keeps its size.
-    //    The window size only grows when a genuinely better maxFreq appears. Each step is
-    //    O(1): O(n) total."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Key trick: the answer can only improve if some window has a larger maxFreq than
+    // ?    ever before. So I keep maxFreq as the best ever seen and never decrease it. When
+    // ?    length - maxFreq > k, I move l by one, which slides the window and keeps its size.
+    // ?    The window size only grows when a genuinely better maxFreq appears. Each step is
+    // ?    O(1): O(n) total."
     //
-    // DRY RUN ("AABABBA", k = 1)
+    // * DRY RUN ("AABABBA", k = 1)
     //   r | ch | counts A/B | maxF | len - maxF | action      | best
     //   0 | A  | 1/0        |  1   |   0        |             |  1
     //   1 | A  | 2/0        |  2   |   0        |             |  2
@@ -100,7 +100,7 @@ public class P280_LongestRepeatingCharReplacement {
     //   5 | B  | 2/3        |  3   |   2 > 1    | drop A, l=2 |  4
     //   6 | A  | 2/3        |  3   |   2 > 1    | drop B, l=3 |  4
     //
-    // COMPLEXITY: Time O(n), Space O(26).
+    // * COMPLEXITY: Time O(n), Space O(26).
     // =================================================================================
     static int characterReplacement(String s, int k) {
         int[] f = new int[26];

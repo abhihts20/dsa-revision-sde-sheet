@@ -42,21 +42,21 @@ package a2z.m03_arrays.hard;
 public class P119_CountInversions {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: check every pair
+    // * APPROACH 1 — BRUTE FORCE: check every pair
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "By definition, I check every pair i < j and count those where nums[i] >
-    //    nums[j]. That's O(n^2) time and O(1) space, too slow for n = 1e5. To speed it up
-    //    I need to count many pairs at once, which sorted order allows."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "By definition, I check every pair i < j and count those where nums[i] >
+    // ?    nums[j]. That's O(n^2) time and O(1) space, too slow for n = 1e5. To speed it up
+    // ?    I need to count many pairs at once, which sorted order allows."
     //
-    // DRY RUN ([5, 3, 2, 4, 1])
+    // * DRY RUN ([5, 3, 2, 4, 1])
     //   i=0 (5): 3,2,4,1 all smaller -> 4
     //   i=1 (3): 2,1                 -> 2
     //   i=2 (2): 1                   -> 1
     //   i=3 (4): 1                   -> 1
     //   total 8
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static long countBrute(int[] nums) {
         long cnt = 0;
@@ -69,32 +69,32 @@ public class P119_CountInversions {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: merge sort with counting
+    // * APPROACH 2 — OPTIMAL: merge sort with counting
     // =================================================================================
-    // INTUITION
-    //   Merge sort splits [low..high] into [low..mid] and [mid+1..high], sorts each, then
-    //   merges. Every inversion is either inside the left half, inside the right half
-    //   (both counted by recursion), or a CROSS pair (one element in each half). Cross
-    //   pairs are counted during merge:
-    //     - left[i] <= right[j]: left[i] is not greater than right[j] (nor any later
-    //       right element), so move left[i] to the output, no inversions.
-    //     - left[i] >  right[j]: since the left half is sorted, left[i], left[i+1], ...,
-    //       left[mid] are ALL > right[j]. That's (mid - i + 1) inversions involving
-    //       right[j]. Count them and move right[j] to the output.
-    //   Sorting doesn't destroy the count: cross pairs keep their "left index < right
-    //   index" relationship regardless of the order within each half.
+    // ? INTUITION
+    // ?   Merge sort splits [low..high] into [low..mid] and [mid+1..high], sorts each, then
+    // ?   merges. Every inversion is either inside the left half, inside the right half
+    // ?   (both counted by recursion), or a CROSS pair (one element in each half). Cross
+    // ?   pairs are counted during merge:
+    // ?     - left[i] <= right[j]: left[i] is not greater than right[j] (nor any later
+    // ?       right element), so move left[i] to the output, no inversions.
+    // ?     - left[i] >  right[j]: since the left half is sorted, left[i], left[i+1], ...,
+    // ?       left[mid] are ALL > right[j]. That's (mid - i + 1) inversions involving
+    // ?       right[j]. Count them and move right[j] to the output.
+    // ?   Sorting doesn't destroy the count: cross pairs keep their "left index < right
+    // ?   index" relationship regardless of the order within each half.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I'll modify merge sort. The answer is inversions inside the left half, plus
-    //    inside the right half, plus pairs with one element on each side. The first two
-    //    come from recursion. For the cross pairs, during the merge, both halves are
-    //    sorted. When I'm about to take the right element because it's smaller than the
-    //    current left element, it's also smaller than every element remaining in the
-    //    left half, since those are even bigger. So I add mid - left + 1 to the count in
-    //    one step. Merge sort is O(n log n), and the counting adds O(1) per step, so the
-    //    total is O(n log n) time with O(n) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I'll modify merge sort. The answer is inversions inside the left half, plus
+    // ?    inside the right half, plus pairs with one element on each side. The first two
+    // ?    come from recursion. For the cross pairs, during the merge, both halves are
+    // ?    sorted. When I'm about to take the right element because it's smaller than the
+    // ?    current left element, it's also smaller than every element remaining in the
+    // ?    left half, since those are even bigger. So I add mid - left + 1 to the count in
+    // ?    one step. Merge sort is O(n log n), and the counting adds O(1) per step, so the
+    // ?    total is O(n log n) time with O(n) extra space."
     //
-    // DRY RUN ([5, 3, 2, 4, 1])
+    // * DRY RUN ([5, 3, 2, 4, 1])
     //   split [5,3,2] | [4,1]
     //     [5,3,2] -> [5] | [3,2]
     //        [3,2]: merge [3],[2]: 3 > 2 -> +1 (mid-i+1 = 1)       -> [2,3]   count=1
@@ -106,12 +106,12 @@ public class P119_CountInversions {
     //     5 > 4 -> +1                   count=8  -> out [1,2,3,4] ; then 5
     //   Answer 8 ✓
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n log n).
     //   Space: O(n) temp arrays + O(log n) recursion.
     //
-    // EDGE CASES: sorted array -> 0; reverse-sorted -> n(n-1)/2; duplicates are NOT
-    //   inversions (we use <= to take from the left on ties).
+    // ! EDGE CASES: sorted array -> 0; reverse-sorted -> n(n-1)/2; duplicates are NOT
+    // !   inversions (we use <= to take from the left on ties).
     // =================================================================================
     static long countInversions(int[] nums) {
         int[] a = nums.clone();                      // don't disturb the caller's array

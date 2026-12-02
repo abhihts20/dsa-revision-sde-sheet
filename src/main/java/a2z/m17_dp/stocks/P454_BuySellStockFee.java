@@ -25,7 +25,7 @@ import java.util.Arrays;
 public class P454_BuySellStockFee {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int[] a, int fee) {
         int[][] dp = new int[a.length][2];
@@ -41,14 +41,14 @@ public class P454_BuySellStockFee {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: forward 2-state (hold / free)
+    // * APPROACH 2 — OPTIMAL: forward 2-state (hold / free)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "free = best profit holding nothing, hold = best profit holding a share. Each day:
-    //    newFree = max(free, hold + p - fee) ; newHold = max(hold, free - p). The answer is
-    //    free. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "free = best profit holding nothing, hold = best profit holding a share. Each day:
+    // ?    newFree = max(free, hold + p - fee) ; newHold = max(hold, free - p). The answer is
+    // ?    free. O(n), O(1)."
     //
-    // DRY RUN: start free 0, hold -1 ; p3: free 0 ; p2: hold -1 ; p8: free 5 ;
+    // * DRY RUN: start free 0, hold -1 ; p3: free 0 ; p2: hold -1 ; p8: free 5 ;
     //   p4: hold max(-1, 5-4)=1 ; p9: free max(5, 1+9-2)=8 -> 8
     // =================================================================================
     static int optimal(int[] a, int fee) {

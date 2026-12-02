@@ -31,13 +31,13 @@ import java.util.Arrays;
 public class P060_ReverseArray {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: temp array filled backwards
+    // * APPROACH 1 — BRUTE: temp array filled backwards
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I create a temp array where temp[i] = arr[n-1-i], then copy it back. O(n) time
-    //    and O(n) extra space."
-    // DRY RUN: temp = [1, 6, 4, 9] -> copy back
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I create a temp array where temp[i] = arr[n-1-i], then copy it back. O(n) time
+    // ?    and O(n) extra space."
+    // * DRY RUN: temp = [1, 6, 4, 9] -> copy back
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static void reverseWithTemp(int[] arr) {
         int n = arr.length;
@@ -49,19 +49,19 @@ public class P060_ReverseArray {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: two pointers swapping inward
+    // * APPROACH 2 — OPTIMAL: two pointers swapping inward
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put one pointer at the start and one at the end, swap their values, and move
-    //    both inward until they meet. Each swap fixes two positions, so n/2 swaps: O(n)
-    //    time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put one pointer at the start and one at the end, swap their values, and move
+    // ?    both inward until they meet. Each swap fixes two positions, so n/2 swaps: O(n)
+    // ?    time, O(1) space."
     //
-    // DRY RUN ([9, 4, 6, 1])
+    // * DRY RUN ([9, 4, 6, 1])
     //   l=0, r=3: swap 9,1 -> [1, 4, 6, 9]
     //   l=1, r=2: swap 4,6 -> [1, 6, 4, 9]
     //   l=2, r=1: stop
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void reverseTwoPointers(int[] arr) {
         int l = 0, r = arr.length - 1;

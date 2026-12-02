@@ -37,13 +37,13 @@ public class P221_AddTwoNumbers {
     }
 
     // =================================================================================
-    // APPROACH 1 — (Anti-pattern) convert to numbers — shown to explain why it fails
+    // * APPROACH 1 — (Anti-pattern) convert to numbers — shown to explain why it fails
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A first thought is to rebuild both numbers, add them, and convert back. That
-    //    breaks as soon as a list has more than about 18 digits, since a long overflows.
-    //    So I'll add digit by digit instead, which works for any length."
-    // COMPLEXITY: Time O(n+m) but WRONG for long inputs.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A first thought is to rebuild both numbers, add them, and convert back. That
+    // ?    breaks as soon as a list has more than about 18 digits, since a long overflows.
+    // ?    So I'll add digit by digit instead, which works for any length."
+    // * COMPLEXITY: Time O(n+m) but WRONG for long inputs.
     // =================================================================================
     static Node addViaNumbers(Node a, Node b) {
         long x = toNumber(a) + toNumber(b);
@@ -64,23 +64,23 @@ public class P221_AddTwoNumbers {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: elementary-school addition with carry
+    // * APPROACH 2 — OPTIMAL: elementary-school addition with carry
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk both lists at the same time with a carry starting at 0. At each step the
-    //    sum is carry plus the current digits, treating a missing digit as 0 if one list
-    //    is shorter. I append sum % 10 as a new node and carry sum / 10 forward. I keep
-    //    going while either list has nodes or the carry is non-zero, which handles a final
-    //    carry like 5 + 5 = 10. A dummy head makes appending uniform. O(max(n, m)) time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk both lists at the same time with a carry starting at 0. At each step the
+    // ?    sum is carry plus the current digits, treating a missing digit as 0 if one list
+    // ?    is shorter. I append sum % 10 as a new node and carry sum / 10 forward. I keep
+    // ?    going while either list has nodes or the carry is non-zero, which handles a final
+    // ?    carry like 5 + 5 = 10. A dummy head makes appending uniform. O(max(n, m)) time."
     //
-    // DRY RUN (2->4->3) + (5->6->4)
+    // * DRY RUN (2->4->3) + (5->6->4)
     //   step | d1 d2 carry | sum | node | carry'
     //    1   | 2  5   0    |  7  |  7   |  0
     //    2   | 4  6   0    | 10  |  0   |  1
     //    3   | 3  4   1    |  8  |  8   |  0
     //   -> 7 -> 0 -> 8
     //
-    // COMPLEXITY: Time O(max(n, m)), Space O(max(n, m)) for the result (O(1) extra).
+    // * COMPLEXITY: Time O(max(n, m)), Space O(max(n, m)) for the result (O(1) extra).
     // =================================================================================
     static Node addTwoNumbers(Node l1, Node l2) {
         Node dummy = new Node(-1), tail = dummy;

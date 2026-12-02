@@ -45,21 +45,21 @@ import java.util.List;
 public class P116_NextPermutation {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE FORCE: list all permutations in order, pick the next one
+    // * APPROACH 1 — BRUTE FORCE: list all permutations in order, pick the next one
     // =================================================================================
-    // INTUITION
-    //   Generate every distinct permutation in lexicographic order (recursion on a
-    //   sorted copy), find the current array among them, and return the following one.
-    //   After the last one, wrap around to the first.
+    // ? INTUITION
+    // ?   Generate every distinct permutation in lexicographic order (recursion on a
+    // ?   sorted copy), find the current array among them, and return the following one.
+    // ?   After the last one, wrap around to the first.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The brute force is to generate all permutations in sorted order with
-    //    recursion, linearly search for the given one, and return the next, wrapping to
-    //    the first if it's the last. There are n! permutations of length n, so this is
-    //    O(n! * n) time and space. That's infeasible for n above about 10, so I need to
-    //    compute the next permutation directly."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The brute force is to generate all permutations in sorted order with
+    // ?    recursion, linearly search for the given one, and return the next, wrapping to
+    // ?    the first if it's the last. There are n! permutations of length n, so this is
+    // ?    O(n! * n) time and space. That's infeasible for n above about 10, so I need to
+    // ?    compute the next permutation directly."
     //
-    // COMPLEXITY: Time O(n! * n), Space O(n! * n).
+    // * COMPLEXITY: Time O(n! * n), Space O(n! * n).
     // =================================================================================
     static void nextPermutationBrute(int[] nums) {
         int[] sorted = nums.clone();
@@ -92,11 +92,11 @@ public class P116_NextPermutation {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: the 3-step algorithm
+    // * APPROACH 2 — OPTIMAL: the 3-step algorithm
     // =================================================================================
-    // INTUITION
-    //   Think of an odometer: to get the next number you increase the rightmost digit
-    //   that CAN be increased, then reset everything to its right to the smallest state.
+    // ? INTUITION
+    // ?   Think of an odometer: to get the next number you increase the rightmost digit
+    // ?   that CAN be increased, then reset everything to its right to the smallest state.
     //
     //   Step 1 — find the breakpoint i:
     //     Scan from the right for the first index i with nums[i] < nums[i+1].
@@ -113,19 +113,19 @@ public class P116_NextPermutation {
     //     After the swap the suffix is STILL descending (the swap keeps the order), so
     //     reversing it makes it ascending, its smallest arrangement.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "The next permutation should share the longest possible prefix with the current
-    //    one, so I want to change the rightmost element I can. Scanning from the right,
-    //    as long as the array keeps increasing, that suffix is already at its maximum
-    //    arrangement. The first index i where nums[i] < nums[i+1] is my breakpoint.
-    //    If there's no breakpoint the array is fully descending, so I just reverse it.
-    //    Otherwise, I swap nums[i] with the smallest element on its right that is
-    //    larger than it. Since the suffix is descending, that's the first element larger
-    //    than nums[i] when I scan from the end. Finally, I reverse the suffix after i so
-    //    it becomes the smallest possible arrangement. Each step is at most one pass,
-    //    so it's O(n) time and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The next permutation should share the longest possible prefix with the current
+    // ?    one, so I want to change the rightmost element I can. Scanning from the right,
+    // ?    as long as the array keeps increasing, that suffix is already at its maximum
+    // ?    arrangement. The first index i where nums[i] < nums[i+1] is my breakpoint.
+    // ?    If there's no breakpoint the array is fully descending, so I just reverse it.
+    // ?    Otherwise, I swap nums[i] with the smallest element on its right that is
+    // ?    larger than it. Since the suffix is descending, that's the first element larger
+    // ?    than nums[i] when I scan from the end. Finally, I reverse the suffix after i so
+    // ?    it becomes the smallest possible arrangement. Each step is at most one pass,
+    // ?    so it's O(n) time and O(1) space."
     //
-    // DRY RUN  (nums = [2, 1, 5, 4, 3, 0, 0])
+    // * DRY RUN  (nums = [2, 1, 5, 4, 3, 0, 0])
     //   Step 1: from the right: 0>=0, 3>=0, 4>=3, 5>=4, 1<5 -> breakpoint i=1 (value 1)
     //           suffix after i: [5, 4, 3, 0, 0] (descending)
     //   Step 2: scan from right for first value > 1: 0,0 no; 3 yes -> j=4. swap ->
@@ -143,13 +143,13 @@ public class P116_NextPermutation {
     //   - The suffix is the smallest arrangement possible.
     //   Nothing can lie strictly between the old and new arrays in lexicographic order.
     //
-    // COMPLEXITY
+    // * COMPLEXITY
     //   Time : O(n) — each of the 3 steps is at most one linear scan.
     //   Space: O(1).
     //
-    // EDGE CASES
-    //   - Duplicates [1, 5, 1] -> using >= in step 1 and <= in step 2 -> [5, 1, 1].
-    //   - Single element -> unchanged.
+    // ! EDGE CASES
+    // !   - Duplicates [1, 5, 1] -> using >= in step 1 and <= in step 2 -> [5, 1, 1].
+    // !   - Single element -> unchanged.
     // =================================================================================
     static void nextPermutation(int[] nums) {
         int n = nums.length;

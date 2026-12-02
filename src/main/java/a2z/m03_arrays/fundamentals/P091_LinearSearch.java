@@ -32,25 +32,25 @@ package a2z.m03_arrays.fundamentals;
 public class P091_LinearSearch {
 
     // =================================================================================
-    // APPROACH 1 — OPTIMAL: scan left to right, return at the first match
+    // * APPROACH 1 — OPTIMAL: scan left to right, return at the first match
     // =================================================================================
-    // INTUITION
-    //   Look at elements in index order. The first time one equals target, that index
-    //   is the smallest index containing target, so return immediately.
+    // ? INTUITION
+    // ?   Look at elements in index order. The first time one equals target, that index
+    // ?   is the smallest index containing target, so return immediately.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Since the array is unsorted, I can't skip anything. I loop from index 0
-    //    upwards and return the index as soon as I see the target. Scanning left to
-    //    right guarantees it's the first occurrence. If the loop finishes, the target
-    //    isn't there, so I return -1. Worst case O(n), best case O(1) if it's at the
-    //    front, and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Since the array is unsorted, I can't skip anything. I loop from index 0
+    // ?    upwards and return the index as soon as I see the target. Scanning left to
+    // ?    right guarantees it's the first occurrence. If the loop finishes, the target
+    // ?    isn't there, so I return -1. Worst case O(n), best case O(1) if it's at the
+    // ?    front, and O(1) space."
     //
-    // DRY RUN  (nums = [7, 4, 9, 4], target = 4)
+    // * DRY RUN  (nums = [7, 4, 9, 4], target = 4)
     //   i=0: 7 != 4
     //   i=1: 4 == 4 -> return 1     (index 3 is never reached)
     //
-    // COMPLEXITY: Time O(n) worst / O(1) best, Space O(1).
-    // EDGE CASES: empty array -> -1; target absent -> -1; duplicates -> first index.
+    // * COMPLEXITY: Time O(n) worst / O(1) best, Space O(1).
+    // ! EDGE CASES: empty array -> -1; target absent -> -1; duplicates -> first index.
     // =================================================================================
     static int linearSearch(int[] nums, int target) {
         for (int i = 0; i < nums.length; i++) {     // visit indices in increasing order
@@ -62,28 +62,28 @@ public class P091_LinearSearch {
     }
 
     // =================================================================================
-    // APPROACH 2 — SENTINEL LINEAR SEARCH (micro-optimisation talking point)
+    // * APPROACH 2 — SENTINEL LINEAR SEARCH (micro-optimisation talking point)
     // =================================================================================
-    // INTUITION
-    //   The plain loop does TWO comparisons per step: "i < n?" and "nums[i] == target?".
-    //   If I temporarily put target into the last slot, the scan is guaranteed to stop,
-    //   so the bounds check can be dropped. Afterwards restore the last element and
-    //   check whether the match was real or just the sentinel.
+    // ? INTUITION
+    // ?   The plain loop does TWO comparisons per step: "i < n?" and "nums[i] == target?".
+    // ?   If I temporarily put target into the last slot, the scan is guaranteed to stop,
+    // ?   so the bounds check can be dropped. Afterwards restore the last element and
+    // ?   check whether the match was real or just the sentinel.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "A known constant-factor optimisation is the sentinel search. I save the last
-    //    element and overwrite it with the target. Now the while loop only compares
-    //    values, with no index bound check, because it must stop at the last slot at
-    //    the latest. Then I restore the last element. If the stop index is before the
-    //    end, or the original last element was the target, I found it; otherwise -1.
-    //    Asymptotically it's still O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A known constant-factor optimisation is the sentinel search. I save the last
+    // ?    element and overwrite it with the target. Now the while loop only compares
+    // ?    values, with no index bound check, because it must stop at the last slot at
+    // ?    the latest. Then I restore the last element. If the stop index is before the
+    // ?    end, or the original last element was the target, I found it; otherwise -1.
+    // ?    Asymptotically it's still O(n)."
     //
-    // DRY RUN  (nums = [7, 4, 9, 4], target = 5)
+    // * DRY RUN  (nums = [7, 4, 9, 4], target = 5)
     //   last = 4, nums -> [7, 4, 9, 5]
     //   i=0: 7 != 5, i=1: 4 != 5, i=2: 9 != 5, i=3: 5 == 5 stop
     //   restore -> [7, 4, 9, 4]; i == n-1 and last(4) != 5 -> return -1
     //
-    // COMPLEXITY: Time O(n), Space O(1). (Temporarily mutates the array.)
+    // * COMPLEXITY: Time O(n), Space O(1). (Temporarily mutates the array.)
     // =================================================================================
     static int sentinelSearch(int[] nums, int target) {
         int n = nums.length;

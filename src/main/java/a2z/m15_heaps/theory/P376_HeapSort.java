@@ -27,12 +27,12 @@ import java.util.Arrays;
 public class P376_HeapSort {
 
     // =================================================================================
-    // APPROACH 1 — PriorityQueue (min-heap) extraction, O(n) extra space
+    // * APPROACH 1 — PriorityQueue (min-heap) extraction, O(n) extra space
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Put everything in a min-heap and repeatedly extract the minimum into the array.
-    //    O(n log n), but it needs O(n) extra space."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Put everything in a min-heap and repeatedly extract the minimum into the array.
+    // ?    O(n log n), but it needs O(n) extra space."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static void heapSortPQ(int[] a) {
         java.util.PriorityQueue<Integer> pq = new java.util.PriorityQueue<>();
@@ -41,23 +41,23 @@ public class P376_HeapSort {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: in-place heap sort with a max-heap
+    // * APPROACH 2 — OPTIMAL: in-place heap sort with a max-heap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First I turn the array into a max-heap bottom-up in O(n). Now the largest element is
-    //    at index 0. I swap it with the last element, which is its final sorted position,
-    //    and consider the heap one element shorter. The new root may violate the heap, so I
-    //    sift it down within the shorter heap. Repeating n-1 times sorts the array. Each
-    //    sift is O(log n), so O(n log n) total, and it's in place."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First I turn the array into a max-heap bottom-up in O(n). Now the largest element is
+    // ?    at index 0. I swap it with the last element, which is its final sorted position,
+    // ?    and consider the heap one element shorter. The new root may violate the heap, so I
+    // ?    sift it down within the shorter heap. Repeating n-1 times sorts the array. Each
+    // ?    sift is O(log n), so O(n log n) total, and it's in place."
     //
-    // DRY RUN ([12, 3, 9, 1, 5])
+    // * DRY RUN ([12, 3, 9, 1, 5])
     //   build max-heap -> [12, 5, 9, 1, 3]
     //   swap 12 <-> 3 -> [3,5,9,1 | 12] -> sift -> [9,5,3,1 | 12]
     //   swap 9 <-> 1  -> [1,5,3 | 9,12] -> sift -> [5,1,3 | 9,12]
     //   swap 5 <-> 3  -> [3,1 | 5,9,12] -> sift -> [3,1 | ...]
     //   swap 3 <-> 1  -> [1 | 3,5,9,12]           -> [1, 3, 5, 9, 12]
     //
-    // COMPLEXITY: Time O(n log n), Space O(1).
+    // * COMPLEXITY: Time O(n log n), Space O(1).
     // =================================================================================
     static void heapSort(int[] a) {
         int n = a.length;

@@ -28,7 +28,7 @@ public class P459_CountSubsetsSumK {
     static final int MOD = 1_000_000_007;
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int[] a, int k) {
         int[][] dp = new int[a.length][k + 1];
@@ -49,14 +49,14 @@ public class P459_CountSubsetsSumK {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: 1D counting DP
+    // * APPROACH 2 — OPTIMAL: 1D counting DP
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[0] = 1 (the empty subset). For each x, for t from K down to x: dp[t] += dp[t-x].
-    //    Iterating downward means each x is used at most once. Zeros are handled naturally
-    //    (t from K down to 0: dp[t] += dp[t] doubles). O(n*K) time, O(K) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[0] = 1 (the empty subset). For each x, for t from K down to x: dp[t] += dp[t-x].
+    // ?    Iterating downward means each x is used at most once. Zeros are handled naturally
+    // ?    (t from K down to 0: dp[t] += dp[t] doubles). O(n*K) time, O(K) space."
     //
-    // DRY RUN (K = 6): start dp[0]=1 ; +1: dp[1]=1 ; +2: dp[3]=1, dp[2]=1 ;
+    // * DRY RUN (K = 6): start dp[0]=1 ; +1: dp[1]=1 ; +2: dp[3]=1, dp[2]=1 ;
     //   +3: dp[6]+=dp[3]=1, dp[5]+=1, dp[4]+=1, dp[3]+=dp[0] -> 2 ; +3: dp[6] += dp[3]=2 -> 3
     // =================================================================================
     static int optimal(int[] a, int k) {

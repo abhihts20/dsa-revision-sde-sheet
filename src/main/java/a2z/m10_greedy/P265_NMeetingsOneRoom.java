@@ -29,13 +29,13 @@ import java.util.Arrays;
 public class P265_NMeetingsOneRoom {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try all subsets (for understanding only)
+    // * APPROACH 1 — BRUTE: try all subsets (for understanding only)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The brute force checks every subset of meetings for compatibility and takes the
-    //    largest valid one: O(2^n * n log n). Greedy by earliest end time solves it
-    //    optimally in O(n log n)."
-    // COMPLEXITY: Time O(2^n * n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The brute force checks every subset of meetings for compatibility and takes the
+    // ?    largest valid one: O(2^n * n log n). Greedy by earliest end time solves it
+    // ?    optimally in O(n log n)."
+    // * COMPLEXITY: Time O(2^n * n log n), Space O(n).
     // =================================================================================
     static int maxMeetingsBrute(int[] start, int[] end) {
         int n = start.length, best = 0;
@@ -52,21 +52,21 @@ public class P265_NMeetingsOneRoom {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sort by end time, pick greedily
+    // * APPROACH 2 — OPTIMAL: sort by end time, pick greedily
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort meetings by end time. I always take the first one and remember its end
-    //    time. Then for each next meeting, if it starts strictly after the last chosen end,
-    //    I take it and update the end; otherwise I skip it. Choosing the earliest-ending
-    //    meeting leaves the most room for later ones. Sorting is O(n log n), the scan
-    //    O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort meetings by end time. I always take the first one and remember its end
+    // ?    time. Then for each next meeting, if it starts strictly after the last chosen end,
+    // ?    I take it and update the end; otherwise I skip it. Choosing the earliest-ending
+    // ?    meeting leaves the most room for later ones. Sorting is O(n log n), the scan
+    // ?    O(n)."
     //
-    // DRY RUN (start [1,3,0,5], end [2,4,6,7])
+    // * DRY RUN (start [1,3,0,5], end [2,4,6,7])
     //   sorted by end: (1,2) (3,4) (0,6) (5,7)
     //   take (1,2) lastEnd=2 ; (3,4): 3 > 2 take, lastEnd=4 ; (0,6): 0 <= 4 skip ;
     //   (5,7): 5 > 4 take -> 3 meetings
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int maxMeetings(int[] start, int[] end) {
         int n = start.length;

@@ -32,13 +32,13 @@ import java.util.Arrays;
 public class P370_HeapifyAlgorithm {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: change the value, then rebuild the whole heap
+    // * APPROACH 1 — BRUTE: change the value, then rebuild the whole heap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The simplest correct fix is to rebuild the heap from scratch with bottom-up
-    //    heapify, which is O(n). It works, but only one position changed, so a single
-    //    O(log n) sift is enough."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The simplest correct fix is to rebuild the heap from scratch with bottom-up
+    // ?    heapify, which is O(n). It works, but only one position changed, so a single
+    // ?    O(log n) sift is enough."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void heapifyRebuild(int[] nums, int ind, int val) {
         nums[ind] = val;
@@ -46,20 +46,20 @@ public class P370_HeapifyAlgorithm {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: sift up or down from the changed index only
+    // * APPROACH 2 — OPTIMAL: sift up or down from the changed index only
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I store the new value. If it's smaller than before, only the path to the root can
-    //    be broken, so I sift up: swap with the parent while the parent is larger. If it's
-    //    larger, only the subtree below can be broken, so I sift down: swap with the smaller
-    //    child while that child is smaller. Either way it's one path: O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I store the new value. If it's smaller than before, only the path to the root can
+    // ?    be broken, so I sift up: swap with the parent while the parent is larger. If it's
+    // ?    larger, only the subtree below can be broken, so I sift down: swap with the smaller
+    // ?    child while that child is smaller. Either way it's one path: O(log n)."
     //
-    // DRY RUN ([2, 5, 8, 9, 10], ind 0, val 11 -> bigger than 2 -> sift down)
+    // * DRY RUN ([2, 5, 8, 9, 10], ind 0, val 11 -> bigger than 2 -> sift down)
     //   [11, 5, 8, 9, 10] : children 5, 8 -> smaller 5 < 11 -> swap -> [5, 11, 8, 9, 10]
     //   index 1: children 9, 10 -> 9 < 11 -> swap -> [5, 9, 8, 11, 10]
     //   index 3: no children -> stop
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static void heapify(int[] nums, int ind, int val) {
         int old = nums[ind];

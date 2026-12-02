@@ -34,13 +34,13 @@ public class P329_DiameterOfBinaryTree {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: try every node as the turning point
+    // * APPROACH 1 — BRUTE: try every node as the turning point
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For every node I compute leftHeight + rightHeight, the longest path bending at that
-    //    node, and take the maximum over all nodes. Computing heights repeatedly is O(n) per
-    //    node: O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For every node I compute leftHeight + rightHeight, the longest path bending at that
+    // ?    node, and take the maximum over all nodes. Computing heights repeatedly is O(n) per
+    // ?    node: O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static int diameterBrute(TreeNode root) {
         if (root == null) return 0;
@@ -53,20 +53,20 @@ public class P329_DiameterOfBinaryTree {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: one postorder pass returning height, tracking the max
+    // * APPROACH 2 — OPTIMAL: one postorder pass returning height, tracking the max
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I compute heights bottom-up. At each node, after getting the left and right
-    //    heights, I update the best diameter with left + right, the edges of the longest
-    //    path that turns here, and return 1 + max(left, right) to the parent. One traversal:
-    //    O(n) time, O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I compute heights bottom-up. At each node, after getting the left and right
+    // ?    heights, I update the best diameter with left + right, the edges of the longest
+    // ?    path that turns here, and return 1 + max(left, right) to the parent. One traversal:
+    // ?    O(n) time, O(h) space."
     //
-    // DRY RUN ([1, 2, 3, 4, 5])
+    // * DRY RUN ([1, 2, 3, 4, 5])
     //   node 4: (0,0) -> best 0, h=1 ; node 5: h=1
     //   node 2: (1,1) -> best 2, h=2 ; node 3: h=1
     //   node 1: (2,1) -> best 3, h=3        -> diameter 3
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int diameter(TreeNode root) {
         int[] best = new int[1];

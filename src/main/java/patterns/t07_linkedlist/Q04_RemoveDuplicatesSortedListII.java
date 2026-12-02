@@ -28,7 +28,7 @@ import java.util.Map;
 public class Q04_RemoveDuplicatesSortedListII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: frequency map
+    // * APPROACH 1 — BRUTE: frequency map
     // =================================================================================
     static ListNode brute(ListNode head) {
         Map<Integer, Integer> cnt = new LinkedHashMap<>();
@@ -39,17 +39,17 @@ public class Q04_RemoveDuplicatesSortedListII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "prev points to the last node known to be kept (it starts at the dummy). Look at
-    //    cur = prev.next: if cur and cur.next have the same value, it's a duplicate run, so
-    //    advance cur to the run's last node and set prev.next = cur.next, dropping the whole
-    //    run (prev doesn't move). Otherwise cur is unique: prev = cur. O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "prev points to the last node known to be kept (it starts at the dummy). Look at
+    // ?    cur = prev.next: if cur and cur.next have the same value, it's a duplicate run, so
+    // ?    advance cur to the run's last node and set prev.next = cur.next, dropping the whole
+    // ?    run (prev doesn't move). Otherwise cur is unique: prev = cur. O(n), O(1)."
     //
-    // DRY RUN [1,1,1,2,3]: prev = dummy ; run of 1s -> dummy.next = 2 ; 2 unique -> prev = 2 ;
+    // * DRY RUN [1,1,1,2,3]: prev = dummy ; run of 1s -> dummy.next = 2 ; 2 unique -> prev = 2 ;
     //   3 unique -> [2,3]
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static ListNode optimal(ListNode head) {
         ListNode dummy = new ListNode(0);

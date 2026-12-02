@@ -35,14 +35,14 @@ public class Q04_ReorganizeString {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: max-heap, hold the previous char out for one round
+    // * APPROACH 2 — BETTER: max-heap, hold the previous char out for one round
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Count the letters. Max-heap by count. Each step: pop the most frequent char,
-    //    append it, and push back the char held from the previous step (if it still has a
-    //    count). Then hold the current one with its decremented count. If the heap is empty
-    //    while chars remain held, it's impossible."
-    // DRY RUN ("aab"): heap {a2, b1} -> a (hold a1) -> b (push a1, hold b0) -> a -> "aba"
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Count the letters. Max-heap by count. Each step: pop the most frequent char,
+    // ?    append it, and push back the char held from the previous step (if it still has a
+    // ?    count). Then hold the current one with its decremented count. If the heap is empty
+    // ?    while chars remain held, it's impossible."
+    // * DRY RUN ("aab"): heap {a2, b1} -> a (hold a1) -> b (push a1, hold b0) -> a -> "aba"
     // =================================================================================
     static String heap(String s) {
         int[] cnt = new int[26];
@@ -62,15 +62,15 @@ public class Q04_ReorganizeString {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: fill even positions first
+    // * APPROACH 3 — OPTIMAL: fill even positions first
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the most frequent char appears more than (n+1)/2 times, return "". Otherwise
-    //    place it at indices 0, 2, 4, ..., then continue filling the remaining chars at the
-    //    next even slots, wrapping to odd slots (1, 3, ...) once the evens run out. Equal
-    //    chars are always >= 2 apart. O(n)."
-    // DRY RUN ("aaabbc"): a at 0,2,4 ; b wraps to 1,3 ; c at 5 -> "ababac"
-    // COMPLEXITY: Time O(n), Space O(26).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the most frequent char appears more than (n+1)/2 times, return "". Otherwise
+    // ?    place it at indices 0, 2, 4, ..., then continue filling the remaining chars at the
+    // ?    next even slots, wrapping to odd slots (1, 3, ...) once the evens run out. Equal
+    // ?    chars are always >= 2 apart. O(n)."
+    // * DRY RUN ("aaabbc"): a at 0,2,4 ; b wraps to 1,3 ; c at 5 -> "ababac"
+    // * COMPLEXITY: Time O(n), Space O(26).
     // =================================================================================
     static String optimal(String s) {
         int n = s.length();

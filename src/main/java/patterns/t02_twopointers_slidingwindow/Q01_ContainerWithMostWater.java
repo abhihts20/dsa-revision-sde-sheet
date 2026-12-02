@@ -27,9 +27,9 @@ package patterns.t02_twopointers_slidingwindow;
 public class Q01_ContainerWithMostWater {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Try every pair; area = min height * width. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "Try every pair; area = min height * width. O(n^2)."
     // =================================================================================
     static int brute(int[] h) {
         int best = 0;
@@ -39,28 +39,28 @@ public class Q01_ContainerWithMostWater {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: move the shorter wall inward
+    // * APPROACH 2 — OPTIMAL: move the shorter wall inward
     // =================================================================================
-    // INTUITION
-    //   Start with the widest container (l = 0, r = n-1). The area is limited by the
-    //   SHORTER wall. If I move the taller wall inward, the width shrinks and the height is
-    //   still capped by the same short wall, so it can never improve. So the shorter wall
-    //   is useless with every other partner, and I discard it.
+    // ? INTUITION
+    // ?   Start with the widest container (l = 0, r = n-1). The area is limited by the
+    // ?   SHORTER wall. If I move the taller wall inward, the width shrinks and the height is
+    // ?   still capped by the same short wall, so it can never improve. So the shorter wall
+    // ?   is useless with every other partner, and I discard it.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Two pointers at both ends. Compute the area, then move the pointer at the shorter
-    //    line, because pairing that short line with anything narrower can only be worse.
-    //    Each step discards one line forever, so O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Two pointers at both ends. Compute the area, then move the pointer at the shorter
+    // ?    line, because pairing that short line with anything narrower can only be worse.
+    // ?    Each step discards one line forever, so O(n), O(1)."
     //
-    // DRY RUN [1,8,6,2,5,4,8,3,7]
+    // * DRY RUN [1,8,6,2,5,4,8,3,7]
     //   l0(1) r8(7): 1*8 = 8   -> move l
     //   l1(8) r8(7): 7*7 = 49  -> move r
     //   l1(8) r7(3): 3*6 = 18  -> move r ... no later pair beats 49 -> 49
     //
     // WHY IT WORKS: an exchange argument; the discarded line's best possible container
     //   was just evaluated (with the farthest partner).
-    // EDGE CASES: equal heights, move either ; n = 2 -> the single pair.
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ! EDGE CASES: equal heights, move either ; n = 2 -> the single pair.
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] h) {
         int l = 0, r = h.length - 1, best = 0;

@@ -31,15 +31,15 @@ public class P198_DeleteHead {
     }
 
     // =================================================================================
-    // APPROACH — move head one step forward (optimal; only one approach makes sense)
+    // * APPROACH — move head one step forward (optimal; only one approach makes sense)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If the list is empty I return null. Otherwise the new head is head.next. I
-    //    detach the old head by clearing its next pointer, which isn't strictly needed in
-    //    Java, and return the new head. Constant time."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If the list is empty I return null. Otherwise the new head is head.next. I
+    // ?    detach the old head by clearing its next pointer, which isn't strictly needed in
+    // ?    Java, and return the new head. Constant time."
     //
-    // DRY RUN (6 -> 2 -> 8): old = 6, head = 2, old.next = null -> 2 -> 8
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN (6 -> 2 -> 8): old = 6, head = 2, old.next = null -> 2 -> 8
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static Node deleteHead(Node head) {
         if (head == null) return null;               // nothing to delete

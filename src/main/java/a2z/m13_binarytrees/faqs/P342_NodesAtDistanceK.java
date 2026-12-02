@@ -40,21 +40,21 @@ public class P342_NodesAtDistanceK {
     }
 
     // =================================================================================
-    // APPROACH 1 — Parent map + BFS from the target (Striver)
+    // * APPROACH 1 — Parent map + BFS from the target (Striver)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "First I traverse the tree once and store each node's parent in a HashMap. Now each
-    //    node has up to three neighbours: left, right and parent. I run a BFS from the
-    //    target, level by level, marking visited nodes so I don't go back. After k levels,
-    //    the nodes in the queue are exactly the ones at distance k. O(n) time and space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "First I traverse the tree once and store each node's parent in a HashMap. Now each
+    // ?    node has up to three neighbours: left, right and parent. I run a BFS from the
+    // ?    target, level by level, marking visited nodes so I don't go back. After k levels,
+    // ?    the nodes in the queue are exactly the ones at distance k. O(n) time and space."
     //
-    // DRY RUN ([1, 2, 3, 4, 5], target 2, k 2)
+    // * DRY RUN ([1, 2, 3, 4, 5], target 2, k 2)
     //   parents: 2->1, 3->1, 4->2, 5->2
     //   level 0: [2]
     //   level 1: neighbours of 2: 4, 5, parent 1   -> [4, 5, 1]
     //   level 2: 4, 5 have no new neighbours ; 1 -> 3 (2 visited) -> [3]
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
         Map<TreeNode, TreeNode> parent = new HashMap<>();
@@ -82,15 +82,15 @@ public class P342_NodesAtDistanceK {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS without a parent map
+    // * APPROACH 2 — DFS without a parent map
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Without extra maps: a DFS returns the distance from the current node down to the
-    //    target, or -1 if the target isn't below it. At the target I collect the nodes
-    //    exactly k below it. At an ancestor that is d edges above the target, the ancestor
-    //    itself counts if d == k; otherwise I collect nodes at depth k - d - 1 in its OTHER
-    //    subtree. O(n) time, O(h) space."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Without extra maps: a DFS returns the distance from the current node down to the
+    // ?    target, or -1 if the target isn't below it. At the target I collect the nodes
+    // ?    exactly k below it. At an ancestor that is d edges above the target, the ancestor
+    // ?    itself counts if d == k; otherwise I collect nodes at depth k - d - 1 in its OTHER
+    // ?    subtree. O(n) time, O(h) space."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> distanceKDfs(TreeNode root, TreeNode target, int k) {
         List<Integer> res = new ArrayList<>();

@@ -26,9 +26,9 @@ import java.util.Arrays;
 public class P447_Triangle {
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Try both children at each level; O(2^n)."
+    // ? INTERVIEW SCRIPT (say this): "Try both children at each level; O(2^n)."
     // =================================================================================
     static int recursion(int[][] t) {
         return rec(0, 0, t);
@@ -40,7 +40,7 @@ public class P447_Triangle {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation
+    // * APPROACH 2 — Memoisation
     // =================================================================================
     static int memo(int[][] t) {
         int[][] dp = new int[t.length][t.length];
@@ -55,9 +55,9 @@ public class P447_Triangle {
     }
 
     // =================================================================================
-    // APPROACH 3 — Tabulation (bottom-up)
+    // * APPROACH 3 — Tabulation (bottom-up)
     // =================================================================================
-    // DRY RUN
+    // * DRY RUN
     //   last row: [4, 1, 8, 3]
     //   row 2:    6+min(4,1)=7, 5+min(1,8)=6, 7+min(8,3)=10 -> [7, 6, 10]
     //   row 1:    3+min(7,6)=9, 4+min(6,10)=10 -> [9, 10]
@@ -73,11 +73,11 @@ public class P447_Triangle {
     }
 
     // =================================================================================
-    // APPROACH 4 — OPTIMAL: one row, in place
+    // * APPROACH 4 — OPTIMAL: one row, in place
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Keep a single array initialised to the last row, update it
-    //   left to right per row upward (dp[j] reads dp[j] and dp[j+1], which aren't yet
-    //   overwritten for this row). O(n^2) time, O(n) space."
+    // ? INTERVIEW SCRIPT (say this): "Keep a single array initialised to the last row, update it
+    // ?   left to right per row upward (dp[j] reads dp[j] and dp[j+1], which aren't yet
+    // ?   overwritten for this row). O(n^2) time, O(n) space."
     // =================================================================================
     static int optimal(int[][] t) {
         int n = t.length;

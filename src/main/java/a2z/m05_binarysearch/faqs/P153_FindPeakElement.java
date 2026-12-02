@@ -30,12 +30,12 @@ package a2z.m05_binarysearch.faqs;
 public class P153_FindPeakElement {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: check every element against its neighbours
+    // * APPROACH 1 — BRUTE: check every element against its neighbours
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Scan each index and return the first one greater than both neighbours, treating
-    //    out-of-range neighbours as minus infinity. O(n)."
-    // COMPLEXITY: Time O(n), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Scan each index and return the first one greater than both neighbours, treating
+    // ?    out-of-range neighbours as minus infinity. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int peakLinear(int[] arr) {
         int n = arr.length;
@@ -48,29 +48,29 @@ public class P153_FindPeakElement {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the slope
+    // * APPROACH 2 — OPTIMAL: binary search on the slope
     // =================================================================================
-    // INTUITION
-    //   Compare arr[mid] with arr[mid+1]:
-    //     arr[mid] < arr[mid+1] -> rising: a peak exists in (mid, high] -> low = mid + 1
-    //     arr[mid] > arr[mid+1] -> falling: a peak exists in [low, mid]  -> high = mid
-    //   When low == high, that index is a peak.
+    // ? INTUITION
+    // ?   Compare arr[mid] with arr[mid+1]:
+    // ?     arr[mid] < arr[mid+1] -> rising: a peak exists in (mid, high] -> low = mid + 1
+    // ?     arr[mid] > arr[mid+1] -> falling: a peak exists in [low, mid]  -> high = mid
+    // ?   When low == high, that index is a peak.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Even though the array isn't sorted, I can binary search on the slope. At mid I
-    //    compare with mid+1. If the next element is bigger, I'm going uphill, and a peak
-    //    must exist to the right, since the boundary beyond the array is minus infinity,
-    //    so the climb has to end somewhere. So low = mid + 1. Otherwise I'm going
-    //    downhill or I'm at a peak, so the peak is at mid or to its left: high = mid. When
-    //    the range shrinks to one index, it's a peak. O(log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Even though the array isn't sorted, I can binary search on the slope. At mid I
+    // ?    compare with mid+1. If the next element is bigger, I'm going uphill, and a peak
+    // ?    must exist to the right, since the boundary beyond the array is minus infinity,
+    // ?    so the climb has to end somewhere. So low = mid + 1. Otherwise I'm going
+    // ?    downhill or I'm at a peak, so the peak is at mid or to its left: high = mid. When
+    // ?    the range shrinks to one index, it's a peak. O(log n)."
     //
-    // DRY RUN (arr = [1, 3, 20, 4, 1, 0])
+    // * DRY RUN (arr = [1, 3, 20, 4, 1, 0])
     //   low high mid | arr[mid] vs arr[mid+1] | action
     //    0    5   2  |  20 > 4  (falling)     | high = 2
     //    0    2   1  |  3 < 20  (rising)      | low = 2
     //   low == high == 2 -> peak at index 2
     //
-    // COMPLEXITY: Time O(log n), Space O(1).
+    // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int peak(int[] arr) {
         int low = 0, high = arr.length - 1;

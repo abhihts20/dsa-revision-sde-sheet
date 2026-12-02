@@ -32,12 +32,12 @@ public class P355_FloorCeilBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: inorder list, then scan
+    // * APPROACH 1 — BRUTE: inorder list, then scan
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Inorder gives sorted values. The floor is the last value <= key and the ceil the
-    //    first value >= key. O(n) time and space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Inorder gives sorted values. The floor is the last value <= key and the ceil the
+    // ?    first value >= key. O(n) time and space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] floorCeilInorder(TreeNode root, int key) {
         java.util.List<Integer> vals = new java.util.ArrayList<>();
@@ -58,19 +58,19 @@ public class P355_FloorCeilBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: one root-to-leaf walk per answer
+    // * APPROACH 2 — OPTIMAL: one root-to-leaf walk per answer
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For the floor, I walk from the root: if the node equals the key, that's the floor.
-    //    If it's smaller than the key, it's a valid floor candidate, so I record it and go
-    //    right looking for a bigger one that's still <= key. If it's larger, I go left. The
-    //    ceil is the mirror image. Each walk follows one path: O(h)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For the floor, I walk from the root: if the node equals the key, that's the floor.
+    // ?    If it's smaller than the key, it's a valid floor candidate, so I record it and go
+    // ?    right looking for a bigger one that's still <= key. If it's larger, I go left. The
+    // ?    ceil is the mirror image. Each walk follows one path: O(h)."
     //
-    // DRY RUN ([8, 3, 10, 1, 6, null, 14], key 7)
+    // * DRY RUN ([8, 3, 10, 1, 6, null, 14], key 7)
     //   floor: 8 > 7 left -> 3 <= 7 floor=3, right -> 6 <= 7 floor=6, right -> null => 6
     //   ceil : 8 >= 7 ceil=8, left -> 3 < 7 right -> 6 < 7 right -> null => 8
     //
-    // COMPLEXITY: Time O(h), Space O(1).
+    // * COMPLEXITY: Time O(h), Space O(1).
     // =================================================================================
     static int[] floorCeil(TreeNode root, int key) {
         int floor = -1, ceil = -1;

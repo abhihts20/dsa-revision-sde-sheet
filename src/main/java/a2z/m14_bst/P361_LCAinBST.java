@@ -29,10 +29,10 @@ public class P361_LCAinBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — Generic binary-tree LCA (ignores ordering)
+    // * APPROACH 1 — Generic binary-tree LCA (ignores ordering)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "The general recursive LCA works on any binary tree in O(n)."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this): "The general recursive LCA works on any binary tree in O(n)."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static TreeNode lcaGeneric(TreeNode root, int p, int q) {
         if (root == null || root.val == p || root.val == q) return root;
@@ -42,19 +42,19 @@ public class P361_LCAinBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: walk down using the BST order
+    // * APPROACH 2 — OPTIMAL: walk down using the BST order
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Starting at the root: if both values are smaller than the current node, both nodes
-    //    are in the left subtree, so I go left. If both are larger, I go right. Otherwise the
-    //    current node separates them, or is one of them, so it's the lowest node that has
-    //    both below it: the LCA. One path: O(h) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Starting at the root: if both values are smaller than the current node, both nodes
+    // ?    are in the left subtree, so I go left. If both are larger, I go right. Otherwise the
+    // ?    current node separates them, or is one of them, so it's the lowest node that has
+    // ?    both below it: the LCA. One path: O(h) time, O(1) space."
     //
-    // DRY RUN ([6, 2, 8, 0, 4, 7, 9])
+    // * DRY RUN ([6, 2, 8, 0, 4, 7, 9])
     //   p=2, q=8 at 6: 2 < 6 < 8 -> split -> 6
     //   p=2, q=4 at 6: both smaller -> go to 2 ; at 2: p == 2 -> 2
     //
-    // COMPLEXITY: Time O(h), Space O(1).
+    // * COMPLEXITY: Time O(h), Space O(1).
     // =================================================================================
     static TreeNode lca(TreeNode root, int p, int q) {
         TreeNode cur = root;

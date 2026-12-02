@@ -23,12 +23,12 @@ import java.util.Map;
 public class P279_LongestSubstringKDistinct {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: every start, track distinct count
+    // * APPROACH 1 — BRUTE: every start, track distinct count
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start, extend right with a 26/256-size frequency array and a distinct
-    //    counter; stop when distinct exceeds k. O(n^2)."
-    // COMPLEXITY: Time O(n^2), Space O(256).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start, extend right with a 26/256-size frequency array and a distinct
+    // ?    counter; stop when distinct exceeds k. O(n^2)."
+    // * COMPLEXITY: Time O(n^2), Space O(256).
     // =================================================================================
     static int longestBrute(String s, int k) {
         int best = 0;
@@ -45,14 +45,14 @@ public class P279_LongestSubstringKDistinct {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: sliding window with a while-shrink
+    // * APPROACH 2 — BETTER: sliding window with a while-shrink
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I grow the window to the right, counting characters in a map. Whenever the map has
-    //    more than k keys, I shrink from the left until it has k, removing keys whose
-    //    count hits zero. Each valid window's length updates the answer. O(2n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I grow the window to the right, counting characters in a map. Whenever the map has
+    // ?    more than k keys, I shrink from the left until it has k, removing keys whose
+    // ?    count hits zero. Each valid window's length updates the answer. O(2n)."
     //
-    // DRY RUN ("eceba", k = 2)
+    // * DRY RUN ("eceba", k = 2)
     //   r | ch | map after add   | shrink                       | window | len | best
     //   0 | e  | {e:1}           |                              | e      |  1  |  1
     //   1 | c  | {e:1,c:1}       |                              | ec     |  2  |  2
@@ -60,7 +60,7 @@ public class P279_LongestSubstringKDistinct {
     //   3 | b  | {e:2,c:1,b:1}   | drop e(1), drop c(0 -> gone) | eb     |  2  |  3
     //   4 | a  | {e:1,b:1,a:1}   | drop e(0 -> gone)            | ba     |  2  |  3
     //
-    // COMPLEXITY: Time O(2n), Space O(k).
+    // * COMPLEXITY: Time O(2n), Space O(k).
     // =================================================================================
     static int longestWindow(String s, int k) {
         Map<Character, Integer> cnt = new HashMap<>();
@@ -77,12 +77,12 @@ public class P279_LongestSubstringKDistinct {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: if-shrink (window never shrinks below the best size)
+    // * APPROACH 3 — OPTIMAL: if-shrink (window never shrinks below the best size)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same as before but I move l at most once per step when invalid, keeping the window
-    //    size; I record only valid windows. O(n)."
-    // COMPLEXITY: Time O(n), Space O(k).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same as before but I move l at most once per step when invalid, keeping the window
+    // ?    size; I record only valid windows. O(n)."
+    // * COMPLEXITY: Time O(n), Space O(k).
     // =================================================================================
     static int longest(String s, int k) {
         Map<Character, Integer> cnt = new HashMap<>();

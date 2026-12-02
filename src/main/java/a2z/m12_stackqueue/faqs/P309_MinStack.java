@@ -37,15 +37,15 @@ import java.util.Deque;
 public class P309_MinStack {
 
     // =================================================================================
-    // APPROACH 1 — Pairs: each entry remembers the minimum at that time
+    // * APPROACH 1 — Pairs: each entry remembers the minimum at that time
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each stack entry stores the value and the minimum of the stack up to and
-    //    including that entry: min(value, previous entry's min). getMin just reads the top
-    //    entry's min. Pop removes both together, so the previous minimum is restored
-    //    automatically. All O(1), with twice the memory."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each stack entry stores the value and the minimum of the stack up to and
+    // ?    including that entry: min(value, previous entry's min). getMin just reads the top
+    // ?    entry's min. Pop removes both together, so the previous minimum is restored
+    // ?    automatically. All O(1), with twice the memory."
     //
-    // DRY RUN: push 5 -> (5,5) ; push 2 -> (2,2) ; push 8 -> (8,2) ; getMin 2 ;
+    // * DRY RUN: push 5 -> (5,5) ; push 2 -> (2,2) ; push 8 -> (8,2) ; getMin 2 ;
     //   pop, pop -> top (5,5) ; getMin 5
     // =================================================================================
     static class PairMinStack {
@@ -62,18 +62,18 @@ public class P309_MinStack {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL space: encoding trick with a single min variable
+    // * APPROACH 2 — OPTIMAL space: encoding trick with a single min variable
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid storing the minimum with every element, I keep one variable min. When I
-    //    push a value smaller than min, I store 2*x - min instead of x and set min = x. That
-    //    stored value is guaranteed to be less than the new min, which flags it as encoded.
-    //    When I pop a flagged value, I know the min is changing back, and the old min is
-    //    2*min - stored. top returns min if the top is flagged, otherwise the top itself. I
-    //    use longs to avoid overflow in 2*x - min. All operations are O(1) with a single
-    //    stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid storing the minimum with every element, I keep one variable min. When I
+    // ?    push a value smaller than min, I store 2*x - min instead of x and set min = x. That
+    // ?    stored value is guaranteed to be less than the new min, which flags it as encoded.
+    // ?    When I pop a flagged value, I know the min is changing back, and the old min is
+    // ?    2*min - stored. top returns min if the top is flagged, otherwise the top itself. I
+    // ?    use longs to avoid overflow in 2*x - min. All operations are O(1) with a single
+    // ?    stack."
     //
-    // DRY RUN: push 5 -> st [5], min 5
+    // * DRY RUN: push 5 -> st [5], min 5
     //          push 2 -> 2 < 5 -> store 2*2-5 = -1, min 2   st [5, -1]
     //          push 8 -> 8 >= 2 -> store 8                    st [5, -1, 8]
     //          getMin -> 2

@@ -26,7 +26,7 @@ import java.util.List;
 public class P508_SieveOfEratosthenes {
 
     // =================================================================================
-    // APPROACH 1 — Trial division
+    // * APPROACH 1 — Trial division
     // =================================================================================
     static List<Integer> brute(int n) {
         List<Integer> res = new ArrayList<>();
@@ -39,9 +39,9 @@ public class P508_SieveOfEratosthenes {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Sieve of Eratosthenes
+    // * APPROACH 2 — OPTIMAL: Sieve of Eratosthenes
     // =================================================================================
-    // DRY RUN (n = 20): p=2 crosses 4,6,...,20 ; p=3 crosses 9,12,15,18 ; p=5: 25 > 20 stop
+    // * DRY RUN (n = 20): p=2 crosses 4,6,...,20 ; p=3 crosses 9,12,15,18 ; p=5: 25 > 20 stop
     //   remaining: 2 3 5 7 11 13 17 19
     // =================================================================================
     static List<Integer> sieve(int n) {

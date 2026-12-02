@@ -30,7 +30,7 @@ import java.util.Queue;
 public class Q02_AsFarFromLand {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[][] g) {
         int n = g.length, best = -1;
@@ -49,17 +49,17 @@ public class Q02_AsFarFromLand {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: multi-source BFS from all land
+    // * APPROACH 2 — OPTIMAL: multi-source BFS from all land
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I enqueue every land cell with distance 0. If there's no land or no water, return
-    //    -1. Then BFS level by level: each water cell gets its distance the first time it's
-    //    reached, which is its distance to the nearest land (all sources expand at the
-    //    same pace). The distance of the last cell dequeued is the maximum. O(n^2) for an
-    //    n x n grid."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I enqueue every land cell with distance 0. If there's no land or no water, return
+    // ?    -1. Then BFS level by level: each water cell gets its distance the first time it's
+    // ?    reached, which is its distance to the nearest land (all sources expand at the
+    // ?    same pace). The distance of the last cell dequeued is the maximum. O(n^2) for an
+    // ?    n x n grid."
     //
-    // DRY RUN: four corners at 0 ; the edge midpoints at 1 ; the centre at 2 -> 2
-    // COMPLEXITY: Time O(nm), Space O(nm).
+    // * DRY RUN: four corners at 0 ; the edge midpoints at 1 ; the centre at 2 -> 2
+    // * COMPLEXITY: Time O(nm), Space O(nm).
     // =================================================================================
     static int optimal(int[][] g) {
         int n = g.length;

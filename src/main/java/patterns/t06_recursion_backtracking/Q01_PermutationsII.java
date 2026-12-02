@@ -34,10 +34,10 @@ import java.util.Set;
 public class Q01_PermutationsII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: generate everything, dedupe with a set
+    // * APPROACH 1 — BRUTE: generate everything, dedupe with a set
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Standard used[] permutations, collecting into a
-    //   LinkedHashSet. It wastes work on n! branches even if only a few are unique."
+    // ? INTERVIEW SCRIPT (say this): "Standard used[] permutations, collecting into a
+    // ?   LinkedHashSet. It wastes work on n! branches even if only a few are unique."
     // =================================================================================
     static List<List<Integer>> brute(int[] a) {
         List<List<Integer>> all = new ArrayList<>();
@@ -46,10 +46,10 @@ public class Q01_PermutationsII {
     }
 
     // =================================================================================
-    // APPROACH 2 — Per-level HashSet (simpler dedupe, still prunes the tree)
+    // * APPROACH 2 — Per-level HashSet (simpler dedupe, still prunes the tree)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Swap-based permutation: at position i, try each value
-    //   from i..n-1 at most once using a set for that level."
+    // ? INTERVIEW SCRIPT (say this): "Swap-based permutation: at position i, try each value
+    // ?   from i..n-1 at most once using a set for that level."
     // =================================================================================
     static List<List<Integer>> levelSet(int[] a) {
         List<List<Integer>> out = new ArrayList<>();
@@ -76,18 +76,18 @@ public class Q01_PermutationsII {
     private static void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: sort + "skip if the previous twin is unused"
+    // * APPROACH 3 — OPTIMAL: sort + "skip if the previous twin is unused"
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I sort so equal values are adjacent. When filling a position, I skip a[i] if it
-    //    equals a[i-1] and a[i-1] is currently unused. That means a[i-1] was just tried
-    //    in this same position and backtracked, so a[i] would produce identical
-    //    permutations. This forces equal values to be used in left-to-right order, giving
-    //    each unique permutation exactly once."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I sort so equal values are adjacent. When filling a position, I skip a[i] if it
+    // ?    equals a[i-1] and a[i-1] is currently unused. That means a[i-1] was just tried
+    // ?    in this same position and backtracked, so a[i] would produce identical
+    // ?    permutations. This forces equal values to be used in left-to-right order, giving
+    // ?    each unique permutation exactly once."
     //
-    // DRY RUN ([1,1,2]): pos0: try 1a -> builds [1,1,2],[1,2,1] ; try 1b -> 1a unused -> skip ;
+    // * DRY RUN ([1,1,2]): pos0: try 1a -> builds [1,1,2],[1,2,1] ; try 1b -> 1a unused -> skip ;
     //   try 2 -> [2,1,1]  => 3 permutations
-    // COMPLEXITY: Time O(n * #unique perms) ; Space O(n) recursion + used[].
+    // * COMPLEXITY: Time O(n * #unique perms) ; Space O(n) recursion + used[].
     // =================================================================================
     static List<List<Integer>> optimal(int[] input) {
         int[] a = input.clone();

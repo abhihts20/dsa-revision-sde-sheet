@@ -29,16 +29,16 @@ public class P214_RemoveGivenNodeDLL {
     }
 
     // =================================================================================
-    // APPROACH — relink neighbours around the node (O(1))
+    // * APPROACH — relink neighbours around the node (O(1))
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Let back = node.prev and front = node.next. back is never null because the node
-    //    isn't the head. If front is null, the node is the tail, so I just set back.next =
-    //    null. Otherwise I link back.next = front and front.prev = back. Then I clear the
-    //    node's pointers. Constant time, which is why DLLs are used in LRU caches."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Let back = node.prev and front = node.next. back is never null because the node
+    // ?    isn't the head. If front is null, the node is the tail, so I just set back.next =
+    // ?    null. Otherwise I link back.next = front and front.prev = back. Then I clear the
+    // ?    node's pointers. Constant time, which is why DLLs are used in LRU caches."
     //
-    // DRY RUN (4 <-> 6 <-> 8, node = 6): back = 4, front = 8 -> 4.next = 8, 8.prev = 4
-    // COMPLEXITY: Time O(1), Space O(1).
+    // * DRY RUN (4 <-> 6 <-> 8, node = 6): back = 4, front = 8 -> 4.next = 8, 8.prev = 4
+    // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static void removeNode(Node node) {
         Node back = node.prev, front = node.next;

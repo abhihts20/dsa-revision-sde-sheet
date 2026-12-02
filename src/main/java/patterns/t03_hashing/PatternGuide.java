@@ -59,11 +59,11 @@ import java.util.Map;
 public class PatternGuide {
 
     // =================================================================================
-    // PATTERN 1 — COMPLEMENT LOOKUP
+    // * PATTERN 1 — COMPLEMENT LOOKUP
     // =================================================================================
-    // TEMPLATE: for each x: if seen contains (target - x) -> found ; then add x.
+    // * TEMPLATE: for each x: if seen contains (target - x) -> found ; then add x.
     //   Checking BEFORE inserting prevents pairing an element with itself.
-    // COMPLEXITY: O(n) expected time, O(n) space.
+    // * COMPLEXITY: O(n) expected time, O(n) space.
     // =================================================================================
     static int[] twoSum(int[] a, int target) {
         Map<Integer, Integer> seen = new HashMap<>();
@@ -76,7 +76,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 2 — CANONICAL KEY
+    // * PATTERN 2 — CANONICAL KEY
     // =================================================================================
     // Map every item to a KEY that is identical for items in the same group:
     //   anagrams -> sorted chars or a 26-count string ; shifted strings -> differences
@@ -91,12 +91,12 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 3 — PREFIX SUM + HASHMAP (count subarrays with sum K)
+    // * PATTERN 3 — PREFIX SUM + HASHMAP (count subarrays with sum K)
     // =================================================================================
     // WHY IT WORKS: each subarray ending at r with sum K corresponds to one earlier prefix
     //   equal to pre[r] - K. Counting those prefixes counts the subarrays.
     // WHY NOT A SLIDING WINDOW? Negative numbers break monotonicity; this works for any sign.
-    // COMPLEXITY: O(n) expected.
+    // * COMPLEXITY: O(n) expected.
     // =================================================================================
     static int countSubarraysWithSum(int[] a, int k) {
         Map<Integer, Integer> freq = new HashMap<>();
@@ -111,7 +111,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 4 — FREQUENCY COUNTING
+    // * PATTERN 4 — FREQUENCY COUNTING
     // =================================================================================
     // Use int[26]/int[128] for characters (faster than a map), or a HashMap for general
     // values. "Difference of counts" checks anagrams in one array.
@@ -125,7 +125,7 @@ public class PatternGuide {
     }
 
     // =================================================================================
-    // PATTERN 5 — PAIR SPLIT (meet in the middle)
+    // * PATTERN 5 — PAIR SPLIT (meet in the middle)
     // =================================================================================
     // For "a + b + c + d = 0" across 4 lists: hash all a+b sums (n^2), then look up
     // -(c+d) for every c, d (n^2). O(n^2) instead of O(n^4). See Q04.

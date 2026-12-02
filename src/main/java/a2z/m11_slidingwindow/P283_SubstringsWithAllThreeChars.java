@@ -30,14 +30,14 @@ package a2z.m11_slidingwindow;
 public class P283_SubstringsWithAllThreeChars {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: all starts, add every extension once valid
+    // * APPROACH 1 — BRUTE: all starts, add every extension once valid
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each start i, I extend j and mark which letters are seen. As soon as all three
-    //    are seen at j, every substring s[i..j], s[i..j+1], ..., s[i..n-1] is valid, so I
-    //    add n - j and break. O(n^2) worst case."
-    // DRY RUN ("aaacb"): i=0 -> valid at j=4 -> +1 ; i=1 -> +1 ; i=2 -> +1 ; others none -> 3
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each start i, I extend j and mark which letters are seen. As soon as all three
+    // ?    are seen at j, every substring s[i..j], s[i..j+1], ..., s[i..n-1] is valid, so I
+    // ?    add n - j and break. O(n^2) worst case."
+    // * DRY RUN ("aaacb"): i=0 -> valid at j=4 -> +1 ; i=1 -> +1 ; i=2 -> +1 ; others none -> 3
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int countBrute(String s) {
         int n = s.length(), cnt = 0;
@@ -55,15 +55,15 @@ public class P283_SubstringsWithAllThreeChars {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: count by end position using last-seen indices
+    // * APPROACH 2 — OPTIMAL: count by end position using last-seen indices
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I track the most recent index of 'a', 'b' and 'c'. For each end index r, once all
-    //    three have appeared, any start from 0 up to the minimum of those three indices
-    //    gives a substring containing all three. That's min + 1 substrings ending at r, so I
-    //    add that. One pass, O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I track the most recent index of 'a', 'b' and 'c'. For each end index r, once all
+    // ?    three have appeared, any start from 0 up to the minimum of those three indices
+    // ?    gives a substring containing all three. That's min + 1 substrings ending at r, so I
+    // ?    add that. One pass, O(n) time, O(1) space."
     //
-    // DRY RUN ("aaacb")
+    // * DRY RUN ("aaacb")
     //   r | ch | last a,b,c   | min | add | total
     //   0 | a  | 0,-1,-1      | -1  |  0  |  0
     //   1 | a  | 1,-1,-1      | -1  |  0  |  0
@@ -71,7 +71,7 @@ public class P283_SubstringsWithAllThreeChars {
     //   3 | c  | 2,-1,3       | -1  |  0  |  0
     //   4 | b  | 2,4,3        |  2  |  3  |  3
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int count(String s) {
         int[] last = {-1, -1, -1};

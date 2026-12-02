@@ -26,10 +26,10 @@ package patterns.t08_bitmanipulation;
 public class Q02_SumOfTwoIntegers {
 
     // =================================================================================
-    // APPROACH 1 — Ripple-carry adder, one bit at a time (closest to hardware)
+    // * APPROACH 1 — Ripple-carry adder, one bit at a time (closest to hardware)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "For each bit i: x = bit of a, y = bit of b, c = carry ;
-    //   sum bit = x ^ y ^ c ; new carry = (x & y) | (c & (x ^ y))."
+    // ? INTERVIEW SCRIPT (say this): "For each bit i: x = bit of a, y = bit of b, c = carry ;
+    // ?   sum bit = x ^ y ^ c ; new carry = (x & y) | (c & (x ^ y))."
     // =================================================================================
     static int ripple(int a, int b) {
         int res = 0, carry = 0;
@@ -42,15 +42,15 @@ public class Q02_SumOfTwoIntegers {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: whole-word XOR + carry
+    // * APPROACH 2 — OPTIMAL: whole-word XOR + carry
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "a ^ b adds every bit position at once, ignoring carries. (a & b) << 1 is exactly
-    //    the carries. Their sum is the answer, so repeat with a = a ^ b, b = carry until no
-    //    carry remains. Each round the carry chain moves left, so at most 32 rounds."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "a ^ b adds every bit position at once, ignoring carries. (a & b) << 1 is exactly
+    // ?    the carries. Their sum is the answer, so repeat with a = a ^ b, b = carry until no
+    // ?    carry remains. Each round the carry chain moves left, so at most 32 rounds."
     //
-    // DRY RUN (2 + 3): a=010, b=011 -> xor 001, carry 100 -> xor 101, carry 000 -> 5
-    // COMPLEXITY: Time O(32), Space O(1).
+    // * DRY RUN (2 + 3): a=010, b=011 -> xor 001, carry 100 -> xor 101, carry 000 -> 5
+    // * COMPLEXITY: Time O(32), Space O(1).
     // =================================================================================
     static int optimal(int a, int b) {
         while (b != 0) {

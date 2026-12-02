@@ -28,7 +28,7 @@ package patterns.t15_dp;
  */
 public class Q05_MinScoreTriangulation {
 
-    // APPROACH 1 — recursion
+    // * APPROACH 1 — recursion
     static int recursion(int[] v) { return rec(v, 0, v.length - 1); }
 
     private static int rec(int[] v, int i, int j) {
@@ -38,7 +38,7 @@ public class Q05_MinScoreTriangulation {
         return best;
     }
 
-    // APPROACH 2 — memo
+    // * APPROACH 2 — memo
     static int memo(int[] v) { return memo(v, 0, v.length - 1, new Integer[v.length][v.length]); }
 
     private static int memo(int[] v, int i, int j, Integer[][] dp) {
@@ -50,13 +50,13 @@ public class Q05_MinScoreTriangulation {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL (iterative): fill by increasing interval length
+    // * APPROACH 3 — OPTIMAL (iterative): fill by increasing interval length
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dp[i][j] for j - i >= 2. Every subproblem (i,k), (k,j) is shorter, so iterate
-    //    len = 2..n-1, then i, with j = i + len, and try each apex k. O(n^3) time,
-    //    O(n^2) space."
-    // DRY RUN ([3,7,4,5]): dp[0][2] = 84, dp[1][3] = 140 ;
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dp[i][j] for j - i >= 2. Every subproblem (i,k), (k,j) is shorter, so iterate
+    // ?    len = 2..n-1, then i, with j = i + len, and try each apex k. O(n^3) time,
+    // ?    O(n^2) space."
+    // * DRY RUN ([3,7,4,5]): dp[0][2] = 84, dp[1][3] = 140 ;
     //   dp[0][3] = min(k=1: 0 + 140 + 3*7*5 = 245, k=2: 84 + 0 + 3*4*5 = 144) = 144
     // =================================================================================
     static int optimal(int[] v) {

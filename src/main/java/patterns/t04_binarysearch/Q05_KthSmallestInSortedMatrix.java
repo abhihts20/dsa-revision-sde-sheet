@@ -32,7 +32,7 @@ import java.util.PriorityQueue;
 public class Q05_KthSmallestInSortedMatrix {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[][] m, int k) {
         int n = m.length;
@@ -44,10 +44,10 @@ public class Q05_KthSmallestInSortedMatrix {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: k-way merge of the rows with a min-heap
+    // * APPROACH 2 — BETTER: k-way merge of the rows with a min-heap
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Push the first element of each row; pop k times, pushing
-    //   the next element in the popped row. The k-th pop is the answer. O(k log n)."
+    // ? INTERVIEW SCRIPT (say this): "Push the first element of each row; pop k times, pushing
+    // ?   the next element in the popped row. The k-th pop is the answer. O(k log n)."
     // =================================================================================
     static int better(int[][] m, int k) {
         PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);   // (value, row, col)
@@ -61,19 +61,19 @@ public class Q05_KthSmallestInSortedMatrix {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: binary search on value, count with a staircase walk
+    // * APPROACH 3 — OPTIMAL: binary search on value, count with a staircase walk
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The answer lies in [m[0][0], m[n-1][n-1]]. For a candidate v, count the elements
-    //    <= v: start at the bottom-left; if m[r][c] <= v, the whole column up to r counts
-    //    (r+1 elements), so move right; else move up. That's O(n). Find the smallest v with
-    //    count >= k. It's guaranteed to be in the matrix, because if it weren't, v-1 would
-    //    have the same count. O(n log(range))."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The answer lies in [m[0][0], m[n-1][n-1]]. For a candidate v, count the elements
+    // ?    <= v: start at the bottom-left; if m[r][c] <= v, the whole column up to r counts
+    // ?    (r+1 elements), so move right; else move up. That's O(n). Find the smallest v with
+    // ?    count >= k. It's guaranteed to be in the matrix, because if it weren't, v-1 would
+    // ?    have the same count. O(n log(range))."
     //
-    // DRY RUN (k = 8): range [1, 15]
+    // * DRY RUN (k = 8): range [1, 15]
     //   mid 8 -> count 2 (1,5) < 8 -> lo 9 ; mid 12 -> count 6 -> lo 13 ;
     //   mid 14 -> count 8 -> hi 14 ; mid 13 -> count 8 -> hi 13 -> 13
-    // COMPLEXITY: Time O(n log(max - min)), Space O(1).
+    // * COMPLEXITY: Time O(n log(max - min)), Space O(1).
     // =================================================================================
     static int optimal(int[][] m, int k) {
         int n = m.length;

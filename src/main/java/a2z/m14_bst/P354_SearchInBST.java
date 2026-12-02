@@ -33,10 +33,10 @@ public class P354_SearchInBST {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: search every node (ignores the BST property)
+    // * APPROACH 1 — BRUTE: search every node (ignores the BST property)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "A generic tree search checks every node: O(n). It works but wastes the ordering."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this): "A generic tree search checks every node: O(n). It works but wastes the ordering."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static TreeNode searchAll(TreeNode root, int val) {
         if (root == null || root.val == val) return root;
@@ -45,15 +45,15 @@ public class P354_SearchInBST {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: iterative BST walk
+    // * APPROACH 2 — OPTIMAL: iterative BST walk
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Starting at the root: if val equals the node, return it; if val is smaller, it can
-    //    only be in the left subtree, so go left; otherwise go right. One root-to-leaf path
-    //    at most: O(h) time, O(1) space iteratively."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Starting at the root: if val equals the node, return it; if val is smaller, it can
+    // ?    only be in the left subtree, so go left; otherwise go right. One root-to-leaf path
+    // ?    at most: O(h) time, O(1) space iteratively."
     //
-    // DRY RUN ([8, 3, 10, 1, 6], val 3): 8 -> 3 < 8 go left -> 3 found -> return [3, 1, 6]
-    // COMPLEXITY: Time O(h), Space O(1).
+    // * DRY RUN ([8, 3, 10, 1, 6], val 3): 8 -> 3 < 8 go left -> 3 found -> return [3, 1, 6]
+    // * COMPLEXITY: Time O(h), Space O(1).
     // =================================================================================
     static TreeNode searchBST(TreeNode root, int val) {
         while (root != null && root.val != val) {

@@ -37,13 +37,13 @@ public class P231_DetectLoop {
     }
 
     // =================================================================================
-    // APPROACH 1 — HashSet of visited nodes
+    // * APPROACH 1 — HashSet of visited nodes
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk the list storing each node reference in a set. If I reach a node already
-    //    in the set, there's a loop; if I reach null, there isn't. Note that I store nodes,
-    //    not values, since values can repeat. O(n) time and space."
-    // COMPLEXITY: Time O(n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk the list storing each node reference in a set. If I reach a node already
+    // ?    in the set, there's a loop; if I reach null, there isn't. Note that I store nodes,
+    // ?    not values, since values can repeat. O(n) time and space."
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean hasLoopHash(Node head) {
         Set<Node> seen = new HashSet<>();
@@ -54,22 +54,22 @@ public class P231_DetectLoop {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: Floyd's tortoise & hare
+    // * APPROACH 2 — OPTIMAL: Floyd's tortoise & hare
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Slow moves one step and fast moves two. If fast or fast.next becomes null, the
-    //    list ends, so there's no loop. If there's a loop, both pointers eventually enter
-    //    it, and from then on the distance between them shrinks by exactly one each step,
-    //    so they must meet. When slow == fast, I return true. O(n) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Slow moves one step and fast moves two. If fast or fast.next becomes null, the
+    // ?    list ends, so there's no loop. If there's a loop, both pointers eventually enter
+    // ?    it, and from then on the distance between them shrinks by exactly one each step,
+    // ?    so they must meet. When slow == fast, I return true. O(n) time, O(1) space."
     //
-    // DRY RUN (3 -> 2 -> 0 -> -4 -> back to 2)
+    // * DRY RUN (3 -> 2 -> 0 -> -4 -> back to 2)
     //   step | slow | fast
     //    0   |  3   |  3
     //    1   |  2   |  0
     //    2   |  0   |  2
     //    3   | -4   | -4   -> meet -> true
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean hasLoop(Node head) {
         Node slow = head, fast = head;

@@ -35,21 +35,21 @@ public class P324_LevelOrderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 1 — BFS with a queue, one level at a time
+    // * APPROACH 1 — BFS with a queue, one level at a time
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I put the root in a queue. While the queue isn't empty, I read its size; that's
-    //    how many nodes are on the current level. I poll exactly that many, add their values
-    //    to a level list, and enqueue their non-null children. Then I append the level
-    //    list to the result. Every node enters and leaves the queue once: O(n) time, and
-    //    the queue holds at most one level, O(width)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I put the root in a queue. While the queue isn't empty, I read its size; that's
+    // ?    how many nodes are on the current level. I poll exactly that many, add their values
+    // ?    to a level list, and enqueue their non-null children. Then I append the level
+    // ?    list to the result. Every node enters and leaves the queue once: O(n) time, and
+    // ?    the queue holds at most one level, O(width)."
     //
-    // DRY RUN
+    // * DRY RUN
     //   queue [1]      size 1 -> level [1]      enqueue 2, 3
     //   queue [2, 3]   size 2 -> level [2, 3]   enqueue 4, 5
     //   queue [4, 5]   size 2 -> level [4, 5]
     //
-    // COMPLEXITY: Time O(n), Space O(w).
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();
@@ -71,13 +71,13 @@ public class P324_LevelOrderTraversal {
     }
 
     // =================================================================================
-    // APPROACH 2 — DFS carrying the depth
+    // * APPROACH 2 — DFS carrying the depth
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With DFS, I pass the depth. When I reach a depth for the first time, I create a new
-    //    list for it. Visiting left before right keeps each level ordered left to right.
-    //    O(n) time and O(h) recursion space."
-    // COMPLEXITY: Time O(n), Space O(h).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With DFS, I pass the depth. When I reach a depth for the first time, I create a new
+    // ?    list for it. Visiting left before right keeps each level ordered left to right.
+    // ?    O(n) time and O(h) recursion space."
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<List<Integer>> levelOrderDfs(TreeNode root) {
         List<List<Integer>> res = new ArrayList<>();

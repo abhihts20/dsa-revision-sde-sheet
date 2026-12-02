@@ -38,7 +38,7 @@ import java.util.Deque;
 public class Q04_ShortestSubarraySumAtLeastK {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int brute(int[] a, int k) {
         int best = Integer.MAX_VALUE;
@@ -53,19 +53,19 @@ public class Q04_ShortestSubarraySumAtLeastK {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "P[0] = 0 and P[j] = the sum of the first j elements. The deque holds start indices
-    //    with STRICTLY INCREASING prefix values. For each j: first, while P[j] - P[front]
-    //    >= K, front is satisfied, so record j - front and pop it (it can't do better
-    //    later). Then, while P[back] >= P[j], pop back, because j dominates it. Push j.
-    //    Each index enters and leaves once: O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "P[0] = 0 and P[j] = the sum of the first j elements. The deque holds start indices
+    // ?    with STRICTLY INCREASING prefix values. For each j: first, while P[j] - P[front]
+    // ?    >= K, front is satisfied, so record j - front and pop it (it can't do better
+    // ?    later). Then, while P[back] >= P[j], pop back, because j dominates it. Push j.
+    // ?    Each index enters and leaves once: O(n)."
     //
-    // DRY RUN ([2,-1,2], K=3): P = [0,2,1,3]
+    // * DRY RUN ([2,-1,2], K=3): P = [0,2,1,3]
     //   j0: dq [0] ; j1: 2-0 < 3, push -> [0,1] ; j2: 1-0 < 3, pop 1 (2 >= 1), push -> [0,2]
     //   j3: 3-0 >= 3 -> len 3, pop 0 ; 3-1 < 3 ; push -> answer 3
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int optimal(int[] a, int k) {
         int n = a.length, best = Integer.MAX_VALUE;

@@ -41,18 +41,18 @@ public class P239_CloneListRandomPointer {
     }
 
     // =================================================================================
-    // APPROACH 1 — HashMap from original node to its copy
+    // * APPROACH 1 — HashMap from original node to its copy
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In a first pass I create a copy of every node and store original -> copy in a
-    //    HashMap. In a second pass, for each original X, I set copy(X).next = copy(X.next)
-    //    and copy(X).random = copy(X.random) by looking them up in the map; null maps to
-    //    null. O(n) time and O(n) space for the map."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In a first pass I create a copy of every node and store original -> copy in a
+    // ?    HashMap. In a second pass, for each original X, I set copy(X).next = copy(X.next)
+    // ?    and copy(X).random = copy(X.random) by looking them up in the map; null maps to
+    // ?    null. O(n) time and O(n) space for the map."
     //
-    // DRY RUN: map {7->7', 13->13', 11->11', 10->10', 1->1'} ;
+    // * DRY RUN: map {7->7', 13->13', 11->11', 10->10', 1->1'} ;
     //   13'.random = map[13.random = 7] = 7' ; 11'.random = map[1] = 1' ...
     //
-    // COMPLEXITY: Time O(n), Space O(n).
+    // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static Node copyRandomListMap(Node head) {
         Map<Node, Node> map = new HashMap<>();
@@ -66,27 +66,27 @@ public class P239_CloneListRandomPointer {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: interleave copies, set randoms, separate
+    // * APPROACH 2 — OPTIMAL: interleave copies, set randoms, separate
     // =================================================================================
-    // INTUITION
-    //   Step 1: insert each copy right after its original: A -> A' -> B -> B' -> ...
-    //   Step 2: for each original X: X'.random = (X.random == null) ? null : X.random.next
-    //           (the node right after any original is its copy).
-    //   Step 3: unweave: restore the original next pointers and link copies together.
+    // ? INTUITION
+    // ?   Step 1: insert each copy right after its original: A -> A' -> B -> B' -> ...
+    // ?   Step 2: for each original X: X'.random = (X.random == null) ? null : X.random.next
+    // ?           (the node right after any original is its copy).
+    // ?   Step 3: unweave: restore the original next pointers and link copies together.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "To avoid the map, I place each copy immediately after its original, so the
-    //    mapping original -> copy is just original.next. First pass: insert copies. Second
-    //    pass: for each original X, set X.next.random = X.random.next, or null. Third pass:
-    //    separate the two lists, restoring each original's next and linking the copies
-    //    into their own list. O(n) time and O(1) extra space besides the output."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "To avoid the map, I place each copy immediately after its original, so the
+    // ?    mapping original -> copy is just original.next. First pass: insert copies. Second
+    // ?    pass: for each original X, set X.next.random = X.random.next, or null. Third pass:
+    // ?    separate the two lists, restoring each original's next and linking the copies
+    // ?    into their own list. O(n) time and O(1) extra space besides the output."
     //
-    // DRY RUN (1 -> 2 with 1.random = 2, 2.random = 1)
+    // * DRY RUN (1 -> 2 with 1.random = 2, 2.random = 1)
     //   step 1: 1 -> 1' -> 2 -> 2'
     //   step 2: 1'.random = 1.random.next = 2' ; 2'.random = 2.random.next = 1'
     //   step 3: originals 1 -> 2 ; copies 1' -> 2'
     //
-    // COMPLEXITY: Time O(3n), Space O(1) extra.
+    // * COMPLEXITY: Time O(3n), Space O(1) extra.
     // =================================================================================
     static Node copyRandomList(Node head) {
         if (head == null) return null;

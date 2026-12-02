@@ -30,13 +30,13 @@ import java.util.Arrays;
 public class P048_LargestDigit {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: sort the digit characters
+    // * APPROACH 1 — BRUTE: sort the digit characters
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Convert to a char array, sort it, and the last char is the largest digit.
-    //    Sorting is overkill: O(d log d) when I only need the max."
-    // DRY RUN: "30472" -> sorted "02347" -> '7' -> 7
-    // COMPLEXITY: Time O(d log d), Space O(d).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Convert to a char array, sort it, and the last char is the largest digit.
+    // ?    Sorting is overkill: O(d log d) when I only need the max."
+    // * DRY RUN: "30472" -> sorted "02347" -> '7' -> 7
+    // * COMPLEXITY: Time O(d log d), Space O(d).
     // =================================================================================
     static int largestBySort(int n) {
         char[] cs = String.valueOf(n).toCharArray();
@@ -45,14 +45,14 @@ public class P048_LargestDigit {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: one pass with a running max
+    // * APPROACH 2 — OPTIMAL: one pass with a running max
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I extract digits with % 10 and keep the maximum seen. If I ever see a 9 I can
-    //    stop immediately, since no digit is larger. O(d) time, O(1) space. Starting max
-    //    at 0 also makes n = 0 return 0."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I extract digits with % 10 and keep the maximum seen. If I ever see a 9 I can
+    // ?    stop immediately, since no digit is larger. O(d) time, O(1) space. Starting max
+    // ?    at 0 also makes n = 0 return 0."
     //
-    // DRY RUN (30472)
+    // * DRY RUN (30472)
     //   n     | digit | max
     //   30472 |   2   | 2
     //   3047  |   7   | 7
@@ -60,7 +60,7 @@ public class P048_LargestDigit {
     //   30    |   0   | 7
     //   3     |   3   | 7      -> answer 7
     //
-    // COMPLEXITY: Time O(log10 n), Space O(1).
+    // * COMPLEXITY: Time O(log10 n), Space O(1).
     // =================================================================================
     static int largestByDivision(int n) {
         int max = 0;                                // correct answer for n = 0 too

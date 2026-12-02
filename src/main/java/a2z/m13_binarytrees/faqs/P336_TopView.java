@@ -38,13 +38,13 @@ public class P336_TopView {
     }
 
     // =================================================================================
-    // APPROACH 1 — DFS storing (depth, value) per column, keep the shallowest
+    // * APPROACH 1 — DFS storing (depth, value) per column, keep the shallowest
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With DFS, for each column I keep the node with the smallest depth seen so far. A
-    //    node replaces the stored one only if it's strictly shallower. After the traversal,
-    //    reading the TreeMap in column order gives the top view."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With DFS, for each column I keep the node with the smallest depth seen so far. A
+    // ?    node replaces the stored one only if it's strictly shallower. After the traversal,
+    // ?    reading the TreeMap in column order gives the top view."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<Integer> topViewDfs(TreeNode root) {
         TreeMap<Integer, int[]> map = new TreeMap<>();   // col -> {depth, val}
@@ -63,19 +63,19 @@ public class P336_TopView {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS: first node seen in each column
+    // * APPROACH 2 — BFS: first node seen in each column
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I do a level-order traversal carrying each node's column. The first time a column
-    //    appears, that node is the topmost in that column, so I store it and never
-    //    overwrite it. At the end I output columns from left to right."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I do a level-order traversal carrying each node's column. The first time a column
+    // ?    appears, that node is the topmost in that column, so I store it and never
+    // ?    overwrite it. At the end I output columns from left to right."
     //
-    // DRY RUN ([1, 2, 3, null, 4, null, 5])
+    // * DRY RUN ([1, 2, 3, null, 4, null, 5])
     //   1 col 0 -> store ; 2 col -1 -> store ; 3 col 1 -> store
     //   4 col 0 -> already has 1 -> skip ; 5 col 2 -> store
     //   columns -1, 0, 1, 2 -> [2, 1, 3, 5]
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<Integer> topView(TreeNode root) {
         Map<Integer, Integer> map = new TreeMap<>();

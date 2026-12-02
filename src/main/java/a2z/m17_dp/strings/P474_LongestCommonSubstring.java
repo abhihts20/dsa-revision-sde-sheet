@@ -25,7 +25,7 @@ package a2z.m17_dp.strings;
 public class P474_LongestCommonSubstring {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: all start pairs
+    // * APPROACH 1 — BRUTE: all start pairs
     // =================================================================================
     static int brute(String a, String b) {
         int best = 0;
@@ -39,7 +39,7 @@ public class P474_LongestCommonSubstring {
     }
 
     // =================================================================================
-    // APPROACH 2 — DP table
+    // * APPROACH 2 — DP table
     // =================================================================================
     static int tabulation(String a, String b) {
         int n = a.length(), m = b.length(), best = 0;
@@ -55,7 +55,7 @@ public class P474_LongestCommonSubstring {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: two rows
+    // * APPROACH 3 — OPTIMAL: two rows
     // =================================================================================
     static int optimal(String a, String b) {
         int m = b.length(), best = 0;

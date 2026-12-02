@@ -31,17 +31,17 @@ package a2z.m01_beginner.patterns;
 public class P031_Pattern19 {
 
     // =================================================================================
-    // APPROACH 1 — Two halves with their own formulas
+    // * APPROACH 1 — Two halves with their own formulas
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each row is stars, a gap, then the same number of stars again. In the top half
-    //    the stars per side go n, n-1, ..., 1 and the gap goes 0, 2, 4, so stars = n - i
-    //    and gap = 2i. The bottom half is the reverse: stars = i + 1, gap = 2(n - i - 1).
-    //    I write a helper that prints one row given the star count and gap, then call it
-    //    for both halves. 2n rows of 2n characters: O(n^2) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each row is stars, a gap, then the same number of stars again. In the top half
+    // ?    the stars per side go n, n-1, ..., 1 and the gap goes 0, 2, 4, so stars = n - i
+    // ?    and gap = 2i. The bottom half is the reverse: stars = i + 1, gap = 2(n - i - 1).
+    // ?    I write a helper that prints one row given the star count and gap, then call it
+    // ?    for both halves. 2n rows of 2n characters: O(n^2) time, O(1) space."
     //
-    // DRY RUN (n = 3): top: (3,0) (2,2) (1,4) ; bottom: (1,4) (2,2) (3,0)
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 3): top: (3,0) (2,2) (1,4) ; bottom: (1,4) (2,2) (3,0)
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printHalves(int n) {
         for (int i = 0; i < n; i++) printRow(n - i, 2 * i);              // upper half
@@ -56,15 +56,15 @@ public class P031_Pattern19 {
     }
 
     // =================================================================================
-    // APPROACH 2 — One loop with a mirrored distance d
+    // * APPROACH 2 — One loop with a mirrored distance d
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "With one loop over 2n rows, I compute d = r for the top half and 2n-1-r for the
-    //    bottom half, giving 0, 1, ..., n-1, n-1, ..., 0. Then stars = n - d and the gap
-    //    is 2d."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "With one loop over 2n rows, I compute d = r for the top half and 2n-1-r for the
+    // ?    bottom half, giving 0, 1, ..., n-1, n-1, ..., 0. Then stars = n - d and the gap
+    // ?    is 2d."
     //
-    // DRY RUN (n = 3): r=0..5 -> d = 0,1,2,2,1,0
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // * DRY RUN (n = 3): r=0..5 -> d = 0,1,2,2,1,0
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printOneLoop(int n) {
         for (int r = 0; r < 2 * n; r++) {

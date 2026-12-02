@@ -28,7 +28,7 @@ import java.util.List;
 public class Q03_BSTToGreaterTree {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static void brute(PatternGuide.Node root) {
         List<Integer> vals = PatternGuide.inorder(root);   // the original values
@@ -45,15 +45,15 @@ public class Q03_BSTToGreaterTree {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: right -> node -> left with a running total
+    // * APPROACH 2 — OPTIMAL: right -> node -> left with a running total
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Reverse inorder visits nodes from largest to smallest. Keep 'running' = the sum of
-    //    everything visited so far (all greater values). At each node: running += val ;
-    //    val = running. O(n) time, O(h) stack."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Reverse inorder visits nodes from largest to smallest. Keep 'running' = the sum of
+    // ?    everything visited so far (all greater values). At each node: running += val ;
+    // ?    val = running. O(n) time, O(h) stack."
     //
-    // DRY RUN (values 1,2,3): visit 3 -> running 3 (3) ; 2 -> 5 (2 becomes 5) ; 1 -> 6
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * DRY RUN (values 1,2,3): visit 3 -> running 3 (3) ; 2 -> 5 (2 becomes 5) ; 1 -> 6
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     private static int running;
 

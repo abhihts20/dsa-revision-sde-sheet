@@ -26,7 +26,7 @@ import java.util.Arrays;
 public class P497_MaxXorWithElement {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static int[] brute(int[] nums, int[][] queries) {
         int[] res = new int[queries.length];
@@ -39,14 +39,14 @@ public class P497_MaxXorWithElement {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: offline sort + incremental binary trie
+    // * APPROACH 2 — OPTIMAL: offline sort + incremental binary trie
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Sort nums. Sort query indices by m. Pointer p over nums: while nums[p] <= m, insert
-    //    it. If p == 0, the answer is -1; otherwise trie.maxXor(x). Write the answer at the
-    //    query's original index."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Sort nums. Sort query indices by m. Pointer p over nums: while nums[p] <= m, insert
+    // ?    it. If p == 0, the answer is -1; otherwise trie.maxXor(x). Write the answer at the
+    // ?    query's original index."
     //
-    // DRY RUN: queries by m: [3,1] (m1), [1,3] (m3), [5,6] (m6)
+    // * DRY RUN: queries by m: [3,1] (m1), [1,3] (m3), [5,6] (m6)
     //   m=1: insert 0, 1 -> 3^0=3, 3^1=2 -> 3
     //   m=3: insert 2, 3 -> 1^2 = 3 -> 3
     //   m=6: insert 4 -> 5^2 = 7 -> 7      => [3, 3, 7]

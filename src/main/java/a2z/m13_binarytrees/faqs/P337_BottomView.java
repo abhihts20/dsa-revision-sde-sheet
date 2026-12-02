@@ -35,13 +35,13 @@ public class P337_BottomView {
     }
 
     // =================================================================================
-    // APPROACH 1 — DFS keeping the deepest node per column
+    // * APPROACH 1 — DFS keeping the deepest node per column
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "For each column I keep the node with the greatest depth. With DFS, the tie-break
-    //    for equal depth must match level order, where the later node is the right one;
-    //    visiting left before right and replacing on depth >= gives that."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "For each column I keep the node with the greatest depth. With DFS, the tie-break
+    // ?    for equal depth must match level order, where the later node is the right one;
+    // ?    visiting left before right and replacing on depth >= gives that."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<Integer> bottomViewDfs(TreeNode root) {
         TreeMap<Integer, int[]> map = new TreeMap<>();   // col -> {depth, val}
@@ -60,19 +60,19 @@ public class P337_BottomView {
     }
 
     // =================================================================================
-    // APPROACH 2 — BFS, overwrite each column
+    // * APPROACH 2 — BFS, overwrite each column
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In a level-order traversal with columns, I simply overwrite map[col] for every
-    //    node. Level order visits deeper nodes later, so the final value in each column is
-    //    the bottom-most, and among nodes on the same level the later one, as required."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In a level-order traversal with columns, I simply overwrite map[col] for every
+    // ?    node. Level order visits deeper nodes later, so the final value in each column is
+    // ?    the bottom-most, and among nodes on the same level the later one, as required."
     //
-    // DRY RUN ([1, 2, 3, 4, 5, 6, 7])
+    // * DRY RUN ([1, 2, 3, 4, 5, 6, 7])
     //   col 0: 1 -> overwritten by 5 -> overwritten by 6
     //   col -2: 4 ; col -1: 2 ; col 1: 3 ; col 2: 7
     //   -> [4, 2, 6, 3, 7]
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<Integer> bottomView(TreeNode root) {
         Map<Integer, Integer> map = new TreeMap<>();

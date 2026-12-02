@@ -31,16 +31,16 @@ public class P327_IdenticalTrees {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive simultaneous traversal
+    // * APPROACH 1 — Recursive simultaneous traversal
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I walk both trees together. If both nodes are null, this part matches. If only one
-    //    is null, or the values differ, they're not identical. Otherwise both the left
-    //    subtrees and the right subtrees must be identical. O(n) time, O(h) space, stopping
-    //    early on the first mismatch."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I walk both trees together. If both nodes are null, this part matches. If only one
+    // ?    is null, or the values differ, they're not identical. Otherwise both the left
+    // ?    subtrees and the right subtrees must be identical. O(n) time, O(h) space, stopping
+    // ?    early on the first mismatch."
     //
-    // DRY RUN (p = [1,2,1], q = [1,1,2]): roots 1 == 1 ; left children 2 vs 1 -> false
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * DRY RUN (p = [1,2,1], q = [1,1,2]): roots 1 == 1 ; left children 2 vs 1 -> false
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static boolean isSame(TreeNode p, TreeNode q) {
         if (p == null && q == null) return true;
@@ -49,12 +49,12 @@ public class P327_IdenticalTrees {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative BFS over pairs
+    // * APPROACH 2 — Iterative BFS over pairs
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Without recursion, I enqueue the pair (p, q). For each dequeued pair I apply the
-    //    same three checks and enqueue (p.left, q.left) and (p.right, q.right)."
-    // COMPLEXITY: Time O(n), Space O(w).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Without recursion, I enqueue the pair (p, q). For each dequeued pair I apply the
+    // ?    same three checks and enqueue (p.left, q.left) and (p.right, q.right)."
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static boolean isSameBfs(TreeNode p, TreeNode q) {
         Queue<TreeNode[]> queue = new ArrayDeque<>();

@@ -36,32 +36,32 @@ public class P344_CountNodesCompleteBT {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: count every node
+    // * APPROACH 1 — BRUTE: count every node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "count(node) = 1 + count(left) + count(right). O(n); it ignores completeness."
-    // COMPLEXITY: Time O(n), Space O(h) = O(log n).
+    // ? INTERVIEW SCRIPT (say this): "count(node) = 1 + count(left) + count(right). O(n); it ignores completeness."
+    // * COMPLEXITY: Time O(n), Space O(h) = O(log n).
     // =================================================================================
     static int countBrute(TreeNode root) {
         return root == null ? 0 : 1 + countBrute(root.left) + countBrute(root.right);
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: skip perfect subtrees with 2^h - 1
+    // * APPROACH 2 — OPTIMAL: skip perfect subtrees with 2^h - 1
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I compute the height going only left and the height going only right. If they're
-    //    equal, the subtree is perfect and has 2^h - 1 nodes, so I return that without
-    //    visiting it. If not, I return 1 plus the counts of the two subtrees. Because the
-    //    tree is complete, one of the two children is always perfect, so only one branch
-    //    recurses at each level: log n levels times O(log n) height work = O(log^2 n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I compute the height going only left and the height going only right. If they're
+    // ?    equal, the subtree is perfect and has 2^h - 1 nodes, so I return that without
+    // ?    visiting it. If not, I return 1 plus the counts of the two subtrees. Because the
+    // ?    tree is complete, one of the two children is always perfect, so only one branch
+    // ?    recurses at each level: log n levels times O(log n) height work = O(log^2 n)."
     //
-    // DRY RUN ([1, 2, 3, 4])
+    // * DRY RUN ([1, 2, 3, 4])
     //   root: left height (1,2,4) = 3, right height (1,3) = 2 -> not perfect
     //     left (2): lh (2,4) = 2, rh (2) = 1 -> recurse: 4 -> perfect 1 ; null 0 -> 1+1+0 = 2
     //     right (3): lh = rh = 1 -> perfect -> 1
     //   total = 1 + 2 + 1 = 4
     //
-    // COMPLEXITY: Time O(log^2 n), Space O(log n).
+    // * COMPLEXITY: Time O(log^2 n), Space O(log n).
     // =================================================================================
     static int countNodes(TreeNode root) {
         if (root == null) return 0;

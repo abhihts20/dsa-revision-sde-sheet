@@ -48,13 +48,13 @@ public class P237_FlattenLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: collect, sort, rebuild
+    // * APPROACH 1 — BRUTE: collect, sort, rebuild
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I visit every node: across the next pointers, and down each child list. I collect
-    //    all values, sort them, and build a new list linked through child. O(N log N) time
-    //    and O(N) extra space."
-    // COMPLEXITY: Time O(N log N), Space O(N).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I visit every node: across the next pointers, and down each child list. I collect
+    // ?    all values, sort them, and build a new list linked through child. O(N log N) time
+    // ?    and O(N) extra space."
+    // * COMPLEXITY: Time O(N log N), Space O(N).
     // =================================================================================
     static Node flattenBrute(Node head) {
         List<Integer> vals = new ArrayList<>();
@@ -67,21 +67,21 @@ public class P237_FlattenLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (Striver): recursively flatten the right, merge with current
+    // * APPROACH 2 — OPTIMAL (Striver): recursively flatten the right, merge with current
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Recursively flatten everything to the right of the head first; that gives one
-    //    sorted child-linked list. Then merge the head's own vertical list with it, using
-    //    the standard two-sorted-list merge but through child pointers, and clearing next
-    //    pointers as I go. The base case is a single column. Each merge is linear in the
-    //    nodes involved, so roughly O(N * k) total, with O(k) recursion depth."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Recursively flatten everything to the right of the head first; that gives one
+    // ?    sorted child-linked list. Then merge the head's own vertical list with it, using
+    // ?    the standard two-sorted-list merge but through child pointers, and clearing next
+    // ?    pointers as I go. The base case is a single column. Each merge is linear in the
+    // ?    nodes involved, so roughly O(N * k) total, with O(k) recursion depth."
     //
-    // DRY RUN (5[7,8] -> 10[] -> 19[22])  (the example's 10 has child 20)
+    // * DRY RUN (5[7,8] -> 10[] -> 19[22])  (the example's 10 has child 20)
     //   flatten(19)          = 19 -> 22
     //   flatten(10) = merge(10 -> 20, 19 -> 22) = 10 -> 19 -> 20 -> 22
     //   flatten(5)  = merge(5 -> 7 -> 8, 10 -> 19 -> 20 -> 22) = 5 7 8 10 19 20 22
     //
-    // COMPLEXITY: Time O(N * k), Space O(k) recursion.
+    // * COMPLEXITY: Time O(N * k), Space O(k) recursion.
     // =================================================================================
     static Node flatten(Node head) {
         if (head == null || head.next == null) return head;
@@ -103,13 +103,13 @@ public class P237_FlattenLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 3 — Min-heap k-way merge
+    // * APPROACH 3 — Min-heap k-way merge
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Treat each vertical list as one of k sorted lists. I put each list's head into a
-    //    min-heap. I repeatedly pop the smallest node, append it to the result, and push
-    //    its child if any. Every node is pushed and popped once: O(N log k)."
-    // COMPLEXITY: Time O(N log k), Space O(k).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Treat each vertical list as one of k sorted lists. I put each list's head into a
+    // ?    min-heap. I repeatedly pop the smallest node, append it to the result, and push
+    // ?    its child if any. Every node is pushed and popped once: O(N log k)."
+    // * COMPLEXITY: Time O(N log k), Space O(k).
     // =================================================================================
     static Node flattenHeap(Node head) {
         PriorityQueue<Node> pq = new PriorityQueue<>((x, y) -> Integer.compare(x.val, y.val));

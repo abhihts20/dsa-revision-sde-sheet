@@ -29,7 +29,7 @@ public class P489_BooleanEvaluation {
     static final long MOD = 1_000_000_007L;
 
     // =================================================================================
-    // APPROACH 1 — Memoisation with a [i][j][isTrue] table
+    // * APPROACH 1 — Memoisation with a [i][j][isTrue] table
     // =================================================================================
     static int memo(String e) {
         int n = e.length();
@@ -58,9 +58,9 @@ public class P489_BooleanEvaluation {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL (iterative): two tables T[i][j], F[i][j]
+    // * APPROACH 2 — OPTIMAL (iterative): two tables T[i][j], F[i][j]
     // =================================================================================
-    // DRY RUN ("T^F&T"): T(0,2) = "T^F" -> 1 ; F(0,2) = 0 ; T(2,4) = "F&T" -> 0, F(2,4) = 1
+    // * DRY RUN ("T^F&T"): T(0,2) = "T^F" -> 1 ; F(0,2) = 0 ; T(2,4) = "F&T" -> 0, F(2,4) = 1
     //   whole: split at ^: LT=1, LF=0 ; R="F&T": RT=0, RF=1 -> true += 1*1 = 1
     //          split at &: L="T^F": LT=1 ; R="T": RT=1 -> true += 1 -> total 2
     // =================================================================================

@@ -23,7 +23,7 @@ import java.util.Arrays;
 public class P487_PartitionArrayMaxSum {
 
     // =================================================================================
-    // APPROACH 1 — Memoisation
+    // * APPROACH 1 — Memoisation
     // =================================================================================
     static int memo(int[] a, int k) {
         int[] dp = new int[a.length];
@@ -43,9 +43,9 @@ public class P487_PartitionArrayMaxSum {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: tabulation from the back
+    // * APPROACH 2 — OPTIMAL: tabulation from the back
     // =================================================================================
-    // DRY RUN (tail): dp[6]=10 ; dp[5]=max(5+10, 10*2)=20 ; dp[4]=max(2+20, 5*2+10, 10*3)=30
+    // * DRY RUN (tail): dp[6]=10 ; dp[5]=max(5+10, 10*2)=20 ; dp[4]=max(2+20, 5*2+10, 10*3)=30
     //   ... dp[0] = 84
     // =================================================================================
     static int tabulation(int[] a, int k) {

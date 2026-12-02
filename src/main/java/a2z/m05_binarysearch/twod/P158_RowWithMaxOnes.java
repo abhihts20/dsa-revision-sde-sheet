@@ -34,12 +34,12 @@ package a2z.m05_binarysearch.twod;
 public class P158_RowWithMaxOnes {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: count 1s in every row
+    // * APPROACH 1 — BRUTE: count 1s in every row
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Count the ones in each row and keep the row with the strictly largest count, so
-    //    ties keep the smaller index. O(n*m)."
-    // COMPLEXITY: Time O(n*m), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Count the ones in each row and keep the row with the strictly largest count, so
+    // ?    ties keep the smaller index. O(n*m)."
+    // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static int rowMaxOnesBrute(int[][] mat) {
         int best = 0, idx = -1;
@@ -52,15 +52,15 @@ public class P158_RowWithMaxOnes {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: lower bound of 1 in each sorted row
+    // * APPROACH 2 — BETTER: lower bound of 1 in each sorted row
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Each row is sorted, so the ones form a suffix. The first index of a 1 is the
-    //    lower bound of 1, and the count is m minus that index. That's O(log m) per row,
-    //    O(n log m) total."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Each row is sorted, so the ones form a suffix. The first index of a 1 is the
+    // ?    lower bound of 1, and the count is m minus that index. That's O(log m) per row,
+    // ?    O(n log m) total."
     //
-    // DRY RUN: row0 lb=2 -> 1 one ; row1 lb=1 -> 2 ones ; row2 lb=3 -> 0 -> answer row 1
-    // COMPLEXITY: Time O(n log m), Space O(1).
+    // * DRY RUN: row0 lb=2 -> 1 one ; row1 lb=1 -> 2 ones ; row2 lb=3 -> 0 -> answer row 1
+    // * COMPLEXITY: Time O(n log m), Space O(1).
     // =================================================================================
     static int rowMaxOnesBinary(int[][] mat) {
         int best = 0, idx = -1;
@@ -83,25 +83,25 @@ public class P158_RowWithMaxOnes {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: staircase walk from the top-right corner
+    // * APPROACH 3 — OPTIMAL: staircase walk from the top-right corner
     // =================================================================================
-    // INTUITION
-    //   Start at (row 0, col m-1). While inside the matrix:
-    //     cell == 1 -> this row has a 1 at col (or earlier); record row, move LEFT
-    //     cell == 0 -> this row can't beat the current best; move DOWN
-    //   The column only decreases and the row only increases: at most n + m steps.
-    //   Moving left on a 1 records the FIRST row reaching that column, which gives the
-    //   smallest index on ties.
+    // ? INTUITION
+    // ?   Start at (row 0, col m-1). While inside the matrix:
+    // ?     cell == 1 -> this row has a 1 at col (or earlier); record row, move LEFT
+    // ?     cell == 0 -> this row can't beat the current best; move DOWN
+    // ?   The column only decreases and the row only increases: at most n + m steps.
+    // ?   Moving left on a 1 records the FIRST row reaching that column, which gives the
+    // ?   smallest index on ties.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "I start at the top-right. If I see a 1, this row has at least as many ones as
-    //    columns to my right, so I record this row and move left to see if it has even
-    //    more. If I see a 0, this row can't beat the best I've recorded, so I move down
-    //    to the next row. I never move right or up, so it's at most n + m steps. Ties
-    //    keep the earlier row because a later row has to reach strictly further left to
-    //    replace it."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I start at the top-right. If I see a 1, this row has at least as many ones as
+    // ?    columns to my right, so I record this row and move left to see if it has even
+    // ?    more. If I see a 0, this row can't beat the best I've recorded, so I move down
+    // ?    to the next row. I never move right or up, so it's at most n + m steps. Ties
+    // ?    keep the earlier row because a later row has to reach strictly further left to
+    // ?    replace it."
     //
-    // DRY RUN (mat = [[0,0,1],[0,1,1],[0,0,0]])
+    // * DRY RUN (mat = [[0,0,1],[0,1,1],[0,0,0]])
     //   (r,c) | val | action
     //   (0,2) |  1  | ans=0, c=1
     //   (0,1) |  0  | r=1
@@ -109,7 +109,7 @@ public class P158_RowWithMaxOnes {
     //   (1,0) |  0  | r=2
     //   (2,0) |  0  | r=3 -> stop   -> answer 1
     //
-    // COMPLEXITY: Time O(n + m), Space O(1).
+    // * COMPLEXITY: Time O(n + m), Space O(1).
     // =================================================================================
     static int rowMaxOnes(int[][] mat) {
         int n = mat.length;

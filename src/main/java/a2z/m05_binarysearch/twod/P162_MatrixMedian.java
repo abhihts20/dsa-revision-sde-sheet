@@ -34,13 +34,13 @@ import java.util.Arrays;
 public class P162_MatrixMedian {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: flatten, sort, take the middle
+    // * APPROACH 1 — BRUTE: flatten, sort, take the middle
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Put all elements in one array, sort it, and return the element at index
-    //    (n*m) / 2. O(nm log nm) time and O(nm) space."
-    // DRY RUN: [1,2,3,3,5,6,6,9,9] -> index 4 -> 5
-    // COMPLEXITY: Time O(nm log nm), Space O(nm).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Put all elements in one array, sort it, and return the element at index
+    // ?    (n*m) / 2. O(nm log nm) time and O(nm) space."
+    // * DRY RUN: [1,2,3,3,5,6,6,9,9] -> index 4 -> 5
+    // * COMPLEXITY: Time O(nm log nm), Space O(nm).
     // =================================================================================
     static int medianBrute(int[][] mat) {
         int n = mat.length, m = mat[0].length, k = 0;
@@ -51,26 +51,26 @@ public class P162_MatrixMedian {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: binary search on the answer value
+    // * APPROACH 2 — OPTIMAL: binary search on the answer value
     // =================================================================================
-    // INTUITION
-    //   need = (n*m)/2 = number of elements strictly before the median in sorted order.
-    //   For candidate x, cnt(x) = #elements <= x (sum of upper bounds per row).
-    //     cnt(x) <= need -> x is too small (median is bigger) -> low = mid + 1
-    //     cnt(x) >  need -> x might be the median or larger   -> high = mid - 1
-    //   The loop ends with low = smallest x having cnt(x) > need = the median, and it's
-    //   always an actual matrix value (cnt only increases at matrix values).
+    // ? INTUITION
+    // ?   need = (n*m)/2 = number of elements strictly before the median in sorted order.
+    // ?   For candidate x, cnt(x) = #elements <= x (sum of upper bounds per row).
+    // ?     cnt(x) <= need -> x is too small (median is bigger) -> low = mid + 1
+    // ?     cnt(x) >  need -> x might be the median or larger   -> high = mid - 1
+    // ?   The loop ends with low = smallest x having cnt(x) > need = the median, and it's
+    // ?   always an actual matrix value (cnt only increases at matrix values).
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "In sorted order, the median has exactly (n*m)/2 elements before it. So the median
-    //    is the smallest value x for which more than (n*m)/2 elements are <= x. I binary
-    //    search x between the smallest and largest elements. For each x, I count the
-    //    elements <= x by doing an upper-bound binary search in every row, since rows are
-    //    sorted: O(n log m). If the count is at most half, the median is larger; otherwise
-    //    x could be the median and I search smaller. The final low is the median. Total
-    //    O(n log m log(range)), with O(1) extra space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In sorted order, the median has exactly (n*m)/2 elements before it. So the median
+    // ?    is the smallest value x for which more than (n*m)/2 elements are <= x. I binary
+    // ?    search x between the smallest and largest elements. For each x, I count the
+    // ?    elements <= x by doing an upper-bound binary search in every row, since rows are
+    // ?    sorted: O(n log m). If the count is at most half, the median is larger; otherwise
+    // ?    x could be the median and I search smaller. The final low is the median. Total
+    // ?    O(n log m log(range)), with O(1) extra space."
     //
-    // DRY RUN (mat = [[1,3,5],[2,6,9],[3,6,9]]) need = 4, range [1, 9]
+    // * DRY RUN (mat = [[1,3,5],[2,6,9],[3,6,9]]) need = 4, range [1, 9]
     //   low high mid | count(<= mid)       | > 4? | action
     //    1    9   5  | 3 + 1 + 1 = 5       | yes  | high = 4
     //    1    4   2  | 1 + 1 + 0 = 2       | no   | low = 3
@@ -78,7 +78,7 @@ public class P162_MatrixMedian {
     //    4    4   4  | 2 + 1 + 1 = 4       | no   | low = 5
     //   low = 5 -> median 5
     //
-    // COMPLEXITY: Time O(n log m log(max - min)), Space O(1).
+    // * COMPLEXITY: Time O(n log m log(max - min)), Space O(1).
     // =================================================================================
     static int median(int[][] mat) {
         int n = mat.length, m = mat[0].length;

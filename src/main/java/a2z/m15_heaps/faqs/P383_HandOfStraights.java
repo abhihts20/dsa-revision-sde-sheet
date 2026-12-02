@@ -29,21 +29,21 @@ import java.util.TreeMap;
 public class P383_HandOfStraights {
 
     // =================================================================================
-    // APPROACH 1 — TreeMap of counts (always pick the smallest key)
+    // * APPROACH 1 — TreeMap of counts (always pick the smallest key)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count the cards in a TreeMap, which keeps keys sorted. While cards remain, I take
-    //    the smallest value x; it must begin a group, so I try to remove one copy each of
-    //    x .. x + groupSize - 1, deleting keys whose count reaches zero. If a needed value
-    //    is missing, return false. O(n log n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count the cards in a TreeMap, which keeps keys sorted. While cards remain, I take
+    // ?    the smallest value x; it must begin a group, so I try to remove one copy each of
+    // ?    x .. x + groupSize - 1, deleting keys whose count reaches zero. If a needed value
+    // ?    is missing, return false. O(n log n)."
     //
-    // DRY RUN ([1,2,3,6,2,3,4,7,8], 3)
+    // * DRY RUN ([1,2,3,6,2,3,4,7,8], 3)
     //   counts {1:1,2:2,3:2,4:1,6:1,7:1,8:1}
     //   start 1: use 1,2,3 -> {2:1,3:1,4:1,6,7,8}
     //   start 2: use 2,3,4 -> {6,7,8}
     //   start 6: use 6,7,8 -> empty -> true
     //
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static boolean isNStraightTreeMap(int[] hand, int k) {
         if (hand.length % k != 0) return false;
@@ -61,13 +61,13 @@ public class P383_HandOfStraights {
     }
 
     // =================================================================================
-    // APPROACH 2 — Min-heap + count map (Striver's heap module version)
+    // * APPROACH 2 — Min-heap + count map (Striver's heap module version)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Same greedy with a min-heap of all cards and a count map. I peek the smallest card
-    //    that still has a positive count and consume the run starting at it, popping the
-    //    heap lazily when counts drop to zero. O(n log n)."
-    // COMPLEXITY: Time O(n log n), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Same greedy with a min-heap of all cards and a count map. I peek the smallest card
+    // ?    that still has a positive count and consume the run starting at it, popping the
+    // ?    heap lazily when counts drop to zero. O(n log n)."
+    // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static boolean isNStraightHeap(int[] hand, int k) {
         if (hand.length % k != 0) return false;

@@ -26,20 +26,20 @@ import java.util.List;
 public class P256_PowerSetBitmask {
 
     // =================================================================================
-    // APPROACH 1 — Bitmask enumeration (the intended solution)
+    // * APPROACH 1 — Bitmask enumeration (the intended solution)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I loop mask from 0 to 2^n - 1. For each mask I build a subset by checking each bit
-    //    i: if (mask >> i) & 1 is 1, nums[i] is in the subset. With 2^n masks and n bits to
-    //    check each, that's O(n * 2^n), which matches the output size."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I loop mask from 0 to 2^n - 1. For each mask I build a subset by checking each bit
+    // ?    i: if (mask >> i) & 1 is 1, nums[i] is in the subset. With 2^n masks and n bits to
+    // ?    check each, that's O(n * 2^n), which matches the output size."
     //
-    // DRY RUN (nums = [5, 9])
+    // * DRY RUN (nums = [5, 9])
     //   mask 0 (00) -> []
     //   mask 1 (01) -> [5]
     //   mask 2 (10) -> [9]
     //   mask 3 (11) -> [5, 9]
     //
-    // COMPLEXITY: Time O(n * 2^n), Space O(1) extra.
+    // * COMPLEXITY: Time O(n * 2^n), Space O(1) extra.
     // =================================================================================
     static List<List<Integer>> powerSet(int[] nums) {
         int n = nums.length;
@@ -55,13 +55,13 @@ public class P256_PowerSetBitmask {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterate only over set bits (Kernighan-style) for each mask
+    // * APPROACH 2 — Iterate only over set bits (Kernighan-style) for each mask
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A micro-optimisation: instead of checking all n bits, I peel the lowest set bit
-    //    with m & -m and find its index with numberOfTrailingZeros. Total work becomes
-    //    proportional to the output size."
-    // COMPLEXITY: Time O(n * 2^n) worst, proportional to total output, Space O(1) extra.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A micro-optimisation: instead of checking all n bits, I peel the lowest set bit
+    // ?    with m & -m and find its index with numberOfTrailingZeros. Total work becomes
+    // ?    proportional to the output size."
+    // * COMPLEXITY: Time O(n * 2^n) worst, proportional to total output, Space O(1) extra.
     // =================================================================================
     static List<List<Integer>> powerSetSetBits(int[] nums) {
         int n = nums.length;

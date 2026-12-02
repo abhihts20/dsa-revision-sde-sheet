@@ -32,18 +32,18 @@ public class P331_SymmetricTree {
     }
 
     // =================================================================================
-    // APPROACH 1 — Recursive mirror check
+    // * APPROACH 1 — Recursive mirror check
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I compare the left and right subtrees as mirrors: both null is fine; one null or
-    //    different values fails; otherwise the outer pair (left.left with right.right) and
-    //    the inner pair (left.right with right.left) must both be mirrors. O(n) time,
-    //    O(h) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I compare the left and right subtrees as mirrors: both null is fine; one null or
+    // ?    different values fails; otherwise the outer pair (left.left with right.right) and
+    // ?    the inner pair (left.right with right.left) must both be mirrors. O(n) time,
+    // ?    O(h) space."
     //
-    // DRY RUN ([1, 2, 2, null, 3, null, 3])
+    // * DRY RUN ([1, 2, 2, null, 3, null, 3])
     //   mirror(2, 2): values equal ; outer: left.left = null vs right.right = 3 -> false
     //
-    // COMPLEXITY: Time O(n), Space O(h).
+    // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static boolean isSymmetric(TreeNode root) {
         return root == null || mirror(root.left, root.right);
@@ -56,12 +56,12 @@ public class P331_SymmetricTree {
     }
 
     // =================================================================================
-    // APPROACH 2 — Iterative with a queue of mirrored pairs
+    // * APPROACH 2 — Iterative with a queue of mirrored pairs
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Iteratively, I enqueue (left, right). For each pair I apply the same checks and
-    //    enqueue (a.left, b.right) and (a.right, b.left)."
-    // COMPLEXITY: Time O(n), Space O(w).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Iteratively, I enqueue (left, right). For each pair I apply the same checks and
+    // ?    enqueue (a.left, b.right) and (a.right, b.left)."
+    // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static boolean isSymmetricBfs(TreeNode root) {
         if (root == null) return true;

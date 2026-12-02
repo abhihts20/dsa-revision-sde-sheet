@@ -29,7 +29,7 @@ import java.util.List;
 public class Q01_ReverseLinkedListII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: values into a list
+    // * APPROACH 1 — BRUTE: values into a list
     // =================================================================================
     static ListNode brute(ListNode head, int left, int right) {
         List<Integer> vals = new ArrayList<>();
@@ -41,10 +41,10 @@ public class Q01_ReverseLinkedListII {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: detach the sublist, reverse it, reconnect
+    // * APPROACH 2 — BETTER: detach the sublist, reverse it, reconnect
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Find prev (node before left) and the sublist tail; cut,
-    //   reverse with the standard routine, then link prev -> new head and old head -> rest."
+    // ? INTERVIEW SCRIPT (say this): "Find prev (node before left) and the sublist tail; cut,
+    // ?   reverse with the standard routine, then link prev -> new head and old head -> rest."
     // =================================================================================
     static ListNode better(ListNode head, int left, int right) {
         ListNode dummy = new ListNode(0);
@@ -61,17 +61,17 @@ public class Q01_ReverseLinkedListII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: one pass "move the next node to the front"
+    // * APPROACH 3 — OPTIMAL: one pass "move the next node to the front"
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "prev stays fixed before the sublist and cur is the sublist's first node (it ends up
-    //    last). right - left times, I take the node after cur and move it right after prev.
-    //    Each move is three pointer updates. One pass, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "prev stays fixed before the sublist and cur is the sublist's first node (it ends up
+    // ?    last). right - left times, I take the node after cur and move it right after prev.
+    // ?    Each move is three pointer updates. One pass, O(1) space."
     //
-    // DRY RUN ([1,2,3,4,5], 2..4): prev = 1, cur = 2
+    // * DRY RUN ([1,2,3,4,5], 2..4): prev = 1, cur = 2
     //   move 3 to the front: 1 -> 3 -> 2 -> 4 -> 5
     //   move 4 to the front: 1 -> 4 -> 3 -> 2 -> 5   => [1,4,3,2,5]
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static ListNode optimal(ListNode head, int left, int right) {
         ListNode dummy = new ListNode(0);

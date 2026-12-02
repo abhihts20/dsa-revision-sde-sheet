@@ -36,12 +36,12 @@ public class P227_MiddleOfLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 1 — Count length, walk n/2 steps
+    // * APPROACH 1 — Count length, walk n/2 steps
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I count the nodes, n, then move n/2 steps from the head. For n = 4 that's 2 steps,
-    //    landing on the 3rd node, the second middle as required. Two passes."
-    // COMPLEXITY: Time O(n + n/2), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I count the nodes, n, then move n/2 steps from the head. For n = 4 that's 2 steps,
+    // ?    landing on the 3rd node, the second middle as required. Two passes."
+    // * COMPLEXITY: Time O(n + n/2), Space O(1).
     // =================================================================================
     static Node middleCount(Node head) {
         int n = 0;
@@ -52,19 +52,19 @@ public class P227_MiddleOfLinkedList {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: tortoise & hare (slow/fast pointers)
+    // * APPROACH 2 — OPTIMAL: tortoise & hare (slow/fast pointers)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I start slow and fast at the head. In each step slow moves one node and fast moves
-    //    two. When fast reaches the end, meaning it's null or on the last node, slow is at
-    //    the middle. Looping while fast and fast.next aren't null gives the second middle
-    //    for even lengths. One pass, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I start slow and fast at the head. In each step slow moves one node and fast moves
+    // ?    two. When fast reaches the end, meaning it's null or on the last node, slow is at
+    // ?    the middle. Looping while fast and fast.next aren't null gives the second middle
+    // ?    for even lengths. One pass, O(1) space."
     //
-    // DRY RUN (1 -> 2 -> 3 -> 4)
+    // * DRY RUN (1 -> 2 -> 3 -> 4)
     //   slow=1 fast=1 -> slow=2 fast=3 -> slow=3 fast=null -> stop -> 3
-    // DRY RUN (1 -> 2 -> 3 -> 4 -> 5): slow 1,2,3 ; fast 1,3,5 (fast.next null) -> 3
+    // * DRY RUN (1 -> 2 -> 3 -> 4 -> 5): slow 1,2,3 ; fast 1,3,5 (fast.next null) -> 3
     //
-    // COMPLEXITY: Time O(n/2), Space O(1).
+    // * COMPLEXITY: Time O(n/2), Space O(1).
     // =================================================================================
     static Node middle(Node head) {
         Node slow = head, fast = head;

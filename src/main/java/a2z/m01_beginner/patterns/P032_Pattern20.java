@@ -27,16 +27,16 @@ package a2z.m01_beginner.patterns;
 public class P032_Pattern20 {
 
     // =================================================================================
-    // APPROACH 1 — Single loop with "stars" and derived "gap"
+    // * APPROACH 1 — Single loop with "stars" and derived "gap"
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "There are 2n-1 rows. The stars on each side climb 1 to n and come back down, so
-    //    stars = r for r <= n, else 2n - r. The total width is always 2n, so the gap is
-    //    whatever's left: 2n - 2*stars. Each row prints stars, gap, stars. O(n^2) time,
-    //    O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "There are 2n-1 rows. The stars on each side climb 1 to n and come back down, so
+    // ?    stars = r for r <= n, else 2n - r. The total width is always 2n, so the gap is
+    // ?    whatever's left: 2n - 2*stars. Each row prints stars, gap, stars. O(n^2) time,
+    // ?    O(1) space."
     //
-    // DRY RUN (n = 3): r=1 (1,4) ; r=2 (2,2) ; r=3 (3,0) ; r=4 (2,2) ; r=5 (1,4)
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * DRY RUN (n = 3): r=1 (1,4) ; r=2 (2,2) ; r=3 (3,0) ; r=4 (2,2) ; r=5 (1,4)
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printNested(int n) {
         for (int r = 1; r <= 2 * n - 1; r++) {
@@ -50,19 +50,19 @@ public class P032_Pattern20 {
     }
 
     // =================================================================================
-    // APPROACH 2 — Grid thinking: "is cell (r, c) filled?"
+    // * APPROACH 2 — Grid thinking: "is cell (r, c) filled?"
     // =================================================================================
-    // INTUITION
-    //   Treat the output as a (2n-1) x 2n grid. Cell (r, c) is a star if it's in the
-    //   left wing (c < stars) or the right wing (c >= 2n - stars). This per-cell
-    //   predicate approach generalises to ANY pattern, even irregular ones.
+    // ? INTUITION
+    // ?   Treat the output as a (2n-1) x 2n grid. Cell (r, c) is a star if it's in the
+    // ?   left wing (c < stars) or the right wing (c >= 2n - stars). This per-cell
+    // ?   predicate approach generalises to ANY pattern, even irregular ones.
     //
-    // INTERVIEW SCRIPT (say this)
-    //   "Another way to think about patterns is per cell: for each (row, column), decide
-    //    star or space. Here a cell is a star if its column is within 'stars' of the left
-    //    edge or of the right edge. It's a very general technique for symmetric shapes."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Another way to think about patterns is per cell: for each (row, column), decide
+    // ?    star or space. Here a cell is a star if its column is within 'stars' of the left
+    // ?    edge or of the right edge. It's a very general technique for symmetric shapes."
     //
-    // COMPLEXITY: Time O(n^2), Space O(1).
+    // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printGrid(int n) {
         for (int r = 1; r <= 2 * n - 1; r++) {

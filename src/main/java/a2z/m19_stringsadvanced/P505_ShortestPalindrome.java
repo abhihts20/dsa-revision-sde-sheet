@@ -24,7 +24,7 @@ package a2z.m19_stringsadvanced;
 public class P505_ShortestPalindrome {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: longest palindromic prefix by checking
+    // * APPROACH 1 — BRUTE: longest palindromic prefix by checking
     // =================================================================================
     static String brute(String s) {
         int k = s.length();
@@ -38,14 +38,14 @@ public class P505_ShortestPalindrome {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: KMP LPS on s + '#' + reverse(s)
+    // * APPROACH 2 — OPTIMAL: KMP LPS on s + '#' + reverse(s)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "In T = s#rev, the LPS of the last position is the longest prefix of s that is
-    //    also a suffix of rev(s), i.e. the longest palindromic prefix. The '#' stops the
-    //    match from overrunning s. O(n)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "In T = s#rev, the LPS of the last position is the longest prefix of s that is
+    // ?    also a suffix of rev(s), i.e. the longest palindromic prefix. The '#' stops the
+    // ?    match from overrunning s. O(n)."
     //
-    // DRY RUN ("abcd"): T = "abcd#dcba" ; lps[last] = 1 ("a") -> prepend rev("bcd") = "dcb" -> "dcbabcd"
+    // * DRY RUN ("abcd"): T = "abcd#dcba" ; lps[last] = 1 ("a") -> prepend rev("bcd") = "dcb" -> "dcbabcd"
     // =================================================================================
     static String optimal(String s) {
         String rev = new StringBuilder(s).reverse().toString();

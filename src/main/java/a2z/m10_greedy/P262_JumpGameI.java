@@ -32,12 +32,12 @@ package a2z.m10_greedy;
 public class P262_JumpGameI {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: recursion over all jump lengths
+    // * APPROACH 1 — BRUTE: recursion over all jump lengths
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "From index i, try every jump of length 1..nums[i] and recurse. If any path reaches
-    //    the last index, return true. Exponential without memoisation."
-    // COMPLEXITY: Time exponential, Space O(n) recursion.
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "From index i, try every jump of length 1..nums[i] and recurse. If any path reaches
+    // ?    the last index, return true. Exponential without memoisation."
+    // * COMPLEXITY: Time exponential, Space O(n) recursion.
     // =================================================================================
     static boolean canJumpRecursive(int[] nums, int i) {
         if (i >= nums.length - 1) return true;
@@ -48,13 +48,13 @@ public class P262_JumpGameI {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: DP from the right
+    // * APPROACH 2 — BETTER: DP from the right
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "good[i] means the end is reachable from i. good[last] is true. Going right to
-    //    left, good[i] is true if any j within nums[i] steps has good[j]. O(n^2) time,
-    //    O(n) space."
-    // COMPLEXITY: Time O(n^2), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "good[i] means the end is reachable from i. good[last] is true. Going right to
+    // ?    left, good[i] is true if any j within nums[i] steps has good[j]. O(n^2) time,
+    // ?    O(n) space."
+    // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static boolean canJumpDp(int[] nums) {
         int n = nums.length;
@@ -69,15 +69,15 @@ public class P262_JumpGameI {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: greedy maximum reach
+    // * APPROACH 3 — OPTIMAL: greedy maximum reach
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I keep maxReach, the furthest index I can reach so far. Walking i from 0: if i is
-    //    beyond maxReach, I can't even stand on i, so I return false. Otherwise I update
-    //    maxReach = max(maxReach, i + nums[i]). If I get through the array, or maxReach
-    //    covers the last index, the answer is true. One pass, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I keep maxReach, the furthest index I can reach so far. Walking i from 0: if i is
+    // ?    beyond maxReach, I can't even stand on i, so I return false. Otherwise I update
+    // ?    maxReach = max(maxReach, i + nums[i]). If I get through the array, or maxReach
+    // ?    covers the last index, the answer is true. One pass, O(1) space."
     //
-    // DRY RUN ([3, 2, 1, 0, 4])
+    // * DRY RUN ([3, 2, 1, 0, 4])
     //   i | i > maxReach? | maxReach
     //   0 | no            | 3
     //   1 | no            | max(3, 3) = 3
@@ -85,7 +85,7 @@ public class P262_JumpGameI {
     //   3 | no            | max(3, 3) = 3
     //   4 | 4 > 3 YES     -> false
     //
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean canJump(int[] nums) {
         int maxReach = 0;

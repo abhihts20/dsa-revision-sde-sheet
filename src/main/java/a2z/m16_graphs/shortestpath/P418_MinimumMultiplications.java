@@ -29,18 +29,18 @@ public class P418_MinimumMultiplications {
     static final int MOD = 100000;
 
     // =================================================================================
-    // APPROACH — BFS over residues
+    // * APPROACH — BFS over residues
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "dist[] of size 10^5 filled with -1, dist[start] = 0. BFS: pop x; for each a, y =
-    //    x*a % MOD; if unvisited, dist[y] = dist[x] + 1; if y == end, return it; enqueue it.
-    //    If start == end, the answer is 0. If BFS finishes, -1. O(MOD * n) time, O(MOD)
-    //    space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "dist[] of size 10^5 filled with -1, dist[start] = 0. BFS: pop x; for each a, y =
+    // ?    x*a % MOD; if unvisited, dist[y] = dist[x] + 1; if y == end, return it; enqueue it.
+    // ?    If start == end, the answer is 0. If BFS finishes, -1. O(MOD * n) time, O(MOD)
+    // ?    space."
     //
-    // DRY RUN: 7 -> {21, 28, 455} (1) ; 21 -> {63, 84, 1365} (2) ; 63 -> {..., 4095} (3) ;
+    // * DRY RUN: 7 -> {21, 28, 455} (1) ; 21 -> {63, 84, 1365} (2) ; 63 -> {..., 4095} (3) ;
     //   4095 * 65 = 266175 % 100000 = 66175 (4) -> answer 4
     //
-    // COMPLEXITY: Time O(100000 * n), Space O(100000).
+    // * COMPLEXITY: Time O(100000 * n), Space O(100000).
     // =================================================================================
     static int minimumMultiplications(int[] arr, int start, int end) {
         if (start == end) return 0;

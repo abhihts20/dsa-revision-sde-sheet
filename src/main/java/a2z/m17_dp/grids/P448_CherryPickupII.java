@@ -32,9 +32,9 @@ public class P448_CherryPickupII {
     static final int NEG = (int) -1e9;
 
     // =================================================================================
-    // APPROACH 1 — Recursion
+    // * APPROACH 1 — Recursion
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Recurse on (i, j1, j2) trying all 9 combined moves. O(9^n)."
+    // ? INTERVIEW SCRIPT (say this): "Recurse on (i, j1, j2) trying all 9 combined moves. O(9^n)."
     // =================================================================================
     static int recursion(int[][] a) {
         return rec(0, 0, a[0].length - 1, a);
@@ -52,9 +52,9 @@ public class P448_CherryPickupII {
     }
 
     // =================================================================================
-    // APPROACH 2 — Memoisation dp[i][j1][j2]
+    // * APPROACH 2 — Memoisation dp[i][j1][j2]
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Cache the 3D state: O(n*m*m*9) time, O(n*m*m) space."
+    // ? INTERVIEW SCRIPT (say this): "Cache the 3D state: O(n*m*m*9) time, O(n*m*m) space."
     // =================================================================================
     static int memo(int[][] a) {
         int n = a.length, m = a[0].length;
@@ -76,12 +76,12 @@ public class P448_CherryPickupII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: bottom-up with two m x m layers
+    // * APPROACH 3 — OPTIMAL: bottom-up with two m x m layers
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Fill from the last row upward. front[j1][j2] holds the answer for row i+1. For row i
-    //    and each (j1, j2), take here + the max over 9 valid neighbours in front. The answer
-    //    is front[0][m-1] after row 0. O(9 n m^2) time, O(m^2) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Fill from the last row upward. front[j1][j2] holds the answer for row i+1. For row i
+    // ?    and each (j1, j2), take here + the max over 9 valid neighbours in front. The answer
+    // ?    is front[0][m-1] after row 0. O(9 n m^2) time, O(m^2) space."
     // =================================================================================
     static int optimal(int[][] a) {
         int n = a.length, m = a[0].length;

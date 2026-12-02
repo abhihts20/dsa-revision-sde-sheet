@@ -32,10 +32,10 @@ package a2z.m16_graphs.mst;
 public class P426_DisjointSet {
 
     // =================================================================================
-    // APPROACH 1 — Naive DSU (no balancing, no compression)
+    // * APPROACH 1 — Naive DSU (no balancing, no compression)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "parent[x] = x initially; union sets parent[root(u)] =
-    //   root(v). A sequence of unions can build a chain, making find O(n)."
+    // ? INTERVIEW SCRIPT (say this): "parent[x] = x initially; union sets parent[root(u)] =
+    // ?   root(v). A sequence of unions can build a chain, making find O(n)."
     // =================================================================================
     static class NaiveDSU {
         final int[] parent;
@@ -60,24 +60,24 @@ public class P426_DisjointSet {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: union by rank / size + path compression
+    // * APPROACH 2 — OPTIMAL: union by rank / size + path compression
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "findParent(x): if x is its own parent, it's the root; otherwise
-    //    parent[x] = findParent(parent[x]). That's path compression, so the next query is
-    //    O(1).
-    //    unionByRank(u, v): get both roots; if equal, do nothing. Otherwise attach the
-    //    lower-rank root under the higher; if the ranks are equal, pick one and increase
-    //    its rank by 1.
-    //    unionBySize: attach the smaller-size root under the larger and add the sizes.
-    //    Both give amortised O(α(n)) per operation."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "findParent(x): if x is its own parent, it's the root; otherwise
+    // ?    parent[x] = findParent(parent[x]). That's path compression, so the next query is
+    // ?    O(1).
+    // ?    unionByRank(u, v): get both roots; if equal, do nothing. Otherwise attach the
+    // ?    lower-rank root under the higher; if the ranks are equal, pick one and increase
+    // ?    its rank by 1.
+    // ?    unionBySize: attach the smaller-size root under the larger and add the sizes.
+    // ?    Both give amortised O(α(n)) per operation."
     //
-    // DRY RUN
+    // * DRY RUN
     //   unionByRank(0,1): roots 0, 1, equal ranks -> parent[1] = 0, rank[0] = 1
     //   unionBySize(2,3): sizes 1, 1 -> parent[3] = 2, size[2] = 2
     //   find(0,1): root 0 == root 0 -> true ; find(1,2): 0 vs 2 -> false
     //
-    // COMPLEXITY: Time O(α(n)) amortised per op, Space O(n).
+    // * COMPLEXITY: Time O(α(n)) amortised per op, Space O(n).
     // =================================================================================
     static class DisjointSet {
         final int[] parent, rank, size;

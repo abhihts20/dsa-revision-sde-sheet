@@ -34,10 +34,10 @@ import java.util.Map;
 public class P432_MostStonesRemoved {
 
     // =================================================================================
-    // APPROACH 1 — Pairwise graph + DFS
+    // * APPROACH 1 — Pairwise graph + DFS
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Stones i, j are adjacent if they share a row or column.
-    //   Count components with DFS; answer n - components. O(n^2)."
+    // ? INTERVIEW SCRIPT (say this): "Stones i, j are adjacent if they share a row or column.
+    // ?   Count components with DFS; answer n - components. O(n^2)."
     // =================================================================================
     static int removeStonesDfs(int[][] stones) {
         int n = stones.length, comps = 0;
@@ -53,15 +53,15 @@ public class P432_MostStonesRemoved {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: DSU over row/column nodes
+    // * APPROACH 2 — OPTIMAL: DSU over row/column nodes
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Instead of comparing stones, I treat each row and each column as a node. A stone at
-    //    (r, c) unions node r with node c + 10001 (offset so they don't collide). Stones in
-    //    one component share their row/col nodes. The number of components = distinct roots
-    //    among the nodes that were used. The answer is n - components. I use a HashMap-based
-    //    DSU so only used nodes exist. O(n α(n))."
-    // COMPLEXITY: Time O(n α(n)), Space O(n).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Instead of comparing stones, I treat each row and each column as a node. A stone at
+    // ?    (r, c) unions node r with node c + 10001 (offset so they don't collide). Stones in
+    // ?    one component share their row/col nodes. The number of components = distinct roots
+    // ?    among the nodes that were used. The answer is n - components. I use a HashMap-based
+    // ?    DSU so only used nodes exist. O(n α(n))."
+    // * COMPLEXITY: Time O(n α(n)), Space O(n).
     // =================================================================================
     static int removeStones(int[][] stones) {
         Map<Integer, Integer> parent = new HashMap<>();

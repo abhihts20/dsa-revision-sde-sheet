@@ -32,10 +32,10 @@ package a2z.m05_binarysearch.twod;
 public class P160_SearchIn2DMatrixII {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: scan every cell
+    // * APPROACH 1 — BRUTE: scan every cell
     // =================================================================================
-    // INTERVIEW SCRIPT (say this): "Check all cells: O(n*m)."
-    // COMPLEXITY: Time O(n*m), Space O(1).
+    // ? INTERVIEW SCRIPT (say this): "Check all cells: O(n*m)."
+    // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static boolean searchBrute(int[][] mat, int target) {
         for (int[] row : mat) for (int v : row) if (v == target) return true;
@@ -43,12 +43,12 @@ public class P160_SearchIn2DMatrixII {
     }
 
     // =================================================================================
-    // APPROACH 2 — BETTER: binary search each row
+    // * APPROACH 2 — BETTER: binary search each row
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Every row is sorted, so I binary search each row: O(n log m). It uses row order
-    //    but ignores column order."
-    // COMPLEXITY: Time O(n log m), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Every row is sorted, so I binary search each row: O(n log m). It uses row order
+    // ?    but ignores column order."
+    // * COMPLEXITY: Time O(n log m), Space O(1).
     // =================================================================================
     static boolean searchEachRow(int[][] mat, int target) {
         for (int[] row : mat) {
@@ -63,23 +63,23 @@ public class P160_SearchIn2DMatrixII {
     }
 
     // =================================================================================
-    // APPROACH 3 — OPTIMAL: staircase search from the top-right corner
+    // * APPROACH 3 — OPTIMAL: staircase search from the top-right corner
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "I start at the top-right. If the value equals the target, done. If it's bigger
-    //    than the target, the whole column below is even bigger, so I discard this column
-    //    by moving left. If it's smaller, the whole row to the left is even smaller, so I
-    //    discard this row by moving down. Each step removes a row or a column, so at most
-    //    n + m steps."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "I start at the top-right. If the value equals the target, done. If it's bigger
+    // ?    than the target, the whole column below is even bigger, so I discard this column
+    // ?    by moving left. If it's smaller, the whole row to the left is even smaller, so I
+    // ?    discard this row by moving down. Each step removes a row or a column, so at most
+    // ?    n + m steps."
     //
-    // DRY RUN (mat = [[1,4,7],[2,5,8],[3,6,9]], target = 5)
+    // * DRY RUN (mat = [[1,4,7],[2,5,8],[3,6,9]], target = 5)
     //   (r,c) | val | action
     //   (0,2) |  7  | 7 > 5 -> c=1
     //   (0,1) |  4  | 4 < 5 -> r=1
     //   (1,1) |  5  | found -> true
-    // DRY RUN (target = 10): 7<10 r=1 ; 8<10 r=2 ; 9<10 r=3 -> out -> false
+    // * DRY RUN (target = 10): 7<10 r=1 ; 8<10 r=2 ; 9<10 r=3 -> out -> false
     //
-    // COMPLEXITY: Time O(n + m), Space O(1).
+    // * COMPLEXITY: Time O(n + m), Space O(1).
     // =================================================================================
     static boolean search(int[][] mat, int target) {
         if (mat.length == 0) return false;

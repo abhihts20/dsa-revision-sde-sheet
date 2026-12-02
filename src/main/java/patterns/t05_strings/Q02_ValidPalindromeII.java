@@ -31,7 +31,7 @@ public class Q02_ValidPalindromeII {
     }
 
     // =================================================================================
-    // APPROACH 1 — BRUTE
+    // * APPROACH 1 — BRUTE
     // =================================================================================
     static boolean brute(String s) {
         if (isPal(s, 0, s.length() - 1)) return true;
@@ -43,16 +43,16 @@ public class Q02_ValidPalindromeII {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL
+    // * APPROACH 2 — OPTIMAL
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Move l and r inward while the chars match. At the first mismatch, the deletion
-    //    must be one of these two characters, since everything outside already matches.
-    //    So return isPal(l+1, r) || isPal(l, r-1). If no mismatch, it's already a
-    //    palindrome. At most ~2 passes: O(n), O(1)."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Move l and r inward while the chars match. At the first mismatch, the deletion
+    // ?    must be one of these two characters, since everything outside already matches.
+    // ?    So return isPal(l+1, r) || isPal(l, r-1). If no mismatch, it's already a
+    // ?    palindrome. At most ~2 passes: O(n), O(1)."
     //
-    // DRY RUN ("abca"): a==a ; b vs c mismatch -> isPal("c") or isPal("b") -> true
-    // COMPLEXITY: Time O(n), Space O(1).
+    // * DRY RUN ("abca"): a==a ; b vs c mismatch -> isPal("c") or isPal("b") -> true
+    // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean optimal(String s) {
         int l = 0, r = s.length() - 1;

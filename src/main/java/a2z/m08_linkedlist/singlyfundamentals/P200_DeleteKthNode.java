@@ -34,19 +34,19 @@ public class P200_DeleteKthNode {
     }
 
     // =================================================================================
-    // APPROACH 1 — Walk with a counter, remembering the previous node
+    // * APPROACH 1 — Walk with a counter, remembering the previous node
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "If k is 1 I simply return head.next. Otherwise I walk with temp and prev, counting
-    //    nodes. When the count reaches k, temp is the node to delete, so I set prev.next =
-    //    temp.next to bypass it. If the list ends first, k was too large and I return the
-    //    list unchanged. O(k) time, O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "If k is 1 I simply return head.next. Otherwise I walk with temp and prev, counting
+    // ?    nodes. When the count reaches k, temp is the node to delete, so I set prev.next =
+    // ?    temp.next to bypass it. If the list ends first, k was too large and I return the
+    // ?    list unchanged. O(k) time, O(1) space."
     //
-    // DRY RUN (4 -> 7 -> 1 -> 9, k = 3)
+    // * DRY RUN (4 -> 7 -> 1 -> 9, k = 3)
     //   cnt=1 temp=4 prev=null ; cnt=2 temp=7 prev=4 ; cnt=3 temp=1 prev=7 -> 7.next = 9
     //   -> 4 -> 7 -> 9
     //
-    // COMPLEXITY: Time O(k), Space O(1).
+    // * COMPLEXITY: Time O(k), Space O(1).
     // =================================================================================
     static Node deleteKth(Node head, int k) {
         if (head == null) return null;
@@ -67,13 +67,13 @@ public class P200_DeleteKthNode {
     }
 
     // =================================================================================
-    // APPROACH 2 — Dummy node (no special case for the head)
+    // * APPROACH 2 — Dummy node (no special case for the head)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "A cleaner version puts a dummy node before the head. Then the k-th node's
-    //    predecessor is reached by moving k-1 steps from the dummy, including when k is 1,
-    //    where the predecessor is the dummy itself. I relink and return dummy.next."
-    // COMPLEXITY: Time O(k), Space O(1).
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "A cleaner version puts a dummy node before the head. Then the k-th node's
+    // ?    predecessor is reached by moving k-1 steps from the dummy, including when k is 1,
+    // ?    where the predecessor is the dummy itself. I relink and return dummy.next."
+    // * COMPLEXITY: Time O(k), Space O(1).
     // =================================================================================
     static Node deleteKthDummy(Node head, int k) {
         Node dummy = new Node(0);

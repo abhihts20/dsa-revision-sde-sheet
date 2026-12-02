@@ -28,15 +28,15 @@ package a2z.m01_beginner.basicmaths;
 public class P050_ArmstrongNumber {
 
     // =================================================================================
-    // APPROACH 1 — BRUTE: string digits + Math.pow
+    // * APPROACH 1 — BRUTE: string digits + Math.pow
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "The string's length gives the digit count k. For each character I raise its
-    //    digit value to the k-th power with Math.pow and add it up. Then I compare with
-    //    n. It works, but Math.pow returns a double, which can round in edge cases."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "The string's length gives the digit count k. For each character I raise its
+    // ?    digit value to the k-th power with Math.pow and add it up. Then I compare with
+    // ?    n. It works, but Math.pow returns a double, which can round in edge cases."
     //
-    // DRY RUN (370): k=3 -> 27 + 343 + 0 = 370 -> true
-    // COMPLEXITY: Time O(d), Space O(d).
+    // * DRY RUN (370): k=3 -> 27 + 343 + 0 = 370 -> true
+    // * COMPLEXITY: Time O(d), Space O(d).
     // =================================================================================
     static boolean isArmstrongString(int n) {
         String s = String.valueOf(n);
@@ -47,22 +47,22 @@ public class P050_ArmstrongNumber {
     }
 
     // =================================================================================
-    // APPROACH 2 — OPTIMAL: digit loops with integer power
+    // * APPROACH 2 — OPTIMAL: digit loops with integer power
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "Without strings: the first digit loop counts the digits, k. The second loop
-    //    extracts each digit with % 10, computes digit^k by multiplying k times in
-    //    integer arithmetic, and adds it to a long sum. If the sum equals n, it's an
-    //    Armstrong number. With at most 10 digits in an int, this is effectively
-    //    constant time, and O(1) space."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "Without strings: the first digit loop counts the digits, k. The second loop
+    // ?    extracts each digit with % 10, computes digit^k by multiplying k times in
+    // ?    integer arithmetic, and adds it to a long sum. If the sum equals n, it's an
+    // ?    Armstrong number. With at most 10 digits in an int, this is effectively
+    // ?    constant time, and O(1) space."
     //
-    // DRY RUN (370), k = 3
+    // * DRY RUN (370), k = 3
     //   digit | digit^3 | sum
     //     0   |    0    |  0
     //     7   |   343   | 343
     //     3   |    27   | 370   == 370 -> true
     //
-    // COMPLEXITY: Time O(d * k) = O(d^2), tiny for ints. Space O(1).
+    // * COMPLEXITY: Time O(d * k) = O(d^2), tiny for ints. Space O(1).
     // =================================================================================
     static boolean isArmstrongMath(int n) {
         int k = 0;

@@ -30,12 +30,12 @@ import java.util.Deque;
 public class Q03_DecodeString {
 
     // =================================================================================
-    // APPROACH 1 — Recursive descent
+    // * APPROACH 1 — Recursive descent
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "decode() reads until ']' or the end: letters are appended; digits form k; on '['
-    //    I recursively decode the inner part (which consumes up to the matching ']') and
-    //    append it k times. A shared index walks the string once."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "decode() reads until ']' or the end: letters are appended; digits form k; on '['
+    // ?    I recursively decode the inner part (which consumes up to the matching ']') and
+    // ?    append it k times. A shared index walks the string once."
     // =================================================================================
     private static int pos;
 
@@ -61,18 +61,18 @@ public class Q03_DecodeString {
     }
 
     // =================================================================================
-    // APPROACH 2 — Two stacks (counts and partial strings)
+    // * APPROACH 2 — Two stacks (counts and partial strings)
     // =================================================================================
-    // INTERVIEW SCRIPT (say this)
-    //   "cur is the string being built at the current depth, and k the pending number.
-    //    '[' : push k and cur, then reset both (start a new inner context).
-    //    ']' : pop the count and the previous string: cur = prev + cur * count.
-    //    Letters append to cur. One pass."
+    // ? INTERVIEW SCRIPT (say this)
+    // ?   "cur is the string being built at the current depth, and k the pending number.
+    // ?    '[' : push k and cur, then reset both (start a new inner context).
+    // ?    ']' : pop the count and the previous string: cur = prev + cur * count.
+    // ?    Letters append to cur. One pass."
     //
-    // DRY RUN ("3[a2[c]]")
+    // * DRY RUN ("3[a2[c]]")
     //   '3' k=3 ; '[' push(3, "") ; 'a' cur "a" ; '2' k=2 ; '[' push(2, "a") cur ""
     //   'c' cur "c" ; ']' pop -> "a" + "cc" = "acc" ; ']' pop -> "" + "acc"*3 = "accaccacc"
-    // COMPLEXITY: Time O(output length), Space O(output length).
+    // * COMPLEXITY: Time O(output length), Space O(output length).
     // =================================================================================
     static String iterative(String s) {
         Deque<Integer> counts = new ArrayDeque<>();
