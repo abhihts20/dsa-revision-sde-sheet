@@ -51,12 +51,63 @@ def pretty(name: str) -> str:
     return " ".join(w.capitalize() for w in name.split("_"))
 
 
+ACRONYMS = {
+    "DP", "BFS", "DFS", "BST", "LIS", "LCS", "MCM", "XOR", "LCA", "KMP", "DSU", "GCD",
+    "LCM", "MST", "LRU", "LFU", "RMQ", "BIT", "TLE", "II", "III", "IV", "LL", "BT", "K",
+}
+
+
+def soften_caps(text: str) -> str:
+    """'PATTERN GUIDE — GRAPHS' -> 'Pattern Guide — Graphs'. A heading shouted in
+    source comments should not shout at 28px on screen."""
+    if re.search(r"[a-z]", text):
+        return text
+
+    def fix(m: re.Match) -> str:
+        w = m.group(0)
+        return w if w.upper() in ACRONYMS else w.capitalize()
+
+    return re.sub(r"[A-Za-z][A-Za-z']*", fix, text)
+
+
 def split_camel(name: str) -> str:
     """P115_KadanesAlgorithm -> Kadanes Algorithm"""
     name = re.sub(r"^[PQ]?\d+_?", "", name)
     name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name)
     name = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", name)
     return name.strip()
+
+
+
+def dedent_block(text: str) -> str:
+    lines = text.split("\n")
+    widths = [len(l) - len(l.lstrip()) for l in lines if l.strip()]
+    cut = min(widths) if widths else 0
+    return "\n".join(l[cut:] if l.strip() else "" for l in lines)
+
+
+ALIGNED = re.compile(r"\S {3,}\S")
+# content under these headings is a trace or a table: always monospace
+FORCE_MONO = re.compile(
+    r"DRY RUN|TRACE|COMPLEX|RECURRENCE|STATE|TABLE|EXAMPLE|WALKTHROUGH|SIMULAT", re.I
+)
+
+
+def is_prose(text: str) -> bool:
+    """
+    True when a block is sentences rather than something whose columns matter.
+    Prose is set in a reading face; everything else stays monospace so dry-run
+    tables, recurrences and ASCII diagrams keep their alignment.
+    """
+    lines = [l for l in text.split("\n") if l.strip()]
+    if not lines:
+        return False
+    plain = 0
+    for l in lines:
+        if "|" in l or ALIGNED.search(l) or "->" in l and ALIGNED.search(l):
+            continue
+        plain += 1
+    return plain / len(lines) >= 0.6
 
 
 # ------------------------------------------------------------------------- chunking
@@ -68,6 +119,7 @@ def chunk_lines(lines: list[tuple[str, str]]) -> list[dict]:
     chunks: list[dict] = []
     buf: list[str] = []
     buf_marker = ""
+    heading = ""
 
     def flush():
         nonlocal buf, buf_marker
@@ -76,7 +128,9 @@ def chunk_lines(lines: list[tuple[str, str]]) -> list[dict]:
         while buf and not buf[0].strip():
             buf.pop(0)
         if buf:
-            chunks.append({"kind": "pre", "marker": buf_marker, "text": "\n".join(buf)})
+            body = dedent_block("\n".join(buf))
+            prose = is_prose(body) and not FORCE_MONO.search(heading)
+            chunks.append({"kind": "pre", "marker": buf_marker, "text": body, "prose": prose})
         buf = []
         buf_marker = ""
 
@@ -115,6 +169,7 @@ def chunk_lines(lines: list[tuple[str, str]]) -> list[dict]:
             and stripped[-1] not in ",.;"
         ):
             flush()
+            heading = stripped
             chunks.append({"kind": "heading", "marker": marker, "text": stripped})
             i += 1
             continue
@@ -270,7 +325,7 @@ def parse_file(path: Path) -> dict:
             # strip only a leading problem id (#115, P115, Q01) — never a leading
             # number that is part of the title itself ("3 Sum", "4 Sum").
             title = re.sub(r"^(?:#\s*\d+|[PQ]\d+)\s+", "", first.strip()).strip()
-            title = title or split_camel(stem)
+            title = soften_caps(title or split_camel(stem))
             for extra in tblock[1:]:
                 e = extra.strip()
                 if not e:
@@ -430,6 +485,19 @@ def parse_file(path: Path) -> dict:
     }
 
 
+
+SUB_RANK = {
+    "fundamentals": 0, "basicmaths": 0, "basicrecursion": 0, "basicstrings": 0,
+    "basicarrays": 0, "basichashing": 0, "patterns": 0,
+    "logicbuilding": 1, "easy": 2, "medium": 3, "hard": 4,
+}
+
+
+def sub_key(subs: list[str]) -> list:
+    """Order difficulty folders by difficulty, everything else alphabetically."""
+    return [(SUB_RANK.get(s, 5), s) for s in subs]
+
+
 # ----------------------------------------------------------------------------- main
 def main() -> int:
     files = sorted(SRC.rglob("*.java"))
@@ -480,7 +548,7 @@ def main() -> int:
 
     (OUT / "g").mkdir(parents=True, exist_ok=True)
     for gid, g in groups.items():
-        g["items"].sort(key=lambda d: (not d["isGuide"], d["subs"], d["order"], d["file"]))
+        g["items"].sort(key=lambda d: (not d["isGuide"], sub_key(d["subs"]), d["order"], d["file"]))
         (OUT / "g" / f"{gid}.json").write_text(
             json.dumps(g, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
         )
@@ -500,7 +568,7 @@ def main() -> int:
         ),
         key=lambda g: (sheets_order.get(g["sheet"], 9), g["module"]),
     )
-    index_items.sort(key=lambda it: (it["g"], not it["guide"], it["s"], it["o"], it["t"]))
+    index_items.sort(key=lambda it: (it["g"], not it["guide"], sub_key(it["s"]), it["o"], it["t"]))
 
     (OUT / "index.json").write_text(
         json.dumps(

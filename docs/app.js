@@ -46,37 +46,55 @@ function highlight(src) {
 
 /* --------------------------------------------------------------------- chunks */
 function renderChunks(chunks) {
+  // A heading owns everything that follows it until the next heading, so the
+  // label and its body read as one block with a single marker rail.
   const frag = document.createDocumentFragment();
-  for (const c of chunks) {
-    const cls = MARK[c.marker] ? ` m-${MARK[c.marker]}` : '';
-    if (c.kind === 'heading') {
-      frag.appendChild(el('div', `note-head${cls}`, `<span class="dot"></span>${esc(c.text)}`));
-    } else if (c.kind === 'table') {
-      const t = el('table', 'cmp');
-      if (c.head) {
-        const tr = el('tr');
-        c.head.forEach(h => tr.appendChild(el('th', null, esc(h))));
-        t.appendChild(el('thead')).appendChild(tr);
-      }
-      const tb = el('tbody');
-      (c.body || []).forEach(row => {
-        const tr = el('tr');
-        row.forEach(d => tr.appendChild(el('td', null, esc(d))));
-        tb.appendChild(tr);
-      });
-      t.appendChild(tb);
-      frag.appendChild(t);
-    } else {
-      const text = c.text || '';
-      // prose if no line relies on alignment (no ascii tables / deep indents)
-      const prose = !/^\s{3,}\S/m.test(text) && !/[|+]{2,}|\s{3,}\S/.test(text);
-      frag.appendChild(el('pre', `block${cls}${prose ? ' prose' : ''}`, esc(dedent(text))));
+  let group = null;
+
+  const openGroup = (marker, headText) => {
+    group = el('div', `note-group${MARK[marker] ? ' m-' + MARK[marker] : ''}`);
+    if (headText != null) {
+      const [, label, qual] = headText.match(/^([^(:]+)(.*)$/) || [, headText, ''];
+      group.appendChild(el('div', 'n-head',
+        `<span class="label">${esc(label.trim())}</span>` +
+        (qual.trim() ? `<span class="qual">${esc(qual.trim())}</span>` : '')));
     }
+    frag.appendChild(group);
+  };
+
+  for (const c of chunks) {
+    if (c.kind === 'heading') { openGroup(c.marker, c.text); continue; }
+    if (!group) openGroup(c.marker, null);
+    group.appendChild(c.kind === 'table' ? buildTable(c) : buildPre(c));
   }
   return frag;
 }
 
-function dedent(text) {
+function buildTable(c) {
+  const t = el('table', 'cmp');
+  if (c.head) {
+    const tr = el('tr');
+    c.head.forEach(h => tr.appendChild(el('th', null, esc(h))));
+    t.appendChild(el('thead')).appendChild(tr);
+  }
+  const tb = el('tbody');
+  (c.body || []).forEach(row => {
+    const tr = el('tr');
+    row.forEach(d => tr.appendChild(el('td', null, esc(d))));
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  return t;
+}
+
+function buildPre(c) {
+  const text = c.text || '';
+  // `prose` is decided at build time: sentences get a reading face, anything
+  // whose columns matter (dry runs, recurrences, ASCII tables) stays monospace.
+  return c.prose ? el('div', 'prose', esc(text)) : el('pre', 'mono', esc(text));
+}
+
+function dedent(text) {   // code blocks only — note chunks arrive dedented
   const lines = text.split('\n');
   let min = Infinity;
   for (const l of lines) if (l.trim()) min = Math.min(min, l.length - l.trimStart().length);
@@ -203,6 +221,7 @@ async function open(id, push = true) {
     S.list = S.byGroup.get(meta.g) || [];
   }
   if (push) history.replaceState(null, '', '#' + id);
+  document.body.classList.remove('nav-open');
   const map = await loadGroup(meta.g);
   const doc = map.get(id);
   renderTree();
@@ -214,68 +233,56 @@ async function open(id, push = true) {
 function renderDoc(d) {
   const host = $('#scroll');
   host.innerHTML = '';
-  const doc = el('div', 'doc');
   const g = S.groups.find(x => x.id === `${d.sheet}__${d.module}`);
   $('#crumb').innerHTML =
-    `<span>${esc(g ? g.sheetLabel : d.sheet)}</span><span style="color:var(--line)">/</span>` +
+    `<span>${esc(g ? g.sheetLabel : d.sheet)}</span><span class="sep">/</span>` +
     `<span>${esc(g ? g.label : d.module)}</span>` +
-    (d.subs.length ? `<span style="color:var(--line)">/</span><span>${esc(d.subs.join(' › '))}</span>` : '');
+    (d.subs.length ? `<span class="sep">/</span><span>${esc(d.subs.join(' › '))}</span>` : '');
 
-  /* header */
+  const doc = el('div', 'doc');
+  const col = el('div', 'col');
+  doc.appendChild(col);
+
+  /* ---- header */
   const head = el('div', 'phead');
   const chips = el('div', 'chips');
   if (d.number) chips.appendChild(el('span', 'chip num', esc(d.number)));
   if (d.difficulty) chips.appendChild(el('span', `chip ${esc(d.difficulty.split(' ')[0])}`, esc(d.difficulty)));
   if (d.isGuide) chips.appendChild(el('span', 'chip', 'Pattern guide'));
-  const bestCx = [...d.complexities].reverse().find(Boolean);
-  if (bestCx) chips.appendChild(el('span', 'chip cx', esc('optimal ' + bestCx)));
-  const nApp = d.sections.filter(s => s.title).length;
-  if (nApp) chips.appendChild(el('span', 'chip', `${nApp} approach${nApp === 1 ? '' : 'es'}`));
   head.appendChild(chips);
   head.appendChild(el('h1', null, esc(d.title)));
-  if (d.pattern) head.appendChild(el('div', 'pattern', `Pattern — ${esc(d.pattern)}`));
+  if (d.pattern) head.appendChild(el('div', 'pattern', `<b>Pattern</b> — ${esc(d.pattern)}`));
 
   const meta = el('div', 'phead-meta');
-  const mark = el('button', 'mark-btn', `<span>✓</span><span>${S.done.has(d.id) ? 'Revised' : 'Mark revised'}</span>`);
-  mark.setAttribute('aria-pressed', S.done.has(d.id));
-  mark.onclick = () => toggleDone(d.id, mark);
+  const mark = markButton(d.id);
   meta.appendChild(mark);
-  if (d.url) meta.appendChild(el('a', null, `${esc(hostOf(d.url))} ↗`)).href = d.url;
+  if (d.url) {
+    const a = el('a', null, `${esc(hostOf(d.url))} ↗`);
+    a.href = d.url; a.target = '_blank'; a.rel = 'noreferrer';
+    meta.appendChild(a);
+  }
   d.extras.forEach(e => meta.appendChild(el('span', null, esc(e))));
-  meta.appendChild(el('span', null, `<code style="font-family:var(--mono);font-size:11px">${esc(d.path)}</code>`));
+  meta.appendChild(el('span', null, `<code>${esc(d.path)}</code>`));
   head.appendChild(meta);
-  doc.appendChild(head);
+  col.appendChild(head);
 
-  /* table of contents */
-  const titled = d.sections.filter(s => s.title);
-  if (titled.length > 1) {
-    const toc = el('div', 'toc');
-    titled.forEach((s, i) => {
-      const b = el('button', null, esc(shortTitle(s.title)));
-      b.onclick = () => {
-        const card = doc.querySelector(`[data-sec="${i}"]`);
-        card.classList.add('open');
-        card.scrollIntoView({ block: 'start' });
-      };
-      toc.appendChild(b);
-    });
-    doc.appendChild(toc);
-  }
-
-  /* brief */
+  /* ---- overview */
   if (d.brief.length) {
-    doc.appendChild(card('Overview', 'Problem & interview framing', renderChunks(d.brief), true, '', 'notes-only'));
+    const ov = el('div', 'overview notes-only');
+    ov.appendChild(renderChunks(d.brief));
+    col.appendChild(ov);
   }
 
-  /* sections */
-  let si = -1;
+  /* ---- approaches */
+  const titled = [];
+  let idx = 0;
   d.sections.forEach(sec => {
     const body = document.createDocumentFragment();
-    let hasNotes = false, hasCode = false;
+    let hasCode = false, hasNotes = false;
     sec.blocks.forEach(blk => {
       if (blk.type === 'notes') {
         hasNotes = true;
-        const w = el('div', 'note notes-only');
+        const w = el('div', 'notes-only');
         w.appendChild(renderChunks(blk.chunks));
         body.appendChild(w);
       } else {
@@ -283,47 +290,111 @@ function renderDoc(d) {
         body.appendChild(codeBlock(blk.text));
       }
     });
+
     if (!sec.title) {
-      if (hasCode && !hasNotes && sec.blocks.every(b => b.text.split('\n').length <= 3)) return; // class braces
-      doc.appendChild(card('', 'Code', body, false, '', 'code-only'));
+      // the bare `public class X {` / `}` fragments carry nothing to read
+      if (!hasNotes && sec.blocks.every(b => b.text.split('\n').length <= 3)) return;
+      const bare = el('div', 'approach open code-only');
+      const bd = el('div', 'ap-body');
+      bd.appendChild(body);
+      bare.appendChild(bd);
+      col.appendChild(bare);
       return;
     }
-    si++;
-    const c = card(sec.title, kickerFor(sec.title), body, si < 2, MARK[sec.marker] || '');
-    c.dataset.sec = si;
-    doc.appendChild(c);
+
+    const parts = parseApproachTitle(sec.title);
+    const cx = d.complexities[d.sections.indexOf(sec)] || '';
+    const n = ++idx;
+    const art = el('article', `approach${n <= 2 ? ' open' : ''}`);
+    art.id = `ap-${n}`;
+    const h = el('button', 'ap-head');
+    h.setAttribute('aria-expanded', n <= 2);
+    h.title = sec.title;
+    h.innerHTML =
+      `<span class="ap-index">${parts.index || n}</span>` +
+      `<span class="ap-main">` +
+        // the kicker line only earns its space when there is a title under it
+        (parts.kicker && parts.title ? `<span class="ap-kicker">${esc(parts.kicker)}</span>` : '') +
+        `<span class="ap-title">${esc(parts.title || parts.kicker)}</span>` +
+      `</span>` +
+      (cx ? `<span class="ap-cx">${esc(cx)}</span>` : '') + CHEV;
+    h.onclick = () => {
+      const open = art.classList.toggle('open');
+      h.setAttribute('aria-expanded', open);
+    };
+    art.appendChild(h);
+    const bd = el('div', 'ap-body');
+    bd.appendChild(body);
+    art.appendChild(bd);
+    col.appendChild(art);
+    titled.push({ n, kicker: parts.kicker, title: parts.title, cx, id: `ap-${n}` });
   });
 
+  /* ---- right rail */
+  doc.appendChild(buildRail(titled, d));
   host.appendChild(doc);
 }
 
-function card(title, kicker, body, open, marker, extraClass) {
-  const c = el('div', `card${open ? ' open' : ''}${marker ? ' sec-' + marker : ''}${extraClass ? ' ' + extraClass : ''}`);
-  const h = el('button', 'card-head',
-    `${CHEV}<span class="card-title">${kicker ? `<span class="kicker">${esc(kicker)}</span>` : ''}${esc(title || 'Code')}</span>`);
-  h.onclick = () => c.classList.toggle('open');
-  c.appendChild(h);
-  const b = el('div', 'card-body');
-  b.appendChild(body);
-  c.appendChild(b);
-  return c;
+function markButton(id) {
+  const b = el('button', 'mark-btn',
+    `<span>✓</span><span>${S.done.has(id) ? 'Revised' : 'Mark revised'}</span>`);
+  b.setAttribute('aria-pressed', S.done.has(id));
+  b.onclick = () => toggleDone(id, b);
+  return b;
 }
 
-function kickerFor(t) {
-  const u = t.toUpperCase();
-  if (u.startsWith('APPROACH')) return 'Approach';
-  if (u.startsWith('FOLLOW')) return 'Follow-up';
-  if (u.startsWith('OPTIMAL')) return 'Optimal';
-  if (u.startsWith('BRUTE')) return 'Brute force';
-  if (u.startsWith('BETTER')) return 'Better';
-  if (u.startsWith('PATTERN')) return 'Pattern';
-  if (u.startsWith('VARIANT')) return 'Variant';
-  return '';
+function buildRail(items, d) {
+  const rail = el('aside', 'rail');
+  if (items.length) {
+    rail.appendChild(el('div', 'rail-title', 'Approaches'));
+    const list = el('div', 'rail-list');
+    items.forEach(it => {
+      const b = el('button', 'rail-item');
+      b.innerHTML =
+        `<span class="rail-n">${it.n}</span>` +
+        `<span class="rail-t">${esc(it.kicker || it.title)}</span>` +
+        (it.cx ? `<span class="rail-cx">${esc(it.cx)}</span>` : '');
+      b.onclick = () => {
+        const card = document.getElementById(it.id);
+        card.classList.add('open');
+        card.querySelector('.ap-head').setAttribute('aria-expanded', true);
+        card.scrollIntoView({ block: 'start' });
+      };
+      list.appendChild(b);
+    });
+    rail.appendChild(list);
+    rail.appendChild(el('div', 'rail-sep'));
+  }
+  rail.appendChild(el('div', 'rail-note',
+    `<span><kbd>e</kbd><kbd>c</kbd> expand &amp; collapse</span>` +
+    `<span><kbd>j</kbd><kbd>k</kbd> next problem</span>` +
+    `<span><kbd>r</kbd> mark revised</span>`));
+  return rail;
 }
 
-function shortTitle(t) {
-  return t.replace(/^(APPROACH\s*\d+\s*[—–:-]?\s*)/i, m => m.match(/\d+/) ? '#' + m.match(/\d+/)[0] + ' ' : '')
-          .split(/[:(]/)[0].trim().slice(0, 34) || t.slice(0, 34);
+const ACRONYMS = new Set(['DP','BFS','DFS','BST','LIS','LCS','MCM','XOR','LCA','KMP','DSU','GCD','LCM',
+  'MST','API','II','III','IV','O','N','K','TLE','ASCII','LRU','LFU','BIT','RMQ']);
+
+function titleCase(s) {
+  return s.trim().toLowerCase().split(/\s+/).map((w, i) => {
+    const up = w.toUpperCase();
+    if (ACRONYMS.has(up)) return up;
+    return i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  }).join(' ');
+}
+
+function parseApproachTitle(raw) {
+  let t = raw.trim(), index = '';
+  const ap = t.match(/^APPROACH\s*(\d+)\s*[—–:\-]*\s*(.*)$/i);
+  if (ap) { index = ap[1]; t = ap[2]; }
+  let kicker = '', title = '';
+  const dash = t.match(/^([A-Z][A-Z0-9 '\-&]{1,26}?)\s*[—–]\s*(.+)$/);
+  const colon = t.match(/^([A-Z][A-Z0-9 '\-&]{1,26}?)\s*:\s*(.+)$/);
+  const m = dash || colon;
+  if (m) { kicker = titleCase(m[1]); title = m[2].trim(); }
+  else if (/^[A-Z0-9 '\-&]+$/.test(t) && t.length <= 30) { kicker = titleCase(t); }
+  else { title = t; }
+  return { index, kicker, title };
 }
 
 function codeBlock(text) {
@@ -380,6 +451,14 @@ function step(dir) {
   if (next && next.id !== S.cur) open(next.id);
 }
 
+function setAllOpen(open) {
+  document.querySelectorAll('.approach').forEach(a => {
+    a.classList.toggle('open', open);
+    const h = a.querySelector('.ap-head');
+    if (h) h.setAttribute('aria-expanded', open);
+  });
+}
+
 function updateNav() {
   const list = S.list.length ? S.list : S.items;
   const i = list.findIndex(x => x.id === S.cur);
@@ -397,31 +476,30 @@ function toast(msg) {
 }
 
 function welcome() {
-  const n = S.items.length, g = S.groups.length;
-  const guides = S.items.filter(i => i.guide).length;
+  const n = S.items.length, guides = S.items.filter(i => i.guide).length;
   $('#scroll').innerHTML = `
     <div class="welcome">
       <h1>DSA revision reader</h1>
-      <p>Every solution in this repo, with its interview script, intuition, dry run and complexity
-         notes laid out for reading — pick a topic on the left or hit <kbd>/</kbd> to search.</p>
+      <p>Every solution in this repo laid out for reading — the interview script, the intuition,
+         the dry run and the commented code, one card per approach.</p>
       <div class="wcards">
         <div class="wcard"><b>${n - guides}</b><span>problems</span></div>
         <div class="wcard"><b>${guides}</b><span>pattern guides</span></div>
-        <div class="wcard"><b>${g}</b><span>topics</span></div>
+        <div class="wcard"><b>${S.groups.length}</b><span>topics</span></div>
         <div class="wcard"><b>${S.done.size}</b><span>revised</span></div>
       </div>
       <div class="keys">
-        <div><kbd>/</kbd> search &nbsp;·&nbsp; <kbd>j</kbd><kbd>k</kbd> next / previous problem</div>
-        <div><kbd>r</kbd> mark revised &nbsp;·&nbsp; <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> reading mode &nbsp;·&nbsp; <kbd>t</kbd> theme</div>
-        <div><kbd>e</kbd> expand all approaches &nbsp;·&nbsp; <kbd>c</kbd> collapse all</div>
+        <div><kbd>/</kbd> search<span style="color:var(--fg-3)">·</span><kbd>j</kbd><kbd>k</kbd> next &amp; previous problem<span style="color:var(--fg-3)">·</span><kbd>r</kbd> mark revised</div>
+        <div><kbd>e</kbd><kbd>c</kbd> expand &amp; collapse approaches<span style="color:var(--fg-3)">·</span><kbd>t</kbd> theme</div>
       </div>
-      <p style="color:var(--fg-3);font-size:12.5px;margin-top:26px">
-        <b>Reading modes.</b> <i>Full</i> shows notes and code. <i>Notes</i> hides the code — read the
-        intuition and try to write the solution yourself. <i>Code</i> hides the notes — read the code and
-        recall why it works. <i>Comments</i> dims the syntax so the inline comments stand out.
-      </p>
+      <div class="modes">
+        <div class="mode-row"><b><kbd>1</kbd> Full</b><span>Notes and code together.</span></div>
+        <div class="mode-row"><b><kbd>2</kbd> Notes</b><span>Code hidden — read the idea, then write the solution yourself.</span></div>
+        <div class="mode-row"><b><kbd>3</kbd> Code</b><span>Notes hidden — read the code and recall why it works.</span></div>
+        <div class="mode-row"><b><kbd>4</kbd> Comments</b><span>Syntax dimmed so the inline comments carry the page.</span></div>
+      </div>
     </div>`;
-  $('#crumb').innerHTML = `<span>${S.items.length} files parsed from src/main/java</span>`;
+  $('#crumb').innerHTML = `<span>${n} files parsed from src/main/java</span>`;
 }
 
 /* --------------------------------------------------------------------- boot */
@@ -468,6 +546,7 @@ async function boot() {
     S.done.clear(); store.set(LS.done, []); renderTree(); renderProgress(); toast('Progress cleared');
   };
   $('#nav-toggle').onclick = () => document.body.classList.toggle('nav-open');
+  $('#scrim').onclick = () => document.body.classList.remove('nav-open');
   document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setView(b.dataset.view));
 
   const VIEWS = { 1: 'all', 2: 'notes', 3: 'code', 4: 'comments' };
@@ -480,8 +559,8 @@ async function boot() {
       case 'k': case 'ArrowUp': if (!e.shiftKey) { e.preventDefault(); step(-1); } break;
       case 'r': if (S.cur) { toggleDone(S.cur, $('.mark-btn')); toast(S.done.has(S.cur) ? 'Marked revised' : 'Unmarked'); } break;
       case 't': setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); break;
-      case 'e': document.querySelectorAll('.card').forEach(c => c.classList.add('open')); break;
-      case 'c': document.querySelectorAll('.card').forEach(c => c.classList.remove('open')); break;
+      case 'e': setAllOpen(true); break;
+      case 'c': setAllOpen(false); break;
     }
   });
   addEventListener('hashchange', () => {
