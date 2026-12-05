@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Revision Reader</title>
+<meta name="description" content="Readable UI over the annotated Java solutions in this repo.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237aa2f7'/><text x='16' y='23' font-size='18' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23fff'>&lt;/&gt;</text></svg>">
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <div class="side-top">
+      <div class="brand">
+        <div class="brand-mark">DS</div>
+        <div>
+          <div class="brand-txt">DSA Revision</div>
+          <div class="brand-sub">A2Z sheet &amp; patterns</div>
+        </div>
+        <div class="side-actions">
+          <button class="icon-btn" id="theme-btn" title="Toggle theme (t)">◑</button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="6.8" cy="6.8" r="4.6" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search problems, patterns…" autocomplete="off" spellcheck="false">
+        <span class="kbd-hint">/</span>
+      </div>
+      <div class="progress">
+        <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+        <div class="progress-txt"><span id="ptxt">0 revised</span><button id="reset-btn">reset</button></div>
+      </div>
+    </div>
+    <nav class="tree" id="tree"></nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="icon-btn sidebar-toggle" id="nav-toggle" title="Topics">☰</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="topbar-right">
+        <div class="seg" role="group" aria-label="Reading mode">
+          <button data-view="all" aria-pressed="true" title="Notes + code (1)">Full</button>
+          <button data-view="notes" aria-pressed="false" title="Notes only (2)">Notes</button>
+          <button data-view="code" aria-pressed="false" title="Code only (3)">Code</button>
+          <button data-view="comments" aria-pressed="false" title="Spotlight inline comments (4)">Comments</button>
+        </div>
+        <button class="nav-btn" id="prev" title="Previous (k)" disabled>↑</button>
+        <button class="nav-btn" id="next" title="Next (j)" disabled>↓</button>
+      </div>
+    </div>
+    <div class="scroll" id="scroll"></div>
+  </main>
+
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

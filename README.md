@@ -23,6 +23,31 @@ Requires JDK 21 (no Maven needed):
 java -cp out a2z.m17_dp.strings.P480_EditDistance       # run an already-compiled problem
 ```
 
+## Read it in the browser
+
+A reading UI over every file in `src/main/java` — the notes, interview scripts, dry runs and
+commented code laid out for revision instead of scrolling through Java files.
+
+```bash
+python3 tools/build_ui.py        # parse src/main/java -> docs/data/*.json (re-run after editing solutions)
+python3 -m http.server 4173 --directory docs
+```
+
+Then open <http://localhost:4173>.
+
+- **Topic tree and search** over all 558 files; `/` focuses search.
+- **One card per approach** (brute -> better -> optimal -> follow-up), collapsible, with the
+  intuition, interview script, algorithm, dry run, complexity and edge cases styled by their
+  `?` / `*` / `!` markers.
+- **Four reading modes** — `Full`, `Notes` (code hidden: read the idea, write the code yourself),
+  `Code` (notes hidden: read the code, recall why it works), `Comments` (syntax dimmed so the
+  inline comments stand out). Keys `1` `2` `3` `4`.
+- **Revision tracking** — mark problems revised (`r`); progress is kept in the browser.
+- Keys: `j` / `k` next & previous, `e` / `c` expand & collapse all, `t` theme.
+
+It is plain HTML/CSS/JS with no dependencies and no network calls, so `docs/` also works as a
+GitHub Pages site as-is.
+
 Lesson-only and contest entries in the sheet have no file; where a lesson's theory is
 needed, it is folded into the header of the closest problem (e.g. DP intro -> #438,
 MST theory -> #427, string hashing -> #502, trie bit tricks -> #496).
