@@ -149,7 +149,7 @@ function renderTree() {
     const wrap = el('div', `grp${open ? ' open' : ''}`);
     wrap.dataset.g = g.id;
     const doneN = (S.byGroup.get(g.id) || []).filter(i => S.done.has(i.id)).length;
-    const btn = el('button', 'grp-btn',
+    const btn = el('button', 'grp-btn state',
       `${CHEV}<span class="grp-name">${esc(g.label)}</span><span class="grp-count">${doneN ? doneN + '/' : ''}${g.count}</span>`);
     btn.onclick = () => {
       S.openGroups.has(g.id) ? S.openGroups.delete(g.id) : S.openGroups.add(g.id);
@@ -178,7 +178,7 @@ function fillItems(box, items, grouped) {
 }
 
 function itemBtn(it, hideGroup) {
-  const b = el('button', `item${S.done.has(it.id) ? ' done' : ''}${it.guide ? ' guide' : ''}`);
+  const b = el('button', `item state${S.done.has(it.id) ? ' done' : ''}${it.guide ? ' guide' : ''}`);
   b.dataset.id = it.id;
   const g = S.groups.find(x => x.id === it.g);
   b.innerHTML =
@@ -295,9 +295,7 @@ function renderDoc(d) {
       // the bare `public class X {` / `}` fragments carry nothing to read
       if (!hasNotes && sec.blocks.every(b => b.text.split('\n').length <= 3)) return;
       const bare = el('div', 'approach open code-only');
-      const bd = el('div', 'ap-body');
-      bd.appendChild(body);
-      bare.appendChild(bd);
+      bare.appendChild(apBody(body));
       col.appendChild(bare);
       return;
     }
@@ -307,7 +305,7 @@ function renderDoc(d) {
     const n = ++idx;
     const art = el('article', `approach${n <= 2 ? ' open' : ''}`);
     art.id = `ap-${n}`;
-    const h = el('button', 'ap-head');
+    const h = el('button', 'ap-head state');
     h.setAttribute('aria-expanded', n <= 2);
     h.title = sec.title;
     h.innerHTML =
@@ -323,9 +321,7 @@ function renderDoc(d) {
       h.setAttribute('aria-expanded', open);
     };
     art.appendChild(h);
-    const bd = el('div', 'ap-body');
-    bd.appendChild(body);
-    art.appendChild(bd);
+    art.appendChild(apBody(body));
     col.appendChild(art);
     titled.push({ n, kicker: parts.kicker, title: parts.title, cx, id: `ap-${n}` });
   });
@@ -335,8 +331,20 @@ function renderDoc(d) {
   host.appendChild(doc);
 }
 
+/* grid-template-rows 0fr -> 1fr animates height with no measuring, but it only
+   works when the growing row's child clips and carries no padding of its own. */
+function apBody(content) {
+  const body = el('div', 'ap-body');
+  const clip = el('div', 'ap-clip');
+  const inner = el('div', 'ap-inner');
+  inner.appendChild(content);
+  clip.appendChild(inner);
+  body.appendChild(clip);
+  return body;
+}
+
 function markButton(id) {
-  const b = el('button', 'mark-btn',
+  const b = el('button', 'mark-btn state',
     `<span>✓</span><span>${S.done.has(id) ? 'Revised' : 'Mark revised'}</span>`);
   b.setAttribute('aria-pressed', S.done.has(id));
   b.onclick = () => toggleDone(id, b);
@@ -349,7 +357,7 @@ function buildRail(items, d) {
     rail.appendChild(el('div', 'rail-title', 'Approaches'));
     const list = el('div', 'rail-list');
     items.forEach(it => {
-      const b = el('button', 'rail-item');
+      const b = el('button', 'rail-item state');
       b.innerHTML =
         `<span class="rail-n">${it.n}</span>` +
         `<span class="rail-t">${esc(it.kicker || it.title)}</span>` +
@@ -401,7 +409,7 @@ function codeBlock(text) {
   const w = el('div', 'code-wrap code-only');
   const sig = signature(text);
   const bar = el('div', 'code-bar', `<span class="sig">${esc(sig || 'java')}</span>`);
-  const copy = el('button', 'copy-btn', 'copy');
+  const copy = el('button', 'copy-btn state', 'copy');
   copy.onclick = () => { navigator.clipboard.writeText(text).then(() => toast('Code copied')); };
   bar.appendChild(copy);
   w.appendChild(bar);

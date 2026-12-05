@@ -45,8 +45,9 @@ Then open <http://localhost:4173>.
 - **Revision tracking** — mark problems revised (`r`); progress is kept in the browser.
 - Keys: `j` / `k` next & previous, `e` / `c` expand & collapse all, `t` theme.
 
-It is plain HTML/CSS/JS with no dependencies and no network calls, so `docs/` also works as a
-GitHub Pages site as-is.
+It is plain HTML/CSS/JS with no dependencies and no network calls — Fira Code is bundled in
+`docs/fonts/` (SIL OFL, licence included) rather than pulled from a CDN — so `docs/` also works
+offline and as a GitHub Pages site as-is.
 
 Lesson-only and contest entries in the sheet have no file; where a lesson's theory is
 needed, it is folded into the header of the closest problem (e.g. DP intro -> #438,
