@@ -35,7 +35,8 @@ python3 -m http.server 4173 --directory docs
 
 Then open <http://localhost:4173>.
 
-- **Topic tree and search** over all 558 files; `/` focuses search.
+- **Topic tree and search** over all 558 files; `/` focuses search. Modules are numbered,
+  the current problem is highlighted, and difficulty folders sort by difficulty.
 - **One card per approach** (brute -> better -> optimal -> follow-up), collapsible, with the
   intuition, interview script, algorithm, dry run, complexity and edge cases styled by their
   `?` / `*` / `!` markers.
@@ -43,7 +44,7 @@ Then open <http://localhost:4173>.
   `Code` (notes hidden: read the code, recall why it works), `Comments` (syntax dimmed so the
   inline comments stand out). Keys `1` `2` `3` `4`.
 - **Revision tracking** — mark problems revised (`r`); progress is kept in the browser.
-- Keys: `j` / `k` next & previous, `e` / `c` expand & collapse all, `t` theme.
+- Keys: `j` / `k` next & previous, `e` / `c` expand & collapse all, `t` theme (light by default).
 
 It is plain HTML/CSS/JS with no dependencies and no network calls — Fira Code is bundled in
 `docs/fonts/` (SIL OFL, licence included) rather than pulled from a CDN — so `docs/` also works

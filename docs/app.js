@@ -149,8 +149,11 @@ function renderTree() {
     const wrap = el('div', `grp${open ? ' open' : ''}`);
     wrap.dataset.g = g.id;
     const doneN = (S.byGroup.get(g.id) || []).filter(i => S.done.has(i.id)).length;
+    const ord = (g.module.match(/^[a-z](\d+)/) || [, ''])[1];
     const btn = el('button', 'grp-btn state',
-      `${CHEV}<span class="grp-name">${esc(g.label)}</span><span class="grp-count">${doneN ? doneN + '/' : ''}${g.count}</span>`);
+      `${CHEV}${ord ? `<span class="grp-num">${esc(ord)}</span>` : ''}` +
+      `<span class="grp-name">${esc(g.label)}</span>` +
+      `<span class="grp-count">${doneN ? doneN + '/' : ''}${g.count}</span>`);
     btn.onclick = () => {
       S.openGroups.has(g.id) ? S.openGroups.delete(g.id) : S.openGroups.add(g.id);
       store.set(LS.open, [...S.openGroups]);
@@ -245,31 +248,40 @@ function renderDoc(d) {
 
   /* ---- header */
   const head = el('div', 'phead');
-  const chips = el('div', 'chips');
-  if (d.number) chips.appendChild(el('span', 'chip num', esc(d.number)));
-  if (d.difficulty) chips.appendChild(el('span', `chip ${esc(d.difficulty.split(' ')[0])}`, esc(d.difficulty)));
-  if (d.isGuide) chips.appendChild(el('span', 'chip', 'Pattern guide'));
-  head.appendChild(chips);
   head.appendChild(el('h1', null, esc(d.title)));
+
+  // a dek under the title: the statement itself, lifted out of the overview
+  const { dek, brief } = splitBrief(d);
+  if (dek) head.appendChild(el('p', 'dek', esc(dek)));
   if (d.pattern) head.appendChild(el('div', 'pattern', `<b>Pattern</b> — ${esc(d.pattern)}`));
 
   const meta = el('div', 'phead-meta');
-  const mark = markButton(d.id);
-  meta.appendChild(mark);
+  const factRow = el('div', 'phead-facts');
+  const facts = [];
+  if (d.number) facts.push(esc(d.number));
+  if (d.difficulty) facts.push(`<span class="diff-${esc(d.difficulty.split(' ')[0])}">${esc(d.difficulty)}</span>`);
+  if (d.isGuide) facts.push('Pattern guide');
+  const nApp = d.sections.filter(x => x.title).length;
+  if (nApp) facts.push(`${nApp} approach${nApp === 1 ? '' : 'es'}`);
+  const bestCx = [...d.complexities].reverse().find(Boolean);
+  if (bestCx) facts.push(`optimal ${esc(bestCx)}`);
+  d.extras.forEach(e => facts.push(esc(e)));
+  facts.forEach(f => factRow.appendChild(el('span', 'fact', f)));
   if (d.url) {
-    const a = el('a', null, `${esc(hostOf(d.url))} ↗`);
+    const a = el('a', 'fact', `${esc(hostOf(d.url))} ↗`);
     a.href = d.url; a.target = '_blank'; a.rel = 'noreferrer';
-    meta.appendChild(a);
+    factRow.appendChild(a);
   }
-  d.extras.forEach(e => meta.appendChild(el('span', null, esc(e))));
-  meta.appendChild(el('span', null, `<code>${esc(d.path)}</code>`));
+  factRow.appendChild(el('span', 'fact path', esc(d.path)));
+  meta.appendChild(factRow);
+  meta.appendChild(markButton(d.id));
   head.appendChild(meta);
   col.appendChild(head);
 
   /* ---- overview */
-  if (d.brief.length) {
+  if (brief.length) {
     const ov = el('div', 'overview notes-only');
-    ov.appendChild(renderChunks(d.brief));
+    ov.appendChild(renderChunks(brief));
     col.appendChild(ov);
   }
 
@@ -341,6 +353,28 @@ function apBody(content) {
   clip.appendChild(inner);
   body.appendChild(clip);
   return body;
+}
+
+/* The PROBLEM block opens with the statement and then indents a worked example.
+   The statement becomes the dek under the title, the example stays in the
+   overview, and neither is shown twice. */
+function splitBrief(d) {
+  const brief = d.brief.map(c => ({ ...c }));
+  const i = brief.findIndex(c => c.kind === 'heading' && /^PROBLEM/i.test(c.text));
+  if (i < 0) return { dek: '', brief };
+  const body = brief[i + 1];
+  if (!body || body.kind !== 'pre') return { dek: '', brief };
+
+  const lines = body.text.split('\n');
+  let cut = 0;
+  while (cut < lines.length && lines[cut].trim() && !/^\s/.test(lines[cut])) cut++;
+  if (!cut) return { dek: '', brief };
+
+  const dek = lines.slice(0, cut).join('\n').trim();
+  const rest = lines.slice(cut).join('\n').replace(/^\n+/, '').trimEnd();
+  if (rest.trim()) body.text = rest;
+  else brief.splice(i, 2);              // nothing left under PROBLEM: drop the heading too
+  return { dek, brief };
 }
 
 function markButton(id) {
@@ -450,6 +484,7 @@ function setTheme(t) {
   document.documentElement.dataset.theme = t;
   store.set(LS.theme, t);
   $('#theme-btn').textContent = t === 'light' ? '◐' : '◑';
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', t);
 }
 
 function step(dir) {
@@ -512,7 +547,7 @@ function welcome() {
 
 /* --------------------------------------------------------------------- boot */
 async function boot() {
-  setTheme(store.get(LS.theme, matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  setTheme(store.get(LS.theme, 'light'));
   S.done = new Set(store.get(LS.done, []));
   S.openGroups = new Set(store.get(LS.open, []));
   setView(store.get(LS.view, 'all'));
