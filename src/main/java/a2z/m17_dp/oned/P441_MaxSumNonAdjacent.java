@@ -30,6 +30,21 @@ public class P441_MaxSumNonAdjacent {
     // * APPROACH 1 — Recursion (pick / not pick)
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "f(i) = max(nums[i] + f(i-2), f(i-1)). O(2^n)."
+    //
+    // * DRY RUN (a = [2, 1, 4, 9], called as rec(3))
+    //   At each house: either take it and skip to i-2, or skip it and move to i-1.
+    //     rec(3) = max(9 + rec(1), rec(2))
+    //      |- rec(1) = max(1 + rec(-1), rec(0)) = max(1 + 0, 2) = 2
+    //      +- rec(2) = max(4 + rec(0), rec(1))
+    //          |- rec(0) = 2 (base: only the first house left)
+    //          +- rec(1) = 2        <- RECOMPUTED
+    //          -> rec(2) = max(4 + 2, 2) = 6
+    //     rec(3) = max(9 + 2, 6) = 11
+    //   -> 11, taking houses 0 and 3 (2 + 9), which are not adjacent.
+    //   Two base cases carry the rules: i < 0 returns 0 (nothing left to rob) and
+    //   i == 0 returns a[0] (one house left, always worth taking since values are
+    //   non-negative). rec(1) is already computed twice on four houses.
+    //
     // =================================================================================
     static int recursion(int[] a) {
         return rec(a.length - 1, a);
@@ -45,6 +60,21 @@ public class P441_MaxSumNonAdjacent {
     // * APPROACH 2 — Memoisation
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Cache f(i). O(n) time, O(n) space + stack."
+    //
+    // * DRY RUN (a = [2, 1, 4, 9], dp = [-1, -1, -1, -1])
+    //    call   | dp[i] on entry | work                        | dp after
+    //   memo(3) |      -1        | needs memo(1) and memo(2)   |
+    //   memo(1) |      -1        | max(1 + 0, 2) = 2           | dp[1] = 2
+    //   memo(2) |      -1        | needs memo(0) and memo(1)   |
+    //   memo(0) |   base case    | returns a[0] = 2, unstored  |
+    //   memo(1) |       2        | CACHE HIT -> 2              | unchanged
+    //   memo(2) |  resumes       | max(4 + 2, 2) = 6           | dp[2] = 6
+    //   memo(3) |  resumes       | max(9 + 2, 6) = 11          | dp[3] = 11
+    //   -> 11, with dp = [-1, 2, 6, 11].
+    //   dp[0] is never written because i == 0 returns before the store — the base case
+    //   is checked ahead of the cache lookup, so index 0 is recomputed (trivially) on
+    //   every visit rather than cached.
+    //
     // =================================================================================
     static int memo(int[] a) {
         int[] dp = new int[a.length];
@@ -80,6 +110,19 @@ public class P441_MaxSumNonAdjacent {
     // * APPROACH 4 — OPTIMAL: O(1) space
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Keep prev = dp[i-1], prev2 = dp[i-2]. O(n) time, O(1) space."
+    //
+    // * DRY RUN (a = [2, 1, 4, 9])
+    //   prev is dp[i-1] (best up to the previous house), prev2 is dp[i-2] (best up to
+    //   the one before that, i.e. what is available if house i is taken).
+    //   prev starts at a[0] = 2 and prev2 at 0.
+    //    i | a[i] | prev2 | prev | cur = max(a[i] + prev2, prev) | after shifting
+    //    1 |  1   |   0   |  2   | max(1 + 0, 2) = 2             | prev2=2, prev=2
+    //    2 |  4   |   2   |  2   | max(4 + 2, 2) = 6             | prev2=2, prev=6
+    //    3 |  9   |   2   |  6   | max(9 + 2, 6) = 11            | prev2=6, prev=11
+    //   -> prev = 11, houses 0 and 3.
+    //   At i = 1 both options tie at 2; the tie is harmless because only the value is
+    //   ever needed, never the choice. O(1) space in place of the O(n) table.
+    //
     // =================================================================================
     static int optimal(int[] a) {
         int prev = a[0], prev2 = 0;

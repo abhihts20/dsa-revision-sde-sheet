@@ -30,6 +30,21 @@ public class P442_HouseRobberII {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Run the memoised pick/not-pick on a[0..n-2] and on
     // ?   a[1..n-1]; return the max. O(n) time, O(n) space."
+    //
+    // * DRY RUN (a = [2, 3, 2], houses in a circle)
+    //   House 0 and house n-1 are adjacent, so they can never both be robbed. The fix
+    //   is to solve the LINEAR problem twice, each time excluding one of them, and
+    //   take the better result.
+    //    range                        | linear robber result
+    //    a[0..n-2] = [2, 3]           | max(2, 3) = 3   (house 0 excluded from the end)
+    //    a[1..n-1] = [3, 2]           | max(3, 2) = 3   (house 0 excluded from the start)
+    //   -> max(3, 3) = 3, robbing house 1 alone.
+    //   Each range runs the memoised linear solution on its own fresh dp array, so the
+    //   two never share cached state. The n == 1 guard comes first: with a single
+    //   house, copyOfRange(a, 0, 0) would be empty and the linear solver would have no
+    //   base case to return.
+    //   ([1, 2, 3, 1]: [1, 2, 3] gives 4 and [2, 3, 1] gives 3 -> 4.)
+    //
     // =================================================================================
     static int robMemo(int[] a) {
         int n = a.length;

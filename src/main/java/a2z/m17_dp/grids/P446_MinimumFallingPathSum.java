@@ -31,6 +31,26 @@ public class P446_MinimumFallingPathSum {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For each ending column call f(n-1, j); f memoised by
     // ?   (i, j); out-of-range columns return infinity. O(n*m)."
+    //
+    // * DRY RUN (a = [[2,1,3], [6,5,4], [7,8,9]])
+    //   The caller tries every column of the last row and keeps the best, so there
+    //   are three entry calls: f(2,0), f(2,1), f(2,2). Each looks up-left, up and
+    //   up-right. dp is pre-filled with Integer.MIN_VALUE rather than -1, because a
+    //   path sum could legitimately be negative and -1 would be ambiguous.
+    //   Cells in the order they are COMPLETED (not the order first visited):
+    //    order | cell  | up-left, up, up-right | a[i][j] + min | dp[i][j]
+    //      1   | (1,0) | INF (off-grid), 2, 1  | 6 + 1 = 7     |   7
+    //      2   | (1,1) | 2, 1, 3               | 5 + 1 = 6     |   6
+    //      3   | (2,0) | INF, 7, 6             | 7 + 6 = 13    |  13
+    //      4   | (1,2) | 1, 3, INF             | 4 + 1 = 5     |   5
+    //      5   | (2,1) | 7, 6, 5               | 8 + 5 = 13    |  13
+    //      6   | (2,2) | 6, 5, INF             | 9 + 5 = 14    |  14
+    //   -> min(13, 13, 14) = 13, the path 1 -> 4 -> 8.
+    //   Four cache hits along the way: (1,1), (1,0), (1,2), then (1,1) again. The
+    //   middle cell of row 1 is wanted by all three entry calls and is computed
+    //   only for the first. Row 0 is the base case, returning a[0][j] directly, so
+    //   it is never stored.
+    //
     // =================================================================================
     static int memo(int[][] a) {
         int n = a.length, m = a[0].length, best = INF;
@@ -74,6 +94,25 @@ public class P446_MinimumFallingPathSum {
     // * APPROACH 3 — OPTIMAL: two rows
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Only the previous row is needed. O(n*m) time, O(m) space."
+    //
+    // * DRY RUN (a = [[2,1,3], [6,5,4], [7,8,9]])
+    //   Only the previous row is ever read, so two rows suffice: prev holds the row
+    //   above and cur is built from it.
+    //    row | prev before | per-column: a[i][j] + min(prev[j-1], prev[j], prev[j+1])
+    //     0  |      —      | prev = [2, 1, 3]  (the first row, copied as-is)
+    //     1  | [2, 1, 3]   | j=0: 6 + min(2,1)   = 7
+    //        |             | j=1: 5 + min(2,1,3) = 6
+    //        |             | j=2: 4 + min(1,3)   = 5    -> cur = [7, 6, 5]
+    //     2  | [7, 6, 5]   | j=0: 7 + min(7,6)   = 13
+    //        |             | j=1: 8 + min(7,6,5) = 13
+    //        |             | j=2: 9 + min(6,5)   = 14   -> cur = [13, 13, 14]
+    //   -> min of the last row = 13.
+    //   The j > 0 and j < m-1 guards replace the INF sentinels the recursion needed:
+    //   at the edges there simply is no diagonal neighbour to consider.
+    //   cur is a fresh array each row rather than an in-place update, because every
+    //   column needs its neighbours' OLD values — overwriting prev[j-1] first would
+    //   feed the current row back into itself.
+    //
     // =================================================================================
     static int optimal(int[][] a) {
         int m = a[0].length;

@@ -29,6 +29,30 @@ public class P449_CountSquareSubmatrices {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Try each top-left corner and each side length, growing
     // ?   the side while the new bottom row and right column are all 1 (stop at the first failure)."
+    //
+    // * DRY RUN (a = [[0,1,1,1], [1,1,1,1], [0,1,1,1]], a 3x4 matrix)
+    //   For each top-left corner (i, j) the square is grown one size at a time, and
+    //   growing from k-1 to k only needs the NEW right column and NEW bottom row
+    //   checked — the rest was verified on the previous iteration. The moment a size
+    //   fails, break: no larger square at that corner can succeed either.
+    //    corner | sizes that succeed | count
+    //    (0,1)  | 1x1, 2x2, 3x3      |   3
+    //    (0,2)  | 1x1, 2x2           |   2
+    //    (0,3)  | 1x1                |   1
+    //    (1,0)  | 1x1                |   1
+    //    (1,1)  | 1x1, 2x2           |   2
+    //    (1,2)  | 1x1, 2x2           |   2
+    //    (1,3)  | 1x1                |   1
+    //    (2,1)  | 1x1                |   1
+    //    (2,2)  | 1x1                |   1
+    //    (2,3)  | 1x1                |   1
+    //   -> 15. The corners (0,0) and (2,0) contribute nothing: both hold 0, so even
+    //   the 1x1 square fails.
+    //   Growing incrementally keeps each size check O(k) rather than O(k^2), but the
+    //   total is still O(n*m*min(n,m)^2)-ish. The DP answer notes that the largest
+    //   square ending at a cell is 1 + min of its three neighbours, which counts every
+    //   square in one pass.
+    //
     // =================================================================================
     static int brute(int[][] a) {
         int n = a.length, m = a[0].length, count = 0;

@@ -29,6 +29,25 @@ public class P447_Triangle {
     // * APPROACH 1 — Recursion
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Try both children at each level; O(2^n)."
+    //
+    // * DRY RUN (t = [[2], [3,4], [6,5,7], [4,1,8,3]], entered as rec(0, 0))
+    //   From (i, j) a step goes either straight down to (i+1, j) or down-right to
+    //   (i+1, j+1); the last row is the base case and returns its own value.
+    //     rec(0,0) = 2 + min(rec(1,0), rec(1,1))
+    //      |- rec(1,0) = 3 + min(rec(2,0), rec(2,1))
+    //      |   |- rec(2,0) = 6 + min(4, 1) = 7
+    //      |   +- rec(2,1) = 5 + min(1, 8) = 6
+    //      |   -> 3 + min(7, 6) = 9
+    //      +- rec(1,1) = 4 + min(rec(2,1), rec(2,2))
+    //          |- rec(2,1) = 6          <- RECOMPUTED (already solved above)
+    //          +- rec(2,2) = 7 + min(8, 3) = 10
+    //          -> 4 + min(6, 10) = 10
+    //     -> 2 + min(9, 10) = 11
+    //   -> 11, the path 2 -> 3 -> 5 -> 1.
+    //   A triangle needs no bounds check on j: row i has exactly i+1 entries, so
+    //   j+1 is always valid in row i+1. rec(2,1) is the first shared cell; in a taller
+    //   triangle every interior cell is reached from two parents.
+    //
     // =================================================================================
     static int recursion(int[][] t) {
         return rec(0, 0, t);
@@ -41,6 +60,22 @@ public class P447_Triangle {
 
     // =================================================================================
     // * APPROACH 2 — Memoisation
+    //
+    // * DRY RUN (t = [[2], [3,4], [6,5,7], [4,1,8,3]], dp filled with MIN_VALUE)
+    //   Same recursion; each cell is computed once. In order of COMPLETION:
+    //    order | cell  | t[i][j] + min(down, down-right) | dp[i][j]
+    //      1   | (2,0) | 6 + min(4, 1)                   |   7
+    //      2   | (2,1) | 5 + min(1, 8)                   |   6
+    //      3   | (1,0) | 3 + min(7, 6)                   |   9
+    //      4   | (2,2) | 7 + min(8, 3)                   |  10
+    //      5   | (1,1) | 4 + min(6, 10)                  |  10
+    //      6   | (0,0) | 2 + min(9, 10)                  |  11
+    //   Exactly one cache hit on this triangle: (2,1), wanted by both (1,0) and (1,1).
+    //   -> 11.
+    //   MIN_VALUE is the "unsolved" marker rather than -1, since a triangle may hold
+    //   negative numbers and a path sum of -1 is perfectly legal.
+    //   The last row is never stored: i == t.length - 1 returns before the cache line.
+    //
     // =================================================================================
     static int memo(int[][] t) {
         int[][] dp = new int[t.length][t.length];
@@ -78,6 +113,22 @@ public class P447_Triangle {
     // ? INTERVIEW SCRIPT (say this): "Keep a single array initialised to the last row, update it
     // ?   left to right per row upward (dp[j] reads dp[j] and dp[j+1], which aren't yet
     // ?   overwritten for this row). O(n^2) time, O(n) space."
+    //
+    // * DRY RUN (t = [[2], [3,4], [6,5,7], [4,1,8,3]])
+    //   One array, seeded with the bottom row, is collapsed upward in place. Row i has
+    //   i+1 cells, so the sweep shortens as it climbs.
+    //    stage       | dp (live part)  | stale tail | how
+    //    seed        | [4, 1, 8, 3]    |     —      | the last row, cloned
+    //    after row 2 | [7, 6, 10]      | [3]        | 6+min(4,1), 5+min(1,8), 7+min(8,3)
+    //    after row 1 | [9, 10]         | [10, 3]    | 3+min(7,6), 4+min(6,10)
+    //    after row 0 | [11]            | [10,10,3]  | 2+min(9,10)
+    //   -> dp[0] = 11.
+    //   Writing dp[j] while reading dp[j] and dp[j+1] is safe because j moves UPWARD
+    //   and both reads are of cells at index >= j that still hold the row below.
+    //   The values past index i are left behind as stale garbage and simply never read
+    //   again — the loop bound j <= i shrinks past them, which is why no clearing is
+    //   needed. Space O(n) instead of O(n^2).
+    //
     // =================================================================================
     static int optimal(int[][] t) {
         int n = t.length;

@@ -32,6 +32,23 @@ public class P439_FrogJump {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "f(i) tries arriving from i-1 and from i-2 and takes the
     // ?   min. O(2^n)."
+    //
+    // * DRY RUN (h = [10, 20, 30, 10], called as rec(3))
+    //   Each call asks "did I arrive from one step back or two?" and takes the cheaper.
+    //     rec(3): one = rec(2) + |10-30| = rec(2) + 20
+    //             two = rec(1) + |10-20| = rec(1) + 10
+    //      |- rec(2): one = rec(1) + |30-20| = rec(1) + 10
+    //      |          two = rec(0) + |30-10| = 0 + 20 = 20
+    //      |   |- rec(1): one = rec(0) + |20-10| = 10
+    //      |   |          two = i > 1 fails -> MAX_VALUE
+    //      |   |          -> 10
+    //      |   +- rec(2) = min(10 + 10, 20) = 20
+    //      +- rec(1) = 10                    <- RECOMPUTED, second time
+    //     rec(3) = min(20 + 20, 10 + 10) = min(40, 20) = 20
+    //   -> 20, via index 0 -> 1 -> 3. rec(1) was evaluated twice even on four stones;
+    //   the duplication compounds exponentially as n grows.
+    //   The i > 1 guard matters: without it, h[i-2] would read off the front.
+    //
     // =================================================================================
     static int recursion(int[] h) {
         return rec(h.length - 1, h);
@@ -48,6 +65,21 @@ public class P439_FrogJump {
     // * APPROACH 2 — Memoisation
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Cache f(i) in dp[i]; n states x O(1) = O(n)."
+    //
+    // * DRY RUN (h = [10, 20, 30, 10], dp = [-1, -1, -1, -1])
+    //    call   | dp[i] on entry | work done                        | dp after
+    //   memo(3) |      -1        | needs memo(2) and memo(1)        |
+    //   memo(2) |      -1        | needs memo(1) and memo(0)        |
+    //   memo(1) |      -1        | one = 0 + 10, two = MAX -> 10    | dp[1] = 10
+    //   memo(0) |   base case    | returns 0, never stored          |
+    //   memo(2) |  resumes       | min(10 + 10, 0 + 20) = 20        | dp[2] = 20
+    //   memo(1) |      10        | CACHE HIT -> 10, no recursion    | unchanged
+    //   memo(3) |  resumes       | min(20 + 20, 10 + 10) = 20       | dp[3] = 20
+    //   -> 20, with dp = [-1, 10, 20, 20] at the end.
+    //   dp[0] stays -1 because index 0 is the base case and returns before the store;
+    //   that is harmless here, but it is why the table is read as "-1 means unsolved"
+    //   rather than "-1 means unreachable".
+    //
     // =================================================================================
     static int memo(int[] h) {
         int[] dp = new int[h.length];
@@ -84,6 +116,18 @@ public class P439_FrogJump {
     // * APPROACH 4 — OPTIMAL: O(1) space
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Only dp[i-1] and dp[i-2] are used, so keep two variables."
+    //
+    // * DRY RUN (h = [10, 20, 30, 10])
+    //   dp[i] reads only dp[i-1] and dp[i-2], so prev holds dp[i-1], prev2 dp[i-2];
+    //   both start at 0 because dp[0] = 0 (the frog starts on stone 0 for free).
+    //    i | prev2 | prev | one = prev + |h[i]-h[i-1]| | two = prev2 + |h[i]-h[i-2]| | cur
+    //    1 |   0   |  0   | 0 + |20-10| = 10           | i > 1 fails -> MAX          | 10
+    //    2 |   0   | 10   | 10 + |30-20| = 20          | 0 + |30-10| = 20            | 20
+    //    3 |  10   | 20   | 20 + |10-30| = 40          | 10 + |10-20| = 20           | 20
+    //   -> prev = 20.
+    //   At i = 3 the two-step jump wins (20 against 40), which is the path
+    //   0 -> 1 -> 3. Same O(n) time as the table, O(1) space instead of O(n).
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int optimal(int[] h) {

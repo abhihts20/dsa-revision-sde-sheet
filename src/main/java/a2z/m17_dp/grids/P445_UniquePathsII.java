@@ -27,6 +27,27 @@ public class P445_UniquePathsII {
     // * APPROACH 1 — Memoisation
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "f(i,j) = 0 if blocked; 1 at the origin; else up + left. O(m*n)."
+    //
+    // * DRY RUN (g = [[0,0,0], [0,1,0], [0,0,0]], one obstacle at (1,1))
+    //   Four guards, in this order: off-grid returns 0, an obstacle returns 0 (no path
+    //   may pass through it), the start returns 1, then the cache.
+    //   Cells completed, in the order the recursion finishes them:
+    //    order | cell  | computed as                  | dp[i][j]
+    //      1   | (0,1) | 0 (off-grid) + 1 (start)     |   1
+    //      2   | (0,2) | 0 + 1                        |   1
+    //      3   | (1,2) | 1 (from (0,2)) + 0 (obstacle)|   1
+    //      4   | (1,0) | 1 (from (0,0)) + 0           |   1
+    //      5   | (2,0) | 1 + 0                        |   1
+    //      6   | (2,1) | 0 (obstacle above) + 1       |   1
+    //      7   | (2,2) | 1 (from (1,2)) + 1 (from (2,1)) | 2
+    //      -1   1   1
+    //       1  -1   1       -> 2
+    //       1   1   2
+    //   The obstacle at (1,1) never gets a dp entry: the g[i][j] == 1 test returns
+    //   before the cache is consulted, so it stays -1 alongside the start cell.
+    //   Not one cache hit occurred on this grid — the obstacle cuts the two routes
+    //   apart, so no cell is reached twice. On an open grid the hits are what matter.
+    //
     // =================================================================================
     static int memo(int[][] g) {
         int m = g.length, n = g[0].length;
@@ -65,6 +86,24 @@ public class P445_UniquePathsII {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "dp[j] holds 'up'; reset it to 0 on obstacles; add left.
     // ?   O(m*n) time, O(n) space."
+    //
+    // * DRY RUN (g = [[0,0,0], [0,1,0], [0,0,0]])
+    //   One row is reused across all rows. dp[0] is seeded from the start cell, then
+    //   every row is swept left to right: an obstacle zeroes its cell, otherwise the
+    //   cell adds the one to its left (already current) to itself (still the row above).
+    //    stage       | dp         | note
+    //    seed        | [1, 0, 0]  | start is open, so dp[0] = 1
+    //    after row 0 | [1, 1, 1]  | open row: each cell takes its left neighbour
+    //    after row 1 | [1, 0, 1]  | dp[1] zeroed by the obstacle at (1,1);
+    //                |            | dp[2] = 1 + 0 = 1
+    //    after row 2 | [1, 1, 2]  | dp[1] = 0 + 1 = 1, dp[2] = 1 + 1 = 2
+    //   -> dp[n-1] = 2.
+    //   The j = 0 column is deliberately left alone unless it holds an obstacle: with
+    //   no left neighbour it must carry forward the value from the row above, which is
+    //   exactly what "else if (j > 0)" skips it into doing.
+    //   Note the loop runs over row 0 as well, which is harmless: every cell just adds
+    //   its left neighbour to a zero.
+    //
     // =================================================================================
     static int oneRow(int[][] g) {
         int n = g[0].length;
