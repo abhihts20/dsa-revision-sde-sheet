@@ -39,6 +39,17 @@ public class P137_SearchRotatedSortedArrayI {
     // * APPROACH 1 — BRUTE: linear search
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "A plain scan works in O(n) but ignores the structure."
+    //
+    // * DRY RUN (nums = [6, 7, 1, 2, 3, 4], k = 3)
+    //    i | nums[i] | action
+    //    0 |    6    | != 3 -> keep scanning
+    //    1 |    7    | != 3 -> keep scanning
+    //    2 |    1    | != 3 -> keep scanning
+    //    3 |    2    | != 3 -> keep scanning
+    //    4 |    3    | match -> return 4
+    //   Note this never once used the fact that the array is two sorted runs; that is
+    //   the whole information the O(log n) version exploits.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int searchLinear(int[] nums, int k) {

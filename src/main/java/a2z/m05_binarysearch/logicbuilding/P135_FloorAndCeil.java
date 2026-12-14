@@ -35,6 +35,16 @@ public class P135_FloorAndCeil {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Scan everything. Track the largest value <= x as the floor; the first value >= x
     // ?    is the ceil. O(n)."
+    //
+    // * DRY RUN (nums = [2, 4, 6, 8], x = 5)
+    //    v | v <= 5 -> floor | v >= 5 && ceil == -1 -> ceil | state
+    //    2 | yes -> floor=2  | no                           | floor=2, ceil=-1
+    //    4 | yes -> floor=4  | no                           | floor=4, ceil=-1
+    //    6 | no              | yes -> ceil=6                | floor=4, ceil=6
+    //    8 | no              | ceil already set             | floor=4, ceil=6
+    //   -> [4, 6]. floor keeps overwriting because the array is sorted, so the last
+    //   value that passes is the largest one; ceil locks on the first value that passes.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int[] floorCeilLinear(int[] nums, int x) {

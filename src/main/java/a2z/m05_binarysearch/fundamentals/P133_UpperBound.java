@@ -30,6 +30,16 @@ public class P133_UpperBound {
     // * APPROACH 1 — BRUTE: linear scan for the first nums[i] > x
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Return the first index whose value exceeds x, else n. O(n)."
+    //
+    // * DRY RUN (nums = [1, 3, 3, 5, 8], x = 3)
+    //    i | nums[i] | nums[i] > 3 ?
+    //    0 |    1    | no  -> keep scanning
+    //    1 |    3    | no  -> equal is NOT greater, so a duplicate does not stop us
+    //    2 |    3    | no  -> keep scanning
+    //    3 |    5    | YES -> return 3
+    //   The '>' instead of '>=' is the only difference from lower bound: it walks past
+    //   the whole run of 3s instead of stopping at its first element.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int upperBoundLinear(int[] nums, int x) {
