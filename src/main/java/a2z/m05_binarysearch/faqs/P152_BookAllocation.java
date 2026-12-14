@@ -42,6 +42,17 @@ public class P152_BookAllocation {
     // ?   "If m exceeds the number of books, it's impossible. Otherwise I try every page
     // ?    limit from the largest book to the total, greedily count students, and return
     // ?    the first limit needing at most m students."
+    //
+    // * DRY RUN (pages = [10, 20, 30, 40], m = 2)
+    //   2 students <= 4 books, so the scan runs from max = 40 to sum = 100.
+    //    lim | greedy allocation     | students needed | <= 2 ?
+    //     40 | [10 20][30][40]       |        3        | no
+    //     50 | [10 20][30][40]       |        3        | no
+    //     59 | [10 20][30][40]       |        3        | no
+    //     60 | [10 20 30][40]        |        2        | YES -> return 60
+    //   Books must go to students in order, so a bigger limit can only merge adjacent
+    //   books into one student's pile: students-needed falls as lim rises, never climbs.
+    //
     // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static int allocateLinear(int[] pages, int m) {

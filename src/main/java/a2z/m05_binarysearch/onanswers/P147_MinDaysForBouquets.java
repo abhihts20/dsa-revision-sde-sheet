@@ -39,6 +39,17 @@ public class P147_MinDaysForBouquets {
     // ?   "I check each day from the earliest bloom to the latest bloom with the
     // ?    feasibility function, and return the first day that works. If m*k > n, it's
     // ?    impossible. O((max - min) * n)."
+    //
+    // * DRY RUN (nums = [1, 10, 3, 10, 2], m = 3, k = 1)
+    //   m*k = 3 flowers needed, 5 available -> feasible, so the scan runs from
+    //   lo = min = 1 to hi = max = 10.
+    //    day | bloomed (nums[i] <= day) | bouquets of 1 adjacent | enough (>= 3) ?
+    //     1  |     [1, 0, 0, 0, 0]      |           1            | no
+    //     2  |     [1, 0, 0, 0, 1]      |           2            | no
+    //     3  |     [1, 0, 1, 0, 1]      |           3            | YES -> return 3
+    //   Once a flower blooms it stays bloomed, so the bouquet count never falls as
+    //   the day grows: the same monotonicity binary search exploits.
+    //
     // * COMPLEXITY: Time O((max-min+1) * n), Space O(1).
     // =================================================================================
     static int minDaysLinear(int[] nums, int m, int k) {

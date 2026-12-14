@@ -36,6 +36,16 @@ public class P146_KokoEatingBananas {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For each speed k from 1 to the largest pile, compute total hours as the sum of
     // ?    ceil(pile / k), and return the first k that fits within h. O(max * n)."
+    //
+    // * DRY RUN (piles = [3, 6, 7, 11], h = 8)
+    //    k | ceil(3/k)+ceil(6/k)+ceil(7/k)+ceil(11/k) | hours | hours <= 8 ?
+    //    1 |         3 + 6 + 7 + 11                   |  27   | no
+    //    2 |         2 + 3 + 4 + 6                    |  15   | no
+    //    3 |         1 + 2 + 3 + 4                    |  10   | no
+    //    4 |         1 + 2 + 2 + 3                    |   8   | YES -> return 4
+    //   Speeds 1..3 are all too slow and 4..max are all fast enough, so the answers
+    //   form the pattern [no, no, no, YES, YES, ...] that binary search needs.
+    //
     // * COMPLEXITY: Time O(max * n), Space O(1).
     // =================================================================================
     static int minSpeedLinear(int[] piles, int h) {

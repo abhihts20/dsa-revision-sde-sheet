@@ -34,6 +34,17 @@ public class P157_SplitArrayLargestSum {
     // ?   "Every candidate answer is between the largest element and the total sum. I try
     // ?    them in increasing order and greedily count how many parts are needed so no part
     // ?    exceeds the limit. The first limit needing at most k parts is the answer."
+    //
+    // * DRY RUN (a = [7, 2, 5, 10, 8], k = 2)
+    //   The scan runs from max = 10 to sum = 32.
+    //    lim | greedy split          | parts needed | <= 2 ?
+    //     10 | [7 2][5][10][8]       |      4       | no
+    //     14 | [7 2 5][10][8]        |      3       | no
+    //     17 | [7 2 5][10][8]        |      3       | no
+    //     18 | [7 2 5][10 8]         |      2       | YES -> return 18
+    //   This is Book Allocation with the words changed: same greedy count, same
+    //   monotonic column, so the same binary search over the limit applies.
+    //
     // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static int splitLinear(int[] a, int k) {

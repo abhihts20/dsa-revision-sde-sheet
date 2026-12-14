@@ -40,6 +40,17 @@ public class P148_ShipPackagesWithinDDays {
     // ?   "The capacity must be at least the heaviest package and at most the total weight.
     // ?    I try each capacity from the max upward, simulating the days greedily, and return
     // ?    the first one that needs at most D days."
+    //
+    // * DRY RUN (weights = [3, 2, 2, 4, 1, 4], days = 3)
+    //   The scan starts at max = 4 (a capacity below the heaviest package can never
+    //   ship it) and stops at sum = 16 (one day for everything).
+    //    cap | greedy split                  | days needed | <= 3 ?
+    //     4  | [3][2 2][4][1][4]             |      5      | no
+    //     5  | [3 2][2][4 1][4]              |      4      | no
+    //     6  | [3 2][2 4][1 4]               |      3      | YES -> return 6
+    //   Raising the capacity can only merge days, never split them, so the days-needed
+    //   column falls monotonically: the precondition for binary searching the capacity.
+    //
     // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static int shipWithinDaysLinear(int[] weights, int days) {

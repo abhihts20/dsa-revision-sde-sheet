@@ -40,6 +40,14 @@ public class P161_FindPeakElementII {
     // * APPROACH 1 — BRUTE: check every cell against its 4 neighbours
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For every cell, compare with up/down/left/right: O(n*m)."
+    //
+    // * DRY RUN (mat = [[1, 4], [3, 2]]; cells outside the matrix count as -1)
+    //    cell   | v | up | down | left | right | strictly greater than all four ?
+    //    (0, 0) | 1 | -1 |  3   |  -1  |   4   | no (3 and 4 are bigger)
+    //    (0, 1) | 4 | -1 |  2   |   1  |  -1   | YES -> return [0, 1]
+    //   Only two cells were examined here, but the scan is O(n*m) in general: a peak
+    //   can sit in the last cell it reaches.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static int[] peakBrute(int[][] mat) {
@@ -67,6 +75,17 @@ public class P161_FindPeakElementII {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "The largest element in the whole matrix is bigger than all its neighbours, so
     // ?    it's a peak. Finding it is O(n*m), simpler but no faster."
+    //
+    // * DRY RUN (mat = [[1, 4], [3, 2]])
+    //    cell   | mat[i][j] | > mat[bi][bj] ? | best so far
+    //    (0, 0) |     1     | start           | (0, 0) = 1
+    //    (0, 1) |     4     | 4 > 1 -> yes    | (0, 1) = 4
+    //    (1, 0) |     3     | 3 > 4 -> no     | (0, 1) = 4
+    //    (1, 1) |     2     | 2 > 4 -> no     | (0, 1) = 4
+    //   -> [0, 1]. The global maximum cannot have a bigger neighbour, by definition of
+    //   maximum, so it is always a valid peak — but finding it costs a full sweep, the
+    //   same O(n*m) as approach 1, which is why neither is the answer to give.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static int[] peakGlobalMax(int[][] mat) {
