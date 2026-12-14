@@ -43,6 +43,20 @@ public class P066_LargestOddNumberInString {
     // ?    lexicographically for equal lengths. That's O(n^2) substrings with O(n) work
     // ?    each: O(n^3)."
     //
+    // * DRY RUN (s = "0472")
+    //   Substrings ending on an EVEN digit are skipped outright, so only j = 1 (the
+    //   digit '4'... even, skipped) and j = 2 ('7', odd) can produce a candidate.
+    //    i | j | substring | ends odd ? | after stripping zeros | best
+    //    0 | 0 |   "0"     | 0 is even  |          —            |  ""
+    //    0 | 1 |  "04"     | 4 is even  |          —            |  ""
+    //    0 | 2 | "047"     | 7 is ODD   |        "47"           | "47"
+    //    0 | 3 | "0472"    | 2 is even  |          —            | "47"
+    //    1 | 2 |  "47"     | 7 is ODD   |        "47"           | "47" (no change)
+    //    2 | 2 |   "7"     | 7 is ODD   |         "7"           | "47" (shorter)
+    //   -> "47". Every one of the O(n^2) substrings is materialised and stripped, each
+    //   an O(n) copy. The answer is always a PREFIX ending at the last odd digit, so
+    //   one right-to-left scan finds it instead.
+    //
     // * COMPLEXITY: Time O(n^3), Space O(n).
     // =================================================================================
     static String largestOddBrute(String s) {

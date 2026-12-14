@@ -30,6 +30,17 @@ public class P140_TimesArrayRotated {
     // * APPROACH 1 — BRUTE: index of the minimum by linear scan
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Scan for the index of the minimum value: O(n)."
+    //
+    // * DRY RUN (nums = [15, 18, 2, 3, 6, 12])
+    //    i | nums[i] | nums[i] < nums[idx] ? | idx after
+    //    1 |   18    | 18 < 15 ? no          |   0
+    //    2 |    2    |  2 < 15 ? YES         |   2   <- new minimum
+    //    3 |    3    |  3 < 2  ? no          |   2
+    //    4 |    6    |  6 < 2  ? no          |   2
+    //    5 |   12    | 12 < 2  ? no          |   2
+    //   -> 2. The index of the minimum IS the rotation count: the array was rotated
+    //   left by exactly as many places as the minimum has moved from position 0.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int rotationsLinear(int[] nums) {

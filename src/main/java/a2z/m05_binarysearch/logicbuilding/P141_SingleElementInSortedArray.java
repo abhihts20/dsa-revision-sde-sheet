@@ -42,6 +42,17 @@ public class P141_SingleElementInSortedArray {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "An element is the single one if it differs from both neighbours (treating out of
     // ?    bounds as different). One linear pass, O(n)."
+    //
+    // * DRY RUN (nums = [1, 1, 3, 3, 4, 8, 8])
+    //    i | nums[i] | left differs ? | right differs ? | verdict
+    //    0 |    1    | i == 0 -> yes  | 1 == 1 -> no    | has a partner on the right
+    //    1 |    1    | 1 == 1 -> no   | 3 != 1 -> yes   | partner on the left
+    //    2 |    3    | 1 != 3 -> yes  | 3 == 3 -> no    | partner on the right
+    //    3 |    3    | 3 == 3 -> no   | 4 != 3 -> yes   | partner on the left
+    //    4 |    4    | 3 != 4 -> yes  | 8 != 4 -> yes   | ALONE -> return 4
+    //   Both neighbours differ only for the unpaired element, so this is correct but
+    //   needs up to n checks; the index-parity trick gets there in O(log n).
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int singleLinear(int[] nums) {

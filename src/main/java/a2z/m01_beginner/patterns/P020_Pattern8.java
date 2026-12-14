@@ -47,6 +47,22 @@ public class P020_Pattern8 {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Row i here equals row (n - i) of Pattern 7, so I loop Pattern 7's row index from
     // ?    n down to 1 using the same formulas."
+    //
+    // * DRY RUN (n = 4)
+    //   Same two formulas as Pattern 7 — (n - i) spaces then (2*i - 1) stars, with n
+    //   the number of rows — but i counts DOWN, so the widest row comes out first.
+    //    i | spaces = n - i | stars = 2*i - 1 | row
+    //    4 |   4 - 4 = 0    |  2*4 - 1 = 7    | "*******"
+    //    3 |   4 - 3 = 1    |  2*3 - 1 = 5    | " *****"
+    //    2 |   4 - 2 = 2    |  2*2 - 1 = 3    | "  ***"
+    //    1 |   4 - 1 = 3    |  2*1 - 1 = 1    | "   *"
+    //   one print -> *******
+    //                 *****
+    //                  ***
+    //                   *
+    //   Reversing the loop direction is the entire change: an upside-down pyramid is
+    //   the same rows read bottom-up, so there is no second formula to derive.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printReverseOfPyramid(int n) {

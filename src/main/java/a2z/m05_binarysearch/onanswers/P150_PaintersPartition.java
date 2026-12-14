@@ -41,6 +41,18 @@ public class P150_PaintersPartition {
     // ?   "I try each maximum block length from max(C) to sum(C). For each, I count how many
     // ?    painters a greedy split needs; the first limit needing at most A painters is the
     // ?    answer. Then I multiply by B and take the modulo."
+    //
+    // * DRY RUN (A = 2 painters, B = 1 unit of time per unit of board, C = [10, 20, 30, 40])
+    //   The scan runs from max = 40 to sum = 100.
+    //    lim | greedy split          | painters needed | <= 2 ?
+    //     40 | [10 20][30][40]       |        3        | no
+    //     50 | [10 20][30][40]       |        3        | no
+    //     59 | [10 20][30][40]       |        3        | no
+    //     60 | [10 20 30][40]        |        2        | YES
+    //   -> answer = (60 % MOD) * (1 % MOD) % MOD = 60.
+    //   Note how little changes between 40 and 59: the brute force re-walks the whole
+    //   board 20 times to learn nothing, which is what binary search skips.
+    //
     // * COMPLEXITY: Time O((sum - max) * n), Space O(1).
     // =================================================================================
     static long paintLinear(int a, int b, int[] c) {

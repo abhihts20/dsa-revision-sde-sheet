@@ -81,6 +81,16 @@ public class P074_SumOfFirstN {
     // ?   "Outside the recursion requirement, the optimal answer is N(N+1)/2. Pair 1 with
     // ?    N, 2 with N-1, and so on: each pair sums to N+1 and there are N/2 pairs. O(1).
     // ?    I'd use long to avoid overflow."
+    //
+    // * DRY RUN (n = 6)
+    //   Gauss's formula: sum of 1..n = n * (n + 1) / 2, where n is the largest term.
+    //   Why: pair the first term with the last, the second with the second-last, and
+    //   so on — every pair sums to n + 1, and there are n/2 such pairs:
+    //     1 + 6 = 7, 2 + 5 = 7, 3 + 4 = 7   -> 3 pairs of 7 = 21
+    //   By the formula: 6 * (6 + 1) / 2 = 6 * 7 / 2 = 42 / 2 = 21. Matches.
+    //   The multiplication happens in long before the divide, so n = 100000 gives
+    //   100000 * 100001 / 2 = 5000050000 instead of wrapping an int.
+    //
     // * COMPLEXITY: Time O(1), Space O(1).
     // =================================================================================
     static long sumFormula(int n) {

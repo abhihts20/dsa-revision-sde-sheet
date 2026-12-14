@@ -45,6 +45,19 @@ public class P022_Pattern10 {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "With one loop over r = 1..2n-1, the star count is r while r <= n, and 2n - r
     // ?    after that. For n=3 that gives 1, 2, 3, 2, 1."
+    //
+    // * DRY RUN (n = 3, so the single loop runs r = 1 .. 2*3 - 1 = 5)
+    //   stars = r when r <= n, and 2*n - r afterwards, which mirrors the count back
+    //   down past the middle row.
+    //    r | r <= 3 ? | stars           | row
+    //    1 |   yes    | r = 1           | "*"
+    //    2 |   yes    | r = 2           | "**"
+    //    3 |   yes    | r = 3           | "***"   <- widest row, r == n
+    //    4 |   no     | 2*3 - 4 = 2     | "**"
+    //    5 |   no     | 2*3 - 5 = 1     | "*"
+    //   The row count 2*n - 1 = 5 is odd for every n, because the middle row is shared
+    //   by the growing and shrinking halves rather than printed twice.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printOneLoop(int n) {

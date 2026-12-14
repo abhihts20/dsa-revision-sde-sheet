@@ -46,6 +46,18 @@ public class P026_Pattern14 {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Each row is the previous one with the next letter appended, so I keep one
     // ?    StringBuilder and append (char)('A' + i) each row."
+    //
+    // * DRY RUN (n = 5)
+    //   (char)('A' + i) turns the loop counter into a letter: 'A' + 0 = 'A',
+    //   'A' + 1 = 'B', and so on, because the letters sit consecutively in ASCII.
+    //    i | letter appended | row     | printed
+    //    0 |      'A'        | "A"     | A
+    //    1 |      'B'        | "AB"    | AB
+    //    2 |      'C'        | "ABC"   | ABC
+    //    3 |      'D'        | "ABCD"  | ABCD
+    //    4 |      'E'        | "ABCDE" | ABCDE
+    //   The row is never rebuilt: each line is the previous line plus one letter.
+    //
     // * COMPLEXITY: Time O(n^2) output, Space O(n).
     // =================================================================================
     static void printIncremental(int n) {

@@ -33,6 +33,15 @@ public class P134_SearchInsertPosition {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Walk until I find the first element that's at least the target; that's either
     // ?    the target's index or where it belongs. If none, it goes at the end. O(n)."
+    //
+    // * DRY RUN (nums = [1, 4, 6, 9], target = 7)
+    //    i | nums[i] | nums[i] >= 7 ?
+    //    0 |    1    | no  -> keep scanning
+    //    1 |    4    | no  -> keep scanning
+    //    2 |    6    | no  -> keep scanning
+    //    3 |    9    | YES -> return 3
+    //   (target = 6 stops at i = 2 and returns 2, the index 6 already occupies)
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int searchInsertLinear(int[] nums, int target) {

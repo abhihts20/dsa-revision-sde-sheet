@@ -35,6 +35,14 @@ public class P160_SearchIn2DMatrixII {
     // * APPROACH 1 — BRUTE: scan every cell
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Check all cells: O(n*m)."
+    //
+    // * DRY RUN (mat = [[1, 4, 7], [2, 5, 8], [3, 6, 9]], target = 10)
+    //   row 0: 1, 4, 7 -> no match
+    //   row 1: 2, 5, 8 -> no match
+    //   row 2: 3, 6, 9 -> no match
+    //   -> false, after reading all 9 cells. A missing target is the worst case here:
+    //   nothing lets the scan stop early, however sorted the rows and columns are.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static boolean searchBrute(int[][] mat, int target) {
@@ -48,6 +56,20 @@ public class P160_SearchIn2DMatrixII {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Every row is sorted, so I binary search each row: O(n log m). It uses row order
     // ?    but ignores column order."
+    //
+    // * DRY RUN (mat = [[1, 4, 7], [2, 5, 8], [3, 6, 9]], target = 10)
+    //   Each row is searched independently; in this matrix rows are sorted left to
+    //   right, so binary search applies to each one.
+    //    row       | lo hi mid | row[mid] | action
+    //    [1, 4, 7] |  0  2  1  |    4     | 4 < 10 -> lo = 2
+    //              |  2  2  2  |    7     | 7 < 10 -> lo = 3, range empty -> next row
+    //    [2, 5, 8] |  0  2  1  |    5     | 5 < 10 -> lo = 2
+    //              |  2  2  2  |    8     | 8 < 10 -> range empty -> next row
+    //    [3, 6, 9] |  0  2  1  |    6     | 6 < 10 -> lo = 2
+    //              |  2  2  2  |    9     | 9 < 10 -> range empty -> return false
+    //   Six reads instead of nine. The staircase walk does it in at most n + m steps
+    //   by using the column order too, which this approach throws away.
+    //
     // * COMPLEXITY: Time O(n log m), Space O(1).
     // =================================================================================
     static boolean searchEachRow(int[][] mat, int target) {

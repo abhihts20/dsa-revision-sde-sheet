@@ -77,6 +77,16 @@ public class P049_Factorial {
     // ?    digits. In Java I'd use BigInteger with the same loop. If the problem asks for
     // ?    the answer modulo 1e9+7, I'd take result = result * i % MOD each step instead."
     //
+    // * DRY RUN (n = 5)
+    //    i | r before | r = r * i | r after
+    //    2 |    1     |   1 * 2   |    2
+    //    3 |    2     |   2 * 3   |    6
+    //    4 |    6     |   6 * 4   |   24
+    //    5 |   24     |  24 * 5   |  120
+    //   -> 120, the same answer the long version gives. The difference only shows at
+    //   n = 21, where 21! = 51090942171709440000 passes Long.MAX_VALUE (about 9.2e18)
+    //   and the long version wraps, while BigInteger keeps growing: 100! is 158 digits.
+    //
     // * COMPLEXITY: Time O(n * cost of multiplying big numbers), Space O(number of digits).
     // =================================================================================
     static BigInteger factorialBig(int n) {

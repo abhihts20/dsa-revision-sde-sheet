@@ -52,6 +52,14 @@ public class P057_SumOfArray {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "In production Java I'd write Arrays.stream(arr).asLongStream().sum(). Same O(n);
     // ?    widening to long avoids overflow."
+    //
+    // * DRY RUN (arr = [4, -1, 7, 2])
+    //   stream(arr)       -> 4, -1, 7, 2        (an IntStream over the same cells)
+    //   .asLongStream()   -> 4L, -1L, 7L, 2L    (widen first, so the sum cannot overflow)
+    //   .sum()            -> 4 + (-1) + 7 + 2 = 12
+    //   The widening is the whole point: on an int stream, sum() returns int and an
+    //   array of large values would wrap silently. Same O(n) work as the plain loop.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static long sumStream(int[] arr) {

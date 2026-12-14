@@ -34,6 +34,17 @@ public class P145_SmallestDivisor {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "I try d = 1, 2, ... up to max(nums), compute the sum of ceilings, and return the
     // ?    first d whose sum is within the limit. That's O(max * n)."
+    //
+    // * DRY RUN (nums = [1, 2, 5, 9], limit = 6)
+    //    d | ceil(1/d)+ceil(2/d)+ceil(5/d)+ceil(9/d) | sum | sum <= 6 ?
+    //    1 |        1 + 2 + 5 + 9                    |  17 | no
+    //    2 |        1 + 1 + 3 + 5                    |  10 | no
+    //    3 |        1 + 1 + 2 + 3                    |   7 | no
+    //    4 |        1 + 1 + 2 + 3                    |   7 | no
+    //    5 |        1 + 1 + 1 + 2                    |   5 | YES -> return 5
+    //   The sum only ever falls as d grows, and that monotonicity is exactly the
+    //   property that lets binary search replace this upward walk.
+    //
     // * COMPLEXITY: Time O(max * n), Space O(1).
     // =================================================================================
     static int smallestDivisorLinear(int[] nums, int limit) {

@@ -53,6 +53,21 @@ public class P051_PerfectNumber {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "A proper divisor can't be larger than n/2, since the next one up would be n
     // ?    itself. So I can stop at n/2. Still linear, just half the work."
+    //
+    // * DRY RUN (n = 28, so the loop runs i = 1 .. 14)
+    //    i | 28 % i | divisor ? | sum after
+    //    1 |   0    | yes       |    1
+    //    2 |   0    | yes       |    3
+    //    3 |   1    | no        |    3
+    //    4 |   0    | yes       |    7
+    //    5 |   3    | no        |    7
+    //    6 |   4    | no        |    7
+    //    7 |   0    | yes       |   14
+    //   8..13 | nonzero | no    |   14
+    //   14 |   0    | yes       |   28
+    //   sum == 28 -> true. Stopping at n/2 is safe because no number above n/2 can
+    //   divide n except n itself, which a proper divisor sum must exclude anyway.
+    //
     // * COMPLEXITY: Time O(n/2) = O(n), Space O(1).
     // =================================================================================
     static boolean isPerfectHalf(int n) {

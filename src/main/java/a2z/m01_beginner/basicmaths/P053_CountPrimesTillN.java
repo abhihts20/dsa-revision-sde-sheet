@@ -35,6 +35,20 @@ public class P053_CountPrimesTillN {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For every i from 2 to n, I check whether any j between 2 and i-1 divides it. If
     // ?    none does, I count it. That's O(n^2) in the worst case."
+    //
+    // * DRY RUN (n = 20)
+    //    i | inner loop j = 2 .. i-1          | prime ? | count
+    //    2 | (empty range, nothing to try)    |  yes    |   1
+    //    3 | 3%2=1                            |  yes    |   2
+    //    4 | 4%2=0 -> break                   |  no     |   2
+    //    5 | 5%2=1, 5%3=2, 5%4=1              |  yes    |   3
+    //    6 | 6%2=0 -> break                   |  no     |   3
+    //    7 | 7%2..7%6 all nonzero             |  yes    |   4
+    //   8, 9, 10 | each hits a divisor early  |  no     |   4
+    //   11, 13, 17, 19 | no divisor found     |  yes    |   8
+    //   -> 8 (2, 3, 5, 7, 11, 13, 17, 19). Note how 19 costs 17 divisions to clear:
+    //   the cost of each test grows with i, which is where the n^2 comes from.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int countBrute(int n) {
@@ -58,6 +72,17 @@ public class P053_CountPrimesTillN {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Using the square-root bound for each test brings it to O(n sqrt n). Still, each
     // ?    number is tested independently and nothing is shared between tests."
+    //
+    // * DRY RUN (n = 20, showing the cells where this differs from approach 1)
+    //    i | inner loop runs while j*j <= i | tried    | prime ?
+    //    2 | 2*2 = 4  > 2  -> never enters  | nothing  |  yes
+    //    9 | 2*2 = 4 <= 9, 3*3 = 9 <= 9     | 2, 3     |  no (9 % 3 == 0)
+    //   19 | 2,3,4 enter (16 <= 19), 5*5=25 | 2, 3, 4  |  yes
+    //   -> 8, the same answer as approach 1.
+    //   For 19 that is 3 divisions instead of 17. The reason it is safe: if 19 had a
+    //   divisor d above sqrt(19) ~ 4.36, the matching cofactor 19/d would be BELOW
+    //   4.36 and would already have been found, so checking past sqrt is redundant.
+    //
     // * COMPLEXITY: Time O(n√n), Space O(1).
     // =================================================================================
     static int countSqrt(int n) {

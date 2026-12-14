@@ -51,6 +51,20 @@ public class P017_Pattern5 {
     // ?   "Alternatively I build the widest row once and after printing each row I drop
     // ?    its last character with setLength, which is O(1). I stop when the row is empty."
     //
+    // * DRY RUN (n = 4)
+    //   row starts as the WIDEST row, "*".repeat(4) = "****", and loses one star a time.
+    //    row    | out.append(row) | row.setLength(len - 1)
+    //   "****"  |     "****"      | -> "***"
+    //   "***"   |     "***"       | -> "**"
+    //   "**"    |     "**"        | -> "*"
+    //   "*"     |     "*"         | -> "" -> length 0, loop ends
+    //   one print -> ****
+    //                ***
+    //                **
+    //                *
+    //   setLength only moves the builder's length field, so shrinking is O(1): no row
+    //   is ever copied or rebuilt.
+    //
     // * COMPLEXITY: Time O(n^2) output, Space O(n).
     // =================================================================================
     static void printShrinking(int n) {

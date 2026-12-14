@@ -57,6 +57,22 @@ public class P070_ValidAnagram {
     // ?    decrement its count. If any count would go below zero, t has an extra character,
     // ?    so false. With equal lengths and no negatives, all counts end at zero. This
     // ?    handles any character set."
+    //
+    // * DRY RUN (s = "listen", t = "silent")
+    //   Lengths match (6 and 6), so the counting starts.
+    //   After counting s: {l=1, i=1, s=1, t=1, e=1, n=1}
+    //   Then t is spent against that map, one character at a time:
+    //    c  | count before | left = before - 1 | map after
+    //   's' |      1       |        0          | {l=1, i=1, s=0, t=1, e=1, n=1}
+    //   'i' |      1       |        0          | {l=1, i=0, s=0, t=1, e=1, n=1}
+    //   'l' |      1       |        0          | {l=0, i=0, s=0, t=1, e=1, n=1}
+    //   'e' |      1       |        0          | {l=0, i=0, s=0, t=0, e=1, n=1} -> e=0
+    //   'n' |      1       |        0          | all six now 0
+    //   't' |      1       |        0          | all six now 0
+    //   No count ever went negative -> return true.
+    //   ("rat" vs "car": 'c' is absent from the map, so left = 0 - 1 = -1 and it
+    //   returns false immediately, without finishing the scan.)
+    //
     // * COMPLEXITY: Time O(n), Space O(k).
     // =================================================================================
     static boolean isAnagramMap(String s, String t) {

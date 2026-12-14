@@ -43,6 +43,19 @@ public class P027_Pattern15 {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Every row is a prefix of the first row, so I build 'AB...' once and print its
     // ?    prefixes of length n, n-1, down to 1."
+    //
+    // * DRY RUN (n = 5)
+    //   First loop builds full = "ABCDE" once. Then len counts DOWN and each line is
+    //   the first len letters of it.
+    //    len | full.substring(0, len) | printed
+    //     5  |        "ABCDE"         | ABCDE
+    //     4  |        "ABCD"          | ABCD
+    //     3  |        "ABC"           | ABC
+    //     2  |        "AB"            | AB
+    //     1  |        "A"             | A
+    //   Every row is a prefix of the widest one, so the letters never have to be
+    //   regenerated — only the cut point moves.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printPrefixes(int n) {

@@ -33,6 +33,16 @@ public class P138_SearchRotatedSortedArrayII {
     // * APPROACH 1 — BRUTE: linear search
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Linear scan, O(n). It's actually the worst-case bound too."
+    //
+    // * DRY RUN (nums = [2, 2, 3, 1, 2], k = 1)
+    //    x | action
+    //    2 | != 1 -> keep scanning
+    //    2 | != 1 -> keep scanning
+    //    3 | != 1 -> keep scanning
+    //    1 | match -> return true
+    //   Duplicates cost the linear scan nothing, which is why it stays the safe
+    //   fallback for the worst case the binary version degrades to.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean searchLinear(int[] nums, int k) {

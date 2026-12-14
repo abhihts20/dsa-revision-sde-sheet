@@ -33,6 +33,17 @@ public class P139_MinimumInRotatedSortedArray {
     // * APPROACH 1 — BRUTE: linear minimum
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Take the minimum over all elements: O(n)."
+    //
+    // * DRY RUN (nums = [5, 6, 7, 2, 3])
+    //    x | min(min, x)      | min after
+    //    5 | min(+INF, 5) = 5 |   5
+    //    6 | min(5, 6)    = 5 |   5
+    //    7 | min(5, 7)    = 5 |   5
+    //    2 | min(5, 2)    = 2 |   2   <- the rotation point
+    //    3 | min(2, 3)    = 2 |   2
+    //   -> 2, after touching all 5 cells. The sorted-half test finds the same cell in
+    //   O(log n) by discarding whichever half is already known to be in order.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int findMinLinear(int[] nums) {

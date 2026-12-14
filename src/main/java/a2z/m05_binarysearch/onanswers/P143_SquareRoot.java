@@ -97,6 +97,18 @@ public class P143_SquareRoot {
     // ?   "Newton's iteration x = (x + n/x) / 2 converges quadratically to sqrt(n). With
     // ?    integer division, starting from x = n, it decreases until x*x <= n. Very fast in
     // ?    practice."
+    //
+    // * DRY RUN (n = 30)
+    //   The update is x = (x + n/x) / 2 — the average of a guess and n/guess, which
+    //   straddle the true root, so the average lands closer to it every step.
+    //    x  | n/x | x > n/x ? (i.e. x*x > n) | next x = (x + n/x) / 2
+    //    30 |  1  | 30 > 1  -> yes           | (30 + 1) / 2  = 15
+    //    15 |  2  | 15 > 2  -> yes           | (15 + 2) / 2  = 8
+    //     8 |  3  |  8 > 3  -> yes           | (8 + 3) / 2   = 5
+    //     5 |  6  |  5 > 6  -> no            | loop ends -> return 5
+    //   Three iterations, against the ~5 a binary search over [1, 30] would take; the
+    //   gap widens fast as n grows, because each step roughly doubles the correct digits.
+    //
     // * COMPLEXITY: Time ~O(log n) iterations worst, much faster near the root. Space O(1).
     // =================================================================================
     static long sqrtNewton(long n) {

@@ -52,6 +52,18 @@ public class P024_Pattern12 {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Instead of recomputing 2(n-i), I start with gap = 2(n-1) and subtract 2 after
     // ?    each row. Same output and complexity, often easier to explain."
+    //
+    // * DRY RUN (n = 4)
+    //   gap starts at 2*(n - 1) = 2*3 = 6 and loses 2 a row, while each side grows by
+    //   one digit — so the total width stays 2*n = 8 on every row.
+    //    i | left  | gap | right | row        | width
+    //    1 | "1"   |  6  | "1"   | "1      1" | 1+6+1 = 8
+    //    2 | "12"  |  4  | "21"  | "12    21"  | 2+4+2 = 8
+    //    3 | "123" |  2  | "321" | "123  321"  | 3+2+3 = 8
+    //    4 | "1234"|  0  | "4321"| "12344321"  | 4+0+4 = 8
+    //   The last row has no gap at all, which is why 4 and 4 end up adjacent in the
+    //   middle. Tracking gap in a variable avoids recomputing 2*(n - i) each row.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printWithGapVar(int n) {

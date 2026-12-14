@@ -42,6 +42,15 @@ public class P132_LowerBound {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Scan from left to right and return the first index whose value is at least x;
     // ?    if none, return n. O(n)."
+    //
+    // * DRY RUN (nums = [1, 3, 3, 5, 8], x = 4)
+    //    i | nums[i] | nums[i] >= 4 ?
+    //    0 |    1    | no  -> keep scanning
+    //    1 |    3    | no  -> keep scanning
+    //    2 |    3    | no  -> keep scanning
+    //    3 |    5    | YES -> return 3
+    //   (x = 9 never satisfies the test, so the loop ends and we return n = 5)
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int lowerBoundLinear(int[] nums, int x) {

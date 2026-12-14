@@ -34,6 +34,17 @@ public class P064_ReverseStringII {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "The naive way is to fill a new array from the back and copy it over. That's
     // ?    O(n) extra space, which the problem forbids, so it's only a starting point."
+    //
+    // * DRY RUN (s = ['c','o','d','e'], n = 4)
+    //    i | t[i] = s[n-1-i] | t so far
+    //    0 | s[3] = 'e'      | [e, _, _, _]
+    //    1 | s[2] = 'd'      | [e, d, _, _]
+    //    2 | s[1] = 'o'      | [e, d, o, _]
+    //    3 | s[0] = 'c'      | [e, d, o, c]
+    //   then arraycopy puts t back over s -> ['e','d','o','c'].
+    //   Correct, but the scratch array is the whole problem: the question asked for
+    //   O(1) extra memory and this is O(n). Swapping two pointers needs no array.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static void reverseCopy(char[] s) {

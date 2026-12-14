@@ -62,6 +62,19 @@ public class P032_Pattern20 {
     // ?    star or space. Here a cell is a star if its column is within 'stars' of the left
     // ?    edge or of the right edge. It's a very general technique for symmetric shapes."
     //
+    // * DRY RUN (n = 3; rows r = 1 .. 2*3 - 1 = 5, each 2*n = 6 cells wide)
+    //   stars counts the cells filled at EACH side: r while r <= n, then 2*n - r.
+    //   Cell c is filled when it is in the left wing (c < stars) or the right wing
+    //   (c >= 2*n - stars); the untouched middle prints as spaces.
+    //    r | stars       | left wing | right wing  | row
+    //    1 | 1           | c = 0     | c = 5       | "*    *"
+    //    2 | 2           | c = 0,1   | c = 4,5     | "**  **"
+    //    3 | 3           | c = 0,1,2 | c = 3,4,5   | "******"   <- wings meet
+    //    4 | 2*3 - 4 = 2 | c = 0,1   | c = 4,5     | "**  **"
+    //    5 | 2*3 - 5 = 1 | c = 0     | c = 5       | "*    *"
+    //   At r = 3 the two wings together cover all 6 cells, which is exactly where the
+    //   butterfly's gap closes.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printGrid(int n) {

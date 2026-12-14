@@ -55,6 +55,19 @@ public class P015_Pattern3 {
     // ?   "Each row is the previous row with the number i appended, so I keep one
     // ?    StringBuilder and append i before printing row i."
     //
+    // * DRY RUN (n = 4)
+    //    i | row.append(i) | row    | out so far
+    //    1 |      '1'      | "1"    | "1\n"
+    //    2 |      '2'      | "12"   | "1\n12\n"
+    //    3 |      '3'      | "123"  | "1\n12\n123\n"
+    //    4 |      '4'      | "1234" | "1\n12\n123\n1234\n"
+    //   one print -> 1
+    //                12
+    //                123
+    //                1234
+    //   Each row is a PREFIX of "1234", which is the observation that turns the nested
+    //   print into one append per row.
+    //
     // * COMPLEXITY: Time O(n^2) output, Space O(n).
     // =================================================================================
     static void printIncremental(int n) {

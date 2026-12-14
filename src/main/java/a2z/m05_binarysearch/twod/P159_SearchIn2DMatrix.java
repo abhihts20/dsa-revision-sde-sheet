@@ -33,6 +33,17 @@ public class P159_SearchIn2DMatrix {
     // * APPROACH 1 — BRUTE: scan every cell
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Check every cell: O(n*m). It ignores all the ordering."
+    //
+    // * DRY RUN (mat = [[1, 3, 5], [7, 9, 11]], target = 9)
+    //    cell    | value | action
+    //    (0, 0)  |   1   | != 9 -> keep scanning
+    //    (0, 1)  |   3   | != 9 -> keep scanning
+    //    (0, 2)  |   5   | != 9 -> keep scanning
+    //    (1, 0)  |   7   | != 9 -> keep scanning
+    //    (1, 1)  |   9   | match -> return true
+    //   Five of the six cells were read. Treating the matrix as one flat sorted array
+    //   of length n*m reaches the same cell in 3 steps instead.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static boolean searchBrute(int[][] mat, int target) {

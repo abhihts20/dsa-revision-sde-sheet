@@ -41,6 +41,15 @@ public class P131_BinarySearch {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Ignoring sortedness, I can scan left to right: O(n). The sorted order lets me do
     // ?    much better."
+    //
+    // * DRY RUN (nums = [2, 5, 8, 12, 16], target = 12)
+    //    i | nums[i] | action
+    //    0 |    2    | 2 != 12  -> keep scanning
+    //    1 |    5    | 5 != 12  -> keep scanning
+    //    2 |    8    | 8 != 12  -> keep scanning
+    //    3 |   12    | match    -> return 3
+    //   (target = 6 would scan all 5 cells and return -1)
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int linearSearch(int[] nums, int target) {
@@ -96,6 +105,13 @@ public class P131_BinarySearch {
     // ?   "The recursive version takes the range as parameters. The base case is an empty
     // ?    range. Otherwise it compares with mid and recurses into one half. Same O(log n)
     // ?    time, but O(log n) stack space, so the iterative one is preferred."
+    // * DRY RUN (nums = [2, 5, 8, 12, 16], target = 12)
+    //   call (low, high) | mid | nums[mid] | action
+    //        (0, 4)      |  2  |     8     | 12 > 8 -> recurse (3, 4)
+    //        (3, 4)      |  3  |    12     | match  -> return 3
+    //   The two frames above are the whole stack; the iterative version does the same
+    //   work with no frames at all, which is the only difference between them.
+    //
     // * COMPLEXITY: Time O(log n), Space O(log n).
     // =================================================================================
     static int binarySearchRecursive(int[] nums, int low, int high, int target) {

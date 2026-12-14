@@ -28,6 +28,19 @@ public class P142_CountOccurrences {
     // * APPROACH 1 — BRUTE: linear count
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Count matches in one pass: O(n)."
+    //
+    // * DRY RUN (arr = [2, 4, 4, 4, 7, 9], target = 4)
+    //    x | x == 4 ? | c after
+    //    2 | no       |   0
+    //    4 | YES      |   1
+    //    4 | YES      |   2
+    //    4 | YES      |   3
+    //    7 | no       |   3
+    //    9 | no       |   3
+    //   -> 3. Because the array is sorted the matches form one contiguous run, so the
+    //   count is (last index - first index + 1) = 3 - 1 + 1 = 3, which two binary
+    //   searches give without touching the other cells.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int countLinear(int[] arr, int target) {

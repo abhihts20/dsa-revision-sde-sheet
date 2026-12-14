@@ -36,6 +36,17 @@ public class P136_FirstAndLastOccurrence {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Scan once: the first time I see target I record first, and every time I see it I
     // ?    update last. O(n), which degrades badly when the target repeats a lot."
+    //
+    // * DRY RUN (nums = [1, 2, 2, 2, 3], target = 2)
+    //    i | nums[i] | match ? | first | last
+    //    0 |    1    | no      |  -1   |  -1
+    //    1 |    2    | YES     |   1   |   1   <- first is set once and never again
+    //    2 |    2    | YES     |   1   |   2
+    //    3 |    2    | YES     |   1   |   3
+    //    4 |    3    | no      |   1   |   3
+    //   -> [1, 3]. The scan cannot stop early at either end: it must see the whole run
+    //   of 2s to know where it ends, which is exactly what two binary searches fix.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int[] firstLastLinear(int[] nums, int target) {

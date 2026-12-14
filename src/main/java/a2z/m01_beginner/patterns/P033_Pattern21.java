@@ -47,6 +47,19 @@ public class P033_Pattern21 {
     // ?   "The first and last rows are full, and every middle row is a star, n-2 spaces
     // ?    and a star. I build both strings once and print the right one per row. n = 1 is
     // ?    a special case: just one star."
+    //
+    // * DRY RUN (n = 4)
+    //   Only two distinct rows exist, so both are built once, before the loop:
+    //     full   = "*".repeat(4)              = "****"
+    //     hollow = "*" + " ".repeat(4 - 2) + "*" = "*  *"
+    //    i | first or last row ? | printed
+    //    0 | yes (i == 0)        | ****
+    //    1 | no                  | *  *
+    //    2 | no                  | *  *
+    //    3 | yes (i == n - 1)    | ****
+    //   The n == 1 guard matters: " ".repeat(1 - 2) would be repeat(-1), which throws
+    //   IllegalArgumentException, so a 1x1 square is answered with a bare "*".
+    //
     // * COMPLEXITY: Time O(n^2) output, Space O(n).
     // =================================================================================
     static void printTwoRowTypes(int n) {

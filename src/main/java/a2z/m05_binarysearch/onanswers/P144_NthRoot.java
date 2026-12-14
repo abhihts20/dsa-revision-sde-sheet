@@ -33,6 +33,15 @@ public class P144_NthRoot {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Try X = 1, 2, 3, ... and compute X^N with an early-exit power function. If it
     // ?    equals M, return X; once it exceeds M, return -1. Up to M^(1/N) tries, each O(N)."
+    //
+    // * DRY RUN (N = 4, M = 81)
+    //    x | x^4 | compare(x, 4, 81) | action
+    //    1 |   1 | 1 < 81  -> cmp<0  | too small, try the next x
+    //    2 |  16 | 16 < 81 -> cmp<0  | too small, try the next x
+    //    3 |  81 | 81 == 81 -> cmp=0 | exact root -> return 3
+    //   (N = 3, M = 30: x=1 -> 1, x=2 -> 8, x=3 -> 27, x=4 -> 64 > 30, so cmp>0 and we
+    //   return -1. Overshooting is the only stop condition, since x^N only grows.)
+    //
     // * COMPLEXITY: Time O(M^(1/N) * N), Space O(1).
     // =================================================================================
     static int nthRootLinear(int n, int m) {

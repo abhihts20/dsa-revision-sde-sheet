@@ -35,6 +35,15 @@ public class P153_FindPeakElement {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Scan each index and return the first one greater than both neighbours, treating
     // ?    out-of-range neighbours as minus infinity. O(n)."
+    //
+    // * DRY RUN (arr = [1, 3, 20, 4, 1, 0])
+    //    i | arr[i] | bigger than left ?  | bigger than right ? | verdict
+    //    0 |    1   | i == 0 -> yes       | 1 > 3  -> no        | not a peak
+    //    1 |    3   | 3 > 1  -> yes       | 3 > 20 -> no        | not a peak
+    //    2 |   20   | 20 > 3 -> yes       | 20 > 4 -> yes       | PEAK -> return 2
+    //   Both ends count as satisfied automatically (index 0 has no left neighbour,
+    //   index n-1 no right), which is why an array sorted downward peaks at index 0.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int peakLinear(int[] arr) {

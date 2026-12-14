@@ -39,6 +39,16 @@ public class P158_RowWithMaxOnes {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Count the ones in each row and keep the row with the strictly largest count, so
     // ?    ties keep the smaller index. O(n*m)."
+    //
+    // * DRY RUN (mat = [[0, 0, 1], [0, 1, 1], [0, 0, 0]])
+    //    i | row       | cnt | cnt > best ?     | best | idx
+    //    0 | [0, 0, 1] |  1  | 1 > 0 -> yes     |  1   |  0
+    //    1 | [0, 1, 1] |  2  | 2 > 1 -> yes     |  2   |  1
+    //    2 | [0, 0, 0] |  0  | 0 > 2 -> no      |  2   |  1
+    //   -> 1. The comparison is strict, so a later row tying the best count leaves idx
+    //   alone, which is what "smallest index on ties" asks for. An all-zero matrix
+    //   never updates idx and returns the initial -1.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static int rowMaxOnesBrute(int[][] mat) {

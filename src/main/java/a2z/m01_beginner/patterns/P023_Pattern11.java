@@ -57,6 +57,19 @@ public class P023_Pattern11 {
     // ?    even. Row 2, column 1 gives 3, which is odd, so 0, matching the pattern. No
     // ?    state is needed between cells."
     //
+    // * DRY RUN (n = 4)
+    //   Cell (i, j) holds 1 when (i + j) is even and 0 when it is odd — i is the row
+    //   and j the position within it, both counting from 1.
+    //    i | j : (i + j) % 2 == 0 ?            | row
+    //    1 | 1: 1+1 = 2 even -> 1              | "1"
+    //    2 | 1: 3 odd -> 0 ; 2: 4 even -> 1    | "0 1"
+    //    3 | 1: 4 -> 1 ; 2: 5 -> 0 ; 3: 6 -> 1 | "1 0 1"
+    //    4 | 1: 5 -> 0 ; 2: 6 -> 1 ;           |
+    //      | 3: 7 -> 0 ; 4: 8 -> 1             | "0 1 0 1"
+    //   Because the parity of i + j flips with every step in either direction, each
+    //   row starts with the opposite digit to the row above — no toggle variable has
+    //   to be carried between rows.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static void printFormula(int n) {
