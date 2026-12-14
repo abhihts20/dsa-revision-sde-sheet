@@ -58,6 +58,16 @@ public class P203_InsertAtTail {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Recursively: inserting at the tail of an empty list returns the new node;
     // ?    otherwise node.next = insert(node.next, x) and I return node."
+    //
+    // * DRY RUN (list = 5 -> 6, X = 9)
+    //   call             | node | node == null ? | returns        | effect on unwind
+    //   insert(5)        |  5   | no             | node 5         | 5.next = insert(6)
+    //     insert(6)      |  6   | no             | node 6         | 6.next = insert(null)
+    //       insert(null) | null | YES            | new Node(9)    | 6.next = node 9
+    //   -> 5 -> 6 -> 9. The base case is where the new node is created, so an empty
+    //   list (head == null) returns the new node directly and becomes a 1-node list —
+    //   the head-change case needs no separate branch.
+    //
     // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static Node insertAtTailRecursive(Node node, int x) {

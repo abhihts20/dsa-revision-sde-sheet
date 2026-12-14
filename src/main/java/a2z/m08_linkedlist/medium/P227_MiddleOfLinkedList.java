@@ -41,6 +41,18 @@ public class P227_MiddleOfLinkedList {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "I count the nodes, n, then move n/2 steps from the head. For n = 4 that's 2 steps,
     // ?    landing on the 3rd node, the second middle as required. Two passes."
+    //
+    // * DRY RUN (list = 1 -> 2 -> 3 -> 4)
+    //   First pass counts n = 4. Then the walk takes n / 2 = 2 steps:
+    //    i | t before | t after
+    //    0 | node 1   | node 2
+    //    1 | node 2   | node 3
+    //   -> node 3, the SECOND middle, which is what the problem asks for on an even
+    //   length. (n = 5 gives n / 2 = 2 steps from node 1, landing on node 3 again —
+    //   the single true middle.)
+    //   Two passes over the list; the hare-and-tortoise version gets the same node in
+    //   one, which is the only reason to prefer it.
+    //
     // * COMPLEXITY: Time O(n + n/2), Space O(1).
     // =================================================================================
     static Node middleCount(Node head) {

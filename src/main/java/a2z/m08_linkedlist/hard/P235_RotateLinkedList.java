@@ -41,6 +41,21 @@ public class P235_RotateLinkedList {
     // ?   "A single right rotation moves the last node to the front: walk to the
     // ?    second-last, detach the last, and make it the head. Repeating k times is O(n*k);
     // ?    reducing k mod n first helps but it's still O(n^2) worst case."
+    //
+    // * DRY RUN (list = 0 -> 1 -> 2, k = 4)
+    //   n = 3, so k %= n gives 4 % 3 = 1 — rotating a 3-node list four times is the
+    //   same as rotating it once, and the modulo is what stops the loop doing the
+    //   other three for nothing.
+    //   rotation r = 0:
+    //     walk to the second-last node: t = node 1
+    //     last = node 2 ; t.next = null  -> list is 0 -> 1, node 2 detached
+    //     last.next = head              -> 2 -> 0 -> 1
+    //     head = node 2
+    //   loop ends (r = 1 is not < 1) -> 2 -> 0 -> 1.
+    //   Each rotation re-walks the whole list to find the second-last node, so the
+    //   cost is O(k mod n * n). Closing the list into a ring and cutting it once does
+    //   the same job in a single pass.
+    //
     // * COMPLEXITY: Time O(n * min(k, n)), Space O(1).
     // =================================================================================
     static Node rotateBrute(Node head, int k) {

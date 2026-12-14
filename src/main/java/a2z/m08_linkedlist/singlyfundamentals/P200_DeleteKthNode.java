@@ -73,6 +73,18 @@ public class P200_DeleteKthNode {
     // ?   "A cleaner version puts a dummy node before the head. Then the k-th node's
     // ?    predecessor is reached by moving k-1 steps from the dummy, including when k is 1,
     // ?    where the predecessor is the dummy itself. I relink and return dummy.next."
+    //
+    // * DRY RUN (list = 4 -> 7 -> 1 -> 9, k = 3)
+    //   dummy -> 4 -> 7 -> 1 -> 9, and prev starts at dummy.
+    //    i | prev before | prev after | note
+    //    1 | dummy       |     4      | walking to node k-1 = node 2
+    //    2 | 4           |     7      | loop ends (i < 3 fails at i = 3)
+    //   prev is now node 7, i.e. node k-1. prev.next is node 1, the k-th node.
+    //   prev.next = prev.next.next -> 7.next = 9
+    //   -> 4 -> 7 -> 9, and dummy.next is still node 4, which is returned as the head.
+    //   The dummy earns its keep at k = 1: prev stays at dummy, so deleting the head
+    //   is the same two lines as deleting anything else, with no special case.
+    //
     // * COMPLEXITY: Time O(k), Space O(1).
     // =================================================================================
     static Node deleteKthDummy(Node head, int k) {

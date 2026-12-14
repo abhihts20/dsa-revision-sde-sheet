@@ -109,6 +109,24 @@ public class P237_FlattenLinkedList {
     // ?   "Treat each vertical list as one of k sorted lists. I put each list's head into a
     // ?    min-heap. I repeatedly pop the smallest node, append it to the result, and push
     // ?    its child if any. Every node is pushed and popped once: O(N log k)."
+    //
+    // * DRY RUN (three columns linked by next: 5 -> 7 -> 8, 10 -> 20, 19 -> 22,
+    //            each column sorted downward through child)
+    //   The heap holds at most one node per column — the smallest not yet taken.
+    //    heap before | poll | pushes its child | appended to the output
+    //   {5, 10, 19}  |  5   | 7                | 5
+    //   {7, 10, 19}  |  7   | 8                | 5 7
+    //   {8, 10, 19}  |  8   | (none)           | 5 7 8
+    //   {10, 19}     | 10   | 20               | 5 7 8 10
+    //   {19, 20}     | 19   | 22               | 5 7 8 10 19
+    //   {20, 22}     | 20   | (none)           | 5 7 8 10 19 20
+    //   {22}         | 22   | (none)           | 5 7 8 10 19 20 22
+    //   -> 5 -> 7 -> 8 -> 10 -> 19 -> 20 -> 22, linked through child.
+    //   Holding only k nodes (k = 3 columns) rather than all n is the point: the heap
+    //   costs O(k) space and O(n log k) time, against O(n) space for collecting
+    //   everything. smallest.next = null matters too — a flattened list must not keep
+    //   the old across-the-top pointers.
+    //
     // * COMPLEXITY: Time O(N log k), Space O(k).
     // =================================================================================
     static Node flattenHeap(Node head) {

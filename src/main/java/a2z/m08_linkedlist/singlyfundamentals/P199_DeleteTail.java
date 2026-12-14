@@ -61,6 +61,16 @@ public class P199_DeleteTail {
     // ?   "Recursively, deleteTail(node) returns the list starting at node without its last
     // ?    element: if node is the last node, return null; otherwise set node.next =
     // ?    deleteTail(node.next) and return node."
+    //
+    // * DRY RUN (list = 6 -> 2 -> 8)
+    //   call          | node | node.next == null ? | returns      | effect
+    //   delete(6)     |  6   | no (next is 2)      | node 6       | 6.next = delete(2)
+    //     delete(2)   |  2   | no (next is 8)      | node 2       | 2.next = delete(8)
+    //       delete(8) |  8   | YES -> it's the tail| null         | 2.next = null
+    //   unwinding: 2.next = null, then 6.next = 2 (unchanged)
+    //   -> 6 -> 2. Each frame reattaches whatever its callee returns, so the only
+    //   pointer that actually changes is the second-to-last one.
+    //
     // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static Node deleteTailRecursive(Node node) {

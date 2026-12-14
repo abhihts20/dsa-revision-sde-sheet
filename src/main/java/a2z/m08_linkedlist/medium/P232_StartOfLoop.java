@@ -48,6 +48,20 @@ public class P232_StartOfLoop {
     // ?   "While walking, the first node I see a second time is where the loop begins,
     // ?    since that's the first node reachable from two directions. A HashSet of
     // ?    references finds it. O(n) time and space."
+    //
+    // * DRY RUN (list = 3 -> 2 -> 0 -> -4, with -4.next pointing back at the node 2)
+    //    t  | seen.add(t) | action
+    //    3  | true        | keep walking
+    //    2  | true        | keep walking
+    //    0  | true        | keep walking
+    //   -4  | true        | keep walking -> next is the node 2 again
+    //    2  | FALSE       | return THIS node
+    //   -> the node holding 2, which is where the loop begins.
+    //   The first node that fails to be added is necessarily the entry point: every
+    //   node before it was visited once, and the walk can only revisit a node by
+    //   arriving through the back edge. Floyd's algorithm reaches the same node with
+    //   O(1) memory, but this version is the one to reach for if asked to explain WHY.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static Node startHash(Node head) {

@@ -46,6 +46,21 @@ public class P238_SortLinkedList {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "I copy all values into a list, sort it with the library sort, and overwrite the
     // ?    nodes in order. O(n log n) time and O(n) extra space."
+    //
+    // * DRY RUN (list = 4 -> 2 -> 1 -> 3)
+    //   collect : vals = [4, 2, 1, 3]
+    //   sort    : vals = [1, 2, 3, 4]
+    //   write back, in order, over the SAME nodes:
+    //    node (original val) | vals.get(i) | node.val becomes
+    //          4             |      1      | 1
+    //          2             |      2      | 2
+    //          1             |      3      | 3
+    //          3             |      4      | 4
+    //   -> 1 -> 2 -> 3 -> 4, with every next pointer exactly as it was.
+    //   Two catches to name: it needs O(n) space for the value list, and it moves DATA
+    //   rather than nodes — if a node carries anything else, or the interviewer wants
+    //   the nodes themselves reordered, only the merge sort qualifies.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static Node sortBrute(Node head) {

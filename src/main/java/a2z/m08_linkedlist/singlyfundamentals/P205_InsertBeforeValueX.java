@@ -67,6 +67,20 @@ public class P205_InsertBeforeValueX {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "With a dummy node, the head case disappears: walk prev from the dummy until
     // ?    prev.next holds X, splice, and return dummy.next."
+    //
+    // * DRY RUN (list = 3 -> 8 -> 5, X = 5, val = 4)
+    //   dummy -> 3 -> 8 -> 5, prev starts at dummy.
+    //   prev    | prev.next | prev.next.val == 5 ? | action
+    //   dummy   |     3     | 3 != 5               | prev = node 3
+    //   node 3  |     8     | 8 != 5               | prev = node 8
+    //   node 8  |     5     | MATCH                | loop stops
+    //   node = new Node(4); node.next = prev.next (node 5); prev.next = node
+    //   -> 3 -> 8 -> 4 -> 5.
+    //   Inserting BEFORE a value needs the node in front of the match, which a single
+    //   pointer cannot see once it has arrived — hence either a look-ahead or, as
+    //   here, a prev that trails by one. With X = 3 prev never moves off dummy and
+    //   the insert lands before the head: 1 -> 3 -> 8 -> 5.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node insertBeforeDummy(Node head, int x, int val) {

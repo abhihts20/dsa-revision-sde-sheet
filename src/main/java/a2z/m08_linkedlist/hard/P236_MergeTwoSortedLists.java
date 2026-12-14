@@ -42,6 +42,17 @@ public class P236_MergeTwoSortedLists {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Put every value from both lists into an array, sort it, and build a new list.
     // ?    O((n+m) log(n+m)) and extra space, ignoring that the inputs are already sorted."
+    //
+    // * DRY RUN (a = 1 -> 3 -> 5, b = 2 -> 4)
+    //   collect  : vals = [1, 3, 5] then [1, 3, 5, 2, 4]
+    //   sort     : vals = [1, 2, 3, 4, 5]
+    //   rebuild  : a brand-new node per value, appended behind dummy
+    //     1 -> 2 -> 3 -> 4 -> 5
+    //   Right answer, wrong instincts: it throws away the fact that both inputs were
+    //   already sorted (paying O(n log n) to rediscover an order it was handed), and
+    //   allocates n new nodes when the question only asked for the existing ones to be
+    //   relinked. Say this one out loud, then do not write it.
+    //
     // * COMPLEXITY: Time O((n+m) log(n+m)), Space O(n+m).
     // =================================================================================
     static Node mergeBrute(Node a, Node b) {
@@ -86,6 +97,21 @@ public class P236_MergeTwoSortedLists {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Recursively: the smaller head is the head of the result, and its next is the merge
     // ?    of the rest. Concise, but O(n+m) stack depth."
+    //
+    // * DRY RUN (a = 1 -> 3 -> 5, b = 2 -> 4)
+    //   Each frame picks the smaller head, then asks the recursion to merge the rest.
+    //   call                | compares   | takes | recurses on
+    //   merge(1.., 2..)     | 1 <= 2     |   1   | merge(3.., 2..)
+    //     merge(3.., 2..)   | 3 <= 2 ? no|   2   | merge(3.., 4..)
+    //       merge(3.., 4..) | 3 <= 4     |   3   | merge(5.., 4..)
+    //         merge(5.., 4) | 5 <= 4 ? no|   4   | merge(5.., null)
+    //           merge(5, null)           | b is null -> return a (the node 5)
+    //   unwinding links each taken node to whatever its call returned:
+    //     4.next = 5, 3.next = 4, 2.next = 3, 1.next = 2
+    //   -> 1 -> 2 -> 3 -> 4 -> 5.
+    //   Same relinking as the iterative version and the same O(n + m) comparisons, but
+    //   it holds O(n + m) stack frames, so the iterative one is what to ship.
+    //
     // * COMPLEXITY: Time O(n+m), Space O(n+m) recursion.
     // =================================================================================
     static Node mergeRecursive(Node a, Node b) {

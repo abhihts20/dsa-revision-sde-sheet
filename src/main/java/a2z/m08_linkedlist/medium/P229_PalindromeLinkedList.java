@@ -45,6 +45,20 @@ public class P229_PalindromeLinkedList {
     // ?    while popping compares the first value with the last, the second with the
     // ?    second-last, and so on. Any mismatch means it's not a palindrome. O(n) time and
     // ?    O(n) space."
+    //
+    // * DRY RUN (list = 1 -> 2 -> 2 -> 1)
+    //   First pass pushes every value, leaving the list reversed on the stack:
+    //     stack (top first) = [1, 2, 2, 1]
+    //   Second pass walks forward and pops, i.e. compares front against back:
+    //    node.val | st.pop() | equal ?
+    //       1     |    1     | yes
+    //       2     |    2     | yes
+    //       2     |    2     | yes
+    //       1     |    1     | yes
+    //   -> true. Note the second half re-checks the comparisons the first half already
+    //   made (position 1 against 4, then 4 against 1), so it does twice the necessary
+    //   work AND holds an O(n) stack. (1 -> 2 -> 3: first pop is 3 against 1 -> false.)
+    //
     // * COMPLEXITY: Time O(2n), Space O(n).
     // =================================================================================
     static boolean isPalindromeStack(Node head) {

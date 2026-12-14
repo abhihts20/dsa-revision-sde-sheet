@@ -43,6 +43,20 @@ public class P221_AddTwoNumbers {
     // ?   "A first thought is to rebuild both numbers, add them, and convert back. That
     // ?    breaks as soon as a list has more than about 18 digits, since a long overflows.
     // ?    So I'll add digit by digit instead, which works for any length."
+    //
+    // * DRY RUN (a = 2 -> 4 -> 3 is 342, b = 5 -> 6 -> 4 is 465)
+    //   Both lists store digits least-significant first, so toNumber reads them back
+    //   into plain integers: 342 and 465. x = 342 + 465 = 807.
+    //    x before | x % 10 -> node | x /= 10
+    //      807    |       7        |   80
+    //       80    |       0        |    8
+    //        8    |       8        |    0 -> loop ends
+    //   -> 7 -> 0 -> 8, the right answer for THIS input.
+    //   Why it is still an anti-pattern: the problem allows lists of 100 digits, and
+    //   342-digit sums do not fit in a long at all (long tops out around 9.2e18, i.e.
+    //   19 digits), so this silently overflows the moment the input is realistic. The
+    //   digit-wise walk has no such ceiling.
+    //
     // * COMPLEXITY: Time O(n+m) but WRONG for long inputs.
     // =================================================================================
     static Node addViaNumbers(Node a, Node b) {

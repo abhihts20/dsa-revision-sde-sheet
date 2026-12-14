@@ -67,6 +67,18 @@ public class P201_DeleteValueX {
     // ?   "With a dummy node in front, every real node has a predecessor, so I can look one
     // ?    step ahead from prev: while prev.next isn't the target, advance; then splice it
     // ?    out. No special head case."
+    //
+    // * DRY RUN (list = 4 -> 7 -> 1, X = 7)
+    //   dummy -> 4 -> 7 -> 1, and prev starts at dummy.
+    //   prev    | prev.next | prev.next.val == 7 ? | action
+    //   dummy   |     4     | 4 != 7               | prev = node 4
+    //   node 4  |     7     | MATCH                | loop stops here
+    //   prev.next = prev.next.next -> 4.next = 1
+    //   -> 4 -> 1, returned as dummy.next.
+    //   If X were 4, prev would still be dummy and the same line would set
+    //   dummy.next = node 7 — the head changes with no extra code. If X is absent the
+    //   walk ends with prev.next == null and the list is returned untouched.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static Node deleteValueDummy(Node head, int x) {

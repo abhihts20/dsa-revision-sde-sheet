@@ -68,6 +68,16 @@ public class P195_TraversalInLinkedList {
     // ?   "Recursively: visit the current node, then traverse the rest of the list starting
     // ?    at node.next. The base case is null. It uses O(n) stack space, so it's riskier
     // ?    for very long lists."
+    //
+    // * DRY RUN (list = 2 -> 9 -> 4)
+    //   call            | node.val | out after      | then recurses on
+    //   traverse(2)     |    2     | [2]            | node 9
+    //     traverse(9)   |    9     | [2, 9]         | node 4
+    //       traverse(4) |    4     | [2, 9, 4]      | null
+    //         traverse(null)       | returns at once (base case), unwinding begins
+    //   -> [2, 9, 4]. The value is added BEFORE recursing, so the list comes back in
+    //   order; adding it after the call would build it reversed.
+    //
     // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static void traverseRecursive(Node node, List<Integer> out) {

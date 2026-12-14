@@ -66,6 +66,18 @@ public class P204_InsertAtKthPosition {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "With a dummy before the head, the predecessor of position K is K-1 steps from the
     // ?    dummy for every K, including 1. Splice there and return dummy.next."
+    //
+    // * DRY RUN (list = 10 -> 20 -> 30, X = 15, K = 2)
+    //   dummy -> 10 -> 20 -> 30, prev starts at dummy.
+    //    i | prev before | prev after | note
+    //    1 | dummy       |     10     | loop ends (i < 2 fails at i = 2)
+    //   prev is node 10, the node that must precede the newcomer.
+    //   node = new Node(15); node.next = prev.next (node 20); prev.next = node
+    //   -> 10 -> 15 -> 20 -> 30.
+    //   K = 1 is the case the dummy exists for: the loop body never runs, prev stays
+    //   at dummy, and the same three lines put the new node before the old head
+    //   (build(10,20,30) with X = 5, K = 1 gives 5 -> 10 -> 20 -> 30).
+    //
     // * COMPLEXITY: Time O(K), Space O(1).
     // =================================================================================
     static Node insertAtKDummy(Node head, int x, int k) {

@@ -41,6 +41,21 @@ public class P223_Sort012LinkedList {
     // ?   "I count the zeros, ones and twos in one pass, then overwrite the node values in a
     // ?    second pass. O(n) time and O(1) space, but it modifies data rather than links,
     // ?    which the problem asks to avoid."
+    //
+    // * DRY RUN (list = 2 -> 1 -> 0 -> 2 -> 0)
+    //   First pass counts: cnt[0] = 2, cnt[1] = 1, cnt[2] = 2.
+    //   Second pass overwrites the values in place, in order:
+    //    v | c | t lands on node | writes
+    //    0 | 0 | node 1          | 0
+    //    0 | 1 | node 2          | 0
+    //    1 | 0 | node 3          | 1
+    //    2 | 0 | node 4          | 2
+    //    2 | 1 | node 5          | 2
+    //   -> 0 -> 0 -> 1 -> 2 -> 2, with every next pointer untouched.
+    //   That is the catch worth saying out loud: this rewrites DATA, not links. If the
+    //   nodes carry anything besides val, or the interviewer wants the original nodes
+    //   rearranged, only the relinking approach qualifies.
+    //
     // * COMPLEXITY: Time O(2n), Space O(1).
     // =================================================================================
     static Node sortByCounting(Node head) {

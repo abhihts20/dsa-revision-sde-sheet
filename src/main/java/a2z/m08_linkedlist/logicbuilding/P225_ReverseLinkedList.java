@@ -46,6 +46,21 @@ public class P225_ReverseLinkedList {
     // ?   "I push every value onto a stack, then traverse again, popping values into the
     // ?    nodes. Values come out reversed. O(n) time, O(n) space, and it changes data
     // ?    instead of links."
+    //
+    // * DRY RUN (list = 1 -> 2 -> 3)
+    //   First pass pushes every value, so the stack ends up with the last value on top:
+    //    node | push | stack (top first)
+    //     1   |  1   | [1]
+    //     2   |  2   | [2, 1]
+    //     3   |  3   | [3, 2, 1]
+    //   Second pass walks the same nodes and pops into them:
+    //    node | pop | node.val becomes
+    //     1   |  3  | 3
+    //     2   |  2  | 2
+    //     3   |  1  | 1
+    //   -> 3 -> 2 -> 1. Two passes and O(n) stack, and again only the values moved —
+    //   the pointer-reversal approach actually reverses the list and uses O(1) space.
+    //
     // * COMPLEXITY: Time O(2n), Space O(n).
     // =================================================================================
     static Node reverseByStack(Node head) {

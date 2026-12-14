@@ -43,6 +43,19 @@ public class P231_DetectLoop {
     // ?   "I walk the list storing each node reference in a set. If I reach a node already
     // ?    in the set, there's a loop; if I reach null, there isn't. Note that I store nodes,
     // ?    not values, since values can repeat. O(n) time and space."
+    //
+    // * DRY RUN (list = 3 -> 2 -> 0 -> -4, with -4.next pointing back at the node 2)
+    //    t  | seen before      | seen.add(t) | action
+    //    3  | {}               | true (new)  | keep walking
+    //    2  | {3}              | true (new)  | keep walking
+    //    0  | {3, 2}           | true (new)  | keep walking
+    //   -4  | {3, 2, 0}        | true (new)  | keep walking -> next is the node 2 again
+    //    2  | {3, 2, 0, -4}    | FALSE       | already seen -> return true
+    //   add() returning false is the whole detection: it reports "was already present"
+    //   without a second lookup. On a list with no loop the walk simply reaches null
+    //   and returns false (1 -> 2 -> 3 adds three nodes and stops).
+    //   The cost is an O(n) set; Floyd's two pointers decide the same question in O(1).
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean hasLoopHash(Node head) {

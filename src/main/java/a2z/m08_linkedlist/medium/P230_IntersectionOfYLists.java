@@ -49,6 +49,17 @@ public class P230_IntersectionOfYLists {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For each node in A, I walk B and compare references. The first match is the
     // ?    intersection. O(n*m) time."
+    //
+    // * DRY RUN (a = 4 -> 1 -> 8 -> 5, b = 6 -> 8 -> 5, sharing the node 8 onwards)
+    //   The test is x == y, reference identity — NOT x.val == y.val. Two nodes holding
+    //   equal values are not an intersection; the lists must reach the same object.
+    //    x | y walks b        | hit ?
+    //    4 | 6, 8, 5          | no
+    //    1 | 6, 8, 5          | no
+    //    8 | 6, then 8        | x == y -> return node 8
+    //   -> node 8. Nine identity checks for a 4-node and a 3-node list; the figure is
+    //   n*m in general, which is what both later approaches cut down.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(1).
     // =================================================================================
     static Node intersectBrute(Node a, Node b) {
@@ -66,6 +77,17 @@ public class P230_IntersectionOfYLists {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "I store every node of A in a HashSet of node references, then walk B and return
     // ?    the first node that's in the set. O(n+m) time but O(n) space."
+    //
+    // * DRY RUN (a = 4 -> 1 -> 8 -> 5, b = 6 -> 8 -> 5, sharing the node 8 onwards)
+    //   First pass puts A's NODES (not values) in the set: seen = {4, 1, 8, 5}.
+    //    y | seen.contains(y) ? | action
+    //    6 | no                 | keep walking b
+    //    8 | YES                | return node 8
+    //   -> node 8, in n + m steps instead of n*m.
+    //   HashSet<Node> hashes by identity here because Node does not override equals or
+    //   hashCode, which is exactly what this problem needs — a set keyed on values
+    //   would wrongly report an intersection for two separate nodes both holding 8.
+    //
     // * COMPLEXITY: Time O(n+m), Space O(n).
     // =================================================================================
     static Node intersectHash(Node a, Node b) {

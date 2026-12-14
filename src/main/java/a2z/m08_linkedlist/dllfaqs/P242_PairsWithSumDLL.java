@@ -46,6 +46,23 @@ public class P242_PairsWithSumDLL {
     // ?   "For each node, check every later node and record the pair when the sum matches.
     // ?    Since the list is sorted, I can break the inner loop once the sum exceeds the
     // ?    target. O(n^2) worst case."
+    //
+    // * DRY RUN (list = 1 <-> 2 <-> 3 <-> 4 <-> 9, target = 5)
+    //   The inner loop stops as soon as a.val + b.val exceeds the target, which only
+    //   works because the list is sorted — past that point every b is bigger still.
+    //    a | b walks forward | a + b | action
+    //    1 | 2               |   3   | < 5, keep going
+    //      | 3               |   4   | < 5, keep going
+    //      | 4               |   5   | MATCH -> [1, 4]
+    //      | 9               |  10   | > 5 -> stop this inner loop
+    //    2 | 3               |   5   | MATCH -> [2, 3]
+    //      | 4               |   6   | > 5 -> stop
+    //    3 | 4               |   7   | > 5 -> stop immediately
+    //    4 | 9               |  13   | > 5 -> stop immediately
+    //    9 | (no b after it) |   —   | inner loop never runs
+    //   -> [[1, 4], [2, 3]]. b starts at a.next, so no pair is reported twice and no
+    //   element is paired with itself.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static List<List<Integer>> pairsBrute(Node head, int target) {
@@ -65,6 +82,21 @@ public class P242_PairsWithSumDLL {
     // ?   "Walking forward, for each value x I check whether target - x was already seen; if
     // ?    so, (target - x, x) is a pair with the smaller value first, because the list is
     // ?    sorted. O(n) time but O(n) space. The output order is by the second element."
+    //
+    // * DRY RUN (list = 1 <-> 2 <-> 3 <-> 4 <-> 9, target = 5)
+    //   For each value it asks whether its complement (target - value) has already
+    //   been seen, so the pair is recorded when the SECOND half of it arrives.
+    //    t | needs 5 - t | seen before   | hit ?        | res after
+    //    1 |     4       | {}            | no           | []
+    //    2 |     3       | {1}           | no           | []
+    //    3 |     2       | {1, 2}        | YES -> [2,3] | [[2, 3]]
+    //    4 |     1       | {1, 2, 3}     | YES -> [1,4] | [[2, 3], [1, 4]]
+    //    9 |    -4       | {1, 2, 3, 4}  | no           | unchanged
+    //   Pairs come out in the order their second element appears, which is why the
+    //   final sort by first element is needed to match the expected [[1, 4], [2, 3]].
+    //   Unlike approach 1 this never uses the ordering of the list, so it would work
+    //   on an unsorted one — at the price of an O(n) set.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static List<List<Integer>> pairsHash(Node head, int target) {

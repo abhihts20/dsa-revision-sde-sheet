@@ -37,6 +37,20 @@ public class P240_DeleteAllOccurrencesDLL {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "The simplest approach creates a new DLL containing only nodes whose value isn't
     // ?    the target. O(n) time but O(n) extra space."
+    //
+    // * DRY RUN (list = 2 <-> 2 <-> 10 <-> 8 <-> 2, target = 2)
+    //    t  | t.val == 2 ? | action                | new list so far
+    //    2  | yes          | skipped               | (empty)
+    //    2  | yes          | skipped               | (empty)
+    //   10  | no           | fresh node, newHead   | 10
+    //    8  | no           | fresh node, linked    | 10 <-> 8
+    //    2  | yes          | skipped               | 10 <-> 8
+    //   -> 10 <-> 8, with prev wired on each append (n.prev = tail) so the copy is a
+    //   genuine doubly linked list and not just a forward chain.
+    //   The cost is that it allocates a whole second list and leaves the original
+    //   intact, where the in-place version only re-points two fields per deletion.
+    //   An all-matching input returns null, which is the correct empty list.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static Node deleteAllCopy(Node head, int target) {

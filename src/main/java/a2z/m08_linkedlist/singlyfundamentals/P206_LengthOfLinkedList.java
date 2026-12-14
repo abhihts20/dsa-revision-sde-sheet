@@ -44,6 +44,18 @@ public class P206_LengthOfLinkedList {
     // * APPROACH 2 — Recursive count
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "length(null) = 0; length(node) = 1 + length(node.next)."
+    //
+    // * DRY RUN (list = 9 -> 8 -> 7)
+    //   The additions happen on the way BACK out, once the base case is reached.
+    //   call            | returns
+    //   length(9)       | 1 + length(8)
+    //     length(8)     | 1 + length(7)
+    //       length(7)   | 1 + length(null)
+    //         length(null) -> 0
+    //   unwinding: 1 + 0 = 1, then 1 + 1 = 2, then 1 + 2 = 3
+    //   -> 3. Each node costs one stack frame, so a million-node list would overflow
+    //   the stack where the iterative count would not.
+    //
     // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static int lengthRecursive(Node node) {

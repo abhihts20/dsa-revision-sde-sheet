@@ -46,6 +46,17 @@ public class P207_SearchInLinkedList {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this)
     // ?   "search(null) is false; otherwise the current node matches or I search the rest."
+    //
+    // * DRY RUN (list = 9 -> 8 -> 7, key = 4)
+    //   call          | node.val == 4 ? | then
+    //   search(9)     | 9 != 4          | || recurses on node 8
+    //     search(8)   | 8 != 4          | || recurses on node 7
+    //       search(7) | 7 != 4          | || recurses on null
+    //         search(null) -> false (base case)
+    //   -> false, after visiting all three nodes.
+    //   With key = 7 the last frame matches and returns true; because || short-circuits,
+    //   a hit stops the recursion immediately rather than walking the rest of the list.
+    //
     // * COMPLEXITY: Time O(n), Space O(n) recursion.
     // =================================================================================
     static boolean searchRecursive(Node node, int key) {
