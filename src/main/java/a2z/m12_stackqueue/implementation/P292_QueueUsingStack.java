@@ -33,6 +33,21 @@ public class P292_QueueUsingStack {
     // ?   "To push x, I move everything from s1 to s2, push x onto s1, and move everything
     // ?    back. Now the oldest element is on top of s1, so pop and peek are O(1), but every
     // ?    push is O(n)."
+    //
+    // * DRY RUN (push 1, push 5, then pop and peek; stacks written top-first)
+    //   To make a stack behave like a queue, each new element is pushed onto an EMPTY
+    //   s1 and the rest piled back on top, so the oldest element stays on top.
+    //   operation | s1 drained into s2 | s1 after pushing x | s2 poured back | s1
+    //   push(1)   | s1 empty, s2 = []  | [1]                | nothing        | [1]
+    //   push(5)   | s2 = [1]           | [5]                | push 1         | [1, 5]
+    //   pop()     | s1.pop() -> 1 (the oldest)              |                | [5]
+    //   peek()    | s1.peek() -> 5                          |                | [5]
+    //   isEmpty() | false
+    //   1 came out first, so FIFO order holds. Every push shuffles the whole stack
+    //   twice, making push O(n) and pop O(1); the amortised design instead lets
+    //   elements accumulate and flips them only when a pop finds its stack empty,
+    //   which gives O(1) per operation on average.
+    //
     // =================================================================================
     static class CostlyPushQueue {
         private final Deque<Integer> s1 = new ArrayDeque<>(), s2 = new ArrayDeque<>();

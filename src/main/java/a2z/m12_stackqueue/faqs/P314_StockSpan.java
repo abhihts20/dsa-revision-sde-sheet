@@ -30,6 +30,24 @@ public class P314_StockSpan {
     // * APPROACH 1 — BRUTE: walk back from each day
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For each day, count backwards while prices are <= today's. O(n^2)."
+    //
+    // * DRY RUN (prices = [100, 80, 60, 70, 60, 75, 85])
+    //   The span of day i is how many consecutive days up to and including i had a
+    //   price no higher than p[i]. The walk starts AT i (so p[i] <= p[i] always holds,
+    //   giving every day a span of at least 1) and steps back while the test holds.
+    //    i | p[i] | walks back while p[j] <= p[i] | stops at j | span = i - j
+    //    0 | 100  | j = 0, then off the array     |    -1      | 0 - (-1) = 1
+    //    1 |  80  | j = 1, stops at 100           |     0      | 1 - 0 = 1
+    //    2 |  60  | j = 2, stops at 80            |     1      | 2 - 1 = 1
+    //    3 |  70  | j = 3, 2 (60 <= 70)           |     1      | 3 - 1 = 2
+    //    4 |  60  | j = 4, stops at 70            |     3      | 4 - 3 = 1
+    //    5 |  75  | j = 5, 4, 3, 2                |     1      | 5 - 1 = 4
+    //    6 |  85  | j = 6, 5, 4, 3, 2, 1          |     0      | 6 - 0 = 6
+    //   -> [1, 1, 1, 2, 1, 4, 6].
+    //   Day 6 re-walks the same six cells days 3 and 5 already covered. A monotonic
+    //   stack keeps only the days that can still be a blocker and reuses the spans
+    //   already computed, so each day is pushed and popped once.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int[] spanBrute(int[] p) {

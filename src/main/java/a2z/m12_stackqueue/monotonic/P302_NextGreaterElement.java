@@ -39,6 +39,19 @@ public class P302_NextGreaterElement {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For each index i, I scan j from i+1 and stop at the first value greater than
     // ?    arr[i]; if none, -1. O(n^2) in the worst case, such as a decreasing array."
+    //
+    // * DRY RUN (arr = [6, 8, 0, 1, 3])
+    //    i | arr[i] | scans right over      | first bigger | res[i]
+    //    0 |   6    | 8                     | 8            |  8
+    //    1 |   8    | 0, 1, 3               | none         | -1
+    //    2 |   0    | 1                     | 1            |  1
+    //    3 |   1    | 3                     | 3            |  3
+    //    4 |   3    | (nothing to its right)| none         | -1
+    //   -> [8, -1, 1, 3, -1].
+    //   Look at i = 1: it rescans 0, 1 and 3 even though i = 2 and i = 3 are about to
+    //   walk the same cells again. The monotonic stack exists to remember what those
+    //   scans already learned, turning the n^2 rescanning into one pass.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1) extra.
     // =================================================================================
     static int[] ngeBrute(int[] arr) {

@@ -28,6 +28,19 @@ public class P308_NextSmallerElement {
     // * APPROACH 1 — BRUTE: scan right for each element
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For each i, scan right until a smaller value appears. O(n^2)."
+    //
+    // * DRY RUN (arr = [5, 7, 3, 6, 1])
+    //    i | arr[i] | scans right over | first smaller | res[i]
+    //    0 |   5    | 7, then 3        | 3             |  3
+    //    1 |   7    | 3                | 3             |  3
+    //    2 |   3    | 6, then 1        | 1             |  1
+    //    3 |   6    | 1                | 1             |  1
+    //    4 |   1    | (nothing right)  | none          | -1
+    //   -> [3, 3, 1, 1, -1].
+    //   Identical to Next Greater Element with the comparison flipped from > to <,
+    //   which is worth saying in an interview: the monotonic stack for this variant is
+    //   the same code with the same single character changed.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int[] nseBrute(int[] arr) {

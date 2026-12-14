@@ -38,6 +38,21 @@ public class P295_BalancedParentheses {
     // ?   "A balanced string always has an innermost adjacent pair like '()' somewhere.
     // ?    Removing all such pairs repeatedly reduces any balanced string to empty. Each round
     // ?    is O(n) and there can be n/2 rounds: O(n^2)."
+    //
+    // * DRY RUN (s = "{[()]}(")
+    //   Each pass strips every adjacent matching pair, which exposes the pair that was
+    //   wrapped around it; the loop stops when a pass changes nothing.
+    //   pass | s before   | after removing "()", "[]", "{}" | changed ?
+    //    1   | "{[()]}("  | "{[]}("                         | yes
+    //    2   | "{[]}("    | "{}("                           | yes
+    //    3   | "{}("      | "("                             | yes
+    //    4   | "("        | "("                             | no -> loop ends
+    //   s is "(", not empty -> return false. Correct: that trailing "(" never closes.
+    //   ("([{}])" collapses to "" over three passes -> true; "(]" never matches any
+    //   pair, so the first pass already changes nothing -> false.)
+    //   Why not to write it: each pass rebuilds the whole string, so it is O(n^2) in
+    //   time and allocates on every pass, where one stack pass is O(n).
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static boolean isBalancedBrute(String s) {

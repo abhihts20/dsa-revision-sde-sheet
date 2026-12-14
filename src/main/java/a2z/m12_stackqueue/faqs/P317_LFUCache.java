@@ -49,6 +49,26 @@ public class P317_LFUCache {
     // ?   "I store each key's value, use count and last-access timestamp. get updates count
     // ?    and time. When full, put scans all keys for the smallest count, breaking ties by
     // ?    the oldest timestamp, and evicts it. Eviction is O(n)."
+    //
+    // * DRY RUN (capacity 2; put(1,1), put(2,2), get(1), put(3,3), get(2), get(3))
+    //   Each entry is {value, freq, lastUsed}, and time ticks up on every access so
+    //   ties on frequency can be broken by recency.
+    //   operation | data {key: [val, freq, lastUsed]} | time | returns
+    //   put(1, 1) | {1: [1, 1, 1]}                    |  1   |
+    //   put(2, 2) | {1: [1, 1, 1], 2: [2, 1, 2]}      |  2   |
+    //   get(1)    | 1 -> [1, 2, 3]                    |  3   | 1
+    //   put(3, 3) | full, so scan for the worst entry:
+    //             |   key 1: freq 2          -> not the lowest
+    //             |   key 2: freq 1, time 2  -> lowest frequency, evict it
+    //             | {1: [1, 2, 3], 3: [3, 1, 4]}      |  4   |
+    //   get(2)    | absent                            |      | -1
+    //   get(3)    | 3 -> [3, 2, 5]                    |  5   | 3
+    //   -> 1, -1, 3. Key 1 survived because get(1) raised its frequency to 2, which is
+    //   the difference from LRU: here the count decides first, and recency only settles
+    //   ties (the condition d[1] < worst[1] || (d[1] == worst[1] && d[2] < worst[2])).
+    //   The eviction scan walks every entry, making put O(capacity); the real solution
+    //   keeps per-frequency buckets of keys so the minimum frequency is known in O(1).
+    //
     // =================================================================================
     static class LFUBrute {
         private final int cap;

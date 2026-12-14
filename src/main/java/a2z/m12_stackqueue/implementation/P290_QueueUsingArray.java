@@ -29,6 +29,21 @@ public class P290_QueueUsingArray {
     // ?   "The simplest version keeps front and rear indices into an array. push writes at
     // ?    rear++, pop reads at front++. The problem: once rear reaches the end, I can't push
     // ?    any more even if I've popped elements, because those front slots are never reused."
+    //
+    // * DRY RUN (LinearQueue of capacity 5)
+    //   front and rear both start at 0 and only ever move RIGHT; [front, rear) is the
+    //   live window.
+    //   operation | arr           | front | rear | note
+    //   push(2)   | [2, _, _, _, _] |  0  |  1   |
+    //   push(7)   | [2, 7, _, _, _] |  0  |  2   |
+    //   peek()    | arr[front] = 2  |  0  |  2   |
+    //   pop()     | returns 2       |  1  |  2   | cell 0 is now dead space
+    //   isEmpty() | front == rear ? 1 == 2 -> false
+    //   The flaw the name warns about: after 5 pushes and 5 pops, front == rear == 5,
+    //   the queue is empty, yet push() throws "queue full" because rear has hit the
+    //   end — all 5 cells are unreachable. Wrapping rear around with % capacity, as
+    //   the circular version does, is what reclaims them.
+    //
     // =================================================================================
     static class LinearQueue {
         private final int[] arr;

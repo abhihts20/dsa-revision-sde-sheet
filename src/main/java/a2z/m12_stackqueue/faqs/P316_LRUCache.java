@@ -50,6 +50,23 @@ public class P316_LRUCache {
     // ?    Every access removes the key from the list and appends it at the end, and eviction
     // ?    removes the first element. List removal by value is O(n), so each operation is
     // ?    O(n). The fix is to make removal O(1) with a doubly linked list."
+    //
+    // * DRY RUN (capacity 2; put(1,1), put(2,2), get(1), put(3,3), get(2), get(3))
+    //   order is a plain list with the least recently used at the FRONT.
+    //   operation | map            | order (front = LRU) | returns
+    //   put(1, 1) | {1:1}          | [1]                 |
+    //   put(2, 2) | {1:1, 2:2}     | [1, 2]              |
+    //   get(1)    | unchanged      | [2, 1]              | 1   <- 1 moves to the back
+    //   put(3, 3) | size == cap, so evict order.remove(0) = 2
+    //             | {1:1, 3:3}     | [1, 3]              |
+    //   get(2)    | not in map     | [1, 3]              | -1  <- 2 was evicted
+    //   get(3)    | unchanged      | [1, 3]              | 3
+    //   Correct, and the reason get(1) mattered: it saved key 1 from eviction by making
+    //   2 the least recent.
+    //   The problem is order.remove(Integer.valueOf(key)) and order.remove(0) — both
+    //   O(n) list shifts, so get and put are O(n) where the question demands O(1).
+    //   A doubly linked list unlinks a node in O(1), which is what fixes it.
+    //
     // =================================================================================
     static class LRUBrute {
         private final int cap;
@@ -160,6 +177,23 @@ public class P316_LRUCache {
     // ?   "In Java, LinkedHashMap with access order maintains exactly this structure
     // ?    internally, and overriding removeEldestEntry evicts automatically. I'd mention it,
     // ?    but interviewers usually want the manual version."
+    //
+    // * DRY RUN (capacity 2; put(1,1), put(2,2), getVal(1), put(3,3), getVal(2))
+    //   super(16, 0.75f, true) is the whole trick: the third argument is accessOrder,
+    //   which makes LinkedHashMap reorder on every get as well as every put, so its
+    //   iteration order IS least-recently-used first.
+    //   operation  | map in access order | removeEldestEntry asked ? | returns
+    //   put(1, 1)  | {1:1}               | size 1 > 2 ? no           |
+    //   put(2, 2)  | {1:1, 2:2}          | size 2 > 2 ? no           |
+    //   getVal(1)  | {2:2, 1:1}          | (not a put)               | 1
+    //   put(3, 3)  | {2:2, 1:1, 3:3}     | size 3 > 2 ? YES          |
+    //              | -> eldest is 2, removed: {1:1, 3:3}             |
+    //   getVal(2)  | unchanged           |                           | -1
+    //   Same answers as the hand-written version, in about ten lines. Worth knowing,
+    //   but say up front that it is the library answer — an interviewer asking for an
+    //   LRU cache almost always wants the hash-map-plus-doubly-linked-list design, and
+    //   this one hides exactly the part they are testing.
+    //
     // =================================================================================
     static class LRULibrary extends LinkedHashMap<Integer, Integer> {
         private final int cap;

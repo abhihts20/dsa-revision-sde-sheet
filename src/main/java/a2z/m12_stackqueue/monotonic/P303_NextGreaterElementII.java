@@ -31,6 +31,19 @@ public class P303_NextGreaterElementII {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For each i, I check the next n - 1 positions using (i + k) % n to wrap around, and
     // ?    take the first greater value. O(n^2)."
+    //
+    // * DRY RUN (arr = [1, 2, 1], circular)
+    //   The index (i + k) % n wraps past the end, so each element can see the whole
+    //   array once — k runs 1 .. n-1, which stops it from finding itself again.
+    //    i | arr[i] | visits in order | first bigger | res[i]
+    //    0 |   1    | arr[1]=2        | 2            |  2
+    //    1 |   2    | arr[2]=1, arr[0]=1 | none      | -1
+    //    2 |   1    | arr[0]=1, arr[1]=2 | 2         |  2
+    //   -> [2, -1, 2]. Index 2 is the case that makes this circular: its answer lies
+    //   at index 1, BEHIND it in the array, reached only by wrapping.
+    //   ([5, 4, 3, 2, 1] gives [-1, 5, 5, 5, 5] — the maximum never finds anything,
+    //   while everyone else wraps around to it.)
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int[] ngeCircularBrute(int[] arr) {

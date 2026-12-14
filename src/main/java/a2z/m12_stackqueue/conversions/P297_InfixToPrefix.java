@@ -91,6 +91,28 @@ public class P297_InfixToPrefix {
     // ?    two operand strings B and A and push op + A + B. The precedence handling is the
     // ?    same as infix-to-postfix. O(n) stack operations, though string concatenation adds
     // ?    copying cost."
+    //
+    // * DRY RUN (s = "a+b*c")
+    //   Two stacks run side by side: ops holds operators, vals holds finished
+    //   sub-EXPRESSIONS (not single operands). apply() pops one operator and two
+    //   expressions and pushes "op + right + left" — prefix puts the operator first,
+    //   and the two operands come off the stack in reverse order.
+    //    char | test                          | ops | vals
+    //     a   | operand                       | []  | [a]
+    //     +   | ops empty, nothing to apply   | [+] | [a]
+    //     b   | operand                       | [+] | [b, a]
+    //     *   | prec(+) = 1 > prec(*) = 2 ? no|     |
+    //         | equal ? no -> just push       | [*, +] | [b, a]
+    //     c   | operand                       | [*, +] | [c, b, a]
+    //   end of input, so drain ops:
+    //     apply(*): pops c and b -> "*bc"     | [+] | [*bc, a]
+    //     apply(+): pops *bc and a -> "+a*bc" | []  | [+a*bc]
+    //   -> "+a*bc". The precedence test at '*' is what keeps * inside +: a lower
+    //   operator must wait until the tighter one below it has been resolved.
+    //   The c != '^' clause handles associativity — equal precedence applies the
+    //   pending operator first (left-associative), except for ^, which binds right.
+    //   ("(a-b/c)*(a/k-l)" comes out as "*-a/bc-/akl", with ')' draining back to '('.)
+    //
     // * COMPLEXITY: Time O(n^2) worst (string building), Space O(n).
     // =================================================================================
     static String infixToPrefixTwoStacks(String s) {

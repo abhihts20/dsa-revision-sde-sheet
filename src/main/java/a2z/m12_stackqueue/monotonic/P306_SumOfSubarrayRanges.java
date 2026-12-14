@@ -38,6 +38,22 @@ public class P306_SumOfSubarrayRanges {
     // ?   "For each start, I extend right tracking the running max and min and add max - min
     // ?    for each subarray. O(n^2), which is fine for n <= 1000 and is the expected
     // ?    baseline."
+    //
+    // * DRY RUN (nums = [1, 3, 3])
+    //   Both extremes are carried as j grows; the range of a single element is 0.
+    //    i | j | subarray  | mx | mn | mx - mn | running total
+    //    0 | 0 | [1]       | 1  | 1  |    0    |  0
+    //    0 | 1 | [1, 3]    | 3  | 1  |    2    |  2
+    //    0 | 2 | [1, 3, 3] | 3  | 1  |    2    |  4
+    //    1 | 1 | [3]       | 3  | 3  |    0    |  4
+    //    1 | 2 | [3, 3]    | 3  | 3  |    0    |  4
+    //    2 | 2 | [3]       | 3  | 3  |    0    |  4
+    //   -> 4.
+    //   This is Sum of Subarray Minimums twice over: the answer equals (sum of all
+    //   subarray maxima) - (sum of all subarray minima), so the optimal version runs
+    //   the same monotonic-stack count twice with the comparison flipped.
+    //   No modulo here, unlike P305 — the ranges are summed in a long as they are.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static long rangesBrute(int[] nums) {

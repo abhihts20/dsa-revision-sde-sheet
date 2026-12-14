@@ -43,6 +43,22 @@ public class P311_TrappingRainwater {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For each index, I scan left for the maximum height and right for the maximum
     // ?    height, and add min(leftMax, rightMax) - height[i]. O(n^2)."
+    //
+    // * DRY RUN (h = [4, 2, 0, 3, 2, 5])
+    //   Water above bar i is bounded by the tallest wall on each side:
+    //   min(lMax, rMax) - h[i], where lMax and rMax INCLUDE bar i itself, which is what
+    //   keeps the result at 0 rather than negative for a bar that is its own wall.
+    //    i | h[i] | lMax | rMax | min - h[i]    | water
+    //    0 |  4   |  4   |  5   | 4 - 4 = 0     |  0
+    //    1 |  2   |  4   |  5   | 4 - 2 = 2     |  2
+    //    2 |  0   |  4   |  5   | 4 - 0 = 4     |  6
+    //    3 |  3   |  4   |  5   | 4 - 3 = 1     |  7
+    //    4 |  2   |  4   |  5   | 4 - 2 = 2     |  9
+    //    5 |  5   |  5   |  5   | 5 - 5 = 0     |  9
+    //   -> 9. Each bar rescans the entire array to both sides, so the same two maxima
+    //   are recomputed n times; precomputing the prefix and suffix maxima once turns
+    //   this into O(n).
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int trapBrute(int[] h) {
@@ -92,6 +108,30 @@ public class P311_TrappingRainwater {
     // ?    forms a basin with the bar under the popped one: the popped bar is the floor, the
     // ?    new stack top is the left wall, and the current bar is the right wall. Water
     // ?    added = (min(left, right) - floor) * width. This fills horizontal layers. O(n)."
+    //
+    // * DRY RUN (h = [4, 2, 0, 3, 2, 5]; the stack holds INDICES, top first)
+    //   This one fills water in horizontal layers: a bar taller than the stack top
+    //   closes a basin whose floor is the popped bar and whose left wall is the new top.
+    //    i | stack before | action
+    //    0 | []           | push 0                            -> [0]
+    //    1 | [0]          | 2 > 4 ? no, push 1                -> [1, 0]
+    //    2 | [1, 0]       | 0 > 2 ? no, push 2                -> [2, 1, 0]
+    //    3 | [2, 1, 0]    | 3 > 0 -> floor 2 (h=0), left 1 (h=2),
+    //      |              |   width 3-1-1 = 1, bounded min(2,3)-0 = 2, += 2  (water 2)
+    //      | [1, 0]       | 3 > 2 -> floor 1 (h=2), left 0 (h=4),
+    //      |              |   width 3-0-1 = 2, bounded min(4,3)-2 = 1, += 2  (water 4)
+    //      | [0]          | 3 > 4 ? no, push 3                -> [3, 0]
+    //    4 | [3, 0]       | 2 > 3 ? no, push 4                -> [4, 3, 0]
+    //    5 | [4, 3, 0]    | 5 > 2 -> floor 4 (h=2), left 3 (h=3),
+    //      |              |   width 5-3-1 = 1, bounded min(3,5)-2 = 1, += 1  (water 5)
+    //      | [3, 0]       | 5 > 3 -> floor 3 (h=3), left 0 (h=4),
+    //      |              |   width 5-0-1 = 4, bounded min(4,5)-3 = 1, += 4  (water 9)
+    //      | [0]          | 5 > 4 -> floor 0, stack now EMPTY -> break (no left wall,
+    //      |              |   so that water spills off the left edge), push 5
+    //   -> 9, the same total the other approaches give, but accumulated in layers
+    //   rather than column by column. The empty-stack break is the case to mention:
+    //   without it, a bar with nothing to its left would be treated as a basin.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int trapStack(int[] h) {

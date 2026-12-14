@@ -39,6 +39,20 @@ public class P310_SlidingWindowMaximum {
     // * APPROACH 1 — BRUTE: max of each window by scanning
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For each of the n - k + 1 windows, scan its k elements for the max. O(n*k)."
+    //
+    // * DRY RUN (a = [1, 3, -1, -3, 5, 3, 6, 7], k = 3)
+    //    i | window        | inner scan finds max | res[i]
+    //    0 | [1, 3, -1]    | 3                    |  3
+    //    1 | [3, -1, -3]   | 3                    |  3
+    //    2 | [-1, -3, 5]   | 5                    |  5
+    //    3 | [-3, 5, 3]    | 5                    |  5
+    //    4 | [5, 3, 6]     | 6                    |  6
+    //    5 | [3, 6, 7]     | 7                    |  7
+    //   -> [3, 3, 5, 5, 6, 7].
+    //   Consecutive windows overlap in k - 1 = 2 cells, and the scan re-reads every one
+    //   of them: that is the (n - k + 1) * k work the deque version removes by keeping
+    //   the useful candidates between windows instead of rediscovering them.
+    //
     // * COMPLEXITY: Time O(n * k), Space O(1) extra.
     // =================================================================================
     static int[] maxBrute(int[] a, int k) {
@@ -58,6 +72,25 @@ public class P310_SlidingWindowMaximum {
     // ?   "I push (value, index) pairs into a max-heap. To report a window's max, I pop
     // ?    entries from the top whose index has slid out of the window; the remaining top is
     // ?    the maximum. Each element is pushed and popped once: O(n log n)."
+    //
+    // * DRY RUN (a = [1, 3, -1, -3, 5, 3, 6, 7], k = 3)
+    //   The heap is ordered by value (y[0] - x[0] puts the largest on top) and each
+    //   entry carries its index, so a stale maximum can be recognised and dropped.
+    //   "Lazy" means an entry is only removed when it reaches the TOP and turns out to
+    //   be older than the window, never when it falls out of the window.
+    //    i | heap top (value, index) | index <= i - k ? | res[i-k+1] | heap size
+    //    2 | (3, 1)                  | 1 <= -1 ? no     | res[0] = 3 | 3
+    //    3 | (3, 1)                  | 1 <= 0  ? no     | res[1] = 3 | 4
+    //    4 | (5, 4)                  | 4 <= 1  ? no     | res[2] = 5 | 5
+    //    5 | (5, 4)                  | 4 <= 2  ? no     | res[3] = 5 | 6
+    //    6 | (6, 6)                  | 6 <= 3  ? no     | res[4] = 6 | 7
+    //    7 | (7, 7)                  | 7 <= 4  ? no     | res[5] = 7 | 8
+    //   -> [3, 3, 5, 5, 6, 7].
+    //   On this input nothing is ever discarded: the heap keeps growing to all 8
+    //   entries, because each new maximum arrives before the old one expires. That is
+    //   the cost of being lazy — O(n) memory and O(n log n) time, against the deque's
+    //   O(k) and O(n).
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static int[] maxHeap(int[] a, int k) {

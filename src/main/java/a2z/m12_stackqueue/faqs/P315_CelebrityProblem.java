@@ -42,6 +42,23 @@ public class P315_CelebrityProblem {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For every pair I record how many people each person knows and how many people know
     // ?    them. A celebrity knows 0 people and is known by n - 1. O(n^2)."
+    //
+    // * DRY RUN (M = [[0, 1, 0], [0, 0, 0], [0, 1, 0]], so 0 knows 1, and 2 knows 1)
+    //   A celebrity knows nobody and is known by everyone else: knows[i] == 0 and
+    //   knownBy[i] == n - 1, with n = 3 here.
+    //   First the whole matrix is tallied, one row at a time:
+    //    M[i][j] == 1 at | knows[i]++ | knownBy[j]++
+    //      (0, 1)        | knows[0]=1 | knownBy[1]=1
+    //      (2, 1)        | knows[2]=1 | knownBy[1]=2
+    //   giving knows = [1, 0, 1] and knownBy = [0, 2, 0].
+    //   Then the scan for a person matching both conditions:
+    //    i | knows[i] == 0 ? | knownBy[i] == 2 ? | verdict
+    //    0 | 1 -> no         |  —                | not a celebrity
+    //    1 | 0 -> yes        | 2 -> yes          | CELEBRITY -> return 1
+    //   -> 1. Both passes read all n^2 cells, which is the cost the elimination
+    //   approaches cut to O(n).
+    //   ([[0, 1], [1, 0]]: knows = [1, 1], so nobody qualifies -> -1.)
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int celebrityBrute(int[][] M) {
@@ -62,6 +79,23 @@ public class P315_CelebrityProblem {
     // ?    a knows b, a can't be the celebrity, so I push b back; otherwise b can't be, since
     // ?    a doesn't know b, so I push a back. The last person standing is the only possible
     // ?    candidate, which I verify with one O(n) check of their row and column."
+    //
+    // * DRY RUN (M = [[0, 1, 0], [0, 0, 0], [0, 1, 0]], n = 3)
+    //   Every comparison eliminates exactly one person: if a knows b then a cannot be
+    //   the celebrity (a celebrity knows nobody); if a does not know b then b cannot be
+    //   (a celebrity is known by everyone).
+    //   stack starts [2, 1, 0] with 0 on top.
+    //    pop a | pop b | M[a][b] | who survives        | stack after
+    //      0   |   1   |    1    | 0 knows 1 -> keep 1 | [1, 2]
+    //      1   |   2   |    0    | 1 doesn't know 2    |
+    //          |       |         | -> keep 1           | [1]
+    //   One candidate left, so verify(M, 1) checks row 1 and column 1 in full — the
+    //   elimination only proves "nobody else can be it", never that 1 actually is.
+    //   -> 1.
+    //   n - 1 = 2 comparisons plus one O(n) verification, against n^2 cells for the
+    //   counting approach. ([[0, 1], [1, 0]] survives with one candidate too, but the
+    //   verification rejects it -> -1, which is why that step is not optional.)
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int celebrityStack(int[][] M) {

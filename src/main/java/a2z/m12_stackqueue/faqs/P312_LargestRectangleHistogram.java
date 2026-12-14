@@ -48,6 +48,24 @@ public class P312_LargestRectangleHistogram {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For each start i, I extend j and keep the minimum height in [i..j]. The rectangle
     // ?    over that range has area min * (j - i + 1). I keep the maximum. O(n^2)."
+    //
+    // * DRY RUN (h = [2, 1, 5, 6, 2, 3])
+    //   For a fixed left edge i, mn is the lowest bar seen so far, which is the tallest
+    //   rectangle that can span i..j; its area is mn * (j - i + 1). Only the rows where
+    //   the best improves are shown.
+    //    i | j | bars            | mn | width | area      | best
+    //    0 | 0 | [2]             | 2  |   1   |  2*1 =  2 |  2
+    //    0 | 2 | [2, 1, 5]       | 1  |   3   |  1*3 =  3 |  3
+    //    0 | 3 | [2, 1, 5, 6]    | 1  |   4   |  1*4 =  4 |  4
+    //    0 | 4 | ...5 bars       | 1  |   5   |  1*5 =  5 |  5
+    //    0 | 5 | all 6 bars      | 1  |   6   |  1*6 =  6 |  6
+    //    2 | 3 | [5, 6]          | 5  |   2   |  5*2 = 10 | 10  <- the answer
+    //   -> 10, the rectangle of height 5 across bars 5 and 6.
+    //   All 21 subarrays are examined. The stack version instead asks, for each bar,
+    //   how far it can extend before a shorter bar stops it — one pass, because the
+    //   answer is always "some bar's full height times its reach".
+    //   ([2, 4] gives 4: the single bar of height 4 beats 2*2.)
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static int largestBrute(int[] h) {

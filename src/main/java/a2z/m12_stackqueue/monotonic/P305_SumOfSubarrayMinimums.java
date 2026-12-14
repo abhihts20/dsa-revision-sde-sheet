@@ -43,6 +43,25 @@ public class P305_SumOfSubarrayMinimums {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "For each start i, I extend the end j, update the running minimum, and add it to
     // ?    the total. O(n^2), too slow for n = 3 * 10^4."
+    //
+    // * DRY RUN (arr = [3, 1, 2, 4])
+    //   mn is carried along as j grows, so each subarray's minimum costs O(1), not a
+    //   fresh scan — but every one of the n*(n+1)/2 = 10 subarrays is still visited.
+    //    i | j | subarray     | mn | running total
+    //    0 | 0 | [3]          | 3  |  3
+    //    0 | 1 | [3, 1]       | 1  |  4
+    //    0 | 2 | [3, 1, 2]    | 1  |  5
+    //    0 | 3 | [3, 1, 2, 4] | 1  |  6
+    //    1 | 1 | [1]          | 1  |  7
+    //    1 | 2 | [1, 2]       | 1  |  8
+    //    1 | 3 | [1, 2, 4]    | 1  |  9
+    //    2 | 2 | [2]          | 2  | 11
+    //    2 | 3 | [2, 4]       | 2  | 13
+    //    3 | 3 | [4]          | 4  | 17
+    //   -> 17. Notice 1 is the minimum of six different subarrays: the monotonic-stack
+    //   solution counts that span once (how far 1 reaches left and right) instead of
+    //   rediscovering it six times.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static long sumBrute(int[] arr) {

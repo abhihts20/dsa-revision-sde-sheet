@@ -40,6 +40,28 @@ public class P313_MaximalRectangle {
     // ?   "With a 2D prefix sum I can get the number of ones in any rectangle in O(1). Then I
     // ?    try every top-left and bottom-right corner; a rectangle is all ones if its sum
     // ?    equals its area. O(n^2 m^2)."
+    //
+    // * DRY RUN (mat = [[0, 1, 1], [1, 1, 1], [0, 1, 1]])
+    //   First the 2D prefix table, padded by one row and column so no bounds check is
+    //   needed: ps[i+1][j+1] = mat[i][j] + ps[i][j+1] + ps[i+1][j] - ps[i][j]. The
+    //   subtraction removes the top-left block that the two neighbours both counted.
+    //     ps = [0, 0, 0, 0]
+    //          [0, 0, 1, 2]
+    //          [0, 1, 3, 5]
+    //          [0, 1, 4, 7]
+    //   So the whole matrix holds ps[3][3] = 7 ones.
+    //   Then every rectangle (r1, c1)..(r2, c2) is tested — a rectangle is all-ones
+    //   exactly when its count of ones equals its area:
+    //    rectangle        | area | ones (from ps)        | all ones ?
+    //    (0,0)..(0,0)     |  1   | 0                     | no
+    //    (0,1)..(0,2)     |  2   | 2                     | yes -> best 2
+    //    (0,1)..(2,2)     |  6   | 7 - 1 - 0 + 0 = 6     | yes -> best 6
+    //    (0,0)..(2,2)     |  9   | 7                     | no (two zeros)
+    //   -> 6, the 3x2 block of columns 1-2.
+    //   Each count is O(1) thanks to the table, but there are O(n^2 * m^2) rectangles
+    //   to enumerate — 81 here. Treating each row as a histogram base reduces the whole
+    //   thing to n runs of the largest-rectangle stack.
+    //
     // * COMPLEXITY: Time O(n^2 * m^2), Space O(n * m).
     // =================================================================================
     static int maximalBrute(int[][] mat) {

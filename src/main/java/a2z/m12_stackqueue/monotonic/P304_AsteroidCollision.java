@@ -41,6 +41,21 @@ public class P304_AsteroidCollision {
     // ?   "I keep a list and repeatedly look for the first adjacent pair (positive, negative),
     // ?    resolve it by removing the smaller or both, and start over, until no such pair
     // ?    exists. Each resolution is O(n) and there are up to n of them: O(n^2)."
+    //
+    // * DRY RUN (ast = [10, 2, -5])
+    //   A collision only happens where a positive sits immediately left of a negative:
+    //   those two are moving toward each other. Size compares |value|.
+    //   pass | list        | first colliding pair | outcome
+    //    1   | [10, 2, -5] | 2 and -5 (at i = 1)  | 2 < 5, so 2 is destroyed
+    //    2   | [10, -5]    | 10 and -5 (at i = 0) | 10 > 5, so -5 is destroyed
+    //    3   | [10]        | none                 | changed stays false, loop ends
+    //   -> [10].
+    //   Each pass restarts the scan from index 0 after a single removal, so a list of
+    //   n asteroids can take O(n) passes of O(n) work. A stack settles each asteroid
+    //   once, because the survivor to the left is always the one on top.
+    //   ([8, -8] annihilate each other -> []; [-2, -1, 1, 2] never collides at all,
+    //   since every negative is already left of every positive.)
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int[] collideBrute(int[] ast) {

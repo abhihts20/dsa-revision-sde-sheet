@@ -33,6 +33,23 @@ public class P291_StackUsingQueue {
     // ?   "I keep the newest element at the front of q1. To push x, I add x to the empty q2,
     // ?    move all of q1 into q2 behind it, then swap q1 and q2. Now q1's front is the
     // ?    newest element, so pop and top just read the front. push O(n), the rest O(1)."
+    //
+    // * DRY RUN (push 1, push 5, then pop and top)
+    //   The trick is to park the newcomer in the EMPTY queue, then pour the old
+    //   contents in behind it, so the newest element ends up at the front — where a
+    //   queue's poll() can reach it.
+    //   operation | q2 is built as   | after the swap          | note
+    //   push(1)   | [1], q1 empty    | q1 = [1],    q2 = []    |
+    //   push(5)   | [5] then drain   | q1 = [5, 1], q2 = []    | 5 is now at the front
+    //             | q1 behind it:    |                         |
+    //             | [5, 1]           |                         |
+    //   pop()     | q1.poll() -> 5   | q1 = [1]                | LIFO order, as wanted
+    //   top()     | q1.peek() -> 1   | q1 = [1]                |
+    //   isEmpty() | false
+    //   Cost: push moves every existing element (O(n)) while pop and top are O(1) —
+    //   the opposite trade from the costly-pop design, and the one to pick when pops
+    //   outnumber pushes.
+    //
     // =================================================================================
     static class TwoQueueStack {
         private Queue<Integer> q1 = new ArrayDeque<>(), q2 = new ArrayDeque<>();

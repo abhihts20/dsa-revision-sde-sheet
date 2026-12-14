@@ -67,6 +67,22 @@ public class P289_StackUsingArray {
     // ?   "To remove the capacity limit, when the array is full I allocate one twice as large
     // ?    and copy. A copy costs O(n), but it happens only after n cheap pushes, so the
     // ?    amortised cost per push stays O(1). That's the standard dynamic-array argument."
+    //
+    // * DRY RUN (a fresh DynamicStack, capacity 2, then push 1..5 and pop)
+    //   operation | size == arr.length ? | capacity after | arr          | size
+    //   push(1)   | 0 == 2 ? no          |       2        | [1, _]       |  1
+    //   push(2)   | 1 == 2 ? no          |       2        | [1, 2]       |  2
+    //   push(3)   | 2 == 2 ? YES -> grow |       4        | [1, 2, 3, _] |  3
+    //   push(4)   | 3 == 4 ? no          |       4        | [1,2,3,4]    |  4
+    //   push(5)   | 4 == 4 ? YES -> grow |       8        | [1,2,3,4,5,...] | 5
+    //   pop()     | returns arr[--size] = arr[4] = 5      |              |  4
+    //   top()     | returns arr[size - 1] = arr[3] = 4    |              |  4
+    //   Doubling, rather than growing by one, is what keeps push O(1) on average: the
+    //   5 pushes above triggered only 2 copies, and in general n pushes copy at most
+    //   1 + 2 + 4 + ... + n < 2n elements in total.
+    //   pop() leaves the old value in the array; nothing reads past size, so it is
+    //   unreachable rather than deleted.
+    //
     // =================================================================================
     static class DynamicStack {
         private int[] arr = new int[2];
