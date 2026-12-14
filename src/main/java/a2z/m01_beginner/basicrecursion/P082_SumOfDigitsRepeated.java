@@ -55,6 +55,17 @@ public class P082_SumOfDigitsRepeated {
     // * APPROACH 2 — Iterative loop (same idea, no stack)
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "The same simulation with a while loop, so no stack."
+    //
+    // * DRY RUN (num = 9875)
+    //   outer pass | num  | inner loop t: digits added     | sum
+    //        1     | 9875 | 9875 -> 5, 987 -> 7, 98 -> 8,  |
+    //              |      | 9 -> 9                         | 29
+    //        2     |  29  | 29 -> 9, 2 -> 2                | 11
+    //        3     |  11  | 11 -> 1, 1 -> 1                |  2
+    //   num = 2 is below 10, so the while loop exits -> return 2.
+    //   The inner loop peels digits with t % 10 and t /= 10, so it runs once per digit:
+    //   that is the O(log n) per pass, and the passes shrink the number very fast.
+    //
     // * COMPLEXITY: Time O(log n), Space O(1).
     // =================================================================================
     static int digitalRootIterative(int num) {

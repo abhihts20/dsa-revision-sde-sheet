@@ -51,6 +51,19 @@ public class P030_Pattern18 {
     // ?   "Each row is the previous row with one earlier letter added at the FRONT, so I
     // ?    insert at index 0 of a StringBuilder. Inserting is O(row length), still O(n^2)
     // ?    overall."
+    //
+    // * DRY RUN (n = 5)
+    //   Row i starts with the letter at 'A' + n - 1 - i, i.e. the alphabet walked
+    //   backwards from 'E': i = 0 gives 'A' + 5 - 1 - 0 = 'E', i = 1 gives 'D', ...
+    //    i | ch  | insert at the front | row         | printed
+    //    0 | 'E' | "" -> "E"           | "E"         | E
+    //    1 | 'D' | space, then 'D'     | "D E"       | D E
+    //    2 | 'C' | space, then 'C'     | "C D E"     | C D E
+    //    3 | 'B' | space, then 'B'     | "B C D E"   | B C D E
+    //    4 | 'A' | space, then 'A'     | "A B C D E" | A B C D E
+    //   The tail of each row is the whole previous row, so prepending keeps it; the
+    //   guard on row.length() is what stops a leading space on the very first line.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printPrepend(int n) {

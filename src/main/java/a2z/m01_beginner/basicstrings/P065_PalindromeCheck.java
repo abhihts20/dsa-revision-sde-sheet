@@ -32,6 +32,15 @@ public class P065_PalindromeCheck {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "A palindrome equals its reverse, so I build the reversed string and compare.
     // ?    O(n) time, but O(n) extra space and no early exit."
+    //
+    // * DRY RUN (s = "racecar")
+    //   new StringBuilder("racecar").reverse() = "racecar"
+    //   s.equals(reversed)                     -> true
+    //
+    //   ("abca": reversed is "acba", not equal -> false.)
+    //   One pass to build the reversal plus one to compare it, and an O(n) buffer to
+    //   hold it — whereas two pointers settle "abca" after a single character test.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean isPalindromeReverse(String s) {

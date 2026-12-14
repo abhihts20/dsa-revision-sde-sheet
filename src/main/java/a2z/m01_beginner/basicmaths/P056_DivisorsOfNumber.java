@@ -39,6 +39,21 @@ public class P056_DivisorsOfNumber {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Loop i from 1 to n and collect i when it divides n. Results come out already
     // ?    sorted. O(n) time."
+    //
+    // * DRY RUN (n = 12)
+    //    i | 12 % i | divisor ? | res
+    //    1 |   0    | yes       | [1]
+    //    2 |   0    | yes       | [1, 2]
+    //    3 |   0    | yes       | [1, 2, 3]
+    //    4 |   0    | yes       | [1, 2, 3, 4]
+    //    5 |   2    | no        | [1, 2, 3, 4]
+    //    6 |   0    | yes       | [1, 2, 3, 4, 6]
+    //   7..11 | nonzero | no    | [1, 2, 3, 4, 6]
+    //   12 |   0    | yes       | [1, 2, 3, 4, 6, 12]
+    //   -> [1, 2, 3, 4, 6, 12], already sorted because i only ever increases. All 12
+    //   values were tested to find 6 divisors; pairing i with n/i halves that to a
+    //   walk up to sqrt(12) ~ 3.46, at the cost of having to sort at the end.
+    //
     // * COMPLEXITY: Time O(n), Space O(1) extra (output excluded).
     // =================================================================================
     static List<Integer> divisorsBrute(int n) {

@@ -57,6 +57,23 @@ public class P019_Pattern7 {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Same formulas, but I let repeat build each segment and print every row at once."
+    //
+    // * DRY RUN (n = 4)
+    //   Row i (counting from 1) is (n - i) spaces then (2*i - 1) stars, where n is the
+    //   number of rows — so the star count climbs by two a row and stays odd, which is
+    //   what centres the triangle.
+    //    i | spaces = n - i | stars = 2*i - 1 | row
+    //    1 |   4 - 1 = 3    |  2*1 - 1 = 1    | "   *"
+    //    2 |   4 - 2 = 2    |  2*2 - 1 = 3    | "  ***"
+    //    3 |   4 - 3 = 1    |  2*3 - 1 = 5    | " *****"
+    //    4 |   4 - 4 = 0    |  2*4 - 1 = 7    | "*******"
+    //   one print ->    *
+    //                  ***
+    //                 *****
+    //                *******
+    //   Every row is 3 + 1 = 2 + 3 = 1 + 5 = 0 + 7 = 7 characters wide, which is why
+    //   the rows line up under one another.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n) per row.
     // =================================================================================
     static void printRepeat(int n) {

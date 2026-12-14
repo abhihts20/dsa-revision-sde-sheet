@@ -40,6 +40,18 @@ public class P028_Pattern16 {
     // * APPROACH 2 — String.repeat
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Each row is one letter repeated i+1 times, so I use repeat."
+    //
+    // * DRY RUN (n = 4)
+    //   Row i uses the i-th letter, repeated (i + 1) times — the letter advances with
+    //   the row while the count tracks the row number, so the two move together.
+    //    i | (char)('A' + i) | repeat(i + 1) | printed
+    //    0 |       'A'       |   1 time      | A
+    //    1 |       'B'       |   2 times     | BB
+    //    2 |       'C'       |   3 times     | CCC
+    //    3 |       'D'       |   4 times     | DDDD
+    //   repeat() replaces the inner print loop, so the rule "row i is its own letter,
+    //   i+1 times" is visible in one line of code.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static void printRepeat(int n) {

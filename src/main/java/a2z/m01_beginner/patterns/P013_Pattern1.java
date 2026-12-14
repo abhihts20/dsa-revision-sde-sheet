@@ -77,6 +77,18 @@ public class P013_Pattern1 {
     // ?    append it n times to a StringBuilder, then print once. Asymptotically it's the
     // ?    same O(n^2) output, but console I/O is expensive, so one big print is faster."
     //
+    // * DRY RUN (n = 3)
+    //   row = "*".repeat(3) = "***"   — built ONCE, before the loop
+    //    i | out.append(row) | out so far
+    //    0 |      "***"      | "***\n"
+    //    1 |      "***"      | "***\n***\n"
+    //    2 |      "***"      | "***\n***\n***\n"
+    //   one System.out.print -> ***
+    //                           ***
+    //                           ***
+    //   Identical output to the nested loops; the win is one I/O call instead of
+    //   n*n, which dominates the runtime once n gets large.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n^2) for the buffered output (O(n) for the row).
     // =================================================================================
     static void printWithRow(int n) {

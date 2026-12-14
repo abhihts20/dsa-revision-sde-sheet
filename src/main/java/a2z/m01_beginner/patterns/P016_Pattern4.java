@@ -51,6 +51,19 @@ public class P016_Pattern4 {
     // ?   "Row i is literally the string of i repeated i times, so I can use repeat. Same
     // ?    complexity, cleaner code."
     //
+    // * DRY RUN (n = 4)
+    //    i | String.valueOf(i).repeat(i) | row    | out so far
+    //    1 |        "1".repeat(1)        | "1"    | "1\n"
+    //    2 |        "2".repeat(2)        | "22"   | "1\n22\n"
+    //    3 |        "3".repeat(3)        | "333"  | ...
+    //    4 |        "4".repeat(4)        | "4444" | "1\n22\n333\n4444\n"
+    //   one print -> 1
+    //                22
+    //                333
+    //                4444
+    //   Row i is the digit i written i times, so repeat() states the rule directly
+    //   instead of leaving the reader to infer it from an inner loop counter.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n) per row.
     // =================================================================================
     static void printRepeat(int n) {

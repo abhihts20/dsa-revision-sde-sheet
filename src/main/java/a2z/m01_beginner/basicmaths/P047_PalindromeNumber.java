@@ -36,6 +36,15 @@ public class P047_PalindromeNumber {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Convert to a string and compare it with its reverse. The minus sign makes
     // ?    negatives fail automatically. O(d) time and space."
+    //
+    // * DRY RUN (n = 4554)
+    //   s                                  = "4554"
+    //   new StringBuilder(s).reverse()     = "4554"
+    //   s.equals(reversed)                 -> true
+    //
+    //   (n = -121: s = "-121", reversed = "121-", not equal -> false. The sign lands
+    //   at the wrong end, which is exactly why negatives are never palindromes.)
+    //
     // * COMPLEXITY: Time O(d), Space O(d).
     // =================================================================================
     static boolean isPalindromeString(int n) {

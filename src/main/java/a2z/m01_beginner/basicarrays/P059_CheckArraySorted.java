@@ -33,6 +33,16 @@ public class P059_CheckArraySorted {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "By definition, sorted means arr[i] <= arr[j] for all i < j. I can check all
     // ?    pairs with two loops and return false on any violation. O(n^2)."
+    //
+    // * DRY RUN (arr = [1, 5, 2])
+    //    i | j | arr[i] > arr[j] ? | action
+    //    0 | 1 | 1 > 5 -> no       | keep going
+    //    0 | 2 | 1 > 2 -> no       | keep going
+    //    1 | 2 | 5 > 2 -> YES      | out-of-order pair -> return false
+    //   (arr = [1, 3, 3, 8] exhausts all 6 pairs without a hit and returns true.)
+    //   Every pair is tested, but sortedness only ever breaks between NEIGHBOURS, so
+    //   the n-1 adjacent comparisons of approach 2 decide it just as well.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(1).
     // =================================================================================
     static boolean isSortedBrute(int[] arr) {

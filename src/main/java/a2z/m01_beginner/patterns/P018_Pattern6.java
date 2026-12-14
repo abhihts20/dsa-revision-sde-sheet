@@ -54,6 +54,23 @@ public class P018_Pattern6 {
     // ?    have multiple digits. Then I print the prefix ending at number n, then n-1, and
     // ?    so on down to 1."
     //
+    // * DRY RUN (n = 4)
+    //   First pass builds "1234" and records where each prefix ends:
+    //    j | full   | end[j] = full.length()
+    //    1 | "1"    |   1
+    //    2 | "12"   |   2
+    //    3 | "123"  |   3
+    //    4 | "1234" |   4
+    //   Second pass walks k downward and prints the prefix of that length:
+    //    k | full[0, end[k]) | printed
+    //    4 |   "1234"        | 1234
+    //    3 |   "123"         | 123
+    //    2 |   "12"          | 12
+    //    1 |   "1"           | 1
+    //   The end[] array is what makes this safe past n = 9: at n = 12, full is
+    //   "123456789101112" and end[10] = 11, so the prefix still cuts after "10"
+    //   rather than in the middle of a two-digit number.
+    //
     // * COMPLEXITY: Time O(n^2) output, Space O(n).
     // =================================================================================
     static void printPrefixes(int n) {

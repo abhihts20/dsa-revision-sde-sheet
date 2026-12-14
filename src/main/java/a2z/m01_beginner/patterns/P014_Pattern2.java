@@ -61,6 +61,17 @@ public class P014_Pattern2 {
     // ?    StringBuilder: append a star, emit the row. Building costs O(n) total; printing
     // ?    is still O(n^2) because that's the output size."
     //
+    // * DRY RUN (n = 3)
+    //    i | row.append('*') | row | out so far
+    //    1 |       '*'       | "*"   | "*\n"
+    //    2 |       '*'       | "**"  | "*\n**\n"
+    //    3 |       '*'       | "***" | "*\n**\n***\n"
+    //   one print -> *
+    //                **
+    //                ***
+    //   Row i is row i-1 plus one character, so no row is ever rebuilt from scratch:
+    //   the inner loop of the nested version disappears into a single append.
+    //
     // * COMPLEXITY: Time O(n^2) (output), Space O(n) row + buffered output.
     // =================================================================================
     static void printIncremental(int n) {

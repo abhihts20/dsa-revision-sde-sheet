@@ -51,6 +51,15 @@ public class P078_PalindromeRecursive {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Recursion here is just a loop in disguise. Iteratively, two pointers from both
     // ?    ends give the same O(n) time with O(1) space."
+    //
+    // * DRY RUN (s = "level")
+    //    l | r | s[l] | s[r] | equal ? | action
+    //    0 | 4 |  'l' |  'l' |  yes    | l=1, r=3
+    //    1 | 3 |  'e' |  'e' |  yes    | l=2, r=2
+    //    2 | 2 |  —   |  —   |   —     | l < r fails -> loop ends -> return true
+    //   The middle character is never compared, and it never needs to be: it is its
+    //   own mirror. ("hello": l=0,r=4 gives 'h' vs 'o' -> false on the first test.)
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static boolean isPalindromeIterative(String s) {
