@@ -33,6 +33,28 @@ public class P443_NinjasTraining {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "From the last day with last = 3, try each allowed
     // ?   activity and recurse with day-1 and that activity as forbidden. O(3^n)."
+    //
+    // * DRY RUN (p = [[1,2,5], [3,1,1], [3,3,3]], entered as rec(2, 3))
+    //   `last` is the activity done on the NEXT day, so it must be avoided today;
+    //   last = 3 is the sentinel meaning "nothing chosen yet", which forbids nothing.
+    //     rec(2, 3): tries all three activities, each worth 3
+    //      |- act 0: 3 + rec(1, 0)
+    //      |   rec(1, 0): act 1 -> 1 + rec(0,1) = 1+5 = 6 ; act 2 -> 1 + rec(0,2) = 3
+    //      |             -> 6
+    //      |   -> 9
+    //      |- act 1: 3 + rec(1, 1)
+    //      |   rec(1, 1): act 0 -> 3 + rec(0,0) = 3+5 = 8 ; act 2 -> 1 + rec(0,2) = 3
+    //      |             -> 8
+    //      |   -> 11
+    //      +- act 2: 3 + rec(1, 2)
+    //          rec(1, 2): act 0 -> 3 + rec(0,0) = 8 ; act 1 -> 1 + rec(0,1) = 6
+    //                    -> 8
+    //          -> 11
+    //     -> 11, e.g. day 0 activity 2 (5), day 1 activity 0 (3), day 2 activity 1 (3).
+    //   rec(0, 0), rec(0, 1) and rec(0, 2) are each reached from several branches.
+    //   With 3 choices per day the tree is O(3^n), while there are only n * 4 distinct
+    //   (day, last) states — the gap memoisation closes.
+    //
     // =================================================================================
     static int recursion(int[][] p) {
         return rec(p.length - 1, 3, p);
@@ -52,6 +74,27 @@ public class P443_NinjasTraining {
     // * APPROACH 2 — Memoisation dp[day][last]
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Cache by (day, last): n*4 states x 3 work. O(12n)."
+    //
+    // * DRY RUN (p = [[1,2,5], [3,1,1], [3,3,3]], dp is n x 4 filled with -1)
+    //   States completed in order, each the best total for days 0..day given that the
+    //   next day uses `last`:
+    //    order | (day, last) | best | from
+    //      1   |   (0, 1)    |  5   | act 2 only beats act 0 (5 > 1)
+    //      2   |   (0, 2)    |  2   | act 1 (2) beats act 0 (1)
+    //      3   |   (1, 0)    |  6   | act 1: 1 + dp[0][1] = 1 + 5
+    //      4   |   (0, 0)    |  5   | act 2 (5)
+    //      5   |   (1, 1)    |  8   | act 0: 3 + dp[0][0] = 3 + 5
+    //      6   |   (1, 2)    |  8   | act 0: 3 + dp[0][0] = 3 + 5
+    //      7   |   (2, 3)    | 11   | act 1 or 2: 3 + dp[1][1 or 2] = 3 + 8
+    //   Three cache hits: (0,2), (0,0), (0,1).
+    //   final dp, "." where never visited:
+    //     day 0  [5, 5, 2, .]
+    //     day 1  [6, 8, 8, .]
+    //     day 2  [., ., ., 11]
+    //   -> 11. Column 3 is only ever used on the last day (the sentinel start) and the
+    //   last row only in that column, so the corners stay empty — the same sparseness
+    //   top-down always shows against a full bottom-up table.
+    //
     // =================================================================================
     static int memo(int[][] p) {
         int[][] dp = new int[p.length][4];
@@ -100,6 +143,25 @@ public class P443_NinjasTraining {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Each day depends only on the previous day, so I keep a
     // ?   4-element array. O(n) time, O(1) space."
+    //
+    // * DRY RUN (p = [[1,2,5], [3,1,1], [3,3,3]])
+    //   Only the previous day's four values are ever read, so two rows of length 4 are
+    //   enough. prev[last] = best total through this day given the next day uses `last`.
+    //   Day 0 is seeded directly from p[0] = [1, 2, 5]:
+    //    last | best p[0][act] with act != last | prev
+    //     0   | max(2, 5) = 5                   |
+    //     1   | max(1, 5) = 5                   |
+    //     2   | max(1, 2) = 2                   |
+    //     3   | max(1, 2, 5) = 5                | [5, 5, 2, 5]
+    //   Then each day takes p[day][act] + prev[act], maximised over act != last:
+    //    day | cur                | e.g.
+    //     1  | [6, 8, 8, 8]       | cur[0] = max(1 + prev[1], 1 + prev[2]) = max(6, 3) = 6
+    //     2  | [11, 11, 11, 11]   | cur[3] = max(3 + 8, 3 + 8, 3 + 8) = 11
+    //   -> prev[3] = 11.
+    //   Index 3 of the FINAL row is the answer because the ninja starts with nothing
+    //   forbidden. Note every entry of day 2 is 11 here only because all three
+    //   activities pay 3 on that day; in general the four entries differ.
+    //
     // =================================================================================
     static int optimal(int[][] p) {
         int[] prev = new int[4];

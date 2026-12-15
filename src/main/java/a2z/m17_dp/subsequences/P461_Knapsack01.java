@@ -28,6 +28,24 @@ public class P461_Knapsack01 {
 
     // =================================================================================
     // * APPROACH 1 — Recursion
+    //
+    // * DRY RUN (val = [60, 100, 120], wt = [10, 20, 30], W = 50)
+    //     rec(2, 50): notTake = rec(1, 50) ; take = 120 + rec(1, 20)
+    //      |- rec(1, 50): notTake = rec(0, 50) = 60 (item 0 fits)
+    //      |              take    = 100 + rec(0, 30) = 100 + 60 = 160
+    //      |              -> max(60, 160) = 160
+    //      +- rec(1, 20): notTake = rec(0, 20) = 60
+    //                     take    = 100 + rec(0, 0) = 100 + 0 = 100
+    //                     -> max(60, 100) = 100
+    //     take = 120 + 100 = 220, notTake = 160
+    //     -> max(160, 220) = 220
+    //   -> 220, taking items 1 and 2 (weights 20 + 30 = 50, values 100 + 120).
+    //   rec(0, w) is the base case: it returns val[0] when item 0 fits in w, else 0.
+    //   The take branch uses Integer.MIN_VALUE rather than 0 when the item does not
+    //   fit, so that Math.max can never select an impossible branch — with 0 it would
+    //   look like a legitimate "take nothing" option and could mask a negative result
+    //   in variants where values may be negative.
+    //
     // =================================================================================
     static int recursion(int[] val, int[] wt, int W) {
         return rec(val.length - 1, W, val, wt);
@@ -42,6 +60,21 @@ public class P461_Knapsack01 {
 
     // =================================================================================
     // * APPROACH 2 — Memoisation
+    //
+    // * DRY RUN (val = [60, 100, 120], wt = [10, 20, 30], W = 50, dp filled with -1)
+    //   States completed, in order:
+    //    order | (i, w)  | notTake | take                    | dp
+    //      1   | (1, 50) |   60    | 100 + dp(0,30) = 160    | 160
+    //      2   | (1, 20) |   60    | 100 + dp(0,0)  = 100    | 100
+    //      3   | (2, 50) |  160    | 120 + dp(1,20) = 220    | 220
+    //   -> 220, with just 3 of the 3 * 51 = 153 slots filled and no cache hit at all.
+    //   That is the shape of top-down on this input: it only ever asks about the
+    //   capacities actually reachable by some combination of the items (50, 20, 30, 0),
+    //   so it touches a tiny corner of the table. Bottom-up fills all 153 regardless.
+    //   Worth saying in an interview: when W is huge and the item weights are few,
+    //   memoisation can be dramatically cheaper than tabulation in practice, even
+    //   though both are O(n*W) in the worst case.
+    //
     // =================================================================================
     static int memo(int[] val, int[] wt, int W) {
         int[][] dp = new int[val.length][W + 1];
@@ -59,6 +92,23 @@ public class P461_Knapsack01 {
 
     // =================================================================================
     // * APPROACH 3 — Tabulation
+    //
+    // * DRY RUN (val = [60, 100, 120], wt = [10, 20, 30], W = 50)
+    //   dp[i][w] = best value using items 0..i within capacity w. Row 0 is seeded with
+    //   val[0] from w = wt[0] onward. Showing every 10th column (w = 0,10,20,30,40,50):
+    //    i | item (val, wt) | dp at w = 0, 10, 20, 30, 40, 50
+    //    0 | (60, 10)       | 0, 60, 60,  60,  60,  60
+    //    1 | (100, 20)      | 0, 60, 100, 160, 160, 160
+    //    2 | (120, 30)      | 0, 60, 100, 160, 180, 220
+    //   -> dp[n-1][W] = dp[2][50] = 220.
+    //   Read dp[1][30] = 160: items 0 and 1 together weigh exactly 30 and pay 160,
+    //   beating either alone. Then dp[2][50] = max(dp[1][50], 120 + dp[1][20]) =
+    //   max(160, 120 + 100) = 220.
+    //   Each row only reads the row ABOVE, at the same column or further left, which
+    //   is what lets the next approach collapse it to a single array swept right to
+    //   left. Sweeping left to right would overwrite dp[w - wt[i]] before it is read
+    //   and let one item be taken twice.
+    //
     // =================================================================================
     static int tabulation(int[] val, int[] wt, int W) {
         int n = val.length;

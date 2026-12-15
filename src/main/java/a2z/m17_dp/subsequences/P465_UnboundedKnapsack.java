@@ -25,6 +25,24 @@ public class P465_UnboundedKnapsack {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (val = [5, 11, 13], wt = [2, 4, 6], W = 10)
+    //   Unbounded: the take branch recurses on the same i, so an item can be reused.
+    //   States completed:
+    //    (i, w)   | notTake      | take = val[i] + f(i, w - wt[i]) | dp
+    //    (1, 2)   | f(0,2) = 5   | 4 > 2 -> 0                      |  5
+    //    (1, 6)   | f(0,6) = 15  | 11 + dp(1,2) = 16               | 16
+    //    (1, 10)  | f(0,10) = 25 | 11 + dp(1,6) = 27               | 27
+    //    (1, 0)   | 0            | 0                               |  0
+    //    (1, 4)   | f(0,4) = 10  | 11 + dp(1,0) = 11               | 11
+    //    (2, 4)   | dp(1,4) = 11 | 6 > 4 -> 0                      | 11
+    //    (2, 10)  | dp(1,10) = 27| 13 + dp(2,4) = 24               | 27
+    //   -> 27, from two of item 1 (weight 4 each, value 11) plus one of item 0
+    //   (weight 2, value 5): 4 + 4 + 2 = 10 and 11 + 11 + 5 = 27.
+    //   Taking item 2 is a trap the table rejects: 13 + 11 = 24 < 27 even though
+    //   item 2 has the highest single value. The i == 0 base packs item 0 as many
+    //   times as fit, (w / wt[0]) * val[0], rather than once.
+    //
     // =================================================================================
     static int memo(int[] val, int[] wt, int W) {
         int[][] dp = new int[val.length][W + 1];

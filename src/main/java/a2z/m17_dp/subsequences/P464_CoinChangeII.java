@@ -28,6 +28,24 @@ public class P464_CoinChangeII {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (coins = [1, 2, 5], amount = 5)
+    //   Counting COMBINATIONS, not permutations, so the take branch stays at index i
+    //   (a coin may repeat) while notTake moves to i-1 (and never comes back). That
+    //   one-way movement is what stops 1+2 and 2+1 being counted as two answers.
+    //   States completed:
+    //    (i, t)  | notTake | take            | dp
+    //    (1, 1)  |    1    | 2 > 1 -> 0      |  1   ({1})
+    //    (1, 3)  |    1    | dp(1,1) = 1     |  2   ({1,1,1}, {2,1})
+    //    (1, 5)  |    1    | dp(1,3) = 2     |  3   ({1x5}, {2,1,1,1}, {2,2,1})
+    //    (1, 0)  |    1    | 0               |  1   (the empty selection)
+    //    (2, 0)  |    1    | 0               |  1
+    //    (2, 5)  |    3    | dp(2,0) = 1     |  4   (adds {5})
+    //   -> 4: {1,1,1,1,1}, {1,1,1,2}, {1,2,2}, {5}.
+    //   The i == 0 base returns 1 when c[0] divides t exactly — one way to pay the
+    //   remainder in 1-coins — and 0 otherwise. Note it returns a COUNT of 1, not a
+    //   boolean; getting this base wrong is the usual source of off-by-one answers.
+    //
     // =================================================================================
     static int memo(int[] coins, int amount) {
         int[][] dp = new int[coins.length][amount + 1];

@@ -29,6 +29,27 @@ public class P462_MinimumCoins {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (coins = [1, 2, 5], amount = 11)
+    //   The take branch recurses on the SAME index i, not i-1, because each coin may be
+    //   used any number of times — that single difference is what makes this unbounded
+    //   rather than 0/1 knapsack.
+    //   States completed (13 of them), a representative slice:
+    //    (i, t)   | notTake | take = 1 + f(i, t - c[i]) | dp
+    //    (1, 1)   |    1    | 2 > 1, so INF             |  1   (one 1-coin)
+    //    (1, 2)   |    2    | 1 + dp(1, 0) = 1          |  1   (one 2-coin)
+    //    (1, 3)   |    3    | 1 + dp(1, 1) = 2          |  2   (2 + 1)
+    //    (1, 5)   |    5    | 1 + dp(1, 3) = 3          |  3   (2 + 2 + 1)
+    //    (1, 11)  |   11    | 1 + dp(1, 9) = 6          |  6   (five 2s and a 1)
+    //    (2, 11)  |    6    | 1 + dp(2, 6) = 3          |  3   (5 + 5 + 1)
+    //   -> 3.
+    //   The i == 0 base case answers with t / c[0] when c[0] divides t exactly, and INF
+    //   otherwise. INF is a large sentinel rather than -1 so that Math.min propagates
+    //   impossibility upward without a special case; the caller converts any result
+    //   still >= INF back to -1.
+    //   ([2, 5] with amount 3: no combination works, so f returns INF and the wrapper
+    //   reports -1 — exactly the case the sentinel exists for.)
+    //
     // =================================================================================
     static int memo(int[] coins, int amount) {
         int[][] dp = new int[coins.length][amount + 1];

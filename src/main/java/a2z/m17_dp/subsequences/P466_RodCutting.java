@@ -25,6 +25,28 @@ public class P466_RodCutting {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation f(i, len)
+    //
+    // * DRY RUN (price = [2, 5, 7, 8], rod length 4; price[i] is for a piece of
+    //            length i+1, so prices are 1->2, 2->5, 3->7, 4->8)
+    //   Index i means "pieces of length i+1 are available", and the take branch stays
+    //   at i because a length may be cut repeatedly.
+    //   States completed:
+    //    (i, len) | notTake      | take = price[i] + f(i, len - (i+1)) | dp
+    //    (1, 0)   | 0            | 2 > 0 -> NEG                       |  0
+    //    (1, 2)   | f(0,2) = 4   | 5 + dp(1,0) = 5                    |  5
+    //    (1, 4)   | f(0,4) = 8   | 5 + dp(1,2) = 10                   | 10
+    //    (1, 1)   | f(0,1) = 2   | 2 > 1 -> NEG                       |  2
+    //    (2, 1)   | dp(1,1) = 2  | 3 > 1 -> NEG                       |  2
+    //    (2, 4)   | dp(1,4) = 10 | 7 + dp(2,1) = 9                    | 10
+    //    (2, 0)   | 0            | NEG                                |  0
+    //    (3, 0)   | 0            | NEG                                |  0
+    //    (3, 4)   | dp(2,4) = 10 | 8 + dp(3,0) = 8                    | 10
+    //   -> 10, from two pieces of length 2 (5 + 5), which beats one piece of length 4
+    //   (8), length 3 plus length 1 (7 + 2 = 9), and four of length 1 (4 x 2 = 8).
+    //   The i == 0 base is len * price[0]: the whole remaining rod cut into 1-length
+    //   pieces. MIN_VALUE guards the take branch so an oversized piece can never be
+    //   chosen by Math.max.
+    //
     // =================================================================================
     static int memo(int[] price, int N) {
         int[][] dp = new int[price.length][N + 1];

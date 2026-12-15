@@ -29,6 +29,23 @@ public class P463_TargetSum {
 
     // =================================================================================
     // * APPROACH 1 — Recursion over signs
+    //
+    // * DRY RUN (a = [1, 1, 1, 1, 1], target = 3)
+    //   Each element is given a + or a - sign, so the tree has 2^5 = 32 leaves and each
+    //   leaf scores 1 if its running sum equals the target.
+    //   With five ones, a leaf's sum depends only on HOW MANY are positive:
+    //    positives | negatives | sum        | leaves with this shape | counts ?
+    //        5     |     0     | 5          | C(5,5) = 1             | no
+    //        4     |     1     | 4 - 1 = 3  | C(5,4) = 5             | YES
+    //        3     |     2     | 3 - 2 = 1  | C(5,3) = 10            | no
+    //        2     |     3     | 2 - 3 = -1 | C(5,2) = 10            | no
+    //        1     |     4     | 1 - 4 = -3 | C(5,1) = 5             | no
+    //        0     |     5     | -5         | C(5,0) = 1             | no
+    //   -> 5, the five ways to choose which single element gets the minus sign.
+    //   All 32 leaves are visited to find them. Because the array holds duplicates,
+    //   many different branches arrive at the same (index, running sum) pair — which
+    //   is exactly the redundancy the memoised version collapses.
+    //
     // =================================================================================
     static int brute(int[] a, int target) {
         return rec(0, 0, a, target);
@@ -44,6 +61,28 @@ public class P463_TargetSum {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Running sums lie in [-total, total], so states are
     // ?   n * (2*total+1). O(n * total)."
+    //
+    // * DRY RUN (a = [1, 1, 1, 1, 1], target = 3)
+    //   The state is (index, running sum). A HashMap is used rather than an array
+    //   because the running sum ranges over [-total, total] and would need an offset to
+    //   index an array; the map takes the negative keys directly.
+    //   States completed, in order (15 in total, against 32 leaves):
+    //    order | (i, sum) | value | order | (i, sum) | value
+    //      1   | (4,  4)  |   1   |   9   | (2,  0)  |   1
+    //      2   | (4,  2)  |   1   |  10   | (1,  1)  |   4
+    //      3   | (3,  3)  |   2   |  11   | (4, -4)  |   0
+    //      4   | (4,  0)  |   0   |  12   | (3, -3)  |   0
+    //      5   | (3,  1)  |   1   |  13   | (2, -2)  |   0
+    //      6   | (2,  2)  |   3   |  14   | (1, -1)  |   1
+    //      7   | (4, -2)  |   0   |  15   | (0,  0)  |   5
+    //      8   | (3, -1)  |   0   |
+    //   -> 5, from dp[(0, 0)].
+    //   Read (2, 2) = 3: from index 2 with a running sum of 2, three sign choices for
+    //   the remaining three ones reach 3. Every later branch that arrives at (2, 2)
+    //   gets that 3 straight from the map instead of re-expanding eight leaves.
+    //   15 states against 32 leaves is a modest saving at n = 5, but the leaf count
+    //   doubles per element while the state count grows only linearly.
+    //
     // =================================================================================
     static int memo(int[] a, int target) {
         return memo(0, 0, a, target, new HashMap<>());

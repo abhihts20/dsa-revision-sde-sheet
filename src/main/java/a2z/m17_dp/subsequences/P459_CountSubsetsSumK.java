@@ -29,6 +29,24 @@ public class P459_CountSubsetsSumK {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (a = [1, 2, 3, 3], k = 6)
+    //   This COUNTS subsets rather than detecting one, so the two branches are added
+    //   instead of OR-ed: f(i, t) = notTake + take.
+    //   States completed:
+    //    order | (i, t) | notTake | take | dp
+    //      1   | (1, 6) |    0    |  0   |  0    (neither 1 nor 1+2 reaches 6)
+    //      2   | (1, 3) |    0    |  1   |  1    (take 2 -> (0,1), and a[0] == 1)
+    //      3   | (2, 6) |    0    |  1   |  1    (take 3 -> (1,3) = 1)
+    //      4   | (1, 0) |    1    |  0   |  1    (t == 0 at the base: one way)
+    //      5   | (2, 3) |    1    |  1   |  2    ({3} itself, and {1,2})
+    //      6   | (3, 6) |    1    |  2   |  3
+    //   -> 3: the subsets {1,2,3} using the first 3, {1,2,3} using the second, and
+    //   {3,3}.
+    //   The i == 0 base case carries a subtlety worth stating: if a[0] == 0 and t == 0
+    //   it returns 2, not 1, because the zero can be either taken or skipped and both
+    //   count as distinct subsets. That is why ([0, 1, 1], k = 1) gives 4 rather than 2.
+    //
     // =================================================================================
     static int memo(int[] a, int k) {
         int[][] dp = new int[a.length][k + 1];

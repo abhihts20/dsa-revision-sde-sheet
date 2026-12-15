@@ -29,6 +29,26 @@ public class P458_MinSubsetSumDifference {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Recurse include/exclude carrying s1; at the end evaluate
     // ?   |total - 2*s1|. O(2^n)."
+    //
+    // * DRY RUN (a = [3, 9, 7, 3], total = 22)
+    //   Each element is pushed into subset 1 or subset 2, so the recursion walks all
+    //   2^4 = 16 assignments and scores each leaf as |total - 2*s1|, where s1 is the
+    //   first subset's sum — because s2 = total - s1, the gap is |s2 - s1|.
+    //    s1 at the leaf | subsets                  | |22 - 2*s1|
+    //         22        | all four / none          |     22
+    //         19        | {3,9,7} / {3}            |     16
+    //         13        | {3,3} ... {9,7} etc.     |      4
+    //         12        | {9,3} / {3,7}            |      2   <- best
+    //         10        | {3,7} / {9,3}            |      2   <- best (mirror image)
+    //          9        | {9} / {3,7,3}            |      4
+    //          0        | none / all four          |     22
+    //   -> 2, from the split {9, 3} against {3, 7} (12 against 10).
+    //   Every assignment has a mirror (swap the two subsets), so the 16 leaves cover
+    //   only 8 distinct splits — the doubling is harmless but tells you the search is
+    //   twice as large as it needs to be.
+    //   O(2^n) leaves; the reachability table finds the same answer by asking which
+    //   s1 values are achievable at all, then minimising over them.
+    //
     // =================================================================================
     static int brute(int[] a) {
         return rec(0, 0, Arrays.stream(a).sum(), a);
