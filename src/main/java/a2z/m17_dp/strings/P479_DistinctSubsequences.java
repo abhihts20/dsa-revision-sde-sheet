@@ -29,6 +29,26 @@ public class P479_DistinctSubsequences {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (s = "rabbbit", t = "rabbit")
+    //   Counting how many distinct subsequences of s equal t. Skipping s[i] is always
+    //   an option; when the characters agree, USING s[i] is a second, separate way, and
+    //   the two counts are ADDED rather than maxed — this counts, it does not optimise.
+    //   The interesting states, once the recursion reaches the three b's:
+    //    (i, j) | s[i], t[j] | skip | use           | dp
+    //    (2, 2) |  'b', 'b'  |  0   | 1             |  1
+    //    (3, 2) |  'b', 'b'  |  1   | 1             |  2
+    //    (3, 3) |  'b', 'b'  |  0   | 1             |  1
+    //    (4, 3) |  'b', 'b'  |  1   | 2             |  3
+    //    (5, 4) |  'i', 'i'  |  0   | 3             |  3
+    //    (6, 5) |  't', 't'  |  0   | 3             |  3
+    //   -> 3: the three ways to pick two of the three b's in "rabbbit".
+    //   26 of the 42 slots were filled. The base cases are asymmetric and that is the
+    //   whole correctness argument: j < 0 returns 1 because t is fully matched (one
+    //   complete way), while i < 0 returns 0 because s ran out with t unfinished (no
+    //   way at all). Swapping them silently inverts the answer.
+    //   ("babgbag" against "bag" gives 5.)
+    //
     // =================================================================================
     static int memo(String s, String t) {
         int[][] dp = new int[s.length()][t.length()];

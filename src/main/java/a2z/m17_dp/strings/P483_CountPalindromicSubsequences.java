@@ -29,6 +29,28 @@ public class P483_CountPalindromicSubsequences {
 
     // =================================================================================
     // * APPROACH 1 — BRUTE
+    //
+    // * DRY RUN (s = "aab")
+    //   Every non-empty subset of positions is generated as a bitmask, assembled into a
+    //   string, and tested against its own reverse. With n = 3 there are 2^3 - 1 = 7
+    //   masks:
+    //    mask | positions | subsequence | palindrome ?
+    //    001  | 0         |    "a"      | yes
+    //    010  | 1         |    "a"      | yes
+    //    011  | 0,1       |    "aa"     | yes
+    //    100  | 2         |    "b"      | yes
+    //    101  | 0,2       |    "ab"     | no
+    //    110  | 1,2       |    "ab"     | no
+    //    111  | 0,1,2     |    "aab"    | no
+    //   -> 4: "a", "a", "aa", "b".
+    //   Note the two single 'a's are counted SEPARATELY — they are distinct position
+    //   sets even though the strings are identical. That is this problem's convention,
+    //   and it is what makes the DP recurrence additive rather than needing
+    //   de-duplication.
+    //   ("abcb" gives 6: "a", "b", "c", "b", "bb", "bcb".)
+    //   The mask loop is O(2^n * n) and dies past about n = 25; the interval DP does the
+    //   same count in O(n^2).
+    //
     // =================================================================================
     static long brute(String s) {
         int n = s.length();

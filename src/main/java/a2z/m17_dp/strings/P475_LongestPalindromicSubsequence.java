@@ -26,6 +26,25 @@ public class P475_LongestPalindromicSubsequence {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "dp[i][j] = LPS inside s[i..j]. Ends equal -> they wrap the inner answer (+2).
     // ?    Otherwise drop one end. Fill by increasing length. O(n^2)."
+    //
+    // * DRY RUN (s = "bbbab")
+    //   dp[i][j] is the longest palindromic subsequence inside s[i..j]. Matching ends
+    //   contribute 2 and the interval shrinks from both sides; otherwise one end is
+    //   dropped. i descends so that dp[i+1][*] is already filled when row i is built.
+    //   Only the upper triangle is used (i <= j); the lower half stays 0.
+    //            b   b   b   a   b      (j ->)
+    //      b  [  1,  2,  3,  3,  4 ]
+    //      b  [  0,  1,  2,  2,  3 ]
+    //      b  [  0,  0,  1,  1,  3 ]
+    //      a  [  0,  0,  0,  1,  1 ]
+    //      b  [  0,  0,  0,  0,  1 ]
+    //   -> dp[0][n-1] = dp[0][4] = 4, the subsequence "bbbb".
+    //   Read dp[2][4] = 3: inside "bab", s[2] == s[4] == 'b', so 2 + dp[3][3] = 2 + 1.
+    //   The dp[i][i] = 1 seed is every single character being a palindrome of length 1.
+    //   A subtlety in the match branch: when j == i+1 it reads dp[i+1][i], which is
+    //   below the diagonal and therefore 0 — exactly right, since two equal adjacent
+    //   characters form a palindrome of length 2 with nothing between them.
+    //
     // =================================================================================
     static int interval(String s) {
         int n = s.length();

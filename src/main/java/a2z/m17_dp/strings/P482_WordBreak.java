@@ -27,6 +27,25 @@ public class P482_WordBreak {
 
     // =================================================================================
     // * APPROACH 1 — Plain recursion
+    //
+    // * DRY RUN (s = "applepenapple", dict = {"apple", "pen"})
+    //   From each start position every prefix is tried against the dictionary, and the
+    //   first one that both matches AND lets the rest of the string break succeeds.
+    //    start | prefixes tried                  | dictionary hit | recurses from
+    //      0   | "a", "ap", "app", "appl",       |                |
+    //          | "apple"                         |  "apple"       |  5
+    //      5   | "p", "pe", "pen"                |  "pen"         |  8
+    //      8   | "a" ... "apple"                 |  "apple"       |  13
+    //     13   | start == s.length()             |  base case     |  -> true
+    //   -> true, the split "apple" + "pen" + "apple".
+    //   The dictionary is built into a HashSet once by the wrapper, so each containment
+    //   test is O(1) — but the substring() calls are not: each one copies, so a single
+    //   start position costs O(n^2) in character copying alone.
+    //   The real problem is the re-exploration: on a failing input every start position
+    //   is re-reached down many different prefix paths, giving exponential behaviour.
+    //   ("catsandog" with {"cats","dog","sand","and","cat"} returns false, and does so
+    //   only after exploring "cat"+"sand"+... and "cats"+"and"+... to exhaustion.)
+    //
     // =================================================================================
     static boolean recursion(String s, List<String> dict) {
         return rec(0, s, new HashSet<>(dict));

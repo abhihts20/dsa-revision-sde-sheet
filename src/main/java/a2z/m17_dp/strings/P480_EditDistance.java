@@ -28,6 +28,34 @@ public class P480_EditDistance {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (a = "horse", b = "ros", entered as f(4, 2))
+    //   On a match, both indices step back and nothing is charged. On a mismatch all
+    //   three edits are tried and the cheapest is charged 1:
+    //     insert  -> f(i, j-1)      (add b's character to a)
+    //     delete  -> f(i-1, j)      (drop a's character)
+    //     replace -> f(i-1, j-1)    (swap a's character for b's)
+    //   States completed, in order (11 of the 15):
+    //    (i, j) | a[i], b[j] | ins, del, rep | dp
+    //    (2, 0) |  'r', 'r'  | match         |  2
+    //    (3, 0) |  's', 'r'  | 4, 2, 3       |  3
+    //    (4, 0) |  'e', 'r'  | 5, 3, 4       |  4
+    //    (0, 0) |  'h', 'r'  | 1, 1, 0       |  1   (replace 'h' with 'r')
+    //    (1, 1) |  'o', 'o'  | match         |  1
+    //    (1, 0) |  'o', 'r'  | 2, 1, 1       |  2
+    //    (2, 1) |  'r', 'o'  | 2, 1, 2       |  2
+    //    (3, 1) |  's', 'o'  | 3, 2, 2       |  3
+    //    (4, 1) |  'e', 'o'  | 4, 3, 3       |  4
+    //    (3, 2) |  's', 's'  | match         |  2
+    //    (4, 2) |  'e', 's'  | 4, 2, 3       |  3
+    //   -> 3, by one replace and two deletes:
+    //     "horse" -> "rorse"  (replace 'h' with 'r')
+    //     "rorse" -> "rose"   (delete the second 'r')
+    //     "rose"  -> "ros"    (delete 'e')
+    //   The two base cases are the remaining-length shortcuts: i < 0 means a is spent,
+    //   so the j+1 leftover characters of b must all be inserted; j < 0 means b is
+    //   spent, so the i+1 leftover characters of a must all be deleted.
+    //
     // =================================================================================
     static int memo(String a, String b) {
         int[][] dp = new int[a.length()][b.length()];
@@ -46,6 +74,27 @@ public class P480_EditDistance {
 
     // =================================================================================
     // * APPROACH 2 — Tabulation
+    //
+    // * DRY RUN (a = "horse", b = "ros")
+    //   1-indexed, so row 0 and column 0 stand for the empty prefixes and seed the
+    //   base cases directly: dp[i][0] = i (delete i characters), dp[0][j] = j (insert
+    //   j characters).
+    //           ""   r   o   s
+    //      ""  [ 0,  1,  2,  3]
+    //      h   [ 1,  1,  2,  3]
+    //      o   [ 2,  2,  1,  2]
+    //      r   [ 3,  2,  2,  2]
+    //      s   [ 4,  3,  3,  2]
+    //      e   [ 5,  4,  4,  3]
+    //   -> dp[n][m] = dp[5][3] = 3.
+    //   Read dp[2][2] = 1: turning "ho" into "ro" costs one replace. Read
+    //   dp[4][3] = 2: "hors" -> "rors" (replace 'h') -> "ros" (delete the second
+    //   'r'). The table records the cost of the cheapest script, not the script.
+    //   Each cell takes its diagonal unchanged on a match, otherwise 1 + the minimum of
+    //   left (insert), above (delete) and diagonal (replace) — three neighbours, which
+    //   is one more than LCS needs, and the reason edit distance cannot be collapsed to
+    //   a single row without keeping the diagonal in a temporary.
+    //
     // =================================================================================
     static int tabulation(String a, String b) {
         int n = a.length(), m = b.length();
@@ -61,6 +110,23 @@ public class P480_EditDistance {
 
     // =================================================================================
     // * APPROACH 3 — OPTIMAL: two rows
+    //
+    // * DRY RUN (a = "horse", b = "ros")
+    //   Two rows of width m+1. prev starts as the base row [0, 1, 2, 3], and each new
+    //   row sets cur[0] = i before sweeping j upward.
+    //    row | char | cur
+    //     0  |  ""  | [0, 1, 2, 3]
+    //     1  | 'h'  | [1, 1, 2, 3]
+    //     2  | 'o'  | [2, 2, 1, 2]
+    //     3  | 'r'  | [3, 2, 2, 2]
+    //     4  | 's'  | [4, 3, 3, 2]
+    //     5  | 'e'  | [5, 4, 4, 3]
+    //   -> prev[m] = 3.
+    //   All three neighbours are still reachable with two rows: prev[j-1] is the
+    //   diagonal, prev[j] is above, and cur[j-1] is to the left in the row being built.
+    //   cur[0] = i is easy to forget and is not optional — without it the row would
+    //   start at 0 and every distance in that row would come out too small.
+    //
     // =================================================================================
     static int optimal(String a, String b) {
         int m = b.length();

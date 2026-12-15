@@ -23,6 +23,26 @@ public class P477_MinInsertDeleteAToB {
 
     // =================================================================================
     // * APPROACH 1 — Direct DP (edit distance without replace)
+    //
+    // * DRY RUN (a = "heap", b = "pea")
+    //   Only two operations are allowed — insert and delete, no replace — so a mismatch
+    //   costs 1 plus the better of dropping a's character or inserting b's. The cell
+    //   has two neighbours to consider rather than edit distance's three.
+    //           ""   p   e   a
+    //      ""  [ 0,  1,  2,  3]
+    //      h   [ 1,  2,  3,  4]
+    //      e   [ 2,  3,  2,  3]
+    //      a   [ 3,  4,  3,  2]
+    //      p   [ 4,  3,  4,  3]
+    //   -> dp[n][m] = dp[4][3] = 3.
+    //   Three operations: delete 'h', delete 'p' from the end, insert 'p' at the front —
+    //   "heap" -> "eap" -> "ea" -> "pea".
+    //   The base rows are the all-delete and all-insert costs: dp[i][0] = i and
+    //   dp[0][j] = j.
+    //   Equivalently the answer is n + m - 2 * LCS(a, b) = 4 + 3 - 2*2 = 3, since every
+    //   character outside the common subsequence must be deleted from a or inserted
+    //   into b. The direct table is the same computation without the second pass.
+    //
     // =================================================================================
     static int direct(String a, String b) {
         int n = a.length(), m = b.length();

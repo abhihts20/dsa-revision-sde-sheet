@@ -25,6 +25,26 @@ public class P476_MinInsertionsPalindrome {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "If the ends match, no cost for them; else insert a copy of
     // ?   one end on the other side (+1) and solve the rest. O(n^2)."
+    //
+    // * DRY RUN (s = "mbadm")
+    //   dp[i][j] = the fewest insertions that make s[i..j] a palindrome. Matching ends
+    //   cost nothing and the interval shrinks; otherwise one character must be inserted
+    //   to mirror whichever end is dropped, costing 1 plus the better subproblem.
+    //            m   b   a   d   m      (j ->)
+    //      m  [  0,  1,  2,  3,  2 ]
+    //      b  [  0,  0,  1,  2,  3 ]
+    //      a  [  0,  0,  0,  1,  2 ]
+    //      d  [  0,  0,  0,  0,  1 ]
+    //      m  [  0,  0,  0,  0,  0 ]
+    //   -> dp[0][4] = 2. Inserting 'a' and 'b' gives "mbadabm", which is a palindrome
+    //   and still contains "mbadm" in order (positions 0, 1, 2, 3, 6). "mdabadm" is
+    //   another 2-insertion answer; the table gives the count, not the placement.
+    //   Read dp[1][3] = 2: "bad" needs both 'b' and 'a' mirrored.
+    //   The diagonal stays 0 because a single character is already a palindrome, and
+    //   the loop starts at i = n-2 since row n-1 is exactly that diagonal.
+    //   Equivalently this is n minus the longest palindromic subsequence (5 - 3 = 2);
+    //   solving it directly avoids the second pass.
+    //
     // =================================================================================
     static int interval(String s) {
         int n = s.length();

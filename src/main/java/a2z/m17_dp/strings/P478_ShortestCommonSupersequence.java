@@ -26,6 +26,23 @@ public class P478_ShortestCommonSupersequence {
 
     // =================================================================================
     // * APPROACH 1 — Length only
+    //
+    // * DRY RUN (a = "abac", b = "cab")
+    //   A supersequence must contain both strings, so every character of both appears —
+    //   except that the characters they SHARE as a common subsequence can be written
+    //   once and serve both. Hence:
+    //     length = a.length() + b.length() - LCS(a, b)
+    //   where LCS is the longest common subsequence, the largest set of characters that
+    //   can be shared in order.
+    //   Here LCS("abac", "cab") = 2 (the subsequence "ab"), so:
+    //     length = 4 + 3 - 2 = 5
+    //   -> 5, realised by "cabac": it contains "abac" (positions 1..4) and "cab"
+    //   (positions 0..2), overlapping on the shared "ab".
+    //   The subtraction is exactly once, not twice: the shared characters are counted
+    //   in both a.length() and b.length(), so removing one copy leaves one. Getting
+    //   this off by a factor of two is the usual mistake — a quick sanity check is that
+    //   two identical strings give n + n - n = n.
+    //
     // =================================================================================
     static int length(String a, String b) {
         return a.length() + b.length() - P473_LongestCommonSubsequence.optimal(a, b);
