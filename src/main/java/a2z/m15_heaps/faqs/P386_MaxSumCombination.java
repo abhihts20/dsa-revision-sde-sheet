@@ -34,6 +34,21 @@ public class P386_MaxSumCombination {
     // * APPROACH 1 — BRUTE: all pair sums
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Compute all n*m sums, sort descending, return the first k. O(nm log(nm))."
+    //
+    // * DRY RUN (a = [4, 2], b = [3, 5], k = 3)
+    //   Every pair sum is materialised, sorted descending, and the top k taken.
+    //    pairs      | sums
+    //    4+3, 4+5   | 7, 9
+    //    2+3, 2+5   | 5, 7
+    //    sorted desc| [9, 7, 7, 5]
+    //   -> [9, 7, 7], the first three.
+    //   Note the repeated 7: the answer counts SUMS, not distinct pairs, so 4+3 and 2+5
+    //   both contribute. Deduplicating here would be wrong.
+    //   The cost is building all n*m sums when only k are wanted — fine at this size,
+    //   hopeless when both arrays are large. The heap version sorts both arrays, seeds a
+    //   max-heap with the single largest pair, and expands only its neighbours, visiting
+    //   O(k log k) candidates instead of n*m.
+    //
     // * COMPLEXITY: Time O(n^2 log n), Space O(n^2).
     // =================================================================================
     static List<Integer> maxSumBrute(int[] a, int[] b, int k) {

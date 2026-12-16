@@ -30,6 +30,23 @@ public class P373_MaxHeap {
     // ?   "A quick trick is to reuse a min-heap and insert -x. The smallest negated value is
     // ?    the largest original value. Works, but it's a hack (and -Integer.MIN_VALUE
     // ?    overflows), so a proper max-heap is cleaner."
+    //
+    // * DRY RUN (insert 5, insert 2, insert 8, then getMax, extractMax, getMax)
+    //   Every value is negated on the way in and negated back on the way out, so the
+    //   min-heap's smallest stored value is the largest original one.
+    //    operation     | stored in the min-heap | min | reported
+    //    insert(5)     | {-5}                   | -5  |
+    //    insert(2)     | {-5, -2}               | -5  |
+    //    insert(8)     | {-8, -5, -2}           | -8  |
+    //    getMax()      |                        | -8  | -(-8) = 8
+    //    extractMax()  | {-5, -2}               | -5  |
+    //    getMax()      |                        | -5  | 5
+    //   -> 8, then 5.
+    //   A legitimate trick, and the standard way to get a max-heap out of a fixed
+    //   min-heap API. Two caveats worth naming: it breaks on Integer.MIN_VALUE, which has
+    //   no positive counterpart, and it only works for types with a meaningful negation —
+    //   a comparator-reversed heap is the general answer.
+    //
     // =================================================================================
     static class NegatedMaxHeap {
         private final P372_MinHeap.MinHeap h = new P372_MinHeap.MinHeap();

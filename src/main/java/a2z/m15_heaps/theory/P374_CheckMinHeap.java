@@ -27,6 +27,20 @@ public class P374_CheckMinHeap {
     // ?   "isHeap(i) is true if i has no children, or it's <= each existing child and both
     // ?    child subtrees are heaps. O(n) time, O(log n) recursion depth since the tree is
     // ?    complete."
+    //
+    // * DRY RUN (a = [1, 3, 2, 0])
+    //   Children of index i live at 2i + 1 and 2i + 2; a node with no left child is a
+    //   leaf and trivially satisfies the property.
+    //    index | children        | check
+    //      0   | a[1]=3, a[2]=2  | 1 <= 3 and 1 <= 2 -> ok, recurse
+    //      1   | a[3]=0, none    | 3 <= 0 ? NO -> return false
+    //   -> false.
+    //   ([1, 2, 3, 4, 5] passes: index 0 against 2 and 3, index 1 against 4 and 5, and
+    //   index 2 has no left child so the recursion stops there -> true.)
+    //   The right child needs its own bounds test (`r < a.length`) while the left does
+    //   not, because in a complete heap a node can have a left child without a right one
+    //   — never the other way round. That asymmetry is the detail to point out.
+    //
     // * COMPLEXITY: Time O(n), Space O(log n).
     // =================================================================================
     static boolean isMinHeapRecursive(int[] a, int i) {

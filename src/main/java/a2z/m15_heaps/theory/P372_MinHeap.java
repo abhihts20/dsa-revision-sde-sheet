@@ -33,6 +33,26 @@ public class P372_MinHeap {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Without a heap, I could keep an unsorted list: insert is O(1) but getMin and
     // ?    extractMin scan everything, O(n). The heap gets all of these to O(log n) or better."
+    //
+    // * DRY RUN (insert 5, insert 2, insert 8, then getMin, extractMin, getMin)
+    //   The list is kept in arrival order; nothing is ever reordered.
+    //    operation    | list      | cost
+    //    insert(5)    | [5]       | O(1) — just append
+    //    insert(2)    | [5, 2]    | O(1)
+    //    insert(8)    | [5, 2, 8] | O(1)
+    //    getMin()     | [5, 2, 8] | O(n) — Collections.min scans everything -> 2
+    //    extractMin() | [5, 8]    | O(n) to find the min, then O(n) to shift on remove
+    //    getMin()     | [5, 8]    | O(n) -> 5
+    //    heapSize()   | 2
+    //   -> 2, 5, 2.
+    //   The trade is exactly inverted from a real heap: insert is O(1) here and O(log n)
+    //   there, while getMin and extractMin are O(n) here and O(log n) / O(1) there. Since
+    //   a priority queue exists to be polled repeatedly, that is the wrong half to
+    //   optimise — which is the point this class is making.
+    //   extractMin has a subtler flaw too: remove(Integer.valueOf(x)) deletes the FIRST
+    //   occurrence by equality, so with duplicate minima it is unspecified which one
+    //   goes. Harmless for ints, but it would matter for objects carrying payloads.
+    //
     // =================================================================================
     static class NaiveMinPQ {
         private final java.util.List<Integer> list = new java.util.ArrayList<>();

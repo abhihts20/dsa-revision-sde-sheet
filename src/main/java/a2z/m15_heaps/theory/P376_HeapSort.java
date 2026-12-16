@@ -32,6 +32,22 @@ public class P376_HeapSort {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Put everything in a min-heap and repeatedly extract the minimum into the array.
     // ?    O(n log n), but it needs O(n) extra space."
+    //
+    // * DRY RUN (a = [12, 3, 9, 1, 5])
+    //   Everything is pushed into a java.util.PriorityQueue, then polled back out in
+    //   order.
+    //    phase | detail
+    //    push  | 12, 3, 9, 1, 5 added one at a time, O(log n) each
+    //    poll  | 1, then 3, 5, 9, 12 — each poll is the current minimum
+    //    write | a becomes [1, 3, 5, 9, 12]
+    //   -> [1, 3, 5, 9, 12].
+    //   This is O(n log n) time like real heap sort, but it allocates an entire second
+    //   structure — O(n) extra space, plus boxing every int into an Integer.
+    //   Genuine heap sort does the same work IN PLACE: build a max-heap over the array,
+    //   then repeatedly swap the root to the end and shrink the heap by one, so the
+    //   sorted tail grows from the right with no extra allocation. That O(1) space is
+    //   the entire reason heap sort exists as an algorithm rather than a library call.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static void heapSortPQ(int[] a) {

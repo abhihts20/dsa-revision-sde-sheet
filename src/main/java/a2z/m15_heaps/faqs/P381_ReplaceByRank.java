@@ -32,6 +32,22 @@ public class P381_ReplaceByRank {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Rank = 1 + the number of distinct values smaller than the element. For each element
     // ?    I collect smaller values in a set and use its size. O(n^2)."
+    //
+    // * DRY RUN (arr = [40, 10, 20, 10])
+    //   For each element, every other element is scanned and the DISTINCT smaller values
+    //   are collected into a set; the rank is that count plus one.
+    //    i | arr[i] | distinct smaller values | rank
+    //    0 |   40   | {10, 20}                |  3
+    //    1 |   10   | {}                      |  1
+    //    2 |   20   | {10}                    |  2
+    //    3 |   10   | {}                      |  1
+    //   -> [3, 1, 2, 1].
+    //   The set is what handles duplicates correctly: 10 appears twice but contributes
+    //   one step of rank, so both 10s rank 1 and 20 ranks 2 rather than 3. Using a plain
+    //   count instead of a set would give 40 a rank of 4.
+    //   Cost is O(n^2) with a fresh HashSet per element. Sorting the distinct values once
+    //   and mapping value -> rank gives O(n log n) and one pass.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(n).
     // =================================================================================
     static int[] rankBrute(int[] arr) {

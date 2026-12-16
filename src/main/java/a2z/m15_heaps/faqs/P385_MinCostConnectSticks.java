@@ -32,6 +32,23 @@ public class P385_MinCostConnectSticks {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Each round I sort the current sticks, merge the two shortest, add their sum to the
     // ?    cost, and put the merged stick back. n rounds of sorting: O(n^2 log n)."
+    //
+    // * DRY RUN (sticks = [1, 8, 3, 5])
+    //   Repeatedly join the two shortest sticks; the cost of a join is the length of the
+    //   result, and that result goes back into the pool.
+    //    round | sorted pool    | joins      | cost | pool after
+    //      1   | [1, 3, 5, 8]   | 1 + 3 = 4  |  4   | [4, 5, 8]
+    //      2   | [4, 5, 8]      | 4 + 5 = 9  | 13   | [8, 9]
+    //      3   | [8, 9]         | 8 + 9 = 17 | 30   | [17]
+    //   -> 30.
+    //   The greedy choice is correct because a stick's length is charged once per join it
+    //   takes part in, so the sticks joined earliest are counted the most times — joining
+    //   the shortest first keeps the heavily-counted sticks small. (This is Huffman
+    //   coding's argument, with lengths in place of frequencies.)
+    //   The implementation is the problem, not the strategy: it re-sorts the whole pool
+    //   every round, O(n^2 log n). A min-heap gives the two smallest in O(log n) and
+    //   accepts the merged stick in O(log n), for O(n log n) overall.
+    //
     // * COMPLEXITY: Time O(n^2 log n), Space O(n).
     // =================================================================================
     static int connectBrute(int[] sticks) {

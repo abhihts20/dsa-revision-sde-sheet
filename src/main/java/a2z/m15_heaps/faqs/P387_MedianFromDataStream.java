@@ -38,6 +38,22 @@ public class P387_MedianFromDataStream {
     // ?   "I keep all numbers sorted. Each add binary-searches its position and inserts, which
     // ?    is O(n) because of shifting. The median is just the middle element or the average
     // ?    of the two middle elements, O(1)."
+    //
+    // * DRY RUN (addNum 2, addNum 5, then findMedian)
+    //   Each number is binary-searched into a sorted list, so the median is a direct
+    //   index lookup.
+    //    operation     | list   | median
+    //    addNum(2)     | [2]    |
+    //    addNum(5)     | [2, 5] |
+    //    findMedian()  |        | even size -> (list[0] + list[1]) / 2.0 = (2 + 5) / 2.0 = 3.5
+    //   -> 3.5.
+    //   The `/ 2.0` matters: integer division would give 3 and quietly lose the half.
+    //   findMedian is O(1) but addNum is O(n) because of the shift on insert, and a
+    //   median-from-stream problem is defined by having many more adds than queries.
+    //   The two-heap solution keeps a max-heap of the lower half and a min-heap of the
+    //   upper half, balanced to within one element — O(log n) per add and O(1) per query,
+    //   with the median read off one or both roots.
+    //
     // =================================================================================
     static class SortedMedian {
         private final List<Integer> list = new ArrayList<>();

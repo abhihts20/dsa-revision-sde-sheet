@@ -32,6 +32,21 @@ public class P371_BuildHeap {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "I treat the first i elements as a heap and 'insert' element i by sifting it up.
     // ?    Each insertion is O(log n): O(n log n) total."
+    //
+    // * DRY RUN (a = [9, 4, 7, 1])
+    //   Each element in turn is treated as newly inserted at its index and sifted UP
+    //   past any larger parent.
+    //    insert index | swaps (child -> parent) | array after
+    //         1       | 1 -> 0                  | [4, 9, 7, 1]
+    //         2       | none (7 > parent 4)     | [4, 9, 7, 1]
+    //         3       | 3 -> 1, then 1 -> 0     | [1, 4, 7, 9]
+    //   -> [1, 4, 7, 9], a valid min-heap.
+    //   Index 3 is the expensive case: the value 1 climbs the full height of the tree.
+    //   That is why this is O(n log n) — each of n insertions can travel O(log n) levels.
+    //   Building from the bottom with siftDown instead is O(n), because the many nodes
+    //   near the leaves have almost no distance to fall. Stating that bound, and why it
+    //   is not O(n log n), is usually the point of the question.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(1).
     // =================================================================================
     static void buildByInsert(int[] a) {

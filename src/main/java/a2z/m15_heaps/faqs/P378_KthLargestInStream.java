@@ -34,6 +34,24 @@ public class P378_KthLargestInStream {
     // ?   "I keep all values in a sorted list. For each add I binary-search the insertion
     // ?    point and insert, which shifts elements in O(n), then return the element at
     // ?    size - k. Memory grows with the whole stream."
+    //
+    // * DRY RUN (k = 2, initial nums = [4, 8], then add 3, 10, 9)
+    //   The list is kept sorted by binary-searching the insertion point; the kth largest
+    //   is then a fixed index from the end.
+    //    add | list after      | index size - k | returns
+    //     —  | [4, 8]          |                |
+    //     3  | [3, 4, 8]       |       1        |   4
+    //    10  | [3, 4, 8, 10]   |       2        |   8
+    //     9  | [3, 4, 8, 9, 10]|       3        |   9
+    //   -> 4, 8, 9.
+    //   binarySearch returns a negative insertion point when the value is absent, hence
+    //   the `-pos - 1` conversion — a detail that silently inserts at the wrong place if
+    //   forgotten.
+    //   The lookup is O(1) but the insert is O(n): ArrayList.add(pos, x) shifts every
+    //   element after pos. A min-heap capped at size k instead keeps only the k largest
+    //   values and answers from its root, giving O(log k) per add and O(k) space rather
+    //   than O(n).
+    //
     // =================================================================================
     static class SortedListKth {
         private final int k;

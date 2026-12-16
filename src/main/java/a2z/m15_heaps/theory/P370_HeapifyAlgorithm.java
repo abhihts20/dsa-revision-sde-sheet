@@ -38,6 +38,21 @@ public class P370_HeapifyAlgorithm {
     // ?   "The simplest correct fix is to rebuild the heap from scratch with bottom-up
     // ?    heapify, which is O(n). It works, but only one position changed, so a single
     // ?    O(log n) sift is enough."
+    //
+    // * DRY RUN (nums = [2, 5, 8, 9, 10], setting index 0 to 11)
+    //   The value is written, then the WHOLE array is re-heapified from the last
+    //   internal node upward.
+    //    after the write | [11, 5, 8, 9, 10]
+    //    siftDown(1)     | 5 vs children 9 and 10 -> already fine, no change
+    //    siftDown(0)     | 11 vs children 5 and 8 -> 5 is smallest, swap;
+    //                    |   11 now at index 1 vs child 9 -> swap
+    //                    |   -> [5, 9, 8, 11, 10]
+    //   -> [5, 9, 8, 11, 10], a valid min-heap.
+    //   Correct, but it rebuilds everything when only ONE value changed. A single value
+    //   change can only violate the heap in one direction: if it grew, sift it down; if
+    //   it shrank, sift it up. That is O(log n) against this O(n), and it is the whole
+    //   content of the "heapify at an index" operation.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static void heapifyRebuild(int[] nums, int ind, int val) {

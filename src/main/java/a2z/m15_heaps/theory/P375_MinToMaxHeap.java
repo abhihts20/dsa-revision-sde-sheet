@@ -29,6 +29,21 @@ public class P375_MinToMaxHeap {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "A descending array satisfies 'parent >= children' because parents come earlier, so
     // ?    sorting descending is a valid answer in O(n log n)."
+    //
+    // * DRY RUN (a = [1, 3, 2, 7], a valid min-heap)
+    //   Sort ascending, then reverse:
+    //    sorted    | [1, 2, 3, 7]
+    //    reversed  | [7, 3, 2, 1]
+    //   -> [7, 3, 2, 1], which is a valid max-heap.
+    //   It works, and a descending array is always a valid max-heap — every parent
+    //   precedes its children in index order, so it is at least as large as both.
+    //   But it costs O(n log n) and produces a far stronger property than asked for:
+    //   total order, where the heap only needs each parent to dominate its own children.
+    //   The real conversion just runs siftDown for a max-heap from the last internal
+    //   node backwards, O(n), and leaves the array in some arbitrary valid max-heap
+    //   rather than a sorted one. Worth saying that a min-heap carries no useful head
+    //   start here — the structure has to be rebuilt either way.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(1) (in place sort + reverse).
     // =================================================================================
     static void convertBySort(int[] a) {

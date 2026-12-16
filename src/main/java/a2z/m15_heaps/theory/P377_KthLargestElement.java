@@ -37,6 +37,22 @@ public class P377_KthLargestElement {
     // * APPROACH 1 — BRUTE: sort
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Sort ascending and return nums[n - k]. O(n log n)."
+    //
+    // * DRY RUN (nums = [3, 2, 1, 5, 6, 4], k = 2)
+    //   The array is cloned, sorted, and indexed from the end:
+    //    sorted           | [1, 2, 3, 4, 5, 6]
+    //    a[a.length - k]  | a[6 - 2] = a[4] = 5
+    //   -> 5, the 2nd largest.
+    //   The clone matters: without it the caller's array would come back sorted, which
+    //   this problem does not ask for.
+    //   Indexing is the usual off-by-one risk — the kth LARGEST sits at index n - k, not
+    //   n - k - 1, because the largest is at n - 1.
+    //   At O(n log n) this sorts all n elements to answer a question about one. A
+    //   min-heap of size k is O(n log k), and quickselect averages O(n) by partitioning
+    //   only the side that can contain the answer. On duplicates all three agree, since
+    //   "kth largest" counts positions rather than distinct values:
+    //   [3,2,3,1,2,4,5,5,6] with k = 4 gives 4.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(1) / O(n) for a copy.
     // =================================================================================
     static int kthSort(int[] nums, int k) {

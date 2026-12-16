@@ -67,6 +67,25 @@ public class P383_HandOfStraights {
     // ?   "Same greedy with a min-heap of all cards and a count map. I peek the smallest card
     // ?    that still has a positive count and consume the run starting at it, popping the
     // ?    heap lazily when counts drop to zero. O(n log n)."
+    //
+    // * DRY RUN (hand = [1, 2, 3, 6, 2, 3, 4, 7, 8], k = 3)
+    //   9 cards divide evenly by 3, so the attempt proceeds. Counts are
+    //   {1:1, 2:2, 3:2, 4:1, 6:1, 7:1, 8:1} and the heap holds the DISTINCT values in
+    //   ascending order: [1, 2, 3, 4, 6, 7, 8].
+    //    heap top | counts before                   | takes   | counts after
+    //       1     | {1:1, 2:2, 3:2, 4:1, 6:1, ...}  | 1, 2, 3 | {1:0, 2:1, 3:1, ...}
+    //       1     | count is 0 -> poll and skip     |         |
+    //       2     | {2:1, 3:1, 4:1, 6:1, 7:1, 8:1}  | 2, 3, 4 | {2:0, 3:0, 4:0, ...}
+    //       2,3,4 | counts 0 -> polled and skipped  |         |
+    //       6     | {6:1, 7:1, 8:1}                 | 6, 7, 8 | all zero
+    //   heap drains -> true.
+    //   Two things make this work. The heap always surfaces the SMALLEST remaining value,
+    //   which must start a group — nothing below it exists to cover it. And a value whose
+    //   count has dropped to zero is skipped lazily on reaching the top, rather than being
+    //   removed when it is consumed, which keeps the counts and the heap from needing to
+    //   stay in sync.
+    //   ([1,2,3,4,5] with k = 4 fails the divisibility check immediately -> false.)
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static boolean isNStraightHeap(int[] hand, int k) {

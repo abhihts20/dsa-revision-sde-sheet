@@ -32,6 +32,20 @@ public class P388_TopKFrequent {
     // * APPROACH 1 — Count + sort by frequency
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Count, sort the distinct values by frequency descending, take k. O(m log m)."
+    //
+    // * DRY RUN (nums = [4, 4, 1, 1, 1, 2], k = 2)
+    //    count   | {4:2, 1:3, 2:1}
+    //    keys    | [4, 1, 2]
+    //    sort by descending frequency | [1 (3), 4 (2), 2 (1)]
+    //    take k  | [1, 4]
+    //   -> [1, 4].
+    //   The comparator is freq.get(b) - freq.get(a), i.e. b before a, which is what makes
+    //   it descending — getting that backwards returns the LEAST frequent and is the
+    //   classic slip here.
+    //   Sorting all d distinct values costs O(d log d) to answer a question about k of
+    //   them. With k much smaller than d — the usual case — a size-k heap is O(d log k),
+    //   and bucketing by frequency is O(n) since no frequency can exceed n.
+    //
     // * COMPLEXITY: Time O(n + m log m), Space O(m).
     // =================================================================================
     static List<Integer> topKSort(int[] nums, int k) {
@@ -49,6 +63,21 @@ public class P388_TopKFrequent {
     // ?   "I keep a min-heap ordered by frequency with at most k values. For each distinct
     // ?    value I push it and, if the heap exceeds k, pop the least frequent. What remains
     // ?    are the k most frequent. O(m log k)."
+    //
+    // * DRY RUN (nums = [4, 4, 1, 1, 1, 2], k = 2; counts {4:2, 1:3, 2:1})
+    //   A MIN-heap by frequency is kept at size k, so the least frequent of the
+    //   candidates always sits at the top and is the one discarded.
+    //    add | heap (least frequent first) | size > k ? | poll
+    //     4  | [4 (2)]                     | no         |
+    //     1  | [4 (2), 1 (3)]              | no         |
+    //     2  | [2 (1), 1 (3), 4 (2)]       | YES        | drops 2 (freq 1)
+    //   final heap | [4 (2), 1 (3)]
+    //   -> [4, 1], in no particular order — the problem accepts any ordering of the top k.
+    //   Using a min-heap to find the MAXIMUM k is the counter-intuitive part worth
+    //   stating: the heap holds the survivors, so its root is the weakest survivor and
+    //   therefore the right thing to evict when a stronger candidate arrives.
+    //   O(d log k) time and O(k) space, against O(d log d) for sorting everything.
+    //
     // * COMPLEXITY: Time O(n + m log k), Space O(m + k).
     // =================================================================================
     static List<Integer> topKHeap(int[] nums, int k) {

@@ -68,6 +68,25 @@ public class P384_DesignTwitter {
         // ?   "For the feed, I collect every tweet from the user and their followees, sort by
         // ?    timestamp descending, and take the first 10. Simple, but O(T log T) in the total
         // ?    number of tweets, even though I only need 10."
+        //
+        // * DRY RUN (user 1 posts tweet 5, follows user 2; user 2 posts tweet 6;
+        //            then getNewsFeedBrute(1))
+        //   sources(1) is user 1 plus everyone they follow, so {1, 2}.
+        //    step    | detail
+        //    gather  | user 1's tweets [(time 0, id 5)], user 2's [(time 1, id 6)]
+        //            | all = [(0,5), (1,6)]
+        //    sort    | descending by time -> [(1,6), (0,5)]
+        //    take 10 | only 2 exist -> ids [6, 5]
+        //   -> [6, 5], newest first.
+        //   The cost is that it gathers EVERY tweet from every followee before discarding all
+        //   but 10. A user following 1000 accounts with 1000 tweets each sorts a million
+        //   entries to return ten.
+        //   The k-way merge version seeds a max-heap with just the newest tweet from each
+        //   followee and pops ten times, each pop pushing that followee's next tweet — so it
+        //   touches O(followees + 10 log followees) entries regardless of how much history
+        //   exists. Each list is already in time order, which is the property that makes it
+        //   work.
+        //
         // =============================================================================
         List<Integer> getNewsFeedBrute(int user) {
             List<int[]> all = new ArrayList<>();
