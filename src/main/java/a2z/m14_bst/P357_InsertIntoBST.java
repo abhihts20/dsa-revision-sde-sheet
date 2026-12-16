@@ -34,6 +34,23 @@ public class P357_InsertIntoBST {
     // ?   "If the current subtree is empty, the new node becomes this subtree. Otherwise I
     // ?    insert into the left subtree if val is smaller, else the right, and reassign the
     // ?    child pointer with the result. O(h) time and stack."
+    //
+    // * DRY RUN (BST [8, 3, 10], inserting 9)
+    //   Descend as if searching; the null spot where the search fails is where the new
+    //   node belongs. Each frame reattaches whatever its callee returns.
+    //    call            | comparison      | goes
+    //    insert(8, 9)    | 9 < 8 ? no      | right
+    //    insert(10, 9)   | 9 < 10 ? yes    | left
+    //    insert(null, 9) | base case       | returns a new node 9
+    //   unwinding: 10.left = node 9, then 8.right = node 10 (unchanged)
+    //   -> [8, 3, 10, null, null, 9], i.e. 9 hangs as the left child of 10.
+    //   A new leaf is always where an insert lands — no existing node ever moves, which
+    //   is why insertion cannot rebalance and a sorted input degenerates the tree into a
+    //   list.
+    //   The `else` branch sends equal values right. That is a convention, not a rule:
+    //   the problem guarantees distinct values, so it never fires here, but it is worth
+    //   stating which side duplicates would take if asked.
+    //
     // * COMPLEXITY: Time O(h), Space O(h).
     // =================================================================================
     static TreeNode insertRecursive(TreeNode root, int val) {

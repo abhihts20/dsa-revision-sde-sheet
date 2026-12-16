@@ -44,6 +44,19 @@ public class P359_KthSmallestLargestBST {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Inorder of a BST is sorted, so I collect it into a list. The k-th smallest is at
     // ?    index k-1 and the k-th largest at index n-k. O(n) time and space."
+    //
+    // * DRY RUN (BST [5, 3, 7, 2, 4, 6, 8], k = 2)
+    //   Inorder gives the sorted list [2, 3, 4, 5, 6, 7, 8], after which both answers are
+    //   direct indexes:
+    //     kth smallest = vals.get(k - 1)        = vals.get(1) = 3
+    //     kth largest  = vals.get(size - k)     = vals.get(5) = 7
+    //   -> [3, 7].
+    //   The symmetry is the appeal: the kth largest is the (n + 1 - k)th smallest, so one
+    //   traversal answers both with no second pass.
+    //   The cost is O(n) time and O(n) space even when k is 1 — the whole tree is walked
+    //   and materialised regardless. Counting nodes during the traversal and stopping at
+    //   k visits the first k nodes only, and Morris does it in O(1) space.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] kthList(TreeNode root, int k) {
@@ -106,6 +119,28 @@ public class P359_KthSmallestLargestBST {
     // ?    visited value is the answer. I keep running to the end so all threads are removed
     // ?    and the tree is restored. O(n) time, O(1) space. The k-th largest equals the
     // ?    (n - k + 1)-th smallest."
+    //
+    // * DRY RUN (BST [5, 3, 7, 2, 4, 6, 8], k = 2)
+    //   Morris threading: before descending left, the inorder PREDECESSOR (rightmost node
+    //   of the left subtree) has its right pointer temporarily aimed at the current node,
+    //   so the walk can climb back without a stack. On the second visit the thread is
+    //   found already set, which is the signal to remove it and emit the node.
+    //    at | action                              | then
+    //     5 | thread 4.right -> 5                 | go left
+    //     3 | thread 2.right -> 3                 | go left
+    //     2 | no left child -> visit, count = 1   | follow right (the thread) to 3
+    //     3 | thread found -> unthread 2, visit,  |
+    //       |   count = 2 -> ANSWER 3             | move right
+    //     4 | no left child -> visit, count = 3   | follow thread to 5
+    //     5 | thread found -> unthread 4, visit,  |
+    //       |   count = 4                         | move right
+    //   ... continues through 6, 7, 8 for counts 5, 6, 7
+    //   -> 3.
+    //   Note it does not stop at k: the loop runs to the end of the tree, recording the
+    //   answer when the count matches. That keeps every thread it created properly
+    //   removed — breaking out early would leave the tree corrupted, with a right pointer
+    //   still aimed at an ancestor. That restoration duty is the price of O(1) space.
+    //
     // * COMPLEXITY: Time O(n), Space O(1).
     // =================================================================================
     static int kthSmallestMorris(TreeNode root, int k) {

@@ -42,6 +42,21 @@ public class P366_RecoverBST {
     // ?   "I collect values in inorder, sort them, and walk inorder again assigning the sorted
     // ?    values back. Structure stays the same and values become correct. O(n log n) time,
     // ?    O(n) space."
+    //
+    // * DRY RUN (tree [3, 1, 4, null, null, 2] — a BST with two nodes swapped)
+    //   Collect the inorder values, sort them, then write them back in inorder:
+    //     inorder  = [1, 3, 2, 4]
+    //     sorted   = [1, 2, 3, 4]
+    //     written back in inorder order, so the node holding 3 takes 2 and the node
+    //     holding 2 takes 3
+    //   -> [2, 1, 4, null, null, 3].
+    //   Correct, but it rewrites every node's value rather than the two that are wrong,
+    //   and it needs O(n) space plus an O(n log n) sort.
+    //   The intended solution scans the inorder sequence for the DESCENTS: a valid BST
+    //   inorder is strictly increasing, so two swapped nodes produce at most two places
+    //   where a value drops. Swapping just those two values fixes the tree in one O(n)
+    //   pass with O(1) extra space (Morris) and touches only the two broken nodes.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static void recoverBrute(TreeNode root) {

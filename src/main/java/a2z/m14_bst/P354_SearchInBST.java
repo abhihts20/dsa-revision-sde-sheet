@@ -36,6 +36,21 @@ public class P354_SearchInBST {
     // * APPROACH 1 — BRUTE: search every node (ignores the BST property)
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "A generic tree search checks every node: O(n). It works but wastes the ordering."
+    //
+    // * DRY RUN (BST [8, 3, 10, 1, 6], searching for 3)
+    //   This searches like an ordinary binary tree: check the node, then try BOTH
+    //   subtrees, taking whichever returns non-null.
+    //     searchAll(8): 8 != 3 -> recurse left and, if needed, right
+    //      |- searchAll(3): 3 == 3 -> return node 3
+    //      -> left returned non-null, so the right subtree (10) is never visited
+    //   -> the subtree rooted at 3, i.e. [3, 1, 6].
+    //   It happens to short-circuit here because the target sits in the left subtree,
+    //   but searching for 5 (absent) visits all five nodes before returning null.
+    //   The whole point is what it throws away: in a BST, 3 < 8 proves the target cannot
+    //   be to the right, so the right subtree never needs looking at. Using the ordering
+    //   turns O(n) into O(h) — O(log n) on a balanced tree. An interviewer asking to
+    //   search a BST is checking exactly that you do not write this.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static TreeNode searchAll(TreeNode root, int val) {

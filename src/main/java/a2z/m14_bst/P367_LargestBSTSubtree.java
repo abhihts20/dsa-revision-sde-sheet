@@ -40,7 +40,25 @@ public class P367_LargestBSTSubtree {
     // ?   "At each node, I check whether its subtree is a valid BST using the range method;
     // ?    if it is, its size is a candidate. Otherwise I try its children. Validation is O(n)
     // ?    per node: O(n^2)."
-    // * COMPLEXITY: Time O(n^2), Space O(h).
+    //
+    // * DRY RUN (tree [10, 5, 15, 1, 8, null, 7]: root 10, children 5 and 15; 5 has
+    //            children 1 and 8; 15 has no left child and a RIGHT child 7)
+    //   Each node is tested for being a whole BST; if it is, its size is the answer
+    //   for that subtree, otherwise both children are tried.
+    //    node      | is a BST ?                                      | result
+    //    root (10) | no — 7 lies in the right subtree but is < 10    | recurse
+    //    5         | yes: 1 < 5 < 8                                  | size 3
+    //    15        | no — its right child 7 is < 15                  | recurse
+    //    7         | yes, a single node                              | size 1
+    //   -> max(3, 1) = 3, the subtree rooted at 5.
+    //   Both violations come from the same misplaced 7: it breaks 15 directly (a right
+    //   child must be larger) and breaks the root through it.
+    //   The waste is that isBst() walks an entire subtree and is then called again on
+    //   each child, so a node at depth d is validated d + 1 times — O(n^2) on a skewed
+    //   tree.
+    //   The single-pass version returns (min, max, size) from each subtree and decides
+    //   validity in O(1) at the parent, giving O(n) overall.
+    //
     // =================================================================================
     static int largestBrute(TreeNode root) {
         if (root == null) return 0;

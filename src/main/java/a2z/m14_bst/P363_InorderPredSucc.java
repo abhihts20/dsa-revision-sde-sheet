@@ -37,6 +37,25 @@ public class P363_InorderPredSucc {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "The inorder list is sorted. The predecessor is the last value smaller than the
     // ?    key, and the successor the first value larger. O(n)."
+    //
+    // * DRY RUN (BST [6, 3, 9, 1, 4, 7, 10], key = 6)
+    //   Inorder gives [1, 3, 4, 6, 7, 9, 10]; one scan keeps the last value strictly
+    //   BELOW the key and the first strictly above it.
+    //    v  | v < 6 -> pred | v > 6 && succ unset -> succ | pred, succ
+    //    1  | yes -> 1      | —                           | 1, -1
+    //    3  | yes -> 3      | —                           | 3, -1
+    //    4  | yes -> 4      | —                           | 4, -1
+    //    6  | no (equal)    | no (equal)                  | 4, -1
+    //    7  | no            | yes -> 7                    | 4, 7
+    //    9  | no            | already set                 | 4, 7
+    //   10  | no            | already set                 | 4, 7
+    //   -> [4, 7].
+    //   The comparisons are strict on BOTH sides, and the `else if` means the key itself
+    //   falls through untouched — predecessor and successor exclude the key even when it
+    //   is present in the tree, which is what distinguishes this from floor and ceil.
+    //   ([..] with key 10 gives [9, -1] and key 1 gives [-1, 3]: the extremes have no
+    //   neighbour on one side.)
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] predSuccInorder(TreeNode root, int key) {

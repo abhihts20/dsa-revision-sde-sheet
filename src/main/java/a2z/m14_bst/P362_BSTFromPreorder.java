@@ -47,6 +47,23 @@ public class P362_BSTFromPreorder {
     // ?   "Inserting the preorder values into an empty BST, in order, reproduces the tree,
     // ?    because each value lands where it was originally. Each insert is O(h): O(n^2) for a
     // ?    skewed tree."
+    //
+    // * DRY RUN (preorder [5, 3, 1, 4, 7])
+    //   Each value is inserted into a growing BST, each insert descending from the root.
+    //    insert | tree (level order)
+    //      5    | [5]
+    //      3    | [5, 3]
+    //      1    | [5, 3, null, 1]
+    //      4    | [5, 3, null, 1, 4]
+    //      7    | [5, 3, 7, 1, 4]
+    //   -> the correct tree, with 5 at the root, 3 and 7 as its children, and 1 and 4
+    //   under 3.
+    //   It works because a preorder sequence always presents a node before any of its
+    //   descendants, so each value's insertion path is already clear when it arrives.
+    //   The cost is O(n * h): every insert re-walks from the root, so a sorted preorder
+    //   (a right spine) degrades to O(n^2). Both better approaches exploit the fact that
+    //   the preorder already tells you the structure — no searching required.
+    //
     // * COMPLEXITY: Time O(n * h), Space O(h).
     // =================================================================================
     static TreeNode buildByInsert(int[] pre) {
@@ -69,6 +86,23 @@ public class P362_BSTFromPreorder {
     // ?   "The inorder of a BST is just the sorted values, so I sort the preorder to get the
     // ?    inorder and apply the standard 'build from preorder and inorder' algorithm. Since
     // ?    the inorder is sorted, I can find the root's position by binary search. O(n log n)."
+    //
+    // * DRY RUN (preorder [5, 3, 1, 4, 7])
+    //   A BST's inorder traversal is its values in sorted order, so sorting the preorder
+    //   gives the inorder for free:
+    //     preorder = [5, 3, 1, 4, 7]
+    //     inorder  = [1, 3, 4, 5, 7]   (just the sorted copy)
+    //   and the problem reduces to the standard build-from-preorder-and-inorder:
+    //     root 5 is at inorder index 3, so the left subtree holds 3 values and the right
+    //     holds 1 -> left from preorder [3, 1, 4], right from preorder [7]
+    //   -> [5, 3, 7, 1, 4].
+    //   Neat, and a genuinely useful reduction to state in an interview. But it costs
+    //   O(n log n) for the sort plus O(n) for the build, where the bounds method does it
+    //   in a single O(n) pass: walk the preorder once, giving each recursive call an
+    //   upper bound, and stop when the next value exceeds it.
+    //   It also relies on all values being DISTINCT — with duplicates the sorted copy no
+    //   longer identifies the split point unambiguously.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static TreeNode buildBySorting(int[] pre) {

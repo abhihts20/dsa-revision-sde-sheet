@@ -32,6 +32,23 @@ public class P361_LCAinBST {
     // * APPROACH 1 — Generic binary-tree LCA (ignores ordering)
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "The general recursive LCA works on any binary tree in O(n)."
+    //
+    // * DRY RUN (BST [6, 2, 8, 0, 4, 7, 9], finding the LCA of 2 and 8)
+    //   The generic algorithm: return a node if it IS one of the targets, otherwise ask
+    //   both subtrees and return this node when both answer non-null.
+    //     lca(6): 6 is neither target -> ask both subtrees
+    //      |- lca(2): 2 == p -> return node 2
+    //      +- lca(8): 8 == q -> return node 8
+    //      both non-null -> return node 6
+    //   -> 6.
+    //   Correct, and it visits every node on the way: the recursion cannot stop early
+    //   because it has no way to know a target is absent from a subtree.
+    //   A BST makes that unnecessary. Compare the targets with the current value: if
+    //   both are smaller go left, if both larger go right, otherwise this node is the
+    //   split point and therefore the LCA. That is O(h) with no recursion into subtrees
+    //   that cannot contain a target — here it would answer at the root immediately,
+    //   since 2 < 6 < 8.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static TreeNode lcaGeneric(TreeNode root, int p, int q) {

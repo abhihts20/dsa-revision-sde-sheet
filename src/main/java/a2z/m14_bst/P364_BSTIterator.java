@@ -41,6 +41,24 @@ public class P364_BSTIterator {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "I can store the full inorder traversal in a list and keep an index. next and
     // ?    hasNext are O(1), but the memory is O(n) instead of the required O(h)."
+    //
+    // * DRY RUN (BST [7, 3, 15, null, null, 9, 20])
+    //   The constructor walks the whole tree and stores the sorted values up front:
+    //     vals = [3, 7, 9, 15, 20], i = 0
+    //   Then each call is a plain array read:
+    //    call      | returns | i after
+    //    next()    |    3    |   1
+    //    next()    |    7    |   2
+    //    hasNext() |  true   |   2   (i < 5)
+    //    next()    |    9    |   3
+    //   -> 3, 7, true, 9.
+    //   Correct, and O(1) per call — but it pays O(n) time and O(n) SPACE at construction,
+    //   before next() is ever called. An iterator is usually wanted precisely because the
+    //   caller may stop early, or because the tree is too large to flatten.
+    //   The controlled-recursion version pushes only the left spine, O(h) space, and
+    //   advances one node at a time — amortised O(1) per call with no up-front cost. That
+    //   is the answer the question is really after.
+    //
     // =================================================================================
     static class ListIterator {
         private final List<Integer> vals = new ArrayList<>();

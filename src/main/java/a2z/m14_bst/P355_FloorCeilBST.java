@@ -37,6 +37,26 @@ public class P355_FloorCeilBST {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Inorder gives sorted values. The floor is the last value <= key and the ceil the
     // ?    first value >= key. O(n) time and space."
+    //
+    // * DRY RUN (BST [8, 3, 10, 1, 6, null, 14], key = 7)
+    //   The inorder traversal of a BST is sorted, so the list comes out
+    //   [1, 3, 6, 8, 10, 14]; then one scan keeps the last value <= key and the first
+    //   value >= key.
+    //    v  | v <= 7 -> floor | v >= 7 && ceil unset -> ceil | floor, ceil
+    //    1  | yes -> 1        | no                           | 1, -1
+    //    3  | yes -> 3        | no                           | 3, -1
+    //    6  | yes -> 6        | no                           | 6, -1
+    //    8  | no              | yes -> 8                     | 6, 8
+    //   10  | no              | already set                  | 6, 8
+    //   14  | no              | already set                  | 6, 8
+    //   -> [6, 8].
+    //   floor keeps overwriting because the list is ascending, so the last value that
+    //   passes is the largest; ceil locks on its first hit.
+    //   The cost is O(n) time and O(n) space to materialise a list whose order the tree
+    //   already encodes. Walking down from the root — go right when the node is <= key
+    //   (recording it as a floor candidate), left otherwise — gets both in O(h) with no
+    //   list at all.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static int[] floorCeilInorder(TreeNode root, int key) {

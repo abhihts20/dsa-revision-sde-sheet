@@ -48,6 +48,21 @@ public class P365_TwoSumBST {
     // ?   "Inorder gives a sorted list. Then it's Two Sum on a sorted array: left and right
     // ?    pointers, move left if the sum is too small, right if it's too big. O(n) time and
     // ?    O(n) space for the list."
+    //
+    // * DRY RUN (BST [5, 3, 6, 2, 4, null, 7], k = 9)
+    //   Inorder gives the sorted list [2, 3, 4, 5, 6, 7], then classic two pointers from
+    //   both ends.
+    //    l -> v[l] | r -> v[r] | sum | action
+    //      2       |     7     |  9  | equals k -> return true
+    //   -> true, immediately.
+    //   For k = 28 the pointers walk the whole way without a hit:
+    //    2+7 = 9, 3+7 = 10, 4+7 = 11, 5+7 = 12, 6+7 = 13, then l meets r -> false.
+    //   Note which pointer moves: a sum below the target can only grow by raising the
+    //   left value, and a sum above it can only shrink by lowering the right — that is
+    //   what makes one pass sufficient on sorted data.
+    //   The cost is the O(n) list; a BSTIterator running forwards and a reverse one
+    //   running backwards gives the same two-pointer sweep in O(h) space.
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean findTargetList(TreeNode root, int k) {
@@ -76,6 +91,23 @@ public class P365_TwoSumBST {
     // ?   "During any traversal, for each value x I check whether k - x is already in a
     // ?    HashSet; if so, return true; otherwise add x. Works for any tree: O(n) time and
     // ?    space."
+    //
+    // * DRY RUN (BST [5, 3, 6, 2, 4, null, 7], k = 9)
+    //   Any traversal order works here, because the test is "have I already seen
+    //   k - value?" rather than anything about ordering. Walking inorder:
+    //    node | needs k - v | seen so far      | hit ?
+    //      2  |     7       | {}               | no -> add 2
+    //      3  |     6       | {2}              | no -> add 3
+    //      4  |     5       | {2,3}            | no -> add 4
+    //      5  |     4       | {2,3,4}          | YES -> return true
+    //   -> true, on the pair (4, 5).
+    //   This is the one approach that does NOT use the BST property at all — it is the
+    //   two-sum hash solution applied to a tree, and it would work identically on an
+    //   unsorted binary tree. Worth saying out loud: it is the right answer if the
+    //   interviewer removes the BST guarantee, and the wrong one if they are testing
+    //   whether you can exploit it, since it costs O(n) extra space where the
+    //   two-iterator version needs only O(h).
+    //
     // * COMPLEXITY: Time O(n), Space O(n).
     // =================================================================================
     static boolean findTargetHash(TreeNode root, int k) {
