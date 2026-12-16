@@ -39,6 +39,22 @@ public class P344_CountNodesCompleteBT {
     // * APPROACH 1 — BRUTE: count every node
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "count(node) = 1 + count(left) + count(right). O(n); it ignores completeness."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4], a complete tree with 4 nodes)
+    //   Every node is visited and counted: 1 + left + right.
+    //     count(1) = 1 + count(2) + count(3)
+    //      |- count(2) = 1 + count(4) + 0 = 2
+    //      |   +- count(4) = 1 + 0 + 0 = 1
+    //      +- count(3) = 1
+    //     -> 1 + 2 + 1 = 4
+    //   -> 4.
+    //   Correct for ANY binary tree, which is exactly why it ignores the one fact the
+    //   problem hands you: in a COMPLETE tree, if the leftmost and rightmost spines have
+    //   the same depth d, the subtree is perfect and holds 2^d - 1 nodes with no
+    //   traversal at all. Exploiting that gives O(log^2 n) against this O(n), and it is
+    //   the whole point of the question — an interviewer asking "count the nodes" of a
+    //   complete tree is testing whether you notice.
+    //
     // * COMPLEXITY: Time O(n), Space O(h) = O(log n).
     // =================================================================================
     static int countBrute(TreeNode root) {

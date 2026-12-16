@@ -36,6 +36,23 @@ public class P351_MorrisPreorder {
     // * APPROACH 1 — Iterative stack (baseline)
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Pop, visit, push right then left. O(h) space."
+    //
+    // * DRY RUN (tree [4, 2, 6, 1, 3])
+    //   Simpler than inorder: pop, emit immediately, then push right and left so that
+    //   left is processed next.
+    //    pop | emit | pushes | stack after
+    //     4  |  4   | 6, 2   | [2, 6]
+    //     2  |  2   | 3, 1   | [1, 3, 6]
+    //     1  |  1   | —      | [3, 6]
+    //     3  |  3   | —      | [6]
+    //     6  |  6   | —      | []
+    //   -> [4, 2, 1, 3, 6], and the tree is untouched.
+    //   Preorder is the easy one to do iteratively precisely because a node is emitted
+    //   on FIRST sight — there is nothing to remember about returning to it, so no inner
+    //   descent loop is needed. Inorder and postorder both have to come back to a node
+    //   after its left subtree, which is what makes them fiddlier.
+    //   O(h) stack, against Morris preorder's O(1).
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> preorderStack(TreeNode root) {

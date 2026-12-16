@@ -41,6 +41,24 @@ public class P337_BottomView {
     // ?   "For each column I keep the node with the greatest depth. With DFS, the tie-break
     // ?    for equal depth must match level order, where the later node is the right one;
     // ?    visiting left before right and replacing on depth >= gives that."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4, 5, 6, 7] — a perfect tree of 7 nodes)
+    //   Same structure as Top View with the comparison flipped: the DEEPEST node in each
+    //   column wins, so the view is from below.
+    //    node | depth | col | action
+    //     1   |   0   |  0  | new column -> {0: (0,1)}
+    //     2   |   1   | -1  | new column -> {-1: (1,2)}
+    //     4   |   2   | -2  | new column -> {-2: (2,4)}
+    //     5   |   2   |  0  | 2 >= 0 -> REPLACE node 1 with 5
+    //     3   |   1   |  1  | new column -> {1: (1,3)}
+    //     6   |   2   |  0  | 2 >= 2 -> REPLACE node 5 with 6
+    //     7   |   2   |  2  | new column -> {2: (2,7)}
+    //   -> [4, 2, 6, 3, 7].
+    //   The comparison is `>=`, not `>`, and that is deliberate: 5 and 6 are both at
+    //   depth 2 in column 0, and the later one in traversal order must win. With a
+    //   strict `>` the answer would be 5, which is wrong — the bottom view takes the
+    //   rightmost of the deepest, and DFS reaches 6 after 5.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<Integer> bottomViewDfs(TreeNode root) {

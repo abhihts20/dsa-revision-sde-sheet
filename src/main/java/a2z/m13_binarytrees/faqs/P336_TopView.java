@@ -44,6 +44,23 @@ public class P336_TopView {
     // ?   "With DFS, for each column I keep the node with the smallest depth seen so far. A
     // ?    node replaces the stored one only if it's strictly shallower. After the traversal,
     // ?    reading the TreeMap in column order gives the top view."
+    //
+    // * DRY RUN (tree [1, 2, 3, null, 4, null, 5]: 1 with children 2 and 3; 2 has only
+    //            a right child 4; 3 has only a right child 5)
+    //   One entry per column, keeping whichever node is SHALLOWEST — that is the one
+    //   visible from above.
+    //    node | depth | col | map before      | action
+    //     1   |   0   |  0  | {}              | new column -> {0: (0,1)}
+    //     2   |   1   | -1  | {0}             | new column -> {-1: (1,2)}
+    //     4   |   2   |  0  | {-1, 0}         | 2 < 0 ? no -> KEEP node 1
+    //     3   |   1   |  1  | {-1, 0}         | new column -> {1: (1,3)}
+    //     5   |   2   |  2  | {-1, 0, 1}      | new column -> {2: (2,5)}
+    //   TreeMap orders the columns -1, 0, 1, 2 -> [2, 1, 3, 5].
+    //   Node 4 is the interesting one: it shares column 0 with the root but sits two
+    //   levels down, so it is hidden. The strict `depth < cur[0]` is what enforces that.
+    //   A TreeMap is used rather than a HashMap so the columns come out sorted without
+    //   a separate pass, which matters because DFS visits columns out of order.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<Integer> topViewDfs(TreeNode root) {

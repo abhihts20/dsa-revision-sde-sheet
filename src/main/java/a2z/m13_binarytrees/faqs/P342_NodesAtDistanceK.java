@@ -90,6 +90,24 @@ public class P342_NodesAtDistanceK {
     // ?    exactly k below it. At an ancestor that is d edges above the target, the ancestor
     // ?    itself counts if d == k; otherwise I collect nodes at depth k - d - 1 in its OTHER
     // ?    subtree. O(n) time, O(h) space."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4, 5], target = node 2, k = 2)
+    //   find() returns the distance from the current node DOWN to the target, or -1 if
+    //   the target is not in this subtree. On the way back up, each ancestor uses that
+    //   distance to reach into its other subtree.
+    //    node | situation
+    //     2   | IS the target -> collectDown(2, k = 2) finds nothing (subtree only
+    //         |   reaches depth 1), returns 0
+    //     1   | target was in the left at distance l = 0, so node 1 is l + 1 = 1 edge
+    //         |   from the target. 1 != k, so look k - l - 2 = 0 levels into the RIGHT
+    //         |   subtree -> collectDown(3, 0) adds 3
+    //   -> [3]. Node 3 is two edges from node 2, via the root.
+    //   The arithmetic k - l - 2 is the part to explain: getting from the target to
+    //   node n costs l + 1 edges, then stepping into the other child costs 1 more, so
+    //   k - (l + 1) - 1 levels remain to descend.
+    //   This avoids building a parent map, at the cost of being much harder to reason
+    //   about — the BFS-with-parents version is the one to write under time pressure.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> distanceKDfs(TreeNode root, TreeNode target, int k) {

@@ -41,6 +41,21 @@ public class P333_ZigZagTraversal {
     // ?   "I do a normal level-order traversal. I keep a flag that flips after every level;
     // ?    when it says right-to-left, I reverse that level's list before adding it. O(n)
     // ?    time, since each level is reversed once."
+    //
+    // * DRY RUN (tree [3, 9, 20, null, null, 15, 7])
+    //   A plain level-order BFS, with every second level reversed after it is collected.
+    //    level | collected left-to-right | leftToRight | emitted
+    //      0   | [3]                     | true        | [3]
+    //      1   | [9, 20]                 | false       | [20, 9]   (reversed)
+    //      2   | [15, 7]                 | true        | [15, 7]
+    //   -> [[3], [20, 9], [15, 7]].
+    //   Level 2 holds 15 and 7, the children of 20 — node 9 is a leaf, so the third
+    //   level is narrower than the second.
+    //   Collecting then reversing costs an extra O(w) per level. The alternative uses a
+    //   deque and inserts at the front on odd levels, avoiding the second pass; both are
+    //   O(n) overall, so this version is the one to write unless asked to avoid the
+    //   reverse.
+    //
     // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static List<List<Integer>> zigzagReverse(TreeNode root) {

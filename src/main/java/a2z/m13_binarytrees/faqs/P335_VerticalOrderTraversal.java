@@ -46,6 +46,26 @@ public class P335_VerticalOrderTraversal {
     // ?   "I traverse the tree recording (column, row, value) for every node. Sorting those
     // ?    triples by column, then row, then value gives exactly the required order; I then
     // ?    group consecutive entries with the same column. O(n log n)."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4, 5, 6, 7] — a perfect tree of 7 nodes)
+    //   Every node is recorded as (column, row, value), with column decreasing left and
+    //   increasing right. Sorted by column, then row, then value:
+    //    (col, row, val)
+    //    (-2, 2, 4)
+    //    (-1, 1, 2)
+    //    ( 0, 0, 1)
+    //    ( 0, 2, 5)
+    //    ( 0, 2, 6)
+    //    ( 1, 1, 3)
+    //    ( 2, 2, 7)
+    //   Grouping consecutive equal columns -> [[4], [2], [1, 5, 6], [3], [7]].
+    //   Column 0 is the case that makes this problem awkward: node 1 sits there at row 0,
+    //   and BOTH 5 (right child of 2) and 6 (left child of 3) land there at row 2. The
+    //   three-key sort is what orders them — same column, same row, so the VALUE breaks
+    //   the tie and 5 precedes 6.
+    //   Without that third key the output would depend on traversal order, which is why
+    //   the problem statement specifies it explicitly.
+    //
     // * COMPLEXITY: Time O(n log n), Space O(n).
     // =================================================================================
     static List<List<Integer>> verticalSort(TreeNode root) {

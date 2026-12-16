@@ -42,6 +42,26 @@ public class P341_MaxWidthOfBT {
     // ?   "With DFS visiting left first, the first node I meet at each depth is the leftmost,
     // ?    so I store its index. For every node, width = index - leftmost[depth] + 1, and I
     // ?    track the maximum. I use long indices to delay overflow. O(n)."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4, null, null, 5])
+    //   Each node gets a heap-style index: left is 2i + 1, right is 2i + 2. The width of
+    //   a level is (rightmost index - leftmost index + 1), counting the gaps where
+    //   missing nodes would sit.
+    //    node | depth | idx | leftmost[depth] | width here | best
+    //     1   |   0   |  0  |        0        |     1      |  1
+    //     2   |   1   |  1  |        1        |     1      |  1
+    //     4   |   2   |  1  |        1        |     1      |  1
+    //     3   |   1   |  2  |        1        |     2      |  2
+    //     5   |   2   |  4  |        1        |     4      |  4
+    //   -> 4: at depth 2, node 4 sits at index 1 and node 5 at index 4, so the level
+    //   spans four positions even though only two are occupied.
+    //   `base = idx - leftmost[depth]` is the normalisation that keeps this safe: without
+    //   it the indices double every level and overflow a long at around depth 63. By
+    //   re-basing each level's leftmost node to 0, the indices stay proportional to the
+    //   actual width rather than to 2^depth.
+    //   leftmost[] is appended to only when a depth is first reached, which works because
+    //   DFS goes left-first, so the first node seen at a depth IS its leftmost.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int widthDfs(TreeNode root) {

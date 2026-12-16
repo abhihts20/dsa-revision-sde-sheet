@@ -55,6 +55,21 @@ public class P326_MaxDepth {
     // ?   "The depth equals the number of levels, so I run a level-order traversal and count
     // ?    how many levels I process. O(n) time, O(width) space, and no recursion, which
     // ?    avoids stack overflow on very deep trees."
+    //
+    // * DRY RUN (tree [3, 9, 20, null, null, 15, 7]: 3 with children 9 and 20, and 20
+    //            with children 15 and 7)
+    //   The `for (int i = q.size(); ...)` line freezes the level's width before the loop
+    //   starts, so children enqueued during the level are not drained as part of it.
+    //    levels | queue at the top | drains   | enqueues
+    //      1    | [3]              | 3        | 9, 20
+    //      2    | [9, 20]          | 9, 20    | 15, 7   (9 is a leaf)
+    //      3    | [15, 7]          | 15, 7    | nothing
+    //   queue is empty -> return levels = 3.
+    //   Capturing q.size() first is the whole correctness argument. Reading q.size()
+    //   inside the loop condition would see the queue growing as children are added and
+    //   the "level" would never end — all three levels would collapse into one iteration
+    //   and the count would come out as 1.
+    //
     // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static int maxDepthBfs(TreeNode root) {

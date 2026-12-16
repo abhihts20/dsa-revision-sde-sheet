@@ -54,6 +54,22 @@ public class P327_IdenticalTrees {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Without recursion, I enqueue the pair (p, q). For each dequeued pair I apply the
     // ?    same three checks and enqueue (p.left, q.left) and (p.right, q.right)."
+    //
+    // * DRY RUN (p = [1, 2, 1], q = [1, 1, 2] — same multiset of values, mirrored)
+    //   Pairs of nodes are queued together, so the two trees are walked in lockstep.
+    //    poll pair | verdict
+    //    (1, 1)    | equal -> enqueue (p.left, q.left) and (p.right, q.right)
+    //    (2, 1)    | 2 != 1 -> return false
+    //   -> false, correctly: identical means same SHAPE and same values in the same
+    //   positions, not the same values somewhere.
+    //   The null handling is in a deliberate order: both null is a match and continues,
+    //   then exactly one null is a shape mismatch. Reversing those two lines would
+    //   dereference a null when comparing values.
+    //   Pairing in one queue, rather than walking each tree separately and comparing the
+    //   outputs, is what lets it exit early — here after two comparisons instead of
+    //   traversing both trees in full. (Two [1,2,3] trees exhaust the queue and
+    //   return true.)
+    //
     // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static boolean isSameBfs(TreeNode p, TreeNode q) {

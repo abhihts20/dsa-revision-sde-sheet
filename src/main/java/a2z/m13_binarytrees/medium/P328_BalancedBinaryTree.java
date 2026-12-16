@@ -40,6 +40,21 @@ public class P328_BalancedBinaryTree {
     // ?   "For each node I compute the height of its left and right subtrees and check the
     // ?    difference, then recurse into both children. Height is O(n) per call and is
     // ?    recomputed for every ancestor, so O(n^2) in the worst case."
+    //
+    // * DRY RUN (tree [1, 2, 2, 3, 3, null, null, 4, 4] — the left subtree runs three
+    //            levels deeper than the right)
+    //   At each node the two subtree heights are computed from scratch, compared, and
+    //   then the same check recurses into both children.
+    //    node        | height(left) | height(right) | diff | verdict
+    //    root (1)    |      3       |       1       |  2   | > 1 -> return false
+    //   -> false, decided at the root.
+    //   On a balanced tree the work is the problem: height() walks an entire subtree, and
+    //   it is called again at every node, so a node at depth d has its subtree walked
+    //   d + 1 times — O(n^2) on a skewed tree. ([3,9,20,null,null,15,7] returns true,
+    //   but only after re-walking its subtrees at each of its 5 nodes.)
+    //   The single-pass version returns height and balance together, letting each
+    //   subtree be measured once: -1 as a sentinel height meaning "already unbalanced".
+    //
     // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static boolean isBalancedBrute(TreeNode root) {

@@ -40,6 +40,24 @@ public class P329_DiameterOfBinaryTree {
     // ?   "For every node I compute leftHeight + rightHeight, the longest path bending at that
     // ?    node, and take the maximum over all nodes. Computing heights repeatedly is O(n) per
     // ?    node: O(n^2)."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4, 5]: 1 with children 2 and 3, and 2 with 4 and 5)
+    //   `through` is the longest path that TURNS at this node: height(left) +
+    //   height(right), counted in edges.
+    //    node     | h(left) | h(right) | through | best so far
+    //    root (1) |    2    |    1     |    3    | 3
+    //    2        |    1    |    1     |    2    | 3
+    //    4        |    0    |    0     |    0    | 3
+    //    5        |    0    |    0     |    0    | 3
+    //    3        |    0    |    0     |    0    | 3
+    //   -> 3, the path 4 -> 2 -> 1 -> 3 (three edges).
+    //   The answer need not pass through the root in general, which is why every node is
+    //   tried; here it happens to.
+    //   Same inefficiency as the balanced-tree brute force: height() is recomputed at
+    //   every node, giving O(n^2). Returning the height from the same recursion that
+    //   tracks the best diameter collapses it to O(n) — the standard "compute and
+    //   compare on the way up" pattern.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static int diameterBrute(TreeNode root) {

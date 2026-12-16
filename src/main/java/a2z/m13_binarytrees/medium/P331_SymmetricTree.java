@@ -61,6 +61,22 @@ public class P331_SymmetricTree {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Iteratively, I enqueue (left, right). For each pair I apply the same checks and
     // ?    enqueue (a.left, b.right) and (a.right, b.left)."
+    //
+    // * DRY RUN (tree [1, 2, 2, null, 3, null, 3]: root 1, both children 2, and each of
+    //            those has only a RIGHT child 3)
+    //   The queue starts with the root's two children as a pair, and each step enqueues
+    //   the MIRRORED pairings — (a.left, b.right) and (a.right, b.left) — which is the
+    //   only difference from the identical-trees version.
+    //    poll pair    | verdict
+    //    (2, 2)       | equal -> enqueue (a.left, b.right) = (null, 3)
+    //                 |          and    (a.right, b.left) = (3, null)
+    //    (null, 3)    | one side null -> return false
+    //   -> false. The tree looks symmetric by value at every level ([1], [2,2], [3,3])
+    //   but is not: both 3s hang to the RIGHT, so the left subtree's missing left child
+    //   faces the right subtree's present right child.
+    //   That is why a level-by-level value comparison is not enough and the pairing must
+    //   be structural. ([1,2,2,3,4,4,3] does mirror properly and returns true.)
+    //
     // * COMPLEXITY: Time O(n), Space O(w).
     // =================================================================================
     static boolean isSymmetricBfs(TreeNode root) {

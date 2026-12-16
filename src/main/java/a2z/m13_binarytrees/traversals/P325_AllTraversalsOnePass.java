@@ -40,6 +40,26 @@ public class P325_AllTraversalsOnePass {
     // * APPROACH 1 — Three separate recursive traversals
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "The simple way is three recursive traversals, each O(n)."
+    //
+    // * DRY RUN (tree [1, 2, 3])
+    //   One recursive walk, with an append at each of the three natural visit points:
+    //   before descending left (preorder), between the two descents (inorder), and after
+    //   returning from right (postorder).
+    //    event                  | pre     | in      | post
+    //    enter 1                | [1]     | []      | []
+    //    enter 2                | [1,2]   | []      | []
+    //    back from 2's left     | [1,2]   | [2]     | []
+    //    leave 2                | [1,2]   | [2]     | [2]
+    //    back from 1's left     | [1,2]   | [2,1]   | [2]
+    //    enter 3                | [1,2,3] | [2,1]   | [2]
+    //    back from 3's left     | [1,2,3] | [2,1,3] | [2]
+    //    leave 3                | [1,2,3] | [2,1,3] | [2,3]
+    //    leave 1                | [1,2,3] | [2,1,3] | [2,3,1]
+    //   -> [[2,1,3], [1,2,3], [2,3,1]] as inorder, preorder, postorder.
+    //   The approach is named for the three ORDERS it produces, not three passes: a
+    //   single walk already visits every node three times (down, between, up), which is
+    //   exactly what the iterative counter version makes explicit with its 1/2/3 states.
+    //
     // * COMPLEXITY: Time O(3n), Space O(h).
     // =================================================================================
     static List<List<Integer>> threeSeparate(TreeNode root) {

@@ -72,6 +72,24 @@ public class P339_RootToLeafPaths {
     // ?   "Iteratively, each stack entry holds a node and a copy of the path to it. Popping a
     // ?    leaf records its path; otherwise I push the children with extended copies, right
     // ?    first so the left paths come out first."
+    //
+    // * DRY RUN (tree [5, 3, 8, null, 4]: 5 with children 3 and 8, and 3 with only a
+    //            right child 4)
+    //   Each stack entry carries the node AND the path taken to reach it, so no
+    //   backtracking is needed — the path is copied on every push.
+    //    pop | path so far | action
+    //     5  | [5]         | not a leaf -> push (8, [5,8]) then (3, [5,3])
+    //     3  | [5, 3]      | not a leaf -> push (4, [5,3,4])
+    //     4  | [5, 3, 4]   | LEAF -> record
+    //     8  | [5, 8]      | LEAF -> record
+    //   -> [[5,3,4], [5,8]].
+    //   Right is pushed BEFORE left so that left comes off the stack first, matching the
+    //   recursive version's left-to-right output order.
+    //   The cost of avoiding backtracking is copying: each push duplicates the whole
+    //   path, so this is O(n * h) in time and space where the recursive version is O(h)
+    //   extra — it adds to the path, recurses, then removes. Worth stating as the
+    //   trade rather than presenting this as strictly better.
+    //
     // * COMPLEXITY: Time O(n * h), Space O(n * h) for stored paths.
     // =================================================================================
     static List<List<Integer>> pathsIterative(TreeNode root) {

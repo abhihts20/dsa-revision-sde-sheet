@@ -44,6 +44,26 @@ public class P347_BuildFromPreIn {
     // ?   "The first preorder element of a range is that subtree's root. I scan the inorder
     // ?    range for it, which splits inorder into left and right parts, and their sizes tell
     // ?    me how to split the preorder range. Scanning makes it O(n^2) on skewed trees."
+    //
+    // * DRY RUN (preorder [3, 9, 20, 15, 7], inorder [9, 3, 15, 20, 7])
+    //   The first element of the preorder range is the subtree's root; finding it in the
+    //   inorder range splits that range into the left and right subtrees, and the left
+    //   size tells you how much of the preorder range belongs to the left.
+    //    preorder range | root | found at inorder index | left size | recurses into
+    //    [3, 9, 20, 15, 7] |  3 |          1             |     1     | left [9], right [20,15,7]
+    //      [9]             |  9 |          0             |     0     | leaf
+    //      [20, 15, 7]     | 20 |          3             |     1     | left [15], right [7]
+    //        [15]          | 15 |          2             |     0     | leaf
+    //        [7]           |  7 |          4             |     0     | leaf
+    //   -> level order [3, 9, 20, 15, 7], i.e. 3 with children 9 and 20, and 20 with
+    //   children 15 and 7.
+    //   The linear search is the cost: indexOf scans the inorder range at every node, so
+    //   a skewed tree degrades to O(n^2). Pre-hashing value -> inorder index makes each
+    //   lookup O(1) and the whole build O(n), which is the only change the optimal
+    //   version makes.
+    //   This relies on values being DISTINCT — with duplicates the search could land on
+    //   the wrong occurrence and split the ranges incorrectly.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static TreeNode buildLinear(int[] pre, int[] in) {

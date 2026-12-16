@@ -77,6 +77,23 @@ public class P324_LevelOrderTraversal {
     // ?   "With DFS, I pass the depth. When I reach a depth for the first time, I create a new
     // ?    list for it. Visiting left before right keeps each level ordered left to right.
     // ?    O(n) time and O(h) recursion space."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4, 5], so 1 with children 2 and 3, and 2 with 4 and 5)
+    //   Depth is carried down as a parameter, and res.get(depth) is the bucket for that
+    //   level. A new bucket is appended the first time a depth is reached.
+    //    call        | res.size() == depth ? | res after
+    //    dfs(1, 0)   | 0 == 0 -> new bucket  | [[1]]
+    //    dfs(2, 1)   | 1 == 1 -> new bucket  | [[1], [2]]
+    //    dfs(4, 2)   | 2 == 2 -> new bucket  | [[1], [2], [4]]
+    //    dfs(5, 2)   | 3 != 2 -> reuse       | [[1], [2], [4, 5]]
+    //    dfs(3, 1)   | 3 != 1 -> reuse       | [[1], [2, 3], [4, 5]]
+    //   -> [[1], [2, 3], [4, 5]], the same as BFS gives.
+    //   Note the ORDER of arrival differs from BFS: node 4 lands in level 2 before node
+    //   3 lands in level 1. The result is still correct because each node appends to its
+    //   own depth's list, and within a level the left subtree is always visited first.
+    //   Space is O(h) for the recursion rather than O(w) for a queue, which is the real
+    //   trade — better on wide trees, worse on degenerate ones.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<List<Integer>> levelOrderDfs(TreeNode root) {

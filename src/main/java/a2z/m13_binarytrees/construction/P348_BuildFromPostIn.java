@@ -36,6 +36,22 @@ public class P348_BuildFromPostIn {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "The root is post[postEnd]. I scan inorder for it to split the left and right
     // ?    subtrees, and recurse with the matching postorder ranges. O(n^2) worst case."
+    //
+    // * DRY RUN (postorder [4, 2, 3, 1], inorder [4, 2, 1, 3])
+    //   The LAST element of the postorder range is the subtree's root — the mirror of
+    //   the preorder version, which takes the first.
+    //    postorder range | root (post[pe]) | at inorder index | left size | splits into
+    //    [4, 2, 3, 1]    |        1        |        2         |     2     | left [4,2], right [3]
+    //      [4, 2]        |        2        |        1         |     1     | left [4], right []
+    //        [4]         |        4        |        0         |     0     | leaf
+    //      [3]           |        3        |        3         |     0     | leaf
+    //   -> level order [1, 2, 3, 4]: root 1 with children 2 and 3, and 2 with a left
+    //   child 4.
+    //   The right-subtree range is post[ps + leftSize .. pe - 1] — note the pe - 1, which
+    //   excludes the root itself. Forgetting that off-by-one is the usual bug here, and
+    //   it shows up as the root being duplicated into its own right subtree.
+    //   Same O(n^2) linear search as P347, fixed the same way with a position map.
+    //
     // * COMPLEXITY: Time O(n^2), Space O(h).
     // =================================================================================
     static TreeNode buildLinear(int[] post, int[] in) {

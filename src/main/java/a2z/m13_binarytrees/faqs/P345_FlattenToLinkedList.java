@@ -79,6 +79,26 @@ public class P345_FlattenToLinkedList {
     // ?   "I simulate preorder with a stack: pop a node, push its right child then its left
     // ?    child. The node's next in preorder is whatever is now on top of the stack, so I set
     // ?    node.right = stack.peek() and node.left = null."
+    //
+    // * DRY RUN (tree [1, 2, 5, 3, 4, null, 6])
+    //   A preorder walk with an explicit stack, rewiring each node's right pointer to
+    //   whatever is next in preorder — which is exactly the stack's top after its own
+    //   children have been pushed.
+    //    pop | pushes (right first) | right := | stack after
+    //     1  | 5, 2                 |    2     | [2, 5]
+    //     2  | 4, 3                 |    3     | [3, 4, 5]
+    //     3  | —                    |    4     | [4, 5]
+    //     4  | —                    |    5     | [5]
+    //     5  | 6                    |    6     | [6]
+    //     6  | —                    |   null   | []
+    //   -> the chain 1 -> 2 -> 3 -> 4 -> 5 -> 6, all through right pointers.
+    //   Right is pushed before left so left is popped first, giving preorder. Reading
+    //   st.peek() AFTER both pushes is what makes the rewiring correct: the top is then
+    //   the node preorder visits next, whether that is this node's own left child or an
+    //   ancestor's right subtree (as at node 4, whose successor 5 came from the root).
+    //   cur.left = null must come after the children are pushed, or the left subtree
+    //   would be lost.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static void flattenStack(TreeNode root) {

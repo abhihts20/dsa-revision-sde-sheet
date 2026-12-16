@@ -43,6 +43,24 @@ public class P350_MorrisInorder {
     // * APPROACH 1 — Iterative stack (baseline, O(h) space)
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "The standard iterative inorder: go left pushing nodes, pop, visit, go right. O(h) space."
+    //
+    // * DRY RUN (tree [4, 2, 6, 1, 3], entered with cur = root)
+    //   The inner while drives all the way down the left spine, pushing as it goes; then
+    //   a pop emits a value and the walk moves to that node's right subtree.
+    //    action        | stack      | output
+    //    push 4, 2, 1  | [4, 2, 1]  | []
+    //    pop 1, emit   | [4, 2]     | [1]
+    //    pop 2, emit   | [4]        | [1, 2]
+    //    push 3        | [4, 3]     | [1, 2]
+    //    pop 3, emit   | [4]        | [1, 2, 3]
+    //    pop 4, emit   | []         | [1, 2, 3, 4]
+    //    push 6        | [6]        | [1, 2, 3, 4]
+    //    pop 6, emit   | []         | [1, 2, 3, 4, 6]
+    //   -> [1, 2, 3, 4, 6], and the tree is untouched.
+    //   This is the baseline Morris is measured against: both are O(n) time, but this
+    //   holds O(h) stack while Morris uses O(1) by temporarily rewiring threads. The
+    //   tree-intact property is free here and is the thing Morris has to work to restore.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static List<Integer> inorderStack(TreeNode root) {

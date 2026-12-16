@@ -94,6 +94,27 @@ public class P343_MinTimeToBurnTree {
     // ?    is d edges above the target, the fire reaches the far side of that ancestor in d
     // ?    plus the height of the other subtree, so I update the answer with that. O(n) time,
     // ?    O(h) space, no maps."
+    //
+    // * DRY RUN (tree [1, 2, 3, 4, 5], fire starts at node 4)
+    //   One DFS returns either a plain height (non-negative) or a NEGATIVE encoding of
+    //   "the target is this far below me": -1 means distance 0, -2 means distance 1, and
+    //   so on. That lets a single return value carry both facts.
+    //    node | returns | reasoning
+    //     4   |   -1    | IS the target; burns down 0 levels, best = 0
+    //     5   |    1    | ordinary height, no target below
+    //     2   |   -2    | target is 1 edge below (d = 1); across node 2 into the right
+    //         |         |   subtree is d + height(right) = 1 + 1 = 2 -> best = 2
+    //     3   |    1    | ordinary height
+    //     1   |   -3    | target is 2 edges below (d = 2); across the root into the
+    //         |         |   right subtree is 2 + 1 = 3 -> best = 3
+    //   -> 3 minutes.
+    //   The encoding is what makes one pass enough: without it you need a parent map and
+    //   a separate BFS from the target. The cost is readability — `return l - 1` looks
+    //   arbitrary until you see that it means "one edge further from the target than my
+    //   child was".
+    //   Every candidate answer is "distance from target up to some node, plus the height
+    //   of that node's OTHER subtree", which is why best is updated at each ancestor.
+    //
     // * COMPLEXITY: Time O(n), Space O(h).
     // =================================================================================
     static int burnTimeDfs(TreeNode root, TreeNode target) {
