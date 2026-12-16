@@ -27,6 +27,23 @@ public class P455_BuySellStockCooldown {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (prices = [1, 2, 3, 0, 2], one-day cooldown after selling)
+    //   One character changes from unlimited trading: the sell branch recurses to
+    //   i + 2, not i + 1, skipping the cooldown day.
+    //    i | price | buy state                        | sell state
+    //    0 |   1   | max(-1 + 4, 2) = 3               | (never reached)
+    //    1 |   2   | max(-2 + 3, 2) = 2               | max(2 + 2, 3) = 4
+    //    2 |   3   | max(-3 + 2, 2) = 2               | max(3 + 0, 2) = 3
+    //    3 |   0   | max(-0 + 2, 0) = 2               | max(0 + 2, 2) = 2
+    //    4 |   2   | max(-2 + 0, 0) = 0               | max(2 + 0, 0) = 2
+    //   -> dp[0][1] = 3: buy at 1 (index 0), sell at 2 (index 1), cool down on index 2,
+    //   buy at 0 (index 3), sell at 2 (index 4) — profit 1 + 2 = 3.
+    //   The sell state at i = 0 is never reached, since no share can be held before the
+    //   first day.
+    //   Because i + 2 can overshoot, the base case is i >= a.length rather than
+    //   i == a.length — with equality the recursion would run past the end and throw.
+    //
     // =================================================================================
     static int memo(int[] a) {
         int[][] dp = new int[a.length][2];
@@ -43,6 +60,24 @@ public class P455_BuySellStockCooldown {
 
     // =================================================================================
     // * APPROACH 2 — Tabulation
+    //
+    // * DRY RUN (prices = [1, 2, 3, 0, 2])
+    //   The table is sized n + 2 rather than n + 1, precisely so that dp[i + 2] is a
+    //   legal read on the last two days; those extra rows stay zero and act as the
+    //   "no days left" base.
+    //    i | price | dp[i][1] (free to buy)     | dp[i][0] (holding)
+    //    4 |   2   | max(-2 + 0, 0) = 0         | max(2 + 0, 0) = 2
+    //    3 |   0   | max(-0 + 2, 0) = 2         | max(0 + 0, 2) = 2
+    //    2 |   3   | max(-3 + 2, 2) = 2         | max(3 + 0, 2) = 3
+    //    1 |   2   | max(-2 + 3, 2) = 2         | max(2 + 2, 3) = 4
+    //    0 |   1   | max(-1 + 4, 2) = 3         | max(1 + 2, 4) = 4
+    //   -> dp[0][1] = 3.
+    //   Read dp[1][0] = 4: holding a share on day 1, selling it for 2 banks 2 and then
+    //   cooling down to day 3, whose buy state is worth 2 — total 4.
+    //   Off-by-one here is the usual bug: with n + 1 rows the sell branch on day n-1
+    //   would index dp[n+1] and throw, and clamping it to dp[n] instead would silently
+    //   skip the cooldown.
+    //
     // =================================================================================
     static int tabulation(int[] a) {
         int n = a.length;

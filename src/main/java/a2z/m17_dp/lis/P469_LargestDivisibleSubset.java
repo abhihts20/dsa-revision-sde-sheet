@@ -32,6 +32,26 @@ public class P469_LargestDivisibleSubset {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Generate every subset of the sorted array and keep the
     // ?   largest that is a divisibility chain. O(2^n * n)."
+    //
+    // * DRY RUN (nums = [1, 2, 4, 8, 3], sorted to [1, 2, 3, 4, 8])
+    //   Sorting first is what makes the check one-directional: in a divisible subset
+    //   every element divides the next, so it is enough to test each new element
+    //   against the LAST one kept rather than against all of them.
+    //   All 2^5 = 32 masks are generated; 18 of them form valid chains:
+    //    mask      | elements picked | valid ?                  | best so far
+    //    00000     | (empty)         | yes, trivially           | []
+    //    00001     | [1]             | yes                      | [1]
+    //    00011     | [1, 2]          | 2 % 1 == 0               | [1, 2]
+    //    01011     | [1, 2, 4]       | 4 % 2 == 0               | [1, 2, 4]
+    //    11011     | [1, 2, 4, 8]    | 8 % 4 == 0               | [1, 2, 4, 8]
+    //    00101     | [1, 3]          | 3 % 1 == 0               | (shorter)
+    //    01101     | [1, 3, 4]       | 4 % 3 != 0 -> rejected    | —
+    //    11111     | [1,2,3,4,8]     | 3 % 2 != 0 -> rejected    | —
+    //   -> [1, 2, 4, 8], length 4.
+    //   Transitivity is doing quiet work here: because 8 % 4 == 0 and 4 % 2 == 0, the
+    //   mask never has to check 8 % 2. That is exactly the property the O(n^2) DP
+    //   relies on when it extends the best chain ending at each element.
+    //
     // =================================================================================
     static List<Integer> brute(int[] nums) {
         int[] a = nums.clone();

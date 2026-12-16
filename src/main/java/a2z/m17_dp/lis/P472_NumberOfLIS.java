@@ -27,6 +27,24 @@ public class P472_NumberOfLIS {
 
     // =================================================================================
     // * APPROACH 1 — BRUTE: all subsequences
+    //
+    // * DRY RUN (a = [1, 3, 5, 4, 7])
+    //   Every non-empty mask is tested for strict increase, the longest length is
+    //   tracked, and the number of masks achieving it is counted.
+    //    mask (indices) | subsequence     | strictly increasing ? | length
+    //    0,1,2,4        | [1, 3, 5, 7]    | yes                   |  4
+    //    0,1,3,4        | [1, 3, 4, 7]    | yes                   |  4
+    //    0,1,2,3,4      | [1, 3, 5, 4, 7] | 4 <= 5 -> no          |  —
+    //    0,1,2          | [1, 3, 5]       | yes                   |  3
+    //   -> bestLen = 4 and count = 2: [1,3,5,7] and [1,3,4,7].
+    //   The counter resets rather than accumulates when a longer length appears
+    //   (count = 1, not count++), which is the line to get right — accumulating would
+    //   leave the shorter subsequences counted alongside the longer ones.
+    //   ([2,2,2,2] gives 4: no pair is strictly increasing, so the longest length is 1
+    //   and each of the four single elements is its own LIS. A common wrong answer here
+    //   is 1, from treating equal values as one subsequence.)
+    //   O(2^n * n) masks, which the O(n^2) count-and-length DP replaces.
+    //
     // =================================================================================
     static int brute(int[] a) {
         int n = a.length, bestLen = 0, count = 0;

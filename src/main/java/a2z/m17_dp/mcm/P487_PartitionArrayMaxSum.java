@@ -24,6 +24,28 @@ public class P487_PartitionArrayMaxSum {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (a = [1, 15, 7, 9, 2, 5, 10], k = 3)
+    //   f(i) is the best total for the suffix a[i..]. The loop extends the FIRST part
+    //   from length 1 up to k, tracking that part's maximum as it grows, and each part
+    //   contributes max * length.
+    //   Filled from the back:
+    //    i | best first part (max x length) + f(rest) | dp[i]
+    //    6 | [10] -> 10*1                             | 10
+    //    5 | [5,10] -> 10*2 = 20                      | 20
+    //    4 | [2,5,10] -> 10*3 = 30                    | 30
+    //    3 | [9] -> 9*1 + dp[4] = 39                  | 39
+    //    2 | [7,9] -> 9*2 + dp[4] = 48                | 48
+    //    1 | [15,7,9] -> 15*3 + dp[4] = 75            | 75
+    //    0 | [1] -> 1 + dp[1] = 76                    |
+    //      | [1,15] -> 15*2 + dp[2] = 78              |
+    //      | [1,15,7] -> 15*3 + dp[3] = 84            | 84
+    //   -> 84. Following the dp chain back gives the partition: dp[0] took the part
+    //   [1,15,7], dp[3] took [9], and dp[4] took [2,5,10], so
+    //     [1,15,7] [9] [2,5,10]  ->  15*3 + 9*1 + 10*3  =  45 + 9 + 30  =  84.
+    //   Tracking mx inside the loop rather than recomputing it per candidate is what
+    //   keeps each state O(k) instead of O(k^2).
+    //
     // =================================================================================
     static int memo(int[] a, int k) {
         int[] dp = new int[a.length];

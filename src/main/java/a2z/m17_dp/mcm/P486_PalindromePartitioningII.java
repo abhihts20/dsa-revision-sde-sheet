@@ -29,6 +29,23 @@ public class P486_PalindromePartitioningII {
     // * APPROACH 1 — Memoised front partition with an on-the-fly palindrome check
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "n states x n choices x O(n) check = O(n^3)."
+    //
+    // * DRY RUN (s = "aab")
+    //   f(i) = the fewest PIECES the suffix s[i..] splits into, each a palindrome. The
+    //   caller subtracts 1 to turn pieces into cuts.
+    //    i | palindromic prefixes of s[i..] | 1 + f(j+1) for each | dp[i]
+    //    2 | "b"                            | 1 + f(3) = 1        |  1
+    //    1 | "a"                            | 1 + f(2) = 2        |  2
+    //      | "ab" is not a palindrome        | —                   |
+    //    0 | "a"                            | 1 + f(1) = 3        |
+    //      | "aa"                           | 1 + f(2) = 2        |  2
+    //      | "aab" is not a palindrome       | —                   |
+    //   -> dp[0] = 2 pieces ("aa" and "b"), so the answer is 2 - 1 = 1 cut.
+    //   isPal is called afresh for every (i, j) pair as the loop runs, so the cost is
+    //   O(n^3) overall: O(n^2) pairs times O(n) to check each. That is what the
+    //   precomputed palindrome table removes.
+    //   ("ababbbabbababa" gives 3.)
+    //
     // =================================================================================
     static int memo(String s) {
         int[] dp = new int[s.length()];
@@ -57,6 +74,28 @@ public class P486_PalindromePartitioningII {
     // ?   "First isPal[i][j] for all ranges in O(n^2). Then cuts[j] = min cuts for s[0..j]:
     // ?    if s[0..j] is a palindrome, 0; else min over i of cuts[i-1] + 1 where s[i..j] is a
     // ?    palindrome. O(n^2) time and space."
+    //
+    // * DRY RUN (s = "aab")
+    //   Two changes from the memoised version: the palindrome checks are precomputed
+    //   into a table, and the DP runs bottom-up over one array.
+    //   The palindrome table pal[i][j] (T where s[i..j] reads the same both ways):
+    //            a   a   b
+    //      a  [  T,  T,  . ]
+    //      a  [  .,  T,  . ]
+    //      b  [  .,  .,  T ]
+    //   Then dp[i] = min over j of 1 + dp[j+1] where pal[i][j], filled from the back
+    //   with dp[n] = 0:
+    //    i | candidates                     | dp[i]
+    //    3 | (base)                         |  0
+    //    2 | "b"  -> 1 + dp[3] = 1          |  1
+    //    1 | "a"  -> 1 + dp[2] = 2          |  2
+    //    0 | "a"  -> 1 + dp[1] = 3          |
+    //      | "aa" -> 1 + dp[2] = 2          |  2
+    //   -> dp[0] - 1 = 1 cut.
+    //   Building pal is itself O(n^2) by expanding ranges, and each DP cell is then O(1)
+    //   per split — so the whole thing is O(n^2) rather than O(n^3). The table is worth
+    //   it only because the same (i, j) pair is tested from many different i loops.
+    //
     // =================================================================================
     static int optimal(String s) {
         int n = s.length();

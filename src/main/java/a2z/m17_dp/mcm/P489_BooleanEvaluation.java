@@ -30,6 +30,28 @@ public class P489_BooleanEvaluation {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation with a [i][j][isTrue] table
+    //
+    // * DRY RUN (expression = "T^F&T")
+    //   Operands sit at even indices and operators at odd ones, so k steps by 2. The
+    //   state carries `want`: how many ways the range evaluates to TRUE, and separately
+    //   to FALSE — both are needed, since an operator combines them in four pairings.
+    //   For '&': true = lt*rt, false = lt*rf + lf*rt + lf*rf
+    //   For '|': true = lt*rt + lt*rf + lf*rt, false = lf*rf
+    //   For '^': true = lt*rf + lf*rt, false = lt*rt + lf*rf
+    //   States completed:
+    //    (i, j, want) | value | meaning
+    //    (0, 2, 1)    |   1   | "T^F" is true one way
+    //    (0, 2, 0)    |   0   | "T^F" is never false
+    //    (2, 4, 1)    |   0   | "F&T" is never true
+    //    (2, 4, 0)    |   1   | "F&T" is false one way
+    //    (0, 4, 1)    |   2   | the whole expression
+    //   -> 2, the two parenthesisations that evaluate true:
+    //     (T^F)&T -> T&T -> T    and    T^(F&T) -> T^F -> T
+    //   Keeping both counts is the thing to explain: a sub-expression's FALSE count is
+    //   useless on its own but essential to the parent, which is why the state has a
+    //   third dimension rather than just returning the true count.
+    //   ("T|T&F^T" gives 4.)
+    //
     // =================================================================================
     static int memo(String e) {
         int n = e.length();

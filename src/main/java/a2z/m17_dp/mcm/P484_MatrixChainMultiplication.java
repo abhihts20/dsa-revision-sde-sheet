@@ -30,6 +30,24 @@ public class P484_MatrixChainMultiplication {
 
     // =================================================================================
     // * APPROACH 1 — Recursion
+    //
+    // * DRY RUN (a = [1, 2, 3, 4], i.e. matrices A1 = 1x2, A2 = 2x3, A3 = 3x4)
+    //   The dimension array is shared between neighbours: matrix Ai is a[i-1] x a[i].
+    //   rec(i, j) is the cheapest way to multiply Ai..Aj, and k is the position of the
+    //   LAST multiplication, splitting the chain into Ai..Ak and Ak+1..Aj. Joining
+    //   those two results costs a[i-1] * a[k] * a[j].
+    //     rec(1, 3): tries both split points
+    //      |- k = 1: rec(1,1) + rec(2,3) + 1*2*4 = 0 + 24 + 8 = 32
+    //      |   rec(2,3): k = 2 only -> 0 + 0 + 2*3*4 = 24
+    //      +- k = 2: rec(1,2) + rec(3,3) + 1*3*4 = 6 + 0 + 12 = 18   <- better
+    //          rec(1,2): k = 1 only -> 0 + 0 + 1*2*3 = 6
+    //     -> min(32, 18) = 18
+    //   -> 18, i.e. (A1 A2) A3: 6 to form the 1x3 intermediate, then 12 to finish.
+    //   i == j returns 0 because a single matrix needs no multiplication. Note the
+    //   recursion starts at i = 1, not 0: a[0] is only ever a row count, never a
+    //   chain position.
+    //   ([10, 20, 30, 40, 50] gives 38000.)
+    //
     // =================================================================================
     static int recursion(int[] nums) {
         return rec(1, nums.length - 1, nums);
@@ -46,6 +64,21 @@ public class P484_MatrixChainMultiplication {
     // * APPROACH 2 — Memoisation
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "O(n^2) ranges x O(n) split points = O(n^3)."
+    //
+    // * DRY RUN (a = [1, 2, 3, 4], dp over ranges (i, j))
+    //   Ranges completed, shortest first, with every split point considered:
+    //    range  | split options k -> cost                  | dp[i][j]
+    //    (2, 3) | k=2: 0 + 0 + 2*3*4 = 24                  |   24
+    //    (1, 2) | k=1: 0 + 0 + 1*2*3 = 6                   |    6
+    //    (1, 3) | k=1: 0 + 24 + 1*2*4 = 32                 |
+    //           | k=2: 6 + 0 + 1*3*4 = 18                  |   18
+    //   -> dp[1][3] = 18.
+    //   Only 3 ranges exist for a 3-matrix chain, so memoisation saves little here; the
+    //   win scales as O(n^2) ranges each re-reached by O(n) parents. The important
+    //   property is that a range is only ever asked about by a LONGER range, so the
+    //   recursion can never revisit a range mid-computation — no cycle, hence plain
+    //   memoisation is sound without any ordering care.
+    //
     // =================================================================================
     static int memo(int[] nums) {
         int n = nums.length;

@@ -51,6 +51,28 @@ public class P471_LongestBitonicSubsequence {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "While building tails left-to-right, the insert position + 1
     // ?   is the LIS length ending at i. Do the same right-to-left for dec. O(n log n)."
+    //
+    // * DRY RUN (a = [1, 11, 2, 10, 4, 5, 2, 1])
+    //   A bitonic subsequence rises then falls, so each index is treated as the PEAK:
+    //   the longest rise ending there plus the longest fall starting there, minus 1
+    //   because the peak itself is counted in both.
+    //   inc[i] is the LIS ending at i, read left to right; the falling side is obtained
+    //   by reversing the array and running the same routine, so decRev[n-1-i] is the
+    //   longest decreasing run starting at i.
+    //    i | a[i] | inc[i] | decRev[n-1-i] | inc + dec - 1
+    //    0 |   1  |   1    |      1        |  1
+    //    1 |  11  |   2    |      5        |  6   <- peak
+    //    2 |   2  |   2    |      2        |  3
+    //    3 |  10  |   3    |      4        |  6   <- peak
+    //    4 |   4  |   3    |      3        |  5
+    //    5 |   5  |   4    |      3        |  6   <- peak
+    //    6 |   2  |   2    |      2        |  3
+    //    7 |   1  |   1    |      1        |  1
+    //   -> 6. Three different indices tie at 6; one realisation with the peak at index 1
+    //   is 1, 11, 10, 4, 2, 1.
+    //   The "- 1" is the detail to state explicitly: without it every peak is
+    //   double-counted and the answer comes out one too high everywhere.
+    //
     // =================================================================================
     static int optimal(int[] a) {
         int n = a.length, best = 0;

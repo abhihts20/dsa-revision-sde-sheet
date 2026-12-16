@@ -27,6 +27,22 @@ public class P450_BuySellStockI {
     // * APPROACH 1 — BRUTE: every buy/sell pair
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Two loops, track the max of a[j] - a[i]. O(n^2)."
+    //
+    // * DRY RUN (prices = [7, 1, 5, 3, 6, 4])
+    //   Every (buy, sell) pair with buy before sell is tried; `best` starts at 0, so a
+    //   loss is never reported — doing nothing is always allowed.
+    //    i (buy) | a[i] | j values tried and a[j] - a[i]            | best after
+    //      0     |  7   | -6, -2, -4, -1, -3  (all losses)          |  0
+    //      1     |  1   | 4, 2, 5, 3                                |  5   <- the answer
+    //      2     |  5   | -2, 1, -1                                 |  5
+    //      3     |  3   | 3, 1                                      |  5
+    //      4     |  6   | -2                                        |  5
+    //      5     |  4   | (nothing to its right)                    |  5
+    //   -> 5, buying at index 1 (price 1) and selling at index 4 (price 6).
+    //   All 15 pairs are examined. The one-pass version keeps the minimum price seen
+    //   so far instead, since the best sale on day j is always against the cheapest
+    //   earlier day — no pair needs revisiting.
+    //
     // =================================================================================
     static int brute(int[] a) {
         int best = 0;

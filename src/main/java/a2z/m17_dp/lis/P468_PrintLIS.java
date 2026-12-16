@@ -68,6 +68,33 @@ public class P468_PrintLIS {
     // ?    max start. I walk left-to-right, taking index i if start[i] equals the remaining
     // ?    length needed and a[i] is larger than the last taken value. The first such index
     // ?    is always the smallest possible choice. O(n^2)."
+    //
+    // * DRY RUN (a = [5, 4, 11, 1, 16, 8])
+    //   start[i] is the length of the longest increasing subsequence STARTING at i,
+    //   filled from the back. Anchoring at the start (rather than the end, as the usual
+    //   LIS does) is what lets the answer be read off left to right.
+    //    i | a[i] | start[i] | from
+    //    5 |   8  |    1     | nothing to its right
+    //    4 |  16  |    1     | 8 < 16, so no extension
+    //    3 |   1  |    2     | 1 -> 16 or 1 -> 8
+    //    2 |  11  |    2     | 11 -> 16
+    //    1 |   4  |    3     | 4 -> 11 -> 16
+    //    0 |   5  |    3     | 5 -> 11 -> 16
+    //   best = 3.
+    //   Then one forward pass takes the FIRST index whose start[] equals the remaining
+    //   need and whose value continues the chain:
+    //    i | a[i] | start[i] == need ? | a[i] > lastVal ? | action
+    //    0 |   5  | 3 == 3 yes         | 5 > -INF yes     | take 5, need = 2
+    //    1 |   4  | 3 != 2             | —                | skip
+    //    2 |  11  | 2 == 2 yes         | 11 > 5 yes       | take 11, need = 1
+    //    3 |   1  | 2 != 1             | —                | skip
+    //    4 |  16  | 1 == 1 yes         | 16 > 11 yes      | take 16, need = 0
+    //   -> [5, 11, 16].
+    //   Scanning left to right and taking the first eligible index at each step is what
+    //   makes the result lexicographically smallest: index 0 holds 5 while index 1 holds
+    //   4, and although 4 also starts a length-3 chain (4 -> 11 -> 16), 5 comes first in
+    //   the array, so the earlier INDEX wins — the tie is broken by position, not value.
+    //
     // =================================================================================
     static List<Integer> lisLexSmallest(int[] a) {
         int n = a.length, best = 0;

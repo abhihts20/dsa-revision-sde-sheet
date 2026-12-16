@@ -26,6 +26,26 @@ public class P454_BuySellStockFee {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (prices = [1, 3, 2, 8, 4, 9], fee = 2)
+    //   Same two states as unlimited trading, with the fee charged once per completed
+    //   transaction — here deducted on the SELL (a - fee). Charging it on the buy would
+    //   work equally well; charging it on both would double-count.
+    //   The forward equivalent makes the progression easiest to read:
+    //    price | free = max(free, hold + p - fee) | hold = max(hold, free - p)
+    //      1   | 0                                | -1
+    //      3   | max(0, -1 + 3 - 2) = 0           | -1
+    //      2   | max(0, -1 + 2 - 2) = 0           | -1
+    //      8   | max(0, -1 + 8 - 2) = 5           | -1
+    //      4   | max(5, -1 + 4 - 2) = 5           | max(-1, 5 - 4) = 1
+    //      9   | max(5, 1 + 9 - 2) = 8            | 1
+    //   -> 8: buy at 1 sell at 8 (profit 7, minus fee 2 = 5), then buy at 4 sell at 9
+    //   (profit 5, minus fee 2 = 3), total 8.
+    //   Note the fee suppresses the small 1 -> 3 and 2 -> 8 style churn that unlimited
+    //   trading would take: a 2-point gain is worth nothing once a 2-point fee is paid.
+    //   dp here is pre-filled with Integer.MIN_VALUE rather than -1, because a profit of
+    //   -1 is representable and -1 as "unknown" would be ambiguous.
+    //
     // =================================================================================
     static int memo(int[] a, int fee) {
         int[][] dp = new int[a.length][2];

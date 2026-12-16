@@ -28,6 +28,30 @@ public class P488_MinCostCutStick {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation
+    //
+    // * DRY RUN (stick of length 7, cuts at [1, 3, 4, 5])
+    //   The cuts array is padded with the two ends and sorted: c = [0, 1, 3, 4, 5, 7].
+    //   f(i, j) is the cheapest way to make cuts i..j, and the cost of the FIRST cut in
+    //   that range is always the length of the piece being cut, c[j+1] - c[i-1] — which
+    //   is why the padding exists.
+    //   Ranges fill shortest first:
+    //    range  | dp | meaning
+    //    (1,1)  |  3 | cut at 1 inside the piece [0,3]
+    //    (2,2)  |  3 | cut at 3 inside [1,4]
+    //    (3,3)  |  2 | cut at 4 inside [3,5]
+    //    (4,4)  |  3 | cut at 5 inside [4,7]
+    //    (1,2)  |  7 | cuts 1 and 3 inside [0,4]
+    //    (2,3)  |  6 | cuts 3 and 4 inside [1,5]
+    //    (3,4)  |  6 | cuts 4 and 5 inside [3,7]
+    //    (1,3)  | 10 |
+    //    (2,4)  | 12 |
+    //    (1,4)  | 16 | all four cuts in the full stick [0,7]
+    //   -> dp[1][4] = 16: cut at 3 first (cost 7), then 1 in the left piece (cost 3),
+    //   then 5 in the right piece (cost 4), then 4 (cost 2) — 7 + 3 + 4 + 2 = 16.
+    //   The cost term does NOT depend on k, only on the range, so it factors out of the
+    //   loop — a neat property worth pointing out, and the reason the recurrence looks
+    //   like MCM despite the different problem.
+    //
     // =================================================================================
     static int memo(int n, int[] cuts) {
         int m = cuts.length;

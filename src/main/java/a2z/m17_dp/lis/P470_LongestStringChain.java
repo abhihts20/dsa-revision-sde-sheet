@@ -66,6 +66,26 @@ public class P470_LongestStringChain {
     // ?   "Process words by increasing length. For word w, try removing each position i; if
     // ?    the result exists in the map, dp[w] = max(dp[w], dp[that] + 1). O(n * L^2) (string
     // ?    building), which beats O(n^2 L) when n is large."
+    //
+    // * DRY RUN (words = ["a", "b", "ba", "bca", "bda", "bdca"])
+    //   Sorting by length first guarantees every possible predecessor is already in the
+    //   map by the time a word is processed. Then, instead of comparing against all
+    //   earlier words, each word GENERATES its candidate predecessors by deleting one
+    //   character at a time and looks each up.
+    //    word   | predecessors generated and found     | dp
+    //    "a"    | "" — not present                     |  1
+    //    "b"    | "" — not present                     |  1
+    //    "ba"   | "a" (dp 1), "b" (dp 1)               |  2
+    //    "bca"  | "ca", "ba" (dp 2), "bc"              |  3
+    //    "bda"  | "da", "ba" (dp 2), "bd"              |  3
+    //    "bdca" | "dca", "bca" (dp 3), "bda" (dp 3),   |
+    //           | "bdc"                                |  4
+    //   -> 4, the chain "a" -> "ba" -> "bca" -> "bdca" (or via "bda").
+    //   The cost difference is the point: the LIS-style version compares every pair of
+    //   words and runs a predecessor check on each, O(n^2 * L). This generates only L
+    //   candidate strings per word and hashes them, O(n * L^2) — better whenever the
+    //   word list is long relative to the word length.
+    //
     // =================================================================================
     static int optimal(String[] words) {
         String[] w = words.clone();

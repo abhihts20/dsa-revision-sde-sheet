@@ -28,6 +28,25 @@ public class P452_BuySellStockIII {
 
     // =================================================================================
     // * APPROACH 1 — Memoisation f(i, buy, cap)
+    //
+    // * DRY RUN (prices = [3, 3, 5, 0, 0, 3, 1, 4], at most 2 transactions)
+    //   A third state joins (day, buy): cap, the transactions still available. cap is
+    //   decremented on the SELL, not the buy, so a half-finished transaction cannot be
+    //   counted — that choice is what makes cap == 0 a clean base case.
+    //   The state table, by day (buy2 = free to buy with 2 left, sell1 = holding with 1
+    //   left, and so on); "." means never reached:
+    //    i | price | buy/cap2 | buy/cap1 | sell/cap2 | sell/cap1
+    //    0 |   3   |    6     |    .     |     .     |     .
+    //    1 |   3   |    6     |    .     |     9     |     .
+    //    2 |   5   |    6     |    4     |     9     |     .
+    //    3 |   0   |    6     |    4     |     6     |     4
+    //   -> dp[0][1][2] = 6: buy at 0 (index 3) sell at 3 (index 5), then buy at 1
+    //   (index 6) sell at 4 (index 7), i.e. 3 + 3.
+    //   26 of the 8 * 2 * 3 = 48 slots were filled; the top-left corner stays empty
+    //   because day 0 can only ever be entered with both transactions intact.
+    //   Both base cases return 0 and both are needed: i == a.length (out of days) and
+    //   cap == 0 (out of transactions).
+    //
     // =================================================================================
     static int memo(int[] a) {
         int[][][] dp = new int[a.length][2][3];
@@ -49,6 +68,27 @@ public class P452_BuySellStockIII {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Iterate i from n-1 down, cap from 1..2, and buy in {0,1},
     // ?   reading from 'ahead'. cap = 0 stays 0. O(6n) time, O(1) space."
+    //
+    // * DRY RUN (prices = [3, 3, 5, 0, 0, 3, 1, 4])
+    //   Two 2x3 layers (buy in {0,1} by cap in {0,1,2}), filled from the last day back.
+    //   The cap = 0 column stays 0 throughout and is never written.
+    //    i | price | buy/cap2 | buy/cap1 | sell/cap2 | sell/cap1
+    //    7 |   4   |    0     |    0     |     4     |     4
+    //    6 |   1   |    3     |    3     |     4     |     4
+    //    5 |   3   |    3     |    3     |     6     |     4
+    //    4 |   0   |    6     |    4     |     6     |     4
+    //    3 |   0   |    6     |    4     |     6     |     4
+    //    2 |   5   |    6     |    4     |     9     |     5
+    //    1 |   3   |    6     |    4     |     9     |     5
+    //    0 |   3   |    6     |    4     |     9     |     5
+    //   -> cur[1][2] = 6.
+    //   Unlike the memo table every slot is filled, including the ones top-down never
+    //   asked about — compare sell/cap2 = 9 at day 0, a state that cannot actually
+    //   arise (you cannot be holding a share on day 0 with both transactions unused).
+    //   Harmless, but it is why the answer must be read from [1][2] specifically.
+    //   The sell row reads ahead[1][cap-1], so cap must ascend within each day while
+    //   i descends across days.
+    //
     // =================================================================================
     static int tabulation(int[] a) {
         int[][] ahead = new int[2][3];

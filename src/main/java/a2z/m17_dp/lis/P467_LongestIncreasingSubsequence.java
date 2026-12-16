@@ -35,6 +35,26 @@ public class P467_LongestIncreasingSubsequence {
     // ?   "At index i with the previously taken index prev (-1 = none): skip -> f(i+1, prev);
     // ?    take if prev == -1 or a[i] > a[prev] -> 1 + f(i+1, i). I shift prev by +1 to index
     // ?    the dp. O(n^2) states x O(1)."
+    //
+    // * DRY RUN (a = [0, 1, 0, 3, 2, 3])
+    //   State is (i, prev) where prev is the INDEX of the last element taken, or -1 for
+    //   "nothing taken yet". Because prev can be -1, every lookup is shifted by one:
+    //   dp[i][prev + 1], which is why the table is n x (n+1) rather than n x n.
+    //    state      | skip | take (if a[i] > a[prev]) | dp
+    //    (5, -1)    |  0   | 1 + 0 = 1                |  1
+    //    (5,  4)    |  0   | 3 > 2, so 1 + 0 = 1      |  1
+    //    (4, -1)    |  1   | 1 + dp(5,4) = 2          |  2
+    //    (5,  3)    |  0   | 3 > 3 is false           |  0
+    //    (4,  3)    |  0   | 2 > 3 is false           |  0
+    //    (3, -1)    |  2   | 1 + dp(4,3) = 1          |  2
+    //    (4,  2)    |  0   | 2 > 0, so 1 + dp(5,4)    |  2
+    //   -> 4, from f(0, -1): the subsequence 0, 1, 2, 3 (indices 0, 1, 4, 5).
+    //   21 of the 6 * 7 = 42 slots were filled.
+    //   The (i, prev) formulation is O(n^2) states and is the one to present first, but
+    //   it is worth saying that the usual dp[i] = "LIS ending at i" needs only O(n)
+    //   states — the prev index is redundant once the subsequence is anchored at its
+    //   end rather than its start.
+    //
     // =================================================================================
     static int memo(int[] a) {
         int n = a.length;
