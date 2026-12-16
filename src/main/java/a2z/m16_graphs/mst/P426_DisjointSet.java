@@ -36,6 +36,25 @@ public class P426_DisjointSet {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "parent[x] = x initially; union sets parent[root(u)] =
     // ?   root(v). A sequence of unions can build a chain, making find O(n)."
+    //
+    // * DRY RUN (NaiveDSU(5), then union(0,1), union(1,2), union(2,3), union(3,4))
+    //   union sets parent[root(u)] = root(v) with no balancing at all, and root() does
+    //   no path compression on the way up.
+    //    operation   | parent after
+    //    (initial)   | [0, 1, 2, 3, 4]
+    //    union(0,1)  | [1, 1, 2, 3, 4]
+    //    union(1,2)  | [1, 2, 2, 3, 4]
+    //    union(2,3)  | [1, 2, 3, 3, 4]
+    //    union(3,4)  | [1, 2, 3, 4, 4]
+    //   Now root(0) walks 0 -> 1 -> 2 -> 3 -> 4, four hops for a five-element set: the
+    //   structure has degenerated into a linked list.
+    //   That is the failure this class exists to demonstrate. Each find is O(n) instead
+    //   of O(log n), so n operations cost O(n^2). Union by rank or size prevents the
+    //   chain from forming (the shallower tree always hangs under the deeper one), and
+    //   path compression flattens whatever chain does form on the first traversal —
+    //   together they give the near-constant O(alpha(n)) the real implementation above
+    //   achieves.
+    //
     // =================================================================================
     static class NaiveDSU {
         final int[] parent;

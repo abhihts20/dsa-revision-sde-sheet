@@ -56,6 +56,22 @@ public class P422_CitySmallestNeighbors {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Same counting, distances from n heap-Dijkstra runs.
     // ?   O(n * (n + E) log n), better for sparse graphs."
+    //
+    // * DRY RUN (n = 4, edges {0-1:3, 1-2:1, 1-3:4, 2-3:1}, threshold 4)
+    //   One Dijkstra per city, then count how many OTHER cities fall within the
+    //   threshold.
+    //    city | distances to 0,1,2,3 | within 4 (excluding itself)
+    //     0   | [0, 3, 4, 5]         | 1 and 2          -> 2
+    //     1   | [3, 0, 1, 2]         | 0, 2 and 3       -> 3
+    //     2   | [4, 1, 0, 1]         | 0, 1 and 3       -> 3
+    //     3   | [5, 2, 1, 0]         | 1 and 2          -> 2
+    //   -> 3. Cities 0 and 3 tie at 2 neighbours, and the problem asks for the LARGEST
+    //   index among the tied minimum, so city 3 wins over city 0.
+    //   That tie-break is the detail to get right — iterating upward and using >= rather
+    //   than > keeps the later index, which is what "greatest number" requires.
+    //   Note 0 -> 2 costs 4 via 0 -> 1 -> 2 (3 + 1) and counts, since the threshold is
+    //   inclusive.
+    //
     // =================================================================================
     static int findCityDijkstra(int n, int[][] edges, int threshold) {
         List<List<int[]>> adj = new ArrayList<>();

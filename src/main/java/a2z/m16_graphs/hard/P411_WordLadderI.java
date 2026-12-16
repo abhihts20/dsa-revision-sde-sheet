@@ -38,6 +38,25 @@ public class P411_WordLadderI {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "BFS over words; for each popped word, scan the whole list for
     // ?   unvisited words at distance 1. O(N^2 * L)."
+    //
+    // * DRY RUN (start "hit", target "cog", words {hot, dot, dog, lot, log, cog})
+    //   Standard BFS by levels, but neighbours are found by comparing the current word
+    //   against EVERY unused word in the list and keeping those differing in exactly one
+    //   character.
+    //    step | dequeued        | newly reached
+    //      1  | hit             | hot
+    //      2  | hot             | dot, lot
+    //      3  | dot, lot        | dog, log
+    //      4  | dog, log        | cog
+    //      5  | cog             | target -> return 5
+    //   -> 5, the chain hit -> hot -> dot -> dog -> cog (one of several of that length).
+    //   `used` is marked when a word is ENQUEUED, not when dequeued, so a word reached
+    //   by two different parents in the same level is only queued once.
+    //   The cost is the neighbour search: every dequeued word scans the whole list, so
+    //   this is O(N^2 * L) for N words of length L. The alternative generates the 25*L
+    //   one-character variants of each word and looks them up in a HashSet, which is
+    //   O(N * L * 26) — better whenever the word list is long, which it usually is.
+    //
     // =================================================================================
     static int ladderCompare(String start, String target, List<String> words) {
         boolean[] used = new boolean[words.size()];

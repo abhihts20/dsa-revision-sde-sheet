@@ -34,6 +34,23 @@ public class P430_NumberOfIslandsII {
     // * APPROACH 1 — BRUTE: recount after every operation
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Mark the cell, then flood-fill count all islands. O(k*n*m)."
+    //
+    // * DRY RUN (3x3 grid, operations (0,0), (0,1), (2,2), (1,1))
+    //   After EVERY operation the whole grid is re-flooded from scratch.
+    //    after adding | islands found                     | count
+    //      (0,0)      | {(0,0)}                           |   1
+    //      (0,1)      | {(0,0),(0,1)}                     |   1
+    //      (2,2)      | {(0,0),(0,1)}, {(2,2)}            |   2
+    //      (1,1)      | {(0,0),(0,1),(1,1)}, {(2,2)}      |   2
+    //   -> [1, 1, 2, 2].
+    //   The last operation is the interesting one: (1,1) joins the first island
+    //   through (0,1) directly above it, since the flood is 4-directional — it does
+    //   not reach (0,0) or (2,2) diagonally.
+    //   The cost is the recount: k operations each cost O(n*m), so O(k*n*m) overall.
+    //   DSU does it incrementally — a new cell starts as its own component and unions
+    //   with whichever of its up-to-4 neighbours are already land, so each operation is
+    //   near-constant.
+    //
     // =================================================================================
     static List<Integer> islandsBrute(int n, int m, int[][] ops) {
         boolean[][] land = new boolean[n][m];

@@ -55,6 +55,21 @@ public class P413_Dijkstra {
     // ?   "dist[] = infinity, dist[S] = 0. V times: pick the unfinalised vertex with the
     // ?    smallest dist by a linear scan, finalise it, and relax its edges. O(V^2 + E). On
     // ?    dense graphs (E ~ V^2) this is actually optimal."
+    //
+    // * DRY RUN (V = 3, edges 0-1 weight 4, 0-2 weight 1, 2-1 weight 2, source 0)
+    //   No heap: each round scans all V vertices for the nearest unfinished one.
+    //    iter | scan picks u | dist[u] | relaxations        | dist after
+    //     0   |      0       |    0    | 1 -> 4, 2 -> 1     | [0, 4, 1]
+    //     1   |      2       |    1    | 1 -> 1 + 2 = 3     | [0, 3, 1]
+    //     2   |      1       |    3    | nothing improves   | [0, 3, 1]
+    //   -> [0, 3, 1]. Vertex 1 ends at 3 via 0 -> 2 -> 1, beating the direct edge of 4.
+    //   The u == -1 break handles unreachable vertices: once every remaining vertex is
+    //   still at MAX_VALUE, no further progress is possible and the loop stops rather
+    //   than overflowing on MAX_VALUE + weight.
+    //   O(V^2) overall, which actually BEATS the heap version on dense graphs where
+    //   E approaches V^2 — worth saying, since the heap is usually presented as
+    //   strictly better.
+    //
     // =================================================================================
     static int[] dijkstraArray(int V, int[][] edges, int S) {
         List<List<int[]>> adj = adjacency(V, edges);
@@ -127,6 +142,23 @@ public class P413_Dijkstra {
     // ?   "A TreeSet of (dist, node) lets me REMOVE the old entry before inserting the
     // ?    improved one, so the set never holds more than V entries. Same O((V + E) log V)
     // ?    and less memory. This is the C++ 'set' version of Dijkstra."
+    //
+    // * DRY RUN (V = 3, edges 0-1 weight 4, 0-2 weight 1, 2-1 weight 2, source 0)
+    //   The TreeSet is kept ordered by (distance, vertex) and holds AT MOST one entry
+    //   per vertex, because an improved distance erases the old key before inserting
+    //   the new one — a true decrease-key, which a PriorityQueue cannot do.
+    //    poll   | actions                        | set after    | dist
+    //    (0,0)  | add (4,1), add (1,2)           | {(1,2),(4,1)}| [0, 4, 1]
+    //    (1,2)  | erase (4,1), add (3,1)         | {(3,1)}      | [0, 3, 1]
+    //    (3,1)  | nothing improves               | {}           | [0, 3, 1]
+    //   -> [0, 3, 1].
+    //   Compare the heap version on the same input: it leaves the stale (4,1) in place
+    //   and discards it on pop, so the heap can grow to O(E) entries. The TreeSet stays
+    //   at O(V).
+    //   The comparator must break ties on the vertex id, not just the distance —
+    //   a TreeSet treats "compares equal" as "is the same element", so two vertices at
+    //   the same distance would silently collapse into one.
+    //
     // =================================================================================
     static int[] dijkstraSet(int V, int[][] edges, int S) {
         List<List<int[]>> adj = adjacency(V, edges);

@@ -33,6 +33,24 @@ public class P431_MakingLargeIsland {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For each 0, set it to 1, DFS its island size, restore it.
     // ?   Also handle the no-zero case. O(n^4)."
+    //
+    // * DRY RUN (grid = [[1,0], [0,1]])
+    //   Every 0 is flipped to 1 in turn, the island containing it is measured, and the
+    //   flip is undone.
+    //    flip  | resulting island               | size
+    //    (0,1) | (0,0), (0,1), (1,1)            |  3
+    //    (1,0) | (0,0), (1,0), (1,1)            |  3
+    //   -> 3.
+    //   ([[1,1],[1,0]] has one zero; flipping it gives the full 2x2 -> 4. [[1,1],[1,1]]
+    //   has no zero at all, which is what the hasZero flag catches: with nothing to
+    //   flip, the answer is the whole grid, n*n = 4. Without that flag the method would
+    //   return 0 for an all-land grid.)
+    //   The waste is measuring the same islands repeatedly: each flip re-walks both
+    //   neighbouring islands in full. The efficient version labels every island once
+    //   with its size, then for each 0 simply sums the sizes of the DISTINCT labels
+    //   around it and adds 1 — the distinctness matters, since two neighbours may belong
+    //   to the same island and must not be counted twice.
+    //
     // =================================================================================
     static int largestBrute(int[][] grid) {
         int n = grid.length, best = 0;

@@ -58,6 +58,24 @@ public class P406_CourseScheduleI {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Same graph; a DFS with an on-path state finds a back edge
     // ?   iff there's a cyclic dependency. Return !hasCycle. O(N + P)."
+    //
+    // * DRY RUN (N = 2, prereq = [[1,0], [0,1]] — each course requires the other)
+    //   The edge list is read as "b before a", so prereq [a, b] becomes b -> a.
+    //   state has three values: 0 unvisited, 1 on the CURRENT recursion path, 2 fully
+    //   explored and known safe.
+    //    step | vertex | state action
+    //      1  |   0    | enter, state[0] = 1
+    //      2  |   1    | enter, state[1] = 1
+    //      3  |   0    | already state 1 -> it is on the current path -> CYCLE
+    //   -> false.
+    //   Contrast prereq = [[1,0]] alone:
+    //      0 enters (1), 1 enters (1), 1 finishes (2), 0 finishes (2) -> true.
+    //   The distinction between state 1 and state 2 is the entire point, and is what
+    //   separates directed from undirected cycle detection. A vertex in state 2 was
+    //   reached by an earlier, completed branch — revisiting it is a cross-edge, not a
+    //   cycle. Collapsing both into a single "visited" flag would report a cycle for
+    //   the perfectly acyclic 0 -> 1, 0 -> 2, 1 -> 2.
+    //
     // =================================================================================
     static boolean canFinishDfs(int N, int[][] prereq) {
         List<List<Integer>> adj = new ArrayList<>();

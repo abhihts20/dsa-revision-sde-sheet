@@ -37,6 +37,24 @@ public class P424_SwimInRisingWater {
     // ?   "If I can finish by time t, I can finish by any later t, so feasibility is monotonic.
     // ?    Search t in [grid[0][0], n^2 - 1] and check with a BFS over cells with elevation
     // ?    <= t. O(n^2 log n^2)."
+    //
+    // * DRY RUN (grid = [[0,2], [1,3]])
+    //   Guess a time t, then ask whether the destination is reachable using only cells
+    //   whose elevation is at most t. Reachability is monotone in t, so binary search
+    //   applies; the range starts at grid[0][0] (you cannot start before your own cell
+    //   floods) and ends at n*n - 1 (the largest elevation present).
+    //    lo | hi | mid | canReach(mid) ?           | next
+    //     0 |  3 |  1  | no — (1,1) holds 3        | lo = 2
+    //     2 |  3 |  2  | no — still blocked by 3   | lo = 3
+    //   lo == hi == 3 -> 3.
+    //   At t = 3 the path is (0,0) -> (1,0) -> (1,1), elevations 0, 1, 3, all within the
+    //   limit.
+    //   Each probe is a fresh BFS, so the cost is O(n^2 log(n^2)); the Dijkstra-style
+    //   "minimise the maximum elevation along the path" version does it in one pass.
+    //   Starting lo at grid[0][0] rather than 0 matters on grids whose entry cell is
+    //   itself high — with lo = 0 the first probes are wasted on times that cannot even
+    //   reach the start.
+    //
     // =================================================================================
     static int swimBinarySearch(int[][] g) {
         int n = g.length, lo = g[0][0], hi = n * n - 1;

@@ -38,6 +38,27 @@ public class P433_Kosaraju {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "DFS from every vertex to get reach[u][v]. u and v are in
     // ?   the same SCC iff reach[u][v] && reach[v][u]. Group greedily. O(V*(V+E)) time, O(V^2) space."
+    //
+    // * DRY RUN (adj = {0:[1], 1:[2], 2:[0], 3:[]} — a 3-cycle plus an isolated vertex)
+    //   Reachability is computed from every vertex, giving a V x V matrix:
+    //          0  1  2  3
+    //     0 [  1, 1, 1, 0 ]
+    //     1 [  1, 1, 1, 0 ]
+    //     2 [  1, 1, 1, 0 ]
+    //     3 [  0, 0, 0, 1 ]
+    //   Two vertices are in the same SCC exactly when each reaches the other, so the
+    //   components are read off by intersecting row u with column u:
+    //    u | vertices v with reach[u][v] && reach[v][u] | component
+    //    0 | 0, 1, 2                                    | {0,1,2}
+    //    3 | 3                                          | {3}
+    //   -> 2 strongly connected components.
+    //   Every vertex reaches itself, so the diagonal is always 1 and a lone vertex is
+    //   always its own SCC.
+    //   The cost is V traversals to build the matrix plus V^2 to read it: O(V*(V+E)),
+    //   and O(V^2) memory. Kosaraju gets the same answer in two passes, O(V+E) — the
+    //   brute force is here to make "mutually reachable" concrete before the two-pass
+    //   trick is introduced.
+    //
     // =================================================================================
     static int sccBrute(int V, List<List<Integer>> adj) {
         boolean[][] reach = new boolean[V][V];

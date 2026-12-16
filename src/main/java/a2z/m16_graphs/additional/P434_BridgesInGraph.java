@@ -42,6 +42,25 @@ public class P434_BridgesInGraph {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For each edge, DFS from one endpoint while ignoring that
     // ?   edge; if the other endpoint is unreachable, it's a bridge. O(E*(V+E))."
+    //
+    // * DRY RUN (V = 5, edges {0-1, 1-2, 2-0, 2-3, 3-4})
+    //   Each edge in turn is removed, and the graph is re-traversed to see whether its
+    //   two endpoints are still connected.
+    //    removed | is the far endpoint still reachable ? | verdict
+    //     0-1    | yes, via 0-2-1                        | not a bridge
+    //     1-2    | yes, via 1-0-2                        | not a bridge
+    //     2-0    | yes, via 2-1-0                        | not a bridge
+    //     2-3    | no                                    | BRIDGE
+    //     3-4    | no                                    | BRIDGE
+    //   -> [[2,3], [3,4]].
+    //   The triangle 0-1-2 has no bridges: every one of its edges has an alternative
+    //   path around the cycle. That is the general rule — an edge is a bridge exactly
+    //   when it lies on no cycle.
+    //   Cost: E traversals of O(V+E) each, so O(E*(V+E)). Tarjan's algorithm finds all
+    //   bridges in ONE DFS by comparing each subtree's lowest reachable discovery time
+    //   against the parent's, which is the version to present; this one is worth walking
+    //   through first because it makes the definition unambiguous.
+    //
     // =================================================================================
     static List<List<Integer>> bridgesBrute(int V, int[][] edges) {
         List<List<Integer>> res = new ArrayList<>();

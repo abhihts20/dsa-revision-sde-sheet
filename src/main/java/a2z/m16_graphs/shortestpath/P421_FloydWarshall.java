@@ -32,6 +32,21 @@ public class P421_FloydWarshall {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "For each source run O(V^2) array Dijkstra on the matrix:
     // ?   O(V^3) total, the same as Floyd here but it can't handle negatives."
+    //
+    // * DRY RUN (matrix = [[0,1,43], [1,0,6], [-1,-1,0]], where -1 means no edge)
+    //   Dijkstra is run once per source, each time producing one row of the result.
+    //    source | resulting row
+    //      0    | [0, 1, 7]     0 -> 1 costs 1, then 1 -> 2 costs 6, so 7 beats 43
+    //      1    | [1, 0, 6]
+    //      2    | [-1, -1, 0]   vertex 2 has no outgoing edges
+    //   -> [[0,1,7], [1,0,6], [-1,-1,0]], the same matrix Floyd-Warshall produces.
+    //   Both are O(V^3) here, since this Dijkstra is the O(V^2) array variant run V
+    //   times. The real difference is negative weights: Dijkstra silently returns wrong
+    //   answers on them, while Floyd-Warshall handles them and can even detect a
+    //   negative cycle (a negative value appearing on the diagonal).
+    //   Unreachable stays -1 rather than MAX_VALUE so the output matches the input's
+    //   own convention for "no edge".
+    //
     // =================================================================================
     static int[][] allPairsDijkstra(int[][] matrix) {
         int n = matrix.length;

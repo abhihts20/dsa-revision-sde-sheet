@@ -39,6 +39,28 @@ public class P429_AccountsMerge {
     // ?   "I connect each account's first email to all its other emails (a star is enough for
     // ?    connectivity) and remember email -> name. Then DFS from each unvisited email to
     // ?    collect its component, sort it, and prepend the name."
+    //
+    // * DRY RUN (accounts = [["Ann","a@x.com","b@x.com"], ["Ann","b@x.com","c@x.com"],
+    //            ["Bob","d@x.com"]])
+    //   Each account links its FIRST email to every other email it lists, so one account
+    //   becomes a star rather than a clique — enough to connect them, with fewer edges.
+    //    account        | edges added
+    //    Ann (a, b)     | a <-> b
+    //    Ann (b, c)     | b <-> c
+    //    Bob (d)        | none — a single email has nothing to link to
+    //   graph: a - b - c, and d alone. owner maps every email to its account name.
+    //   Then one DFS per unvisited email:
+    //    start | component    | sorted, with owner prepended
+    //      a   | a, b, c      | [Ann, a@x.com, b@x.com, c@x.com]
+    //      d   | d            | [Bob, d@x.com]
+    //   -> both groups, sorted by name.
+    //   The two Ann accounts merge because they SHARE b@x.com; two people with the same
+    //   name and no shared email would stay separate, which is exactly why the union is
+    //   over emails and the name is only carried along for output.
+    //   Note g.computeIfAbsent runs for every email, including Bob's single one — without
+    //   it, an account with one email would never appear in the graph at all and would
+    //   be dropped from the result.
+    //
     // =================================================================================
     static List<List<String>> mergeDfs(List<List<String>> accounts) {
         Map<String, List<String>> g = new HashMap<>();

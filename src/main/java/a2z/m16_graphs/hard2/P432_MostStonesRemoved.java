@@ -38,6 +38,22 @@ public class P432_MostStonesRemoved {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Stones i, j are adjacent if they share a row or column.
     // ?   Count components with DFS; answer n - components. O(n^2)."
+    //
+    // * DRY RUN (stones at (0,0), (0,2), (1,1), (2,0), (2,2))
+    //   Two stones are connected when they share a row OR a column, and the answer is
+    //   n minus the number of connected components: every component can be stripped down
+    //   to a single stone.
+    //   Building the graph by comparing all pairs, then one DFS per component:
+    //    component | stones
+    //        1     | (0,0), (0,2), (2,2), (2,0)   — chained by shared rows and columns
+    //        2     | (1,1)                        — alone in row 1 and column 1
+    //   comps = 2, so -> 5 - 2 = 3 stones removed.
+    //   The reasoning for "n - comps": within a component, stones can be removed one at
+    //   a time in reverse order of a spanning tree, always leaving each removed stone
+    //   with a surviving neighbour — so exactly one stone per component must remain.
+    //   The cost here is building the graph: every pair of stones is compared, O(n^2),
+    //   and the DFS walks that adjacency again.
+    //
     // =================================================================================
     static int removeStonesDfs(int[][] stones) {
         int n = stones.length, comps = 0;
@@ -61,6 +77,25 @@ public class P432_MostStonesRemoved {
     // ?    one component share their row/col nodes. The number of components = distinct roots
     // ?    among the nodes that were used. The answer is n - components. I use a HashMap-based
     // ?    DSU so only used nodes exist. O(n α(n))."
+    //
+    // * DRY RUN (stones at (0,0), (0,2), (1,1), (2,0), (2,2))
+    //   Instead of connecting stones to stones, each stone unions its ROW node with its
+    //   COLUMN node. Columns are offset by 10001 so that row 2 and column 2 are
+    //   different keys — without the offset they would collide and merge unrelated
+    //   stones.
+    //    stone  | union
+    //    (0,0)  | row 0 with col 0 (key 10001)
+    //    (0,2)  | row 0 with col 2 (key 10003)  — pulls col 2 into row 0's set
+    //    (1,1)  | row 1 with col 1 (key 10002)
+    //    (2,0)  | row 2 with col 0             — col 0 is already in row 0's set
+    //    (2,2)  | row 2 with col 2             — both already in that same set
+    //   The map ends with two roots: one covering {row 0, row 2, col 0, col 2} and one
+    //   covering {row 1, col 1}.
+    //   comps = 2, so -> 5 - 2 = 3.
+    //   This is the trick worth remembering: a stone is an EDGE between its row and its
+    //   column, not a vertex. That turns an O(n^2) pairwise graph into O(n) unions, and
+    //   it is why the components are counted over the map's keys rather than the stones.
+    //
     // * COMPLEXITY: Time O(n α(n)), Space O(n).
     // =================================================================================
     static int removeStones(int[][] stones) {

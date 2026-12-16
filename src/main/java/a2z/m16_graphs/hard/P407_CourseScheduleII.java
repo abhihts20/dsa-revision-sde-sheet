@@ -58,6 +58,24 @@ public class P407_CourseScheduleII {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "DFS with 3 states; on finishing a course push it. If a
     // ?   back edge is found, return []. Reverse the finish order. O(N + P)."
+    //
+    // * DRY RUN (N = 4, prereq = [[1,0], [2,0], [3,1], [3,2]], so adj = {0:[1,2],
+    //            1:[3], 2:[3], 3:[]})
+    //   A vertex is appended to `post` only once ALL of its descendants are finished, so
+    //   the post-order lists dependents before their prerequisites. Reversing it fixes
+    //   that.
+    //    vertex | finishes when            | post so far
+    //      3    | nothing to explore       | [3]
+    //      1    | after 3                  | [3, 1]
+    //      2    | after 3 (already done)   | [3, 1, 2]
+    //      0    | after 1 and 2            | [3, 1, 2, 0]
+    //   reversed -> [0, 2, 1, 3].
+    //   That is a different valid order from Kahn's [0, 1, 2, 3] — both satisfy every
+    //   prerequisite, and the problem accepts any.
+    //   The cycle check rides along in the same traversal: the three-state array returns
+    //   false the moment a vertex already on the current path is reached, and the caller
+    //   turns that into an empty array.
+    //
     // =================================================================================
     static int[] findOrderDfs(int N, int[][] prereq) {
         List<List<Integer>> adj = new ArrayList<>();

@@ -41,6 +41,26 @@ public class P435_ArticulationPoints {
     // ? INTERVIEW SCRIPT (say this): "Count components C0 initially. For each u, mark u as
     // ?   removed and recount over the other vertices; if the count grows beyond C0, u is an
     // ?   articulation point. O(V*(V+E))."
+    //
+    // * DRY RUN (V = 5, edges {0-1, 1-2, 2-0, 2-3, 3-4})
+    //   The graph is connected, so the baseline component count is 1. Each vertex is
+    //   removed in turn and the components recounted.
+    //    removed | components | verdict
+    //       0    |     1      | 1-2-3-4 still connected
+    //       1    |     1      | 0-2-3-4 still connected
+    //       2    |     2      | ARTICULATION — splits {0,1} from {3,4}
+    //       3    |     2      | ARTICULATION — splits {0,1,2} from {4}
+    //       4    |     1      | a leaf; removing it splits nothing
+    //   -> [2, 3].
+    //   Vertices 0 and 1 are safe because the triangle gives a way around each of them,
+    //   and 4 is a leaf, which can never be an articulation point.
+    //   (The bare triangle {0-1, 1-2, 2-0} has no articulation points at all, hence the
+    //   [-1] convention the method returns for an empty result.)
+    //   Cost: V recounts of O(V+E), so O(V*(V+E)). Tarjan's does it in one DFS, with the
+    //   extra subtlety that the ROOT of the DFS tree is an articulation point exactly
+    //   when it has more than one child — a case this brute force handles without any
+    //   special reasoning, which is part of why it is worth seeing first.
+    //
     // =================================================================================
     static List<Integer> apBrute(int V, int[][] edges) {
         List<List<Integer>> adj = adjacency(V, edges);

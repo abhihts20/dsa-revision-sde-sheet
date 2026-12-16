@@ -30,6 +30,23 @@ public class P423_NetworkDelayTime {
     // * APPROACH 1 — Bellman-Ford
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Relax every edge n - 1 times, then take the max. O(n * E)."
+    //
+    // * DRY RUN (times = [[2,1,1], [2,3,1], [3,4,1]], n = 4, source k = 2)
+    //   Bellman-Ford relaxes EVERY edge, V - 1 = 3 times over, with no notion of which
+    //   vertex is nearest.
+    //    round | relaxations            | dist for nodes 1..4
+    //      1   | 1 -> 1, 3 -> 1, 4 -> 2 | [1, 0, 1, 2]
+    //      2   | nothing changes        | [1, 0, 1, 2]
+    //      3   | nothing changes        | [1, 0, 1, 2]
+    //   All four nodes are reachable, so the answer is the maximum, -> 2.
+    //   One round sufficed here only because the edge list happens to be in path order;
+    //   reverse it and round 1 would propagate just one hop. V - 1 rounds is the bound
+    //   because a shortest path has at most V - 1 edges, so a round propagates at least
+    //   one more hop of it.
+    //   Any node still at MAX_VALUE means the signal never reaches it, hence the -1.
+    //   Dijkstra is faster here (all weights are positive); Bellman-Ford's advantage is
+    //   tolerating negative weights, which this problem does not have.
+    //
     // =================================================================================
     static int delayBellman(int[][] times, int n, int k) {
         long[] dist = new long[n + 1];

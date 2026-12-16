@@ -41,6 +41,24 @@ public class P409_ShortestPathDAG {
     // ? INTERVIEW SCRIPT (say this): "Without using the DAG property, relaxing every edge V - 1
     // ?   times guarantees shortest paths (each pass extends correct paths by one edge).
     // ?   O(V*E)."
+    //
+    // * DRY RUN (N = 4, edges 0->1 (3), 0->2 (1), 2->1 (1), 1->3 (2), source 0)
+    //   Bellman-Ford ignores the DAG structure entirely and just relaxes every edge
+    //   N - 1 = 3 times.
+    //    round | relaxations                        | dist
+    //      1   | 1 -> 3, 2 -> 1, 1 -> 2, 3 -> 4     | [0, 2, 1, 4]
+    //      2   | nothing changes                    | [0, 2, 1, 4]
+    //      3   | nothing changes                    | [0, 2, 1, 4]
+    //   -> [0, 2, 1, 4].
+    //   Round 1 happened to settle everything because the edge list is in a convenient
+    //   order: 0->2 was relaxed before 2->1, so vertex 1 improved from 3 to 2 within the
+    //   same round. Reorder the list and more rounds would be needed — the algorithm
+    //   cannot rely on that and so always runs all N - 1.
+    //   For a DAG this is wasteful: one topological order lets each edge be relaxed
+    //   exactly ONCE, giving O(V + E) against this O(V * E). Bellman-Ford's generality
+    //   (negative weights, no ordering needed) buys nothing here, because a DAG can
+    //   always be ordered.
+    //
     // =================================================================================
     static int[] shortestBellman(int N, int[][] edges) {
         int[] dist = new int[N];

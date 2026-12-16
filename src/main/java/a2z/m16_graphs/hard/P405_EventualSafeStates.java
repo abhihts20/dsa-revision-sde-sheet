@@ -74,6 +74,24 @@ public class P405_EventualSafeStates {
     // ?    v, each predecessor u loses one 'unknown' out-edge; when u's count hits 0, all its
     // ?    out-edges lead to safe nodes, so u is safe. Nodes on or leading into cycles never
     // ?    reach 0. Sort the result. O(V + E + V log V)."
+    //
+    // * DRY RUN (adj = {0:[1,2], 1:[2,3], 2:[5], 3:[0], 4:[5], 5:[], 6:[]})
+    //   A node is safe when every path from it ends at a terminal node. Reversing the
+    //   edges turns that into Kahn's algorithm run on OUT-degrees: a node becomes safe
+    //   once all of its successors are known safe.
+    //    outdeg initially | [2, 2, 1, 1, 1, 0, 0]
+    //    queue starts     | [5, 6] — the terminal nodes, outdeg 0
+    //    pop 5            | predecessors 2 and 4 drop to 0 -> both become safe
+    //    pop 6            | no predecessors
+    //    pop 2            | predecessors 0 and 1 drop to 1 — not safe yet
+    //    pop 4            | no predecessors
+    //    queue empty      |
+    //   -> [2, 4, 5, 6] after sorting.
+    //   Nodes 0, 1 and 3 never reach outdeg 0: they sit on the cycle 0 -> 1 -> 3 -> 0,
+    //   so a path from any of them can loop forever and none is safe.
+    //   The result needs an explicit sort because the queue yields nodes in the order
+    //   they became safe, not in index order.
+    //
     // * COMPLEXITY: Time O(V + E), Space O(V + E).
     // =================================================================================
     static List<Integer> safeKahn(List<List<Integer>> adj) {

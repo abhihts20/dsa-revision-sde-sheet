@@ -31,6 +31,23 @@ public class P428_MakeNetworkConnected {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "If E < n - 1 return -1; else count components C with DFS
     // ?   and return C - 1. O(n + E)."
+    //
+    // * DRY RUN (n = 4, edges {0-1, 0-2, 1-2})
+    //   Two checks, in order. First: connecting n computers needs at least n - 1 cables,
+    //   so 3 edges for 4 computers is exactly enough — any fewer and the answer is -1
+    //   regardless of how they are arranged.
+    //   Then count components:
+    //    start | component found
+    //      0   | {0, 1, 2} — the triangle
+    //      3   | {3} — isolated
+    //   comps = 2, so -> comps - 1 = 1 cable to move.
+    //   The triangle has one redundant cable (3 edges for 3 nodes), and moving it to
+    //   node 3 joins everything. In general, joining c components needs exactly c - 1
+    //   moves, and the edge-count check guarantees enough spare cables exist to make
+    //   them — a component with k nodes and more than k - 1 edges always has a redundant
+    //   one.
+    //   (n = 6 with 4 edges fails the first check: 4 < 5, so -1 without any traversal.)
+    //
     // =================================================================================
     static int makeConnectedDfs(int n, int[][] edges) {
         if (edges.length < n - 1) return -1;

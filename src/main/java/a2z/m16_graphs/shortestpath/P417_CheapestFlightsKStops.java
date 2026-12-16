@@ -80,6 +80,22 @@ public class P417_CheapestFlightsKStops {
     // ?   "After round i, dist holds the cheapest cost using at most i edges, provided each
     // ?    round reads from the PREVIOUS round's array (otherwise one round could chain
     // ?    several edges). k stops = k + 1 edges = k + 1 rounds. O(k * E)."
+    //
+    // * DRY RUN (flights = [[0,1,100], [1,2,100], [0,2,500]], src 0, dst 2)
+    //   Rounds are the point: with at most k stops a path may use at most k + 1 edges,
+    //   so exactly k + 1 relaxation rounds are run.
+    //   k = 0 (one edge allowed):
+    //    round 0 | dist = [0, 100, 500]   -> answer 500, the direct flight
+    //   k = 1 (two edges allowed):
+    //    round 0 | dist = [0, 100, 500]
+    //    round 1 | dist = [0, 100, 200]   -> answer 200, via 0 -> 1 -> 2
+    //   The clone is what enforces the hop limit: each round reads only the PREVIOUS
+    //   round's distances, so a single round can never chain two edges together. Relax
+    //   in place instead and 0 -> 1 -> 2 would both complete in round 0, returning 200
+    //   even when k = 0 forbids it.
+    //   That one line is the difference between this and textbook Bellman-Ford, and it
+    //   is the thing an interviewer is checking for.
+    //
     // * COMPLEXITY: Time O(k * E), Space O(n).
     // =================================================================================
     static int cheapestBellman(int n, int[][] flights, int src, int dst, int k) {

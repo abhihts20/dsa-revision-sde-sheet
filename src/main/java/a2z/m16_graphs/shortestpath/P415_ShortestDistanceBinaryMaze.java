@@ -33,6 +33,25 @@ public class P415_ShortestDistanceBinaryMaze {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Treat each move as weight 1 and run Dijkstra. Correct,
     // ?   O(n*m log(n*m))."
+    //
+    // * DRY RUN (grid = [[1,1,0], [0,1,1], [0,0,1]], from (0,0) to (2,2))
+    //   Every step costs exactly 1, so the priority queue never reorders anything —
+    //   it pops cells in the same sequence a plain queue would.
+    //    poll dist | cell  | pushes
+    //        0     | (0,0) | (0,1) at 1
+    //        1     | (0,1) | (1,1) at 2
+    //        2     | (1,1) | (1,2) at 3
+    //        3     | (1,2) | (2,2) at 4
+    //        4     | (2,2) | destination -> return 4
+    //   -> 4.
+    //   That is the point of the "works, but overkill" label: with uniform edge weights
+    //   the heap's ordering work is wasted, and BFS gives the same answer in O(n*m)
+    //   instead of O(n*m log(n*m)). Reach for Dijkstra only once the steps cost
+    //   different amounts.
+    //   The `if (c[0] > dist[...]) continue` line is still needed here — the queue can
+    //   hold a stale, larger entry for a cell whose distance was improved after it was
+    //   pushed.
+    //
     // =================================================================================
     static int shortestDijkstra(int[][] g, int[] src, int[] dst) {
         int n = g.length, m = g[0].length;

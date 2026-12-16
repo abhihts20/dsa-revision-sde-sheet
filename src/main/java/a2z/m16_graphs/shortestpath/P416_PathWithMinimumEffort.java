@@ -38,6 +38,26 @@ public class P416_PathWithMinimumEffort {
     // ?   "If effort E works, any larger E works too, so the answer is the smallest feasible E.
     // ?    I binary search E in [0, 10^6] and check feasibility with a BFS that only crosses
     // ?    edges with |diff| <= E. O(n*m * log(10^6))."
+    //
+    // * DRY RUN (heights = [[1,2,2], [3,8,2], [5,3,5]])
+    //   Instead of minimising along the way, this GUESSES a maximum allowed step and
+    //   asks a plain BFS whether the destination is reachable using only steps of that
+    //   size or smaller. Feasibility is monotone — if a limit works, every larger limit
+    //   works — so the answer can be binary searched.
+    //    limit | reachable ?
+    //      0   | no   (every move changes height)
+    //      1   | no   (reaches (1,2) along the top, but 2 -> 5 is a step of 3)
+    //      2   | YES  (1,2,2 across the top, then 2,2 down the right column)
+    //   The search runs over [0, 1000000] and takes 20 iterations to converge:
+    //    lo = 0, hi = 1000000, mid = 500000 -> reachable, hi = 500000
+    //    lo = 0, hi = 500000,  mid = 250000 -> reachable, hi = 250000
+    //    ... halving until lo == hi == 2
+    //   -> 2.
+    //   The cost is log(maxHeight) BFS passes rather than one Dijkstra, which is why
+    //   the Dijkstra-on-effort version is preferred; this one is worth knowing because
+    //   "binary search the answer, verify with BFS" generalises to problems where no
+    //   single-pass formulation exists.
+    //
     // =================================================================================
     static int minEffortBinarySearch(int[][] h) {
         int lo = 0, hi = 1_000_000;
