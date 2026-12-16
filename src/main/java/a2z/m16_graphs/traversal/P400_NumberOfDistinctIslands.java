@@ -79,6 +79,24 @@ public class P400_NumberOfDistinctIslands {
     // ?   "Alternatively, I record the move taken into each cell (U/R/D/L) and append 'b'
     // ?    when I return from it. Without the 'b' markers, an L-shape and a straight line can
     // ?    produce the same string. The signature string goes into a HashSet. O(n*m)."
+    //
+    // * DRY RUN (grid = [[1,1,0,1,1], [0,0,0,0,0], [1,1,0,0,1]])
+    //   Each island is walked depth-first and its SHAPE recorded as the sequence of
+    //   moves taken: 'o' for the origin, then U/R/D/L, and 'b' on every return.
+    //    island at | signature | shape
+    //    (0,0)     | "oRbb"    | two cells side by side
+    //    (0,3)     | "oRbb"    | identical shape, different place
+    //    (2,0)     | "oRbb"    | identical again
+    //    (2,4)     | "ob"      | a single cell
+    //   -> 2 distinct shapes: "oRbb" and "ob".
+    //   The backtrack marker is the part that is easy to omit and impossible to do
+    //   without. Consider an island that goes right-then-down versus one that goes right
+    //   and separately down from the origin: both produce "oRD" without markers, but
+    //   "oRDbbb" and "oRbDbb" with them. The 'b' records WHERE the walk returned to, so
+    //   the string captures the tree structure and not just the move multiset.
+    //   Translating every cell relative to the origin is the alternative; both are
+    //   O(n*m), and this one avoids storing coordinate sets.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(n*m).
     // =================================================================================
     static int distinctPath(int[][] grid) {

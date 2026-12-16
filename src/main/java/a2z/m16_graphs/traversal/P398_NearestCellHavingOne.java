@@ -42,6 +42,22 @@ public class P398_NearestCellHavingOne {
     // ? INTERVIEW SCRIPT (say this): "Collect all 1-positions; for each cell, take the min
     // ?   |dr| + |dc| over them. On an obstacle-free grid the Manhattan distance equals the
     // ?   BFS distance. O((n*m)^2)."
+    //
+    // * DRY RUN (grid = [[0,0,0], [0,1,0], [0,0,0]], the single 1 at (1,1))
+    //   For every cell, the entire grid is scanned for 1s and the smallest Manhattan
+    //   distance |a-i| + |b-j| is kept.
+    //    cell  | distance to the only 1 at (1,1) | res
+    //    (0,0) | |1-0| + |1-0| = 2               |  2
+    //    (0,1) | |1-0| + |1-1| = 1               |  1
+    //    (1,1) | 0                               |  0
+    //    (2,2) | |1-2| + |1-2| = 2               |  2
+    //   -> [[2,1,2], [1,0,1], [2,1,2]].
+    //   Each of the n*m cells scans all n*m cells, so this is O((n*m)^2) — 81 distance
+    //   computations on a 3x3 grid, and over a trillion on a 1000x1000 one.
+    //   It is also only correct because movement is unobstructed: Manhattan distance is
+    //   the true shortest path here, but add a wall and the formula breaks while the BFS
+    //   version keeps working.
+    //
     // =================================================================================
     static int[][] nearestBrute(int[][] grid) {
         int n = grid.length, m = grid[0].length;
@@ -102,6 +118,26 @@ public class P398_NearestCellHavingOne {
     // ?    min(top, left) + 1. Pass 2, bottom-right to top-left: dist = min(dist,
     // ?    bottom + 1, right + 1). Together they cover all four quadrants. O(n*m), with no
     // ?    extra space beyond the output."
+    //
+    // * DRY RUN (grid = [[0,0,0], [0,1,0], [0,0,0]])
+    //   Two sweeps, each allowed to look only BACKWARD along its direction, together
+    //   cover all four neighbours. INF is set to n + m, which exceeds any real distance
+    //   in the grid and so can never win a min().
+    //   Forward pass (top-left to bottom-right), looking up and left:
+    //     [6, 6, 6]      row 0 sees nothing above or left of it, so it stays INF = 6
+    //     [6, 0, 1]      (1,1) is a 1 -> 0 ; (1,2) takes 0 + 1
+    //     [6, 1, 2]      (2,1) takes 0 + 1 ; (2,2) takes 1 + 1
+    //   Backward pass (bottom-right to top-left), looking down and right:
+    //     [2, 1, 2]      (0,1) takes dist[1][1] + 1 = 1 from below; (0,0) and (0,2)
+    //                    then take their neighbour in that row, 1 + 1 = 2
+    //     [1, 0, 1]      (1,0) takes dist[1][1] + 1 = 1
+    //     [2, 1, 2]
+    //   -> [[2,1,2], [1,0,1], [2,1,2]], matching BFS, in O(n*m) with no queue.
+    //   Two passes suffice because any shortest Manhattan path can be split into a
+    //   "up/left only" leg and a "down/right only" leg; each pass propagates one of
+    //   them. This is the standard two-pass distance transform, and it works ONLY for
+    //   obstacle-free Manhattan distance — with walls, use the BFS.
+    //
     // * COMPLEXITY: Time O(n*m), Space O(1) extra.
     // =================================================================================
     static int[][] nearestDp(int[][] grid) {

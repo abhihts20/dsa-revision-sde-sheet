@@ -49,6 +49,24 @@ public class P397_RottenOranges {
     // ?    Up to n*m minutes times n*m per scan."
     // ! BOTTLENECK -> NEXT STEP: rescanning cells that rotted long ago. Process only the
     // !   frontier, which is a BFS queue.
+    //
+    // * DRY RUN (grid = [[2,1,1], [1,1,0], [0,1,1]])
+    //   Each minute rescans the WHOLE grid for rotten oranges and spreads from every one
+    //   of them into a fresh copy. The copy matters: without it an orange rotted this
+    //   minute would immediately rot its own neighbour in the same pass.
+    //    minute | rots           | grid after
+    //      1    | (0,1), (1,0)   | [[2,2,1],[2,1,0],[0,1,1]]
+    //      2    | (0,2), (1,1)   | [[2,2,2],[2,2,0],[0,1,1]]
+    //      3    | (2,1)          | [[2,2,2],[2,2,0],[0,2,1]]
+    //      4    | (2,2)          | [[2,2,2],[2,2,0],[0,2,2]]
+    //      5    | nothing changed -> loop breaks
+    //   No fresh oranges remain, so -> 4.
+    //   The cost is that minute 4 rescans all 9 cells to find the single frontier cell
+    //   (2,1), and every cell rotted in minutes 1-3 is examined again each time. BFS
+    //   keeps only the frontier in a queue, so each cell is touched once overall.
+    //   ([[2,1,1],[0,1,1],[1,0,1]] returns -1: the loop stops changing while the 1 at
+    //   (2,0) is still fresh and unreachable.)
+    //
     // =================================================================================
     static int orangesBrute(int[][] grid) {
         int n = grid.length, m = grid[0].length, minutes = 0;

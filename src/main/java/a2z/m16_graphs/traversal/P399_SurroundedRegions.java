@@ -36,6 +36,20 @@ public class P399_SurroundedRegions {
     // ?   "For each unvisited 'O', I DFS its region, collecting cells and noting whether any is
     // ?    on the border. If none is, I flip all collected cells. Every cell is visited once:
     // ?    O(n*m), but I need a list per region."
+    //
+    // * DRY RUN (board = ["XXXX", "XOOX", "XXOX", "XOXX"])
+    //   Each unvisited 'O' starts a flood that COLLECTS its whole region and records
+    //   whether any of its cells sits on the border; only then is the verdict applied.
+    //    region from | cells                   | touches border | action
+    //    (1,1)       | (1,1), (1,2), (2,2)     | no             | all flipped to 'X'
+    //    (3,1)       | (3,1)                   | yes (last row) | kept as 'O'
+    //   -> ["XXXX", "XXXX", "XXXX", "XOXX"].
+    //   Collecting first and deciding afterwards is what makes this correct: the border
+    //   cell may be found at any point in the flood, so the region cannot be flipped as
+    //   it is walked. The alternative — flooding inward from the border and flipping
+    //   everything not reached — needs no per-region bookkeeping at all, which is why
+    //   it is the version to present.
+    //
     // =================================================================================
     static char[][] solveRegions(char[][] board) {
         char[][] b = copy(board);

@@ -79,6 +79,22 @@ public class P402_BipartiteGraph {
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "dfs(u, c): colour u with c; for each neighbour, if it's
     // ?   uncoloured recurse with 1 - c; if it has colour c, fail. O(V + E)."
+    //
+    // * DRY RUN (triangle: edges {0-1, 1-2, 2-0})
+    //   Colour the start 0, then every neighbour the opposite colour (1 - c). A
+    //   neighbour already holding the SAME colour means an odd cycle, so not bipartite.
+    //    at | neighbour | colour state | verdict
+    //     0 | —         | [0, -1, -1]  | start coloured 0
+    //     1 | from 0    | [0, 1, -1]   | coloured 1
+    //     2 | from 1    | [0, 1, 0]    | coloured 0
+    //     2 |     0     | [0, 1, 0]    | 0 already has colour 0 -> CONFLICT
+    //   -> false.
+    //   On the square {0-1, 1-2, 2-3, 3-0} the colouring is [0, 1, 0, 1] and no conflict
+    //   arises -> true. That is the general rule: a graph is bipartite exactly when it
+    //   has no odd-length cycle, and the triangle is the smallest odd cycle.
+    //   The outer loop over s is needed for disconnected graphs — each component gets
+    //   its own colouring, and the colours of one component say nothing about another.
+    //
     // * COMPLEXITY: Time O(V + E), Space O(V) recursion.
     // =================================================================================
     static boolean isBipartiteDfs(int V, int[][] edges) {

@@ -77,6 +77,23 @@ public class P401_CycleUndirected {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Same idea in DFS: dfs(u, parent). For each neighbour v: if unvisited, recurse and
     // ?    propagate true; else if v != parent, it's a back edge, so a cycle. O(V + E)."
+    //
+    // * DRY RUN (triangle: adj = {0:[1,2], 1:[0,2], 2:[0,1]}, entered as dfs(0, -1))
+    //   Each call carries the vertex it came FROM, so the edge back to the parent can be
+    //   ignored without mistaking it for a cycle.
+    //    at | neighbour | verdict
+    //     0 |     1     | unvisited -> recurse into 1 with parent 0
+    //     1 |     0     | visited, but it IS the parent -> ignore
+    //     1 |     2     | unvisited -> recurse into 2 with parent 1
+    //     2 |     0     | visited and NOT the parent -> cycle found
+    //   -> true.
+    //   The parent check is the whole correctness argument, and it is why -1 is passed
+    //   at the top: the start vertex has no parent, so no neighbour is exempt.
+    //   It also assumes no parallel edges. With two edges between u and v, the second
+    //   one is a genuine cycle but looks exactly like the parent edge, so this would
+    //   wrongly report false — worth stating if the interviewer asks about multigraphs.
+    //   (On the path 0-1-2-3 every back-edge is the parent, so it returns false.)
+    //
     // * COMPLEXITY: Time O(V + E), Space O(V) recursion.
     // =================================================================================
     static boolean hasCycleDfs(int V, List<List<Integer>> adj) {
@@ -105,6 +122,22 @@ public class P401_CycleUndirected {
     // ?   "I process each edge once (u < v to avoid duplicates). If find(u) == find(v), u and v
     // ?    are already connected, and this edge closes a cycle. Otherwise I union them.
     // ?    O(E α(V))."
+    //
+    // * DRY RUN (triangle: adj = {0:[1,2], 1:[0,2], 2:[0,1]})
+    //   Union each edge; if its two endpoints are ALREADY in the same set, that edge
+    //   closes a cycle. The u > v guard processes each undirected edge once rather than
+    //   twice (as 0-1 and again as 1-0).
+    //    edge | roots   | action                  | parent after
+    //    0-1  | 0 and 1 | different -> union      | [1, 1, 2, 3]
+    //    0-2  | 1 and 2 | different -> union      | [1, 2, 2, 3]
+    //    1-2  | 2 and 2 | SAME -> cycle found     | —
+    //   -> true.
+    //   Note the roots for edge 0-2: find(0) walks 0 -> 1 and returns 1, not 0. That
+    //   chain is why the production version adds path compression; without it find()
+    //   degrades to O(V) on a long chain.
+    //   This version unions blindly (p[a] = b) with no balancing, which is fine for
+    //   cycle detection but is the thing to fix if asked for a general-purpose DSU.
+    //
     // * COMPLEXITY: Time O(V + E α(V)), Space O(V).
     // =================================================================================
     static boolean hasCycleDsu(int V, List<List<Integer>> adj) {

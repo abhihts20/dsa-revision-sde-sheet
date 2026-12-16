@@ -69,6 +69,26 @@ public class P404_CycleDirected {
     // ?   "Run Kahn's topological sort and count the vertices popped. Vertices on a cycle
     // ?    always keep in-degree >= 1, so they never get popped. count < V means a cycle.
     // ?    O(V + E), iterative, no recursion depth risk."
+    //
+    // * DRY RUN (cycle 0 -> 1 -> 2 -> 0)
+    //   Kahn's algorithm repeatedly removes a vertex with no remaining incoming edges.
+    //   In a cycle no vertex ever qualifies.
+    //    indegrees | [1, 1, 1]
+    //    queue     | starts EMPTY — every vertex has an incoming edge
+    //    popped    | 0
+    //   popped (0) < V (3) -> true, a cycle exists.
+    //   Contrast the DAG 0 -> 1, 0 -> 2, 2 -> 1:
+    //    indegrees | [0, 2, 1]
+    //    queue     | starts [0]
+    //    pop 0     | decrements indeg[1] to 1 and indeg[2] to 0 -> enqueue 2
+    //    pop 2     | decrements indeg[1] to 0 -> enqueue 1
+    //    pop 1     | nothing left
+    //    popped    | 3
+    //   popped (3) == V -> false, no cycle; [0, 2, 1] is a valid topological order.
+    //   The counting form is the useful part: Kahn's does not need a separate cycle
+    //   check, because "fewer vertices came out than went in" IS the cycle condition.
+    //   Any vertex left behind is on, or downstream of, a cycle.
+    //
     // * COMPLEXITY: Time O(V + E), Space O(V).
     // =================================================================================
     static boolean hasCycleKahn(int V, List<List<Integer>> adj) {

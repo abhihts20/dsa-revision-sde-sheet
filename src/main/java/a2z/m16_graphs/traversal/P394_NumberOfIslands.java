@@ -70,6 +70,23 @@ public class P394_NumberOfIslands {
     // ?   "Alternatively, DFS from each land cell and overwrite visited land with '0' so it
     // ?    isn't counted again. No separate visited array, but it mutates the input, so I
     // ?    work on a copy. O(n*m)."
+    //
+    // * DRY RUN (grid = [['1','1','0','0'], ['0','0','0','1'], ['1','0','0','1']])
+    //   The grid is cloned first, then each '1' found by the outer scan starts a sink
+    //   that overwrites its whole island with '0'. No separate visited array is needed:
+    //   the grid itself records what has been consumed.
+    //    scan reaches | count | sink overwrites
+    //    (0,0)        |   1   | (0,0), (0,1)
+    //    (1,3)        |   2   | (1,3), (2,3)      (vertically adjacent)
+    //    (2,0)        |   3   | (2,0)
+    //   -> 3.
+    //   The sink walks all 8 directions, so (2,0) stays its own island only because
+    //   nothing touches it even diagonally, while (1,3) and (2,3) merge as neighbours.
+    //   Cloning matters: without it the caller's grid would come back hollowed out.
+    //   That is the trade against the BFS version — same O(n*m) time, but this one
+    //   mutates (a copy of) the input instead of allocating a visited matrix, and pays
+    //   O(n*m) recursion stack in the worst case of one big island.
+    //
     // * COMPLEXITY: Time O(n * m), Space O(n * m) recursion worst case.
     // =================================================================================
     static int islandsDfs(char[][] grid) {

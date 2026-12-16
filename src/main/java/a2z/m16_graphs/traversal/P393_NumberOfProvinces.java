@@ -56,6 +56,21 @@ public class P393_NumberOfProvinces {
     // ? INTERVIEW SCRIPT (say this)
     // ?   "Start with n provinces; for each pair i < j that is connected, union them and
     // ?    decrement the count when they were in different sets. O(V^2 α(V))."
+    //
+    // * DRY RUN (adj = [[1,1,0], [1,1,0], [0,0,1]], an adjacency MATRIX)
+    //   count starts at n = 3 and drops once per successful union.
+    //   Only the upper triangle is scanned (j starts at i + 1), because the matrix is
+    //   symmetric and the diagonal is the self-edge every city has.
+    //    (i, j) | adj[i][j] | roots   | action            | count
+    //    (0, 1) |     1     | 0 and 1 | p[0] = 1          |   2
+    //    (0, 2) |     0     | —       | no edge           |   2
+    //    (1, 2) |     0     | —       | no edge           |   2
+    //   -> 2 provinces: {0,1} and {2}.
+    //   Skipping the lower triangle halves the work and is purely an optimisation —
+    //   unioning (1,0) after (0,1) would find equal roots and be skipped anyway. The
+    //   diagonal must be skipped though: adj[i][i] == 1 for every city, and a self-union
+    //   finds the same root twice, so it would be harmless here but is noise.
+    //
     // * COMPLEXITY: Time O(V^2 α(V)), Space O(V).
     // =================================================================================
     static int provincesDsu(int[][] adj) {

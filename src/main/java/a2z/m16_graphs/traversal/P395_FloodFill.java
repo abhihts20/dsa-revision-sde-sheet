@@ -59,6 +59,23 @@ public class P395_FloodFill {
     // * APPROACH 2 — BFS
     // =================================================================================
     // ? INTERVIEW SCRIPT (say this): "Same idea iteratively with a queue: paint a cell when enqueuing it. O(n*m)."
+    //
+    // * DRY RUN (image = [[1,1,0], [1,0,1]], start (0,0), newColor 3)
+    //   orig = 1. The start cell is recoloured BEFORE entering the loop, and every cell
+    //   is recoloured as it is enqueued rather than when it is dequeued.
+    //    dequeue | neighbours matching orig = 1 | enqueued | grid after
+    //    (0,0)   | (0,1) and (1,0)              | both     | [[3,3,0],[3,0,1]]
+    //    (0,1)   | none — (0,2) is 0, (1,1) is 0| —        | unchanged
+    //    (1,0)   | none — (1,1) is 0            | —        | unchanged
+    //   -> [[3,3,0], [3,0,1]]. The 1 at (1,2) is untouched: it is not 4-directionally
+    //   connected to the start.
+    //   Recolouring on ENQUEUE is what prevents a cell being queued twice — by the time
+    //   a neighbour looks at it, it no longer equals orig. Recolouring on dequeue
+    //   instead would let two neighbours both enqueue the same cell.
+    //   The orig == newColor guard at the top is not optional: without it, filling with
+    //   the colour already present would never change any cell, so no cell would ever
+    //   stop matching orig and the queue would never drain.
+    //
     // * COMPLEXITY: Time O(n * m), Space O(n * m).
     // =================================================================================
     static int[][] floodFillBfs(int[][] image, int sr, int sc, int newColor) {

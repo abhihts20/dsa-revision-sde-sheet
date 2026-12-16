@@ -64,6 +64,22 @@ public class P392_ConnectedComponents {
     // ?   "With union-find, I start with V separate components. Each edge whose endpoints are
     // ?    in different sets merges two components, so the count drops by one. The final
     // ?    count is the answer. Near-linear time with path compression and union by size."
+    //
+    // * DRY RUN (V = 5, edges {0-1, 1-2, 3-4})
+    //   Start with every vertex its own component, so comps = V = 5, and decrement on
+    //   each union that actually merges two different roots.
+    //    edge | roots found | action                        | comps
+    //    0-1  | 0 and 1     | size tie, so 1 joins 0        |   4
+    //    1-2  | 0 and 2     | size[0]=2 > size[2]=1, 2 -> 0 |   3
+    //    3-4  | 3 and 4     | size tie, so 4 joins 3        |   2
+    //   parent ends as [0, 0, 0, 3, 3] -> 2 components: {0,1,2} and {3,4}.
+    //   Union by size is what keeps find() shallow: the smaller tree always hangs under
+    //   the larger, so no chain can exceed O(log V) even before path compression. Note
+    //   the swap is on SIZE, not on vertex number — attaching by index would let a long
+    //   chain form from edges like 0-1, 1-2, 2-3.
+    //   An edge whose endpoints already share a root is skipped without touching comps,
+    //   which is also how the same DSU detects a cycle.
+    //
     // * COMPLEXITY: Time O(E α(V)), Space O(V).
     // =================================================================================
     static int countDsu(int V, int[][] edges) {

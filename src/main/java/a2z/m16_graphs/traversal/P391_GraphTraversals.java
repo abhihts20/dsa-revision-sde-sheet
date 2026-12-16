@@ -77,6 +77,20 @@ public class P391_GraphTraversals {
     // ?   "To avoid recursion depth issues, I use a stack. To match the recursive order, I
     // ?    push neighbours in reverse so the first neighbour is processed first, and I mark a
     // ?    node visited when I pop it."
+    //
+    // * DRY RUN (V = 4, edges {0-1, 0-2, 1-3}, so adj = {0:[1,2], 1:[0,3], 2:[0], 3:[1]})
+    //   The visited mark is set on POP, not on push, so a vertex can sit in the stack
+    //   more than once; the `if (vis[u]) continue` guard discards the stale copies.
+    //    pop | action                      | stack after
+    //     0  | visit, push 2 then 1        | [1, 2]   (1 on top)
+    //     1  | visit, push 3               | [3, 2]
+    //     3  | visit, nothing new to push  | [2]
+    //     2  | visit, nothing new to push  | []
+    //   -> order [0, 1, 3, 2], the same sequence the recursive version produces.
+    //   Neighbours are pushed in REVERSE order (the loop counts down) precisely so the
+    //   smallest-numbered neighbour ends up on top and is explored first — push them
+    //   forward and the traversal still works but visits [0, 2, 1, 3] instead.
+    //
     // * COMPLEXITY: Time O(V + E), Space O(V + E) (stack may hold duplicates).
     // =================================================================================
     static List<Integer> dfsIterative(int V, int[][] edges) {

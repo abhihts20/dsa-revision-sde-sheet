@@ -50,6 +50,21 @@ public class P396_NumberOfEnclaves {
     // ?    it's an enclave cell. Each BFS can touch the whole grid, so O((n*m)^2)."
     // ! BOTTLENECK -> NEXT STEP: cells of the same island repeat the same BFS. Flip the
     // !   question and flood once from the border.
+    //
+    // * DRY RUN (grid = [[0,0,0,0], [0,1,1,0], [0,0,0,0], [1,1,0,0]])
+    //   Every land cell gets its OWN BFS, asking "can I reach the border from here?".
+    //   A cell already on the border answers yes immediately.
+    //    land cell | BFS reaches                  | canEscape | counted ?
+    //    (1,1)     | (1,1), (1,2) then stuck      | false     | yes
+    //    (1,2)     | (1,2), (1,1) then stuck      | false     | yes
+    //    (3,0)     | on the border already        | true      | no
+    //    (3,1)     | on the border already        | true      | no
+    //   -> 2.
+    //   The waste is visible: (1,1) and (1,2) are the same island, so the second BFS
+    //   re-walks exactly the cells the first one did, and on a large island every one of
+    //   its cells repeats the same flood. Flooding ONCE inward from the border and
+    //   counting whatever is left turns this into a single O(n*m) pass.
+    //
     // =================================================================================
     static int enclavesBrute(int[][] grid) {
         int n = grid.length, m = grid[0].length, count = 0;
