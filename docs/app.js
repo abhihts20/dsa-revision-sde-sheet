@@ -26,7 +26,12 @@ const KW = new Set(('abstract assert boolean break byte case catch char class co
   'while var record yield sealed permits true false null').split(' '));
 const TOKEN = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*")|('(?:\\.|[^'\\\n])*')|(@[A-Za-z_]\w*)|\b(0[xXbB][0-9a-fA-F_]+[lLfFdD]?|\d[\d_]*\.?[\d_]*(?:[eE][+-]?\d+)?[lLfFdD]?)\b|\b([A-Za-z_$][\w$]*)\b/g;
 
-function highlight(src) {
+// JavaScript adds its own keywords on top of the Java set; the Java words are harmless in JS.
+const KW_JS = new Set([...KW, ...('const let function async await typeof export require yield of undefined ' +
+  'constructor static delete in with debugger').split(' ')]);
+
+function highlight(src, lang) {
+  const words = lang === 'js' ? KW_JS : KW;
   let out = '', last = 0, m;
   TOKEN.lastIndex = 0;
   while ((m = TOKEN.exec(src))) {
@@ -37,7 +42,7 @@ function highlight(src) {
     else if (m[3] || m[4]) out += `<span class="tok-str">${esc(t)}</span>`;
     else if (m[5]) out += `<span class="tok-ann">${esc(t)}</span>`;
     else if (m[6]) out += `<span class="tok-num">${esc(t)}</span>`;
-    else if (KW.has(t)) out += `<span class="tok-kw">${esc(t)}</span>`;
+    else if (words.has(t)) out += `<span class="tok-kw">${esc(t)}</span>`;
     else if (/^[A-Z]/.test(t)) out += `<span class="tok-type">${esc(t)}</span>`;
     else out += esc(t);
   }
@@ -261,6 +266,7 @@ function renderDoc(d) {
   if (d.number) facts.push(esc(d.number));
   if (d.difficulty) facts.push(`<span class="diff-${esc(d.difficulty.split(' ')[0])}">${esc(d.difficulty)}</span>`);
   if (d.isGuide) facts.push('Pattern guide');
+  if (d.js) facts.push('JavaScript');
   const nApp = d.sections.filter(x => x.title).length;
   if (nApp) facts.push(`${nApp} approach${nApp === 1 ? '' : 'es'}`);
   const bestCx = [...d.complexities].reverse().find(Boolean);
@@ -337,6 +343,30 @@ function renderDoc(d) {
     col.appendChild(art);
     titled.push({ n, kicker: parts.kicker, title: parts.title, cx, id: `ap-${n}` });
   });
+
+  /* ---- JavaScript twin: the whole program, same approaches, checked against the Java output */
+  if (d.js) {
+    const art = el('article', 'approach code-only open');
+    art.id = 'ap-js';
+    const h = el('button', 'ap-head state');
+    h.setAttribute('aria-expanded', true);
+    h.title = 'JavaScript version of this problem';
+    h.innerHTML =
+      `<span class="ap-index">JS</span>` +
+      `<span class="ap-main">` +
+        `<span class="ap-kicker">Node.js · same approaches as the Java above</span>` +
+        `<span class="ap-title">JavaScript solution</span>` +
+      `</span>` + CHEV;
+    h.onclick = () => {
+      const open = art.classList.toggle('open');
+      h.setAttribute('aria-expanded', open);
+    };
+    art.appendChild(h);
+    const body = document.createDocumentFragment();
+    body.appendChild(codeBlock(d.js, 'js'));
+    art.appendChild(apBody(body));
+    col.appendChild(art);
+  }
 
   /* ---- right rail */
   doc.appendChild(buildRail(titled, d));
@@ -439,15 +469,15 @@ function parseApproachTitle(raw) {
   return { index, kicker, title };
 }
 
-function codeBlock(text) {
+function codeBlock(text, lang = 'java') {
   const w = el('div', 'code-wrap code-only');
-  const sig = signature(text);
-  const bar = el('div', 'code-bar', `<span class="sig">${esc(sig || 'java')}</span>`);
+  const sig = lang === 'js' ? '' : signature(text);
+  const bar = el('div', 'code-bar', `<span class="sig">${esc(sig || (lang === 'js' ? 'javascript' : 'java'))}</span>`);
   const copy = el('button', 'copy-btn state', 'copy');
   copy.onclick = () => { navigator.clipboard.writeText(text).then(() => toast('Code copied')); };
   bar.appendChild(copy);
   w.appendChild(bar);
-  w.appendChild(el('pre', 'code', highlight(dedent(text))));
+  w.appendChild(el('pre', 'code', highlight(dedent(text), lang)));
   return w;
 }
 
