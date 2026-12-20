@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "main" / "java"
 OUT = ROOT / "docs" / "data"
+JS_SRC = ROOT / "js"                       # JavaScript twins, same relative paths as SRC
 
 DIVIDER = re.compile(r"^[=\-_~*#]{5,}$")
 TABLE_ROW = re.compile(r"^\|.*\|\s*$")
@@ -515,6 +516,10 @@ def main() -> int:
             print(f"!! {f.relative_to(ROOT)}: {exc}", file=sys.stderr)
             continue
 
+        # the JavaScript twin lives at js/<same path>.js, when it has been written
+        js_file = JS_SRC / f.relative_to(SRC).with_suffix(".js")
+        doc["js"] = js_file.read_text(encoding="utf-8") if js_file.exists() else None
+
         gid = f"{doc['sheet']}__{doc['module']}" if doc["module"] else doc["sheet"]
         g = groups.setdefault(
             gid,
@@ -540,6 +545,7 @@ def main() -> int:
                 "d": doc["difficulty"],
                 "p": doc["pattern"],
                 "guide": doc["isGuide"],
+                "j": doc["js"] is not None,
                 "c": doc["complexities"][-1] if doc["complexities"] else "",
                 "q": doc["search"],
                 "b": doc["problem"].strip().split("\n")[0].strip() if doc["problem"] else "",
